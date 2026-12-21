@@ -1,1 +1,563 @@
-<!doctype html><html lang="my"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ကဗျာ (4)</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#172554;font-family:system-ui,sans-serif;line-height:1.9}main{max-width:1050px;margin:auto;padding:24px}header{background:#172554;color:white;border-radius:20px;padding:28px;margin:18px 0}h1,h2,p{margin:0 0 12px}section{margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{display:block;background:white;border:1px solid #dbe4f0;border-radius:14px;padding:20px;text-decoration:none;color:#172554;font-weight:700}.tile:hover,.tile:focus{border-color:#1d4ed8;background:#eff6ff}small{display:block;color:#166534;font-weight:400}button{font:inherit;padding:8px 16px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#172554}a{color:#1d4ed8}.note{background:white;padding:16px;border-radius:12px}img{width:100%;height:auto}textarea{display:block;width:100%;min-height:130px;font:inherit}details{padding:10px;background:white;margin:8px 0}label{display:block}</style><main><a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a><header><h1>ကဗျာ (4)</h1></header><p>ပြန်လည်တည်ဆောက်ထားသော လေ့ကျင့်မှုမူကြမ်း။ စာမျက်နှာအုပ်စုနှင့် နမူနာအဖြေများ အတည်ပြုရန် လိုအပ်ပါသည်။</p><h2>မူရင်းသင်ရိုးစာမျက်နှာများ</h2><details><summary>ဖိုင်စာမျက်နှာ 94</summary><img loading="lazy" src="../Centers/qa_pages/94.jpg" alt="ဖိုင်စာမျက်နှာ 94"></details><details><summary>ဖိုင်စာမျက်နှာ 95</summary><img loading="lazy" src="../Centers/qa_pages/95.jpg" alt="ဖိုင်စာမျက်နှာ 95"></details><details><summary>ဖိုင်စာမျက်နှာ 96</summary><img loading="lazy" src="../Centers/qa_pages/96.jpg" alt="ဖိုင်စာမျက်နှာ 96"></details><section class="note"><h2>အခြေခံအဆင့်</h2><label for="a0">စာဆိုနှင့် ခက်ဆစ်များကို မှတ်သားပါ။</label><textarea id="a0" data-save></textarea><label><input type="checkbox" id="c0" data-save> မူရင်းနှင့် တိုက်ဆိုင်စစ်ဆေးပြီး</label></section><section class="note"><h2>ကျွမ်းကျင်အဆင့်</h2><label for="a1">ကဗျာကို စကားပြေပြန်ပါ။</label><textarea id="a1" data-save></textarea><label><input type="checkbox" id="c1" data-save> မူရင်းနှင့် တိုက်ဆိုင်စစ်ဆေးပြီး</label></section><section class="note"><h2>ဂုဏ်ထူးအဆင့်</h2><label for="a2">ကဗျာခံစားချက်ကို မူရင်းစာသားနှင့် ဆက်စပ်ရေးပါ။</label><textarea id="a2" data-save></textarea><label><input type="checkbox" id="c2" data-save> မူရင်းနှင့် တိုက်ဆိုင်စစ်ဆေးပြီး</label></section><p id="status" role="status"></p><p>ဖြေဆိုချက်များကို မိမိကိုယ်တိုင် စစ်ဆေးပါ။ အလိုအလျောက် အမှတ်ပေးခြင်း မပါဝင်ပါ။</p></main><script>const key="Myanmar_Poem04.html";let state={};try{state=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}const fields=[...document.querySelectorAll("[data-save]")];fields.forEach(e=>{if(e.type==="checkbox")e.checked=!!state[e.id];else e.value=state[e.id]||"";e.addEventListener("input",()=>{state[e.id]=e.type==="checkbox"?e.checked:e.value;try{localStorage.setItem(key,JSON.stringify(state));document.getElementById("status").textContent="သိမ်းဆည်းပြီးပါပြီ။"}catch{document.getElementById("status").textContent="သိမ်းဆည်း၍ မရပါ။"}})});</script></html>
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ — ဒွါဒသမတန်း မြန်မာစာ</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="သင်ခန်းစာ လမ်းညွှန်">
+    <a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="nav-pair"><a href="Myanmar_Poem03.html">← ကဗျာ (၃) ဩဝါဒထူးပျို့</a><a href="Myanmar_Poem05.html">ကဗျာ (၅) အညာမင်္ဂလာဆောင် →</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">အပိုင်း (၂) · အခန်း (၂) · မြန်မာကဗျာရွေးချယ်ချက် (၄)</div>
+    <h1>ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ</h1>
+    <div class="hero-meta">
+      <span>စာရေးသူ/စာဆို — မောင်းထောင်ဦးကျော်လှ</span>
+      <span>ခေတ်/အမျိုးအစား — ကုန်းဘောင်ခေတ်နှောင်းနှင့် ကိုလိုနီခေတ်ဦး (၂၀ ရာစု) (သံချို)</span>
+      <span>သင်ရိုးစာမျက်နှာ — ၈၄–၈၇</span>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="အပိုင်းအလိုက် သွားရန်">
+    <a href="#overview">အနှစ်ချုပ်</a>
+    <a href="#vocab">ခက်ဆစ်</a>
+    <a href="#appreciation">စာပေအနုပညာ</a>
+    <a href="#qa">မေးခွန်းနှင့်အဖြေ</a>
+    <a href="#quiz-sec">လေ့ကျင့်ခန်း Quiz</a>
+    <a href="#scans">မူရင်းစာမျက်နှာ</a>
+  </nav>
+
+  <section id="overview" class="card">
+    <h2>သင်ခန်းစာ အနှစ်ချုပ်နှင့် အဓိကအချက်များ</h2>
+    <p>‘ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ’ ကဗျာသည် မင်းတုန်းမင်းနှင့် သီပေါမင်းလက်ထက် နန်းသုံးသံချိုကိုင် ရုပ်သေးပညာရှင်ကြီး မောင်းထောင်ဦးကျော်လှ (သက္ကရာဇ် ၁၂၀၃–၁၂၈၃) လက်တန်းစပ်ဆိုခဲ့သော သံချို (လေးချိုးပုံစံ) ကဗျာတစ်ပုဒ် ဖြစ်သည်။</p><p>ဤကဗျာဖြစ်ပေါ်လာပုံမှာ ကျေးလက်ကောက်စိုက်သမ ရှစ်ဦးတို့သည် ဘုရားတွင် ကြေးစည်လှူဒါန်းရန် မိမိတို့၏ ချွေးနဲစာကို တစ်မိုးတွင်းလုံး စုဆောင်းခဲ့ကြသော်လည်း ငွေကြေးမလုံလောက်သဖြင့် အလှူခံထွက်ရာ စာဆိုဦးကျော်လှ၏ အိမ်သို့ လာရောက်တောင်းပန်သဖြင့် စာဆိုက သီဆိုအလှူခံရန် လက်တန်းစပ်ဆိုပေးခဲ့ခြင်း ဖြစ်သည်။</p><p>ကဗျာတွင် ကောက်စိုက်သမ ရှစ်ဦး၏ သဒ္ဓါတရားထက်သန်သော ကြေးစည်အလှူနှင့် ထိုကုသိုလ်ကြောင့် နောင်ဘဝ၌ ကဿပဘုရားလက်ထက် ဗီရဏီနတ်သမီးကဲ့သို့ တာဝတိံသာ သုဒဿနာနတ်ရွာတွင် ရွှေဘုံဗိမာန်ပြာသာဒ်ကြီးများ၊ အာသာဝတီနတ်ပန်း၊ စိန်ဘီး၊ စိန်ဆံပတ်၊ ကြာချည်စိမ်းအထည်နှင့် ကမ္ဗလာခင်းပေါ်၌ စံစားကြရပြီး ကောက်စိုက်သလို ခါးကုန်းမနေရတော့ဘဲ တာရှည်ပျော်ငြိမ်းကြမည်ဟု ချစ်စဖွယ် စိတ်ကူးယဉ်ပုံကို သရုပ်ဖော်ထားသည်။</p>
+    <div class="keypoints">
+      <h3>သင်ခန်းစာဆိုလိုရင်း (စာမေးပွဲအတွက် မဖြစ်မနေ မှတ်သားရန်)</h3>
+      <ul><li>ကောက်စိုက်သမရှစ်ဦးက ဘုရားတွင် ကြေးစည်လှူရန် ချွေးနဲစာစုဆောင်းပုံနှင့် ကုသိုလ်၏အကျိုးကျေးဇူးကို စိတ်ကူးယဉ်ပုံ။</li><li>သံချိုကဗျာ (လေးချိုးပုံစံ) ၏ သွက်လက်မြိုင်ဆိုင်သော ဂီတသံနှင့် အရေးအဖွဲ့သဘာဝ။</li><li>ကဗျာကပေးသော ကျေးလက်ကောက်စိုက်သမလေးတို့၏ ပင်ပန်းဆင်းရဲသောဘဝ (‘ကောက်စိုက်သလို ကိုယ်တို့မကုန်းကြစေဘု’) နှင့် မြင့်မြတ်သော သဒ္ဓါစိတ်။</li><li>မောင်းထောင်ဦးကျော်လှ၏ လက်တန်းစပ်ဆိုနိုင်စွမ်းနှင့် ကရုဏာ၊ ဟာသရသမြောက် ဖွဲ့ဆိုမှု။</li></ul>
+    </div>
+  </section>
+
+  <section id="vocab" class="card">
+    <h2>ခက်ဆစ်အဖွင့်နှင့် အဓိကဝေါဟာရများ</h2>
+    <div class="vocab-controls">
+      <input id="vocabSearch" type="search" placeholder="ခက်ဆစ် သို့မဟုတ် အဓိပ္ပာယ် ရှာဖွေရန်..." aria-label="ခက်ဆစ်ရှာဖွေရန်">
+      <button type="button" class="btn btn-outline" id="toggleFlash">အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်</button>
+    </div>
+    <div id="vocabGrid" class="vocab-grid"></div>
+  </section>
+
+  <section id="appreciation" class="card">
+    <h2>ကဗျာကောက်နုတ်ချက်၊ စကားပြေပြန်နှင့် သရုပ်ဖော်ချက်</h2>
+    <div class="appreciation-box"><h3>၁။ စတုတ္ထအပိုဒ် ကောက်နုတ်ချက်နှင့် စကားပြေပြန်</h3><div class="poem-quote">သုဒဿနာ နတ်ရွာရောက်လျှင်ဖြင့်
+ဗလချာနောက်အောင် စိတ်ပျော်ပိုက်ကြလိမ့်
+ကောက်စိုက်သလို ကိုယ်တို့မကုန်းကြစေဘု</div><p>စကားပြေပြန် — ဤကြေးစည်အလှူကုသိုလ်ကြောင့် သိကြားမင်းစံရာ သုဒဿနာနတ်ပြည်သို့ ရောက်ရှိကြသည့်အခါ မျက်စိနောက်မတတ် ရှုပ်ယှက်ခတ်နေအောင် စိတ်လွတ်ကိုယ်လွတ် ပျော်ရွှင်စံစားကြရလိမ့်မည်။ ယခုလူ့ဘဝမှာလို နေပူမိုးရွာထဲ၌ ကောက်စိုက်နေရသကဲ့သို့ ခါးကုန်းပင်ပန်းနေကြရတော့မည် မဟုတ်ပေ ဟု ကောက်စိုက်သူရှစ်ဦး၏ ရိုးသားပျော်ရွှင်သော စိတ်ကူးကို သရုပ်ဖော်ထားခြင်းဖြစ်သည်။</p></div><div class="appreciation-box"><h3>၂။ ကျေးလက်ကောက်စိုက်သမတို့၏ ဘဝနှင့် ဗီရဏီဝတ္ထုကိုးကားချက်</h3><p>ကောက်စိုက်သမလေးများသည် ဆင်းရဲပင်ပန်းစွာ အသက်မွေးနေကြရသော်လည်း သဒ္ဓါတရားကြီးမားကြသည်။ ကဿပဘုရားလက်ထက် ဆင်းရဲသော ကျွန်မလေး ဗီရဏီသည် သံဃာရှစ်ပါးကို ဆွမ်းလှူခဲ့၍ နတ်သမီးဖြစ်ခဲ့သည့် ဝတ္ထုကို ကိုးကားကာ မိမိတို့ရှစ်ဦးလည်း နတ်သမီးဖြစ်ကြမည်ဟု စိတ်ကူးယဉ်ပုံက ချစ်စရာကောင်းလှသည်။</p></div>
+  </section>
+
+  <section id="qa" class="card">
+    <h2>စာမေးပွဲပုံစံ မေးခွန်းနှင့် နမူနာအဖြေများ</h2>
+    <div style="margin-bottom:10px;">
+      <button type="button" class="btn btn-outline" id="toggleAllQa">နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်</button>
+    </div>
+    <div id="qaList"><details class="qa-item"><summary>1။ စာဆိုသည် ကောက်စိုက်သူရှစ်ဦး၏ စိတ်ကူးကို မည်သို့သရုပ်ဖော်ရေးဖွဲ့ထားသနည်း။</summary><div class="qa-ans">ကောက်စိုက်သူရှစ်ဦးသည် မိမိတို့၏ ကြေးစည်အလှူကုသိုလ်ကြောင့် နောင်ဘဝတွင် ဗီရဏီနတ်သမီးကဲ့သို့ သုဒဿနာနတ်ပြည်ရှိ ကသစ်ပင်အောက် ဘုံဗိမာန်ပြာသာဒ်ကြီးများတွင် နတ်သမီးများဖြစ်ကြမည်၊ ယခုလို ခါးကုန်း၍ ကောက်မစိုက်ရတော့ဘဲ အာသာဝတီနတ်ပန်းများပန်၊ စိန်ဘီးစိန်ဆံပတ်နှင့် နားကပ်ရတနာများဆင်မြန်း၊ ကြာချည်စိမ်းအထည်ဝတ်၍ ကမ္ဗလာအခင်းပေါ်တွင် တာရှည်ပျော်မွေ့စံစားကြမည်ဟု ရိုးသားချစ်စဖွယ် စိတ်ကူးယဉ်ပုံကို သရုပ်ဖော်ထားသည်။</div></details><details class="qa-item"><summary>2။ ‘သုဒဿနာ နတ်ရွာရောက်လျှင်ဖြင့် ဗလချာနောက်အောင် စိတ်ပျော်ပိုက်ကြလိမ့် ကောက်စိုက်သလို ကိုယ်တို့မကုန်းကြစေဘု’ ဟူသော ကဗျာအဖွဲ့မှ စိတ်ခံစားချက်ကို ရှင်းပြပါ။</summary><div class="qa-ans">ဤကဗျာအဖွဲ့တွင် ကျေးလက်ကောက်စိုက်သမလေးများသည် နေ့စဉ်လယ်ကွင်းထဲ၌ ခါးကုန်း၍ ပင်ပန်းဆင်းရဲစွာ အလုပ်လုပ်နေကြရသည့် ဘဝဒုက္ခကို သွယ်ဝိုက်ဖော်ပြနေသည်။ ထိုပင်ပန်းဆင်းရဲမှုမှ လွတ်မြောက်လိုသော ဆန္ဒဖြင့် ကုသိုလ်ပြုကာ နတ်ပြည်ရောက်လျှင် ခါးမကုန်းရတော့ဘဲ စိတ်ကြိုက်ပျော်ရွှင်စံစားရမည်ဟူသော ဖြူစင်ရိုးသားသည့် မျှော်လင့်ချက်ကို ခံစားရသည်။</div></details><details class="qa-item"><summary>3။ ကောက်စိုက်သူရှစ်ဦး၏ အလှူပြုပုံအပေါ် သင့်ထင်မြင်ယူဆချက်ကို တင်ပြပါ။</summary><div class="qa-ans">ကောက်စိုက်သူရှစ်ဦးသည် ငွေကြေးချမ်းသာသူများမဟုတ်ဘဲ ချွေးနဲစာဖြင့် ဆင်းရဲပင်ပန်းစွာ လုပ်ကိုင်စားသောက်နေရသူများ ဖြစ်သည်။ သို့သော် လောဘမကြီးဘဲ မိမိတို့တစ်မိုးတွင်းလုံး စုဆောင်းထားသည့် ငွေကြေးဖြင့် ဘုရားတွင် ကြေးစည်လှူရန် ကြိုးပမ်းခြင်း၊ မလုံလောက်၍ အလှူခံထွက်ရာ၌ပင် ရိုးသားစွာ စုပေါင်းကုသိုလ်ပြုခြင်းတို့သည် လွန်စွာကြည်ညိုလေးစားအတုယူဖွယ် ကောင်းလှသည်။</div></details><details class="qa-item"><summary>4။ ‘ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ’ ကဗျာမှ ဗီရဏီနတ်သမီးအကြောင်းကို ရှင်းပြပါ။</summary><div class="qa-ans">ဗီရဏီသည် ကဿပမြတ်စွာဘုရားလက်ထက်က ပုဏ္ဏားတစ်ဦး၏အိမ်၌ အလုပ်လုပ်ရသော ကျွန်မတစ်ဦးဖြစ်သည်။ သူသည် မိမိသခင်ကိုယ်စား သံဃာတော်ရှစ်ပါးကို မငြိုမငြင် သဒ္ဓါကြည်လင်စွာ ဆွမ်းလုပ်ကျွေးလှူဒါန်းခဲ့သည့် ကုသိုလ်ကြောင့် ကွယ်လွန်သောအခါ နတ်ပြည်၌ အလွန်ချောမောလှပသော နတ်သမီးဖြစ်ခဲ့ရသည်။</div></details></div>
+  </section>
+
+  <section id="quiz-sec" class="card">
+    <h2>အလိုအလျောက် အမှတ်ပေး လေ့ကျင့်ခန်း (Interactive Quiz)</h2>
+    <div class="quiz-header">
+      <span class="score-pill" id="quizScore">ရမှတ် — ၀ / 6</span>
+      <button type="button" class="btn btn-outline" id="quizReset">ပြန်လည်ဖြေဆိုရန်</button>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <section id="scans">
+    <details class="scan-details">
+      <summary>မူရင်းသင်ရိုးစာမျက်နှာများ ကြည့်ရန် (သင်ရိုးစာမျက်နှာ ၈၄–၈၇ · စာမျက်နှာ 4 မျက်နှာ)</summary>
+      <div class="scan-list"><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 92</figcaption><img loading="lazy" src="../Centers/qa_pages/92.jpg" alt="ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ စာမျက်နှာ 92"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 93</figcaption><img loading="lazy" src="../Centers/qa_pages/93.jpg" alt="ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ စာမျက်နှာ 93"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 94</figcaption><img loading="lazy" src="../Centers/qa_pages/94.jpg" alt="ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ စာမျက်နှာ 94"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 95</figcaption><img loading="lazy" src="../Centers/qa_pages/95.jpg" alt="ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ စာမျက်နှာ 95"></figure></div>
+    </details>
+  </section>
+</div>
+
+<script>
+const VOCAB = [["ကသစ်ပင်", "တာဝတိံသာနတ်ပြည်ရှိ ကသစ်ပင်။"], ["ကံစပ်ကာဂဟေဆော်ကြ", "ကုသိုလ်ကံချင်း ညီညွတ်အပ်စပ်သည်။"], ["ကမ္ဗလာအထည်", "သားမွေးဖြင့် ရက်သော အခင်းနှီး။"], ["ကြာချည်", "ကြာချည်ပိုးမျှင်တို့ဖြင့် ရက်လုပ်ထားသော ပါးလွှာသည့်အထည်။"], ["ဆလံမြှောက်", "ကောက်စိုက်ရာတွင် အများက လက်မြှောက်အရှုံးပေးရသည် (လက်မြန်ကျွမ်းကျင်သည်)။"], ["တကောင်းကိုင်", "ရေတကောင်း၊ ပန်းတကောင်းကို ကိုင်လျက်။"], ["ပဝရံ", "မြတ်သော။"], ["ပြာသာဒ်", "အမိုးဘုံဆင့်ပါသော အဆောက်အအုံ။"], ["ပြည့်ဝ", "ကျွန်မ ကို ခေါ်သောအမည်။"], ["ဗလချာနောက်", "ရှုပ်ယှက်ခတ် မျက်စိနောက်လောက်အောင်။"], ["ဗီရဏီ", "ကဿပဘုရားလက်ထက် ပုဏ္ဏားအိမ်မှ ကျွန်မသည် သံဃာရှစ်ပါးကို ဆွမ်းလုပ်ကျွေး၍ နတ်ပြည်၌ အလွန်ချောမောလှပသည့် နတ်သမီးဖြစ်ခဲ့သူ။"], ["ဘုံဗိမာန်", "ခမ်းနားတင့်တယ်သော အဆောက်အအုံ။"], ["မာဏဝီ", "မိန်းမပျို၊ လုံမပျို။"], ["မြေပဝရံ", "မြင့်မြတ်သောမြေ၊ မြေမြတ်။"], ["လောင်းရေစက်", "ကောင်းမှုပြုရာ၌ ထမြောက်ပြီးစီးသည့် အထိမ်းအမှတ်ဖြင့် ရေစက်သွန်းလောင်းသည်။"], ["ဝတ်တော်တက်", "ဘုရားရှိခိုး၊ ပရိတ်စသည် ရွတ်ဆိုပူဇော်သည်။"], ["သီကရီ", "ဆင်းရဲပင်ပန်းစွာ။"], ["သုဒဿနာ", "သိကြားမင်းစံရာမြို့။"], ["အာသာဝတီ", "တာဝတိံသာနတ်ပြည် စိတ္တလတာဥယျာဉ်၌ရှိသည့် အနှစ်တစ်ထောင်မှ တစ်ကြိမ်သာပွင့်သော နွယ်နီနတ်ပန်း။"], ["သောန် (ဧသာန်)", "ဧသာန်၊ အရှေ့မြောက်အရပ်။"]];
+const QUIZ = [{"q": "‘ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ’ သံချိုကဗျာကို မည်သူစပ်ဆိုခဲ့သနည်း။", "opts": ["သခင်ကိုယ်တော်မှိုင်း", "မောင်းထောင်ဦးကျော်လှ", "စိန္တကျော်သူဦးဩ", "ဇော်ဂျီ"], "ans": 1, "exp": "မောင်းထောင်ဦးကျော်လှ လက်တန်းစပ်ဆိုခဲ့သော သံချိုကဗျာ ဖြစ်သည်။"}, {"q": "ကောက်စိုက်သမ ရှစ်ဦးသည် ဘုရားတွင် မည်သည့်အရာ လှူဒါန်းရန် စုဆောင်းခဲ့ကြသနည်း။", "opts": ["ရွှေထီး", "ကြေးစည်", "ကျောင်းဆောင်", "ပန်းတကောင်း"], "ans": 1, "exp": "ဘုရားတွင် ကြေးစည်လှူဒါန်းရန် ချွေးနဲစာကို တစ်မိုးတွင်းလုံး စုဆောင်းခဲ့ကြသည်။"}, {"q": "‘အာသာဝတီ’ ဟူသော ခက်ဆစ်၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["သိကြားမင်းစံရာမြို့", "အနှစ်တစ်ထောင်မှ တစ်ကြိမ်သာပွင့်သော နွယ်နီနတ်ပန်း", "သားမွေးဖြင့်ရက်သော အခင်း", "မိန်းမပျို"], "ans": 1, "exp": "အာသာဝတီသည် တာဝတိံသာနတ်ပြည် စိတ္တလတာဥယျာဉ်၌ အနှစ်တစ်ထောင်မှ တစ်ကြိမ်သာပွင့်သော နွယ်နီနတ်ပန်း ဖြစ်သည်။"}, {"q": "‘သုဒဿနာ’ ဆိုသည်မှာ မည်သည့်နေရာနည်း။", "opts": ["သိကြားမင်းစံရာမြို့", "အရှေ့မြောက်အရပ်", "မြေမြတ်", "ဘုံဗိမာန်"], "ans": 0, "exp": "သုဒဿနာဆိုသည်မှာ သိကြားမင်းစံရာမြို့ ဖြစ်သည်။"}, {"q": "‘မာဏဝီ’ ၏ ခက်ဆစ်အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["မိန်းမပျို၊ လုံမပျို", "ဆင်းရဲပင်ပန်းစွာ", "မြတ်သော", "ရှုပ်ယှက်ခတ်အောင်"], "ans": 0, "exp": "မာဏဝီဆိုသည်မှာ မိန်းမပျို၊ လုံမပျို ဖြစ်သည်။"}, {"q": "‘သီကရီ’ ဟူသော ခက်ဆစ်၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["မြတ်သော", "ဆင်းရဲပင်ပန်းစွာ", "ကုသိုလ်ကံချင်းညီညွတ်", "အမိုးဘုံဆင့်ပါအဆောက်အအုံ"], "ans": 1, "exp": "သီကရီဆိုသည်မှာ ဆင်းရဲပင်ပန်းစွာ ဖြစ်သည်။"}];
+const STORE_KEY = "g12_mya_quiz_Myanmar_Poem04.html";
+
+const vocabGrid = document.getElementById('vocabGrid');
+const vocabSearch = document.getElementById('vocabSearch');
+const toggleFlash = document.getElementById('toggleFlash');
+let flashMode = false;
+
+function renderVocab() {
+  const q = vocabSearch.value.trim();
+  vocabGrid.replaceChildren();
+  vocabGrid.className = 'vocab-grid' + (flashMode ? ' flash-mode' : '');
+  const filtered = VOCAB.filter(([w, m]) => !q || w.includes(q) || m.includes(q));
+  if (!filtered.length) {
+    const p = document.createElement('p');
+    p.textContent = 'ရှာဖွေသော ခက်ဆစ် မတွေ့ပါ။';
+    vocabGrid.append(p);
+    return;
+  }
+  filtered.forEach(([w, m]) => {
+    const item = document.createElement('div');
+    item.className = 'vocab-item';
+    item.title = flashMode ? 'နှိပ်၍ အဓိပ္ပာယ်ကြည့်ရန်' : '';
+    const wd = document.createElement('div');
+    wd.className = 'vocab-word';
+    wd.textContent = w;
+    const mn = document.createElement('div');
+    mn.className = 'vocab-meaning';
+    mn.textContent = m;
+    item.append(wd, mn);
+    item.onclick = () => { if (flashMode) item.classList.toggle('revealed'); };
+    vocabGrid.append(item);
+  });
+}
+
+vocabSearch.addEventListener('input', renderVocab);
+toggleFlash.addEventListener('click', () => {
+  flashMode = !flashMode;
+  toggleFlash.textContent = flashMode ? 'အဓိပ္ပာယ်အားလုံး ပြန်ပြမည်' : 'အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်';
+  renderVocab();
+});
+
+const toggleAllQa = document.getElementById('toggleAllQa');
+let qaExpanded = false;
+toggleAllQa.addEventListener('click', () => {
+  qaExpanded = !qaExpanded;
+  document.querySelectorAll('#qaList details').forEach(d => { d.open = qaExpanded; });
+  toggleAllQa.textContent = qaExpanded ? 'နမူနာအဖြေအားလုံး ပိတ်ရန်' : 'နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်';
+});
+
+let answers = Array(QUIZ.length).fill(-1);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (Array.isArray(saved) && saved.length === QUIZ.length) answers = saved;
+} catch (e) {}
+
+function saveAnswers() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  box.replaceChildren();
+  let right = 0;
+  let done = 0;
+  QUIZ.forEach((item, idx) => {
+    const chosen = answers[idx];
+    if (chosen >= 0) {
+      done++;
+      if (chosen === item.ans) right++;
+    }
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (idx + 1) + '။ ' + item.q;
+    blk.append(title);
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-opt';
+      btn.textContent = optText;
+      if (chosen >= 0) {
+        btn.disabled = true;
+        if (oIdx === chosen && oIdx === item.ans) btn.classList.add('selected-good');
+        else if (oIdx === chosen && oIdx !== item.ans) btn.classList.add('selected-bad');
+        else if (oIdx === item.ans) btn.classList.add('reveal-good');
+      }
+      btn.onclick = () => {
+        answers[idx] = oIdx;
+        saveAnswers();
+        renderQuiz();
+      };
+      opts.append(btn);
+    });
+    blk.append(opts);
+    if (chosen >= 0) {
+      const fb = document.createElement('div');
+      const ok = chosen === item.ans;
+      fb.className = 'q-fb ' + (ok ? 'good' : 'bad');
+      fb.textContent = (ok ? '✓ မှန်ကန်ပါသည်။ ' : '✕ မှားယွင်းပါသည်။ ') + item.exp;
+      blk.append(fb);
+    }
+    box.append(blk);
+  });
+  document.getElementById('quizScore').textContent = 'ရမှတ် — ' + right + ' / ' + QUIZ.length + ' (ဖြေဆိုပြီး ' + done + '/' + QUIZ.length + ')';
+}
+
+document.getElementById('quizReset').addEventListener('click', () => {
+  answers = Array(QUIZ.length).fill(-1);
+  saveAnswers();
+  renderQuiz();
+});
+
+renderVocab();
+renderQuiz();
+</script>
+</body>
+</html>

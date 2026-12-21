@@ -1,1 +1,561 @@
-<!doctype html><html lang="my"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>စကားပြေ (5)</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#172554;font-family:system-ui,sans-serif;line-height:1.9}main{max-width:1050px;margin:auto;padding:24px}header{background:#172554;color:white;border-radius:20px;padding:28px;margin:18px 0}h1,h2,p{margin:0 0 12px}section{margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{display:block;background:white;border:1px solid #dbe4f0;border-radius:14px;padding:20px;text-decoration:none;color:#172554;font-weight:700}.tile:hover,.tile:focus{border-color:#1d4ed8;background:#eff6ff}small{display:block;color:#166534;font-weight:400}button{font:inherit;padding:8px 16px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#172554}a{color:#1d4ed8}.note{background:white;padding:16px;border-radius:12px}img{width:100%;height:auto}textarea{display:block;width:100%;min-height:130px;font:inherit}details{padding:10px;background:white;margin:8px 0}label{display:block}</style><main><a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a><header><h1>စကားပြေ (5)</h1></header><p>ပြန်လည်တည်ဆောက်ထားသော လေ့ကျင့်မှုမူကြမ်း။ စာမျက်နှာအုပ်စုနှင့် နမူနာအဖြေများ အတည်ပြုရန် လိုအပ်ပါသည်။</p><h2>မူရင်းသင်ရိုးစာမျက်နှာများ</h2><details><summary>ဖိုင်စာမျက်နှာ 52</summary><img loading="lazy" src="../Centers/qa_pages/52.jpg" alt="ဖိုင်စာမျက်နှာ 52"></details><details><summary>ဖိုင်စာမျက်နှာ 53</summary><img loading="lazy" src="../Centers/qa_pages/53.jpg" alt="ဖိုင်စာမျက်နှာ 53"></details><details><summary>ဖိုင်စာမျက်နှာ 54</summary><img loading="lazy" src="../Centers/qa_pages/54.jpg" alt="ဖိုင်စာမျက်နှာ 54"></details><details><summary>ဖိုင်စာမျက်နှာ 55</summary><img loading="lazy" src="../Centers/qa_pages/55.jpg" alt="ဖိုင်စာမျက်နှာ 55"></details><details><summary>ဖိုင်စာမျက်နှာ 56</summary><img loading="lazy" src="../Centers/qa_pages/56.jpg" alt="ဖိုင်စာမျက်နှာ 56"></details><details><summary>ဖိုင်စာမျက်နှာ 57</summary><img loading="lazy" src="../Centers/qa_pages/57.jpg" alt="ဖိုင်စာမျက်နှာ 57"></details><details><summary>ဖိုင်စာမျက်နှာ 58</summary><img loading="lazy" src="../Centers/qa_pages/58.jpg" alt="ဖိုင်စာမျက်နှာ 58"></details><section class="note"><h2>အခြေခံအဆင့်</h2><label for="a0">စာရေးသူနှင့် အကြောင်းအရာကို မှတ်သားပါ။</label><textarea id="a0" data-save></textarea><label><input type="checkbox" id="c0" data-save> မူရင်းနှင့် တိုက်ဆိုင်စစ်ဆေးပြီး</label></section><section class="note"><h2>ကျွမ်းကျင်အဆင့်</h2><label for="a1">ဆိုလိုရင်းကို မိမိစကားဖြင့် ရေးပါ။</label><textarea id="a1" data-save></textarea><label><input type="checkbox" id="c1" data-save> မူရင်းနှင့် တိုက်ဆိုင်စစ်ဆေးပြီး</label></section><section class="note"><h2>ဂုဏ်ထူးအဆင့်</h2><label for="a2">မူရင်းစာသားမှ သာဓကဖြင့် ရှင်းပြပါ။</label><textarea id="a2" data-save></textarea><label><input type="checkbox" id="c2" data-save> မူရင်းနှင့် တိုက်ဆိုင်စစ်ဆေးပြီး</label></section><p id="status" role="status"></p><p>ဖြေဆိုချက်များကို မိမိကိုယ်တိုင် စစ်ဆေးပါ။ အလိုအလျောက် အမှတ်ပေးခြင်း မပါဝင်ပါ။</p></main><script>const key="Myanmar_Prose05.html";let state={};try{state=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}const fields=[...document.querySelectorAll("[data-save]")];fields.forEach(e=>{if(e.type==="checkbox")e.checked=!!state[e.id];else e.value=state[e.id]||"";e.addEventListener("input",()=>{state[e.id]=e.type==="checkbox"?e.checked:e.value;try{localStorage.setItem(key,JSON.stringify(state));document.getElementById("status").textContent="သိမ်းဆည်းပြီးပါပြီ။"}catch{document.getElementById("status").textContent="သိမ်းဆည်း၍ မရပါ။"}})});</script></html>
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>စာဘူးတောင်း — ဒွါဒသမတန်း မြန်မာစာ</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="သင်ခန်းစာ လမ်းညွှန်">
+    <a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="nav-pair"><a href="Myanmar_Prose04.html">← စကားပြေ (၄) မလုပ်မစား</a><a href="Myanmar_Prose06.html">စကားပြေ (၆) ဦးဖေမောင်တင် →</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">အပိုင်း (၂) · အခန်း (၁) · မြန်မာစကားပြေရွေးချယ်ချက် (၅)</div>
+    <h1>စာဘူးတောင်း</h1>
+    <div class="hero-meta">
+      <span>စာရေးသူ/စာဆို — ဒဂုန်ဦးစန်းငွေ</span>
+      <span>ခေတ်/အမျိုးအစား — လွတ်လပ်ရေးခေတ် (၂၀ ရာစု) (ဆောင်းပါး)</span>
+      <span>သင်ရိုးစာမျက်နှာ — ၄၅–၅၁</span>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="အပိုင်းအလိုက် သွားရန်">
+    <a href="#overview">အနှစ်ချုပ်</a>
+    <a href="#vocab">ခက်ဆစ်</a>
+    <a href="#appreciation">စာပေအနုပညာ</a>
+    <a href="#qa">မေးခွန်းနှင့်အဖြေ</a>
+    <a href="#quiz-sec">လေ့ကျင့်ခန်း Quiz</a>
+    <a href="#scans">မူရင်းစာမျက်နှာ</a>
+  </nav>
+
+  <section id="overview" class="card">
+    <h2>သင်ခန်းစာ အနှစ်ချုပ်နှင့် အဓိကအချက်များ</h2>
+    <p>‘စာဘူးတောင်း’ ဆောင်းပါးသည် ဆရာကြီး ဒဂုန်ဦးစန်းငွေ၏ ‘စာဘူးတောင်း’ စာအုပ်မှ ရွေးချယ်ထားသော စကားပြေတစ်ပုဒ် ဖြစ်သည်။ ဆရာကြီးသည် ပျို့အဘိဓာန်ပြုစုခဲ့သူ၊ မြန်မာစာကော်မရှင်အဖွဲ့ဝင်နှင့် ထင်ရှားသော စာပေပညာရှင်ကြီး ဖြစ်သည်။</p><p>ဤဆောင်းပါးတွင် စာဝတီး (စာဘူးတောင်း) ငှက်ကလေးများ၏ အသိုက်ဆောက်ပုံ အနုပညာကို အသေးစိတ် ဖွဲ့နွဲ့ထားသည်။ စာဘူးတောင်းငှက်ကလေးများသည် နေရာထိုင်ခင်းနှင့်ပတ်သက်၍ လွန်စွာအသန့်အပြန့်ကြိုက်ပြီး မြင့်သောနေရာကို ရွေးချယ်ကာ စနစ်တကျနှင့် လုံခြုံသန့်ရှင်းသော အသိုက်အမြုံကို ဆောက်လုပ်နေထိုင်ကြပုံကို ဖော်ပြထားသည်။</p><p>ထို့ပြင် ငှက်ကလေးများ၏ စနစ်ကျသော ဘဝနေထိုင်မှုကို လူသားတို့အတွက် ဗုဒ္ဓမြတ်စွာဘုရား ညွှန်ကြားတော်မူခဲ့သော ‘ကြီးပွားရေးလမ်းညွှန်’ လေးချက်နှင့် ယှဉ်တွဲတင်ပြထားသည်။ ကြီးပွားမှုကို အဓိကကာဆီးဟန့်တားတတ်သည်မှာ ‘ပျင်းရိခြင်း’ ဖြစ်ပြီး ပျင်းရိခြင်းကြောင့် လူ့ဘဝအညွန့်ကျိုးကာ လူအောက်ကျရကြောင်း၊ လမ်းညွှန်လေးချက်ကို လိုက်နာကျင့်သုံးပါက စာဘူးတောင်းအတွင်း ခိုအောင်းနေထိုင်ကြသကဲ့သို့ ချမ်းသာတင့်တယ်စွာ နေထိုင်နိုင်မည်ဖြစ်ကြောင်း ဆုံးမထားသည်။</p>
+    <div class="keypoints">
+      <h3>သင်ခန်းစာဆိုလိုရင်း (စာမေးပွဲအတွက် မဖြစ်မနေ မှတ်သားရန်)</h3>
+      <ul><li>စာဝတီးငှက်ကလေးများသည် အသန့်အပြန့်ကြိုက်၍ မြင့်သောနေရာ၌ စနစ်တကျနှင့် လုံခြုံသန့်ရှင်းသော အသိုက်အမြုံ ဆောက်လုပ်ကြပုံ။</li><li>ကြီးပွားမှုကို ကာဆီးဟန့်တားတတ်သည်မှာ ‘ပျင်းရိခြင်း’ ဖြစ်ပြီး ပျင်းရိခြင်းကြောင့် လူ့ဘဝအညွန့်ကျိုး၍ လူအောက်ကျရပုံ။</li><li>ဗုဒ္ဓမြတ်စွာဘုရား ညွှန်ကြားတော်မူသော ကြီးပွားရေးလမ်းညွှန် (ဥဋ္ဌာနသမ္ပဒါ၊ အာရက္ခသမ္ပဒါ၊ ကလျာဏမိတ္တတာ၊ သမဇီဝိတာ) တို့ကို လက်တွေ့ကျင့်သုံးသင့်ပုံ။</li><li>ဒဂုန်ဦးစန်းငွေ၏ ဆောင်းပါးစကားပြေသည် သဘာဝလေ့လာချက်နှင့် ဗုဒ္ဓအဆုံးအမတို့ကို လှပစွာ ယှဉ်တွဲဖော်ပြထားခြင်း။</li></ul>
+    </div>
+  </section>
+
+  <section id="vocab" class="card">
+    <h2>ခက်ဆစ်အဖွင့်နှင့် အဓိကဝေါဟာရများ</h2>
+    <div class="vocab-controls">
+      <input id="vocabSearch" type="search" placeholder="ခက်ဆစ် သို့မဟုတ် အဓိပ္ပာယ် ရှာဖွေရန်..." aria-label="ခက်ဆစ်ရှာဖွေရန်">
+      <button type="button" class="btn btn-outline" id="toggleFlash">အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်</button>
+    </div>
+    <div id="vocabGrid" class="vocab-grid"></div>
+  </section>
+
+  <section id="appreciation" class="card">
+    <h2>စာပေအလင်္ကာနှင့် ဆောင်းပါးအရေးအသား လေ့လာချက်</h2>
+    <div class="appreciation-box"><h3>၁။ သဘာဝသရုပ်ဖော်နှင့် ဥပမာအလင်္ကာ</h3><p>ဆရာဒဂုန်ဦးစန်းငွေသည် စာဘူးတောင်းငှက်ကလေးများ၏ အသိုက်ဆောက်ပုံ (ထန်းလက်၊ အုန်းလက်ဖျားတို့တွင် တွဲလောင်းချ၍ ပြောင်းဝသဖွယ် ဝင်ပေါက်ဖောက်ကာ ရန်သူမဝင်နိုင်အောင် စနစ်တကျ ရက်လုပ်ပုံ) ကို အသေးစိတ် သရုပ်ဖော်ထားသည်။ ကြီးပွားရေးလမ်းညွှန်အတိုင်း နေထိုင်သူကို စာဘူးတောင်းအတွင်း၌ ချမ်းသာတင့်တယ်စွာ ခိုအောင်းနေသော ငှက်ကလေးများနှင့် ခိုင်းနှိုင်းဖွဲ့ဆိုထားသည်။</p></div><div class="appreciation-box"><h3>၂။ ဗုဒ္ဓ၏ ကြီးပွားရေးလမ်းညွှန် (သမ္ပဒါတရား ၄ ပါး)</h3><p>(၁) ဥဋ္ဌာနသမ္ပဒါ — ထကြွလုံ့လဝီရိယ ရှိခြင်း။ (၂) အာရက္ခသမ္ပဒါ — ရရှိပြီးသော စည်းစိမ်ဥစ္စာကို ထိန်းသိမ်းစောင့်ရှောက်ခြင်း။ (၃) ကလျာဏမိတ္တတာ — မိတ်ဆွေကောင်း ရှိခြင်း။ (၄) သမဇီဝိတာ — ဝင်ငွေနှင့် ထွက်ငွေ မျှတစွာ အသက်မွေးနေထိုင်ခြင်း။</p></div>
+  </section>
+
+  <section id="qa" class="card">
+    <h2>စာမေးပွဲပုံစံ မေးခွန်းနှင့် နမူနာအဖြေများ</h2>
+    <div style="margin-bottom:10px;">
+      <button type="button" class="btn btn-outline" id="toggleAllQa">နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်</button>
+    </div>
+    <div id="qaList"><details class="qa-item"><summary>1။ ‘စာဘူးတောင်း’ ဆောင်းပါးစကားပြေကို ဖတ်ရှုခြင်းဖြင့် မည်သို့သော ဗဟုသုတများ ရရှိသနည်း။</summary><div class="qa-ans">စာဘူးတောင်း (စာဝတီး) ငှက်ကလေးများ၏ အသန့်အပြန့်ကြိုက်ပုံနှင့် မြင့်မြတ်လုံခြုံသော အသိုက်ဆောက်လုပ်ပုံ သဘာဝဗဟုသုတများ ရရှိသည်။ ထို့ပြင် ဗုဒ္ဓမြတ်စွာဘုရား ဟောကြားတော်မူခဲ့သော ကြီးပွားရေးလမ်းညွှန် ၄ ချက် (လုံ့လဝီရိယရှိခြင်း၊ စည်းစိမ်ထိန်းသိမ်းခြင်း၊ မိတ်ဆွေကောင်းပေါင်းခြင်း၊ ဝင်ငွေထွက်ငွေမျှတစွာ နေထိုင်ခြင်း) နှင့် ပျင်းရိခြင်း၏ ဆိုးကျိုးတို့ကို သိရှိနားလည်ရသည်။</div></details><details class="qa-item"><summary>2။ စာရေးဆရာသည် စာဝတီးငှက်ကလေးများ၏ အသိုက်ဆောက်ပုံကို မည်သို့အသေးစိတ် ဖွဲ့နွဲ့ထားသနည်း။</summary><div class="qa-ans">စာဝတီးငှက်ကလေးများသည် ရန်သူများ အလွယ်တကူ မရောက်နိုင်သော မြင့်မားသည့် သစ်ပင်၊ ထန်းပင်ဖျားများကို ရွေးချယ်ကြသည်။ မြက်ပင်၊ အမျှင်များကို နှုတ်သီးဖြင့် ကျွမ်းကျင်စွာ ရက်လုပ်၍ အပေါ်ပိုင်းလုံခြုံပြီး အောက်ဘက်မှ ပြောင်းဝကဲ့သို့ ဝင်ထွက်ပေါက်ပါရှိသော စနစ်ကျသန့်ရှင်းသည့် အသိုက်ကို ပါရဂူတစ်ဦးသဖွယ် ဖန်တီးကြပုံကို အသေးစိတ် ဖွဲ့နွဲ့ထားသည်။</div></details><details class="qa-item"><summary>3။ ‘ကြီးပွားမှုကို ကာဆီးဟန့်တားတတ်သည်မှာ ပျင်းရိခြင်းဖြစ်သည်’ ဟူသော အဆိုကို ရှင်းလင်းတင်ပြပါ။</summary><div class="qa-ans">လူသားတစ်ဦး ကြီးပွားတိုးတက်ရန် ဉာဏ်ပညာနှင့် အခွင့်အလမ်းများ မည်မျှရှိစေကာမူ ပျင်းရိနေပါက မည်သည့်အလုပ်မျှ ပြီးမြောက်အောင်မြင်မည် မဟုတ်ပေ။ ပျင်းရိခြင်းသည် အချိန်ကို ဖြုန်းတီးစေပြီး လူ့ဘဝ၏ တိုးတက်မည့်အညွန့်ကို ချိုးဖျက်ကာ သူတစ်ပါးအောက်ကျစေသည်။ ထို့ကြောင့် ပျင်းရိခြင်းကို ပယ်ဖျောက်၍ ထကြွလုံ့လဝီရိယဖြင့် ကြိုးစားမှသာ ချမ်းသာတင့်တယ်နိုင်မည် ဖြစ်သည်။</div></details><details class="qa-item"><summary>4။ ဒဂုန်ဦးစန်းငွေ၏ ဆောင်းပါးအရေးအသား ထူးခြားချက်ကို ဖော်ပြပါ။</summary><div class="qa-ans">ဆရာကြီး ဒဂုန်ဦးစန်းငွေသည် စာဖတ်သူ စိတ်ဝင်စားဖွယ် သဘာဝကျေးငှက်အကြောင်းဖြင့် အစပျိုးကာ ထိုမှတစ်ဆင့် ဗုဒ္ဓမြတ်စွာဘုရား၏ ကြီးပွားရေးလမ်းညွှန် အဆုံးအမများနှင့် ချိတ်ဆက်ပေးထားသည်။ စကားလုံးရွေးချယ်မှု ပြေပြစ်ခံ့ညားပြီး ဥပမာ၊ အလင်္ကာများဖြင့် မှတ်သားဖွယ် ဖွဲ့နွဲ့ထားသည်။</div></details></div>
+  </section>
+
+  <section id="quiz-sec" class="card">
+    <h2>အလိုအလျောက် အမှတ်ပေး လေ့ကျင့်ခန်း (Interactive Quiz)</h2>
+    <div class="quiz-header">
+      <span class="score-pill" id="quizScore">ရမှတ် — ၀ / 6</span>
+      <button type="button" class="btn btn-outline" id="quizReset">ပြန်လည်ဖြေဆိုရန်</button>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <section id="scans">
+    <details class="scan-details">
+      <summary>မူရင်းသင်ရိုးစာမျက်နှာများ ကြည့်ရန် (သင်ရိုးစာမျက်နှာ ၄၅–၅၁ · စာမျက်နှာ 7 မျက်နှာ)</summary>
+      <div class="scan-list"><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 53</figcaption><img loading="lazy" src="../Centers/qa_pages/53.jpg" alt="စာဘူးတောင်း စာမျက်နှာ 53"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 54</figcaption><img loading="lazy" src="../Centers/qa_pages/54.jpg" alt="စာဘူးတောင်း စာမျက်နှာ 54"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 55</figcaption><img loading="lazy" src="../Centers/qa_pages/55.jpg" alt="စာဘူးတောင်း စာမျက်နှာ 55"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 56</figcaption><img loading="lazy" src="../Centers/qa_pages/56.jpg" alt="စာဘူးတောင်း စာမျက်နှာ 56"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 57</figcaption><img loading="lazy" src="../Centers/qa_pages/57.jpg" alt="စာဘူးတောင်း စာမျက်နှာ 57"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 58</figcaption><img loading="lazy" src="../Centers/qa_pages/58.jpg" alt="စာဘူးတောင်း စာမျက်နှာ 58"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 59</figcaption><img loading="lazy" src="../Centers/qa_pages/59.jpg" alt="စာဘူးတောင်း စာမျက်နှာ 59"></figure></div>
+    </details>
+  </section>
+</div>
+
+<script>
+const VOCAB = [["ကရဝိက်", "အသံအလွန်သာသည့် ကျမ်းဂန်လာ ငှက်တစ်မျိုး။"], ["ကြိုးကြာ", "အသံသာသော ခြေတံရှည် ရေငှက်ကြီးတစ်မျိုး။"], ["တံခွန်", "ဘုရားအနီး၊ ကျောင်းအနီးတွင် မြင့်မြင့်လွှင့်ထူရသောအရာ (တံခွန်လုံး၊ တံခွန်ကုက္ကား)။"], ["ထွာဆိုင်", "ဆန့်ကားထားသော လက်မထိပ်ချင်း၊ လက်ခလယ်ထိပ်ချင်း စသည်ထိ၍ တိုင်းရသော အဝန်းအတိုင်းအတာ။"], ["နိဂုံး", "အဆုံးသတ်စကား။"], ["နိဿရည်းကောင်း", "နည်းမှီလိုက်နာအပ်သော လမ်းညွှန်ချက်၊ လိုက်နာကျင့်သုံးအပ်သော ပညာပေးနည်းနာ။"], ["နည်း", "လိုက်နာဖွယ်စနစ်။"], ["ပါရဂူ", "အတတ်ပညာတစ်ရပ်ရပ်တွင် အထူးကျွမ်းကျင်သူ၊ ပညာရပ်ဆိုင်ရာ ကျွမ်းကျင်မှုဘွဲ့ထူး။"], ["ပြောင်းဝ", "ဖန်၊ သံ စသည့် ပြွန်ချောင်းအဝ။"], ["မြွက်ကြား", "ထုတ်ဖော်ပြောဆို၍ သိစေသည်။"], ["လက်ဖျစ်တီး", "လက်မနှင့် လက်ခလယ်ထိပ်ချင်းထိပွတ်၍ ဖြောက်ဖြောက်မြည်အောင် တီးသည်။"], ["ဟင်္သာ", "ရေအိုင်စပ်တွင် ကျက်စားတတ်သော ဝမ်းဘဲမျိုးဝင် ငှက်တစ်မျိုး။"], ["အသိုက်အမြုံ", "ငှက်စသည့် သတ္တဝါတို့ ပြုလုပ်ထားသည့်နေရာ၊ အစုအဝေး၊ အစုအဖွဲ့။"], ["အံ့ချီး", "အလွန်အမင်း ချီးကျူးခြင်း။"]];
+const QUIZ = [{"q": "‘စာဘူးတောင်း’ ဆောင်းပါးကို ရေးသားခဲ့သော စာရေးဆရာမှာ မည်သူနည်း။", "opts": ["ပီမိုးနင်း", "ဒဂုန်ဦးစန်းငွေ", "မင်းယုဝေ", "ဒေါက်တာကျော်စိန်"], "ans": 1, "exp": "စာဘူးတောင်းဆောင်းပါးသည် ဆရာကြီး ဒဂုန်ဦးစန်းငွေ၏ လက်ရာဖြစ်သည်။"}, {"q": "စာဘူးတောင်းဆောင်းပါးအရ ကြီးပွားမှုကို အဓိကကာဆီးဟန့်တားတတ်သော အရာမှာ အဘယ်နည်း။", "opts": ["ပျင်းရိခြင်း", "ခရီးသွားခြင်း", "စကားပြောခြင်း", "အသိုက်ဆောက်ခြင်း"], "ans": 0, "exp": "ကြီးပွားမှုကို ကာဆီးဟန့်တားတတ်သည်မှာ ပျင်းရိခြင်းဖြစ်သည်ဟု ဖော်ပြထားသည်။"}, {"q": "‘နိဿရည်းကောင်း’ ဟူသော ခက်ဆစ်၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["အဆုံးသတ်စကား", "နည်းမှီလိုက်နာအပ်သော လမ်းညွှန်ချက်၊ ပညာပေးနည်းနာ", "အလွန်အမင်း ချီးကျူးခြင်း", "ပြွန်ချောင်းအဝ"], "ans": 1, "exp": "နိဿရည်းကောင်းဆိုသည်မှာ နည်းမှီလိုက်နာအပ်သော လမ်းညွှန်ချက် ဖြစ်သည်။"}, {"q": "‘ကရဝိက်’ ၏ ခက်ဆစ်အဖွင့်မှာ အဘယ်နည်း။", "opts": ["ခြေတံရှည်ရေငှက်", "အသံအလွန်သာသည့် ကျမ်းဂန်လာငှက်တစ်မျိုး", "ဝမ်းဘဲမျိုးဝင်ငှက်", "စာဝတီးငှက်"], "ans": 1, "exp": "ကရဝိက်သည် အသံအလွန်သာသည့် ကျမ်းဂန်လာငှက်တစ်မျိုး ဖြစ်သည်။"}, {"q": "‘ထွာဆိုင်’ ဆိုသည်မှာ မည်သည့်အရာနည်း။", "opts": ["အလေးချိန်တိုင်းတာမှု", "ဆန့်ကားထားသော လက်မထိပ်ချင်း၊ လက်ခလယ်ထိပ်ချင်းထိ၍ တိုင်းရသော အဝန်းအတိုင်းအတာ", "အမြင့်တိုင်းတာမှု", "အချိန်တိုင်းတာမှု"], "ans": 1, "exp": "ထွာဆိုင်သည် လက်ထွာနှစ်ဖက် ဆိုင်၍ တိုင်းရသော အဝန်းအတိုင်းအတာ ဖြစ်သည်။"}, {"q": "‘အံ့ချီး’ ဟူသော ခက်ဆစ်၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["အလွန်အမင်း ချီးကျူးခြင်း", "ထုတ်ဖော်ပြောဆိုခြင်း", "လက်ဖျစ်တီးခြင်း", "အစုအဝေး"], "ans": 0, "exp": "အံ့ချီးဆိုသည်မှာ အလွန်အမင်း ချီးကျူးခြင်း ဖြစ်သည်။"}];
+const STORE_KEY = "g12_mya_quiz_Myanmar_Prose05.html";
+
+const vocabGrid = document.getElementById('vocabGrid');
+const vocabSearch = document.getElementById('vocabSearch');
+const toggleFlash = document.getElementById('toggleFlash');
+let flashMode = false;
+
+function renderVocab() {
+  const q = vocabSearch.value.trim();
+  vocabGrid.replaceChildren();
+  vocabGrid.className = 'vocab-grid' + (flashMode ? ' flash-mode' : '');
+  const filtered = VOCAB.filter(([w, m]) => !q || w.includes(q) || m.includes(q));
+  if (!filtered.length) {
+    const p = document.createElement('p');
+    p.textContent = 'ရှာဖွေသော ခက်ဆစ် မတွေ့ပါ။';
+    vocabGrid.append(p);
+    return;
+  }
+  filtered.forEach(([w, m]) => {
+    const item = document.createElement('div');
+    item.className = 'vocab-item';
+    item.title = flashMode ? 'နှိပ်၍ အဓိပ္ပာယ်ကြည့်ရန်' : '';
+    const wd = document.createElement('div');
+    wd.className = 'vocab-word';
+    wd.textContent = w;
+    const mn = document.createElement('div');
+    mn.className = 'vocab-meaning';
+    mn.textContent = m;
+    item.append(wd, mn);
+    item.onclick = () => { if (flashMode) item.classList.toggle('revealed'); };
+    vocabGrid.append(item);
+  });
+}
+
+vocabSearch.addEventListener('input', renderVocab);
+toggleFlash.addEventListener('click', () => {
+  flashMode = !flashMode;
+  toggleFlash.textContent = flashMode ? 'အဓိပ္ပာယ်အားလုံး ပြန်ပြမည်' : 'အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်';
+  renderVocab();
+});
+
+const toggleAllQa = document.getElementById('toggleAllQa');
+let qaExpanded = false;
+toggleAllQa.addEventListener('click', () => {
+  qaExpanded = !qaExpanded;
+  document.querySelectorAll('#qaList details').forEach(d => { d.open = qaExpanded; });
+  toggleAllQa.textContent = qaExpanded ? 'နမူနာအဖြေအားလုံး ပိတ်ရန်' : 'နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်';
+});
+
+let answers = Array(QUIZ.length).fill(-1);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (Array.isArray(saved) && saved.length === QUIZ.length) answers = saved;
+} catch (e) {}
+
+function saveAnswers() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  box.replaceChildren();
+  let right = 0;
+  let done = 0;
+  QUIZ.forEach((item, idx) => {
+    const chosen = answers[idx];
+    if (chosen >= 0) {
+      done++;
+      if (chosen === item.ans) right++;
+    }
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (idx + 1) + '။ ' + item.q;
+    blk.append(title);
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-opt';
+      btn.textContent = optText;
+      if (chosen >= 0) {
+        btn.disabled = true;
+        if (oIdx === chosen && oIdx === item.ans) btn.classList.add('selected-good');
+        else if (oIdx === chosen && oIdx !== item.ans) btn.classList.add('selected-bad');
+        else if (oIdx === item.ans) btn.classList.add('reveal-good');
+      }
+      btn.onclick = () => {
+        answers[idx] = oIdx;
+        saveAnswers();
+        renderQuiz();
+      };
+      opts.append(btn);
+    });
+    blk.append(opts);
+    if (chosen >= 0) {
+      const fb = document.createElement('div');
+      const ok = chosen === item.ans;
+      fb.className = 'q-fb ' + (ok ? 'good' : 'bad');
+      fb.textContent = (ok ? '✓ မှန်ကန်ပါသည်။ ' : '✕ မှားယွင်းပါသည်။ ') + item.exp;
+      blk.append(fb);
+    }
+    box.append(blk);
+  });
+  document.getElementById('quizScore').textContent = 'ရမှတ် — ' + right + ' / ' + QUIZ.length + ' (ဖြေဆိုပြီး ' + done + '/' + QUIZ.length + ')';
+}
+
+document.getElementById('quizReset').addEventListener('click', () => {
+  answers = Array(QUIZ.length).fill(-1);
+  saveAnswers();
+  renderQuiz();
+});
+
+renderVocab();
+renderQuiz();
+</script>
+</body>
+</html>

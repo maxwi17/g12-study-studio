@@ -1,1 +1,320 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 2 | Mathematical Induction</title><style>body{font:17px/1.65 system-ui,sans-serif;background:#f4f7fc;color:#172554;margin:0}main{max-width:850px;margin:auto;padding:20px}section,article{background:white;border:1px solid #dbe4f0;border-radius:14px;padding:20px;margin:16px 0}header{background:#172554;color:white;padding:24px;border-radius:16px}button,input,select{font:inherit;padding:9px;border:1px solid #aab8cc;border-radius:8px}button{background:#1d4ed8;color:white;cursor:pointer}input{max-width:90%}svg{width:100%;max-width:340px}small{color:#475569}output{display:block}textarea{width:100%;box-sizing:border-box;font:inherit}details{margin:12px 0}button{margin:5px}</style><main><header><h1>Chapter 2 — Mathematical Induction</h1><p>Foundation / Mastery / Distinction</p></header><p><a href="../index.html">← Mathematics home</a></p><p>Source: Grade 12 Mathematics Textbook GMS, printed pp. 14–21 (PDF pages 22–29). Section titles follow the textbook. Explanations are paraphrased; practice is supplementary.</p><section><h2>2.1 Introduction</h2><p>Checking a few values does not prove a statement for every natural number.</p><p>n တန်ဖိုး အနည်းငယ်နဲ့ စမ်းတွက်လို့ မှန်နေရုံနဲ့ n အားလုံးအတွက် မှန်တယ်လို့ မဆိုနိုင်ပါဘူး။ Mathematical Induction နဲ့ သက်သေပြရပါတယ်။</p><p>Example: 1=1², 1+3=2², 1+3+5=3². This suggests the formula 1+3+⋯+(2n−1)=n².</p></section><section><h2>2.2 Principle of Mathematical Induction</h2><ol><li>Initial step: prove P(1), or P(n₀) for the stated starting integer. ပထမဆုံး သတ်မှတ်ထားတဲ့ n တန်ဖိုးနဲ့ စစ်ပါ။</li><li>Induction hypothesis: assume P(k) is true for an arbitrary k≥n₀. n=k မှာ မှန်တယ်လို့ ယူဆပါ။</li><li>Inductive step: use that assumption to prove P(k+1). ယူဆထားတဲ့ အချက်ကို သုံးပြီး n=k+1 မှာလည်း မှန်ကြောင်း ပြပါ။</li><li>Conclusion: P(n) is true for every integer n≥n₀. သတ်မှတ်ထားတဲ့ n အားလုံးအတွက် မှန်ကြောင်း နိဂုံးချုပ်ပါ။</li></ol></section><section><h2>Sum of odd numbers</h2><p>Prove: 1+3+⋯+(2n−1)=n²</p><details><summary>1. Initial step</summary><p>At n=1: 1=1².</p></details><details><summary>2. Induction hypothesis</summary><p>Assume 1+3+⋯+(2k−1)=k².</p></details><details><summary>3. Inductive step</summary><p>Add 2k+1: k²+2k+1=(k+1)².</p></details><p>Therefore, by mathematical induction, the statement holds for all stated n.</p></section><section><h2>Sum of natural numbers</h2><p>Prove: 1+2+⋯+n=n(n+1)/2</p><details><summary>1. Initial step</summary><p>At n=1: 1=1(2)/2.</p></details><details><summary>2. Induction hypothesis</summary><p>Assume the sum to k is k(k+1)/2.</p></details><details><summary>3. Inductive step</summary><p>Add k+1: k(k+1)/2+(k+1)=(k+1)(k+2)/2.</p></details><p>Therefore, by mathematical induction, the statement holds for all stated n.</p></section><section><h2>Divisibility</h2><p>Prove: 3ⁿ−1 is divisible by 2</p><details><summary>1. Initial step</summary><p>At n=1: 3−1=2.</p></details><details><summary>2. Induction hypothesis</summary><p>Assume 3ᵏ−1=2m for an integer m.</p></details><details><summary>3. Inductive step</summary><p>3ᵏ⁺¹−1=3(3ᵏ−1)+2=2(3m+1).</p></details><p>Therefore, by mathematical induction, the statement holds for all stated n.</p></section><section><h2>Inequality (supplementary)</h2><p>Prove: 2ⁿ>n for n≥1</p><details><summary>1. Initial step</summary><p>At n=1: 2>1.</p></details><details><summary>2. Induction hypothesis</summary><p>Assume 2ᵏ>k, k≥1.</p></details><details><summary>3. Inductive step</summary><p>2ᵏ⁺¹=2·2ᵏ>2k≥k+1.</p></details><p>Therefore, by mathematical induction, the statement holds for all stated n.</p></section><section><h2>Common mistakes</h2><p>Initial step ကို မကျော်ပါနဲ့။ P(k+1) ကို မှန်တယ်လို့ ကြိုယူဆလို့ မရပါဘူး။ Inequality တွက်တဲ့အခါ negative number နဲ့ မြှောက်ရင် inequality sign ပြောင်းရပါတယ်။</p></section><section><h2>Interactive practice</h2><label>Level <select id="level"><option>Foundation</option><option>Mastery</option><option>Distinction</option></select></label><div id="quiz"></div><button id="grade">Check answers</button><output id="score" aria-live="polite"></output></section><section><h2>Written proof practice</h2><p>Prove that 5ⁿ−1 is divisible by 4 for all natural numbers n.</p><textarea id="proof" rows="7" placeholder="Initial step, hypothesis, inductive step, conclusion"></textarea><details><summary>Model answer / Compare your proof</summary><p>For n=1, 5−1=4. Assume 5ᵏ−1=4m for some integer m. Then 5ᵏ⁺¹−1=5(5ᵏ−1)+4=4(5m+1). Since 5m+1 is an integer, P(k+1) holds. Hence by induction the result holds for all natural numbers n.</p></details><p>Self-assessment: check all four proof components. Written proof is not automatically graded.</p></section><script>const qs=[["Foundation", "What is the initial value for a statement for all n≥3?", "3", "The initial step starts at the first permitted integer."], ["Foundation", "If P(k) is assumed true, which index is proved next?", "k+1", "The inductive step establishes P(k+1)."], ["Foundation", "Sum of the first 6 odd numbers?", "36", "6²=36."], ["Foundation", "Sum of integers 1 through 8?", "36", "8×9/2=36."], ["Mastery", "Next odd term after 2k−1?", "2k+1", "Replace k with k+1."], ["Mastery", "If 3ᵏ−1=2m, then 3ᵏ⁺¹−1=2(Am+1). Find A.", "3", "3(3ᵏ−1)+2=2(3m+1)."], ["Mastery", "Sum of squares 1²+2²+3²+4²?", "30", "1+4+9+16=30."], ["Mastery", "For 2ⁿ>n, what is 2·2ᵏ greater than under the hypothesis? (enter 2k)", "2k", "Multiply both sides by positive 2."], ["Distinction", "For 1+2+⋯+k=k(k+1)/2, the next sum is (k+1)(k+B)/2. Find B.", "2", "Factor k(k+1)/2+(k+1)."], ["Distinction", "If 5ᵏ−1=4m, then 5ᵏ⁺¹−1=4(Am+1). Find A.", "5", "5(5ᵏ−1)+4."], ["Distinction", "Sum of first 10 squares?", "385", "10×11×21/6=385."], ["Distinction", "For 3ⁿ>2n, n≥1, enter the smallest allowed n.", "1", "At n=1, 3>2; the inductive step uses 3ᵏ⁺¹>6k≥2(k+1)."]];function numeric(s){s=String(s).trim().replaceAll('−','-');const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;const parts=s.split('/');if(parts.length>2||!parts.every(x=>re.test(x)))return NaN;const a=Number(parts[0]),b=parts.length===2?Number(parts[1]):1;return b!==0&&Number.isFinite(a/b)?a/b:NaN;}function matches(v,key){v=v.replaceAll('−','-');if(!v)return false;if(v.toLowerCase()===key.toLowerCase())return true;const a=numeric(v),b=numeric(key);return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(b));}const $=id=>document.getElementById(id);function render(){ $("quiz").replaceChildren();qs.filter(q=>q[0]===$("level").value).forEach((q,i)=>{let a=document.createElement("article");let p=document.createElement("p");p.textContent=q[1];let input=document.createElement("input");input.setAttribute("aria-label",q[1]);let out=document.createElement("output");a.append(p,input,out);$("quiz").append(a)});$("score").textContent=""}$("level").onchange=render;$("grade").onclick=()=>{let n=0;let list=qs.filter(q=>q[0]===$("level").value);[...$("quiz").children].forEach((a,i)=>{let v=a.querySelector("input").value.trim().replace(/\s/g,"");let ok=matches(v,list[i][2]);n+=Number(ok);a.querySelector("output").textContent=(ok?"Correct. ":"Answer: "+list[i][2]+". ")+list[i][3]});$("score").textContent=n+" / "+list.length};render();</script></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 2 | Mathematical Induction</title>
+<style>
+body{font:16.5px/1.68 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7fc;color:#172554;margin:0}
+main{max-width:900px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:26px 24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.15)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe}
+.topnav,.bottomnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:14px 0;font-weight:600}
+.topnav a,.bottomnav a{color:#1d4ed8;text-decoration:none;background:#fff;border:1px solid #dbe4f0;padding:8px 14px;border-radius:10px}
+.topnav a:hover,.bottomnav a:hover{border-color:#1d4ed8;background:#eff6ff}
+section,article{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:22px;margin:16px 0}
+h2{margin:0 0 12px;font-size:22px;color:#172554;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+h3{margin:16px 0 8px;font-size:18px;color:#1e3a8a}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.formula-box p,.formula-box li{margin:5px 0}
+.formula-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.formula-table th,.formula-table td{border:1px solid #dbe4f0;padding:9px 11px;text-align:left;vertical-align:top}
+.formula-table th{background:#eff6ff;color:#172554;font-weight:700}
+.formula-table tr:nth-child(even) td{background:#f8fafc}
+.my-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 14px;margin:10px 0;color:#1e3a8a;font-size:15.5px}
+.trap-box{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:10px;padding:14px 16px;margin:12px 0}
+.trap-box ul{margin:6px 0 0;padding-left:20px}
+.trap-box li{margin:6px 0}
+.ex-card{background:#fbfdff;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:14px 0}
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+.badge-f{background:#dcfce7;color:#166534}
+.badge-m{background:#dbeafe;color:#1d4ed8}
+.badge-d{background:#fef3c7;color:#92400e}
+.steps{margin:8px 0 0;padding-left:20px}
+.steps li{margin:6px 0}
+details{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fff}
+summary{cursor:pointer;font-weight:650;color:#1d4ed8}
+button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #94a3b8;border-radius:8px}
+button{background:#1d4ed8;color:#fff;border-color:#1d4ed8;cursor:pointer;font-weight:600;margin:4px 6px 4px 0}
+button:hover{background:#1e40af}
+button.sec{background:#fff;color:#172554;border-color:#94a3b8}
+button.sec:hover{background:#f1f5f9}
+input[type=text],input:not([type]){width:min(100%,320px)}
+textarea{width:100%;box-sizing:border-box}
+svg{width:100%;max-width:380px;display:block;margin:10px 0}
+small{color:#475569}
+output{display:block;margin-top:8px}
+.q-item{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px 16px;margin:12px 0}
+.q-item label{display:block;font-weight:600;margin-bottom:6px}
+.q-fb{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:15px}
+.q-fb.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.q-fb.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+.q-fb.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.score-box{font-weight:700;font-size:18px;margin-top:12px;color:#172554}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+code{background:#eff6ff;padding:2px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+@media(max-width:600px){main{padding:12px}section,article{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Chapter 2 — Mathematical Induction</h1>
+  <p>Principle of PMI, Summations, Divisibility & Inequalities · Foundation / Mastery / Distinction</p>
+</header>
+
+<nav class="topnav" aria-label="Chapter navigation">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="../Centers/Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="../Centers/Mathematics_Common_Mistakes_Center.html">Common Mistakes</a>
+</nav>
+
+<p><small>Aligned with Myanmar Grade 12 Mathematics Textbook (Ch 2, pp. 14–21). Supplementary exam proofs and auto-graded drills.</small></p>
+
+<section>
+  <h2>Learning Objectives / သင်ယူမှုရည်ရွယ်ချက်</h2>
+  <p>Apply the 4-step Principle of Mathematical Induction cleanly to prove summation identities, divisibility statements, and inequalities.</p>
+  <div class="my-note" lang="my">Mathematical Induction ၏ အဆင့် (၄) ဆင့်ကို စနစ်တကျအသုံးပြုပြီး Summation identities များ၊ Divisibility များနှင့် Inequality များကို သက်သေပြနိုင်ရန်။</div>
+</section>
+
+
+<section>
+  <h2>2.1 Principle of Mathematical Induction (PMI)</h2>
+  <p>Checking a formula for <code>n = 1, 2, 3</code> suggests a pattern, but does <em>not</em> prove it for infinitely many integers. Mathematical Induction works like an infinite chain of dominoes:</p>
+  <div class="formula-box">
+    <p>To prove a statement <code>P(n)</code> holds for all integers <code>n ≥ n₀</code> (usually <code>n₀ = 1</code>):</p>
+    <ol>
+      <li><strong>Base Case (Initial Step):</strong> Verify directly that <code>P(n₀)</code> is true (check LHS = RHS or inequality/divisibility at <code>n = n₀</code>).</li>
+      <li><strong>Induction Hypothesis (Assumption):</strong> Assume <code>P(k)</code> is true for an arbitrary integer <code>k ≥ n₀</code>.</li>
+      <li><strong>Inductive Step:</strong> Using the assumption <code>P(k)</code>, deduce logically that <code>P(k + 1)</code> is true.</li>
+      <li><strong>Conclusion:</strong> Therefore, by the Principle of Mathematical Induction, <code>P(n)</code> is true for all integers <code>n ≥ n₀</code>.</li>
+    </ol>
+  </div>
+  <div class="my-note" lang="my">သက်သေပြချက်တိုင်းမှာ အဆင့် (၄) ဆင့် (Base Case, Hypothesis, Inductive Step, Conclusion) ပြည့်စုံမှ စာမေးပွဲမှာ အမှတ်ပြည့် (8 marks) ရပါမယ်။ <code>P(k+1)</code> ကို ကြိုမှန်တယ်လို့ မယူဆရဘဲ <code>P(k)</code> ကိုသုံးပြီး <code>P(k+1)</code> ရောက်အောင် တွက်ပြရပါတယ်။</div>
+</section>
+
+<section>
+  <h2>2.2 Essential Summation Identities &amp; Proof Strategies</h2>
+  <table class="formula-table">
+    <thead><tr><th>Proof Category</th><th>Standard Matriculation Identities / Patterns</th><th>Key Algebraic Trick for P(k) ⇒ P(k + 1)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Summation Identities</strong></td><td>
+        <code>1 + 2 + ⋯ + n = n(n + 1)/2</code><br>
+        <code>1 + 3 + ⋯ + (2n − 1) = n²</code><br>
+        <code>1² + 2² + ⋯ + n² = n(n + 1)(2n + 1)/6</code><br>
+        <code>1³ + 2³ + ⋯ + n³ = [n(n + 1)/2]²</code><br>
+        <code>1·2 + 2·3 + ⋯ + n(n + 1) = n(n + 1)(n + 2)/3</code>
+      </td><td>Start from LHS of <code>P(k+1)</code> = [LHS of <code>P(k)</code>] + <code>(k+1)</code>th term. Substitute hypothesis, <strong>factor out common terms</strong> like <code>(k+1)</code> first before expanding!</td></tr>
+      <tr><td><strong>Divisibility Proofs</strong></td><td>
+        <code>3ⁿ − 1</code> divisible by 2; <code>5ⁿ − 1</code> divisible by 4;<br>
+        <code>7ⁿ − 1</code> divisible by 6; <code>n³ − n</code> divisible by 6;<br>
+        <code>4ⁿ + 15n − 1</code> divisible by 9.
+      </td><td>Assume <code>f(k) = d·m</code> (<code>m ∈ ℤ</code>). Express <code>f(k+1)</code> in terms of <code>f(k)</code> (or compute <code>f(k+1) − c·f(k)</code>) to pull out a clear multiple of <code>d</code>.</td></tr>
+      <tr><td><strong>Inequality Proofs</strong></td><td>
+        <code>2ⁿ &gt; n</code> (<code>n ≥ 1</code>); <code>2ⁿ &gt; n²</code> (<code>n ≥ 5</code>);<br>
+        <code>n! &gt; 2ⁿ</code> (<code>n ≥ 4</code>); Bernoulli: <code>(1 + x)ⁿ ≥ 1 + nx</code> (<code>x &gt; −1</code>).
+      </td><td>Multiply/add carefully keeping inequality direction (only multiply by positive quantities!), then bridge <code>LHS(k+1) &gt; intermediate ≥ RHS(k+1)</code> using <code>k ≥ n₀</code>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<section>
+  <h2>Step-by-Step Worked Examples / အဆင့်ဆင့်တွက်ချက်ပြသခြင်း</h2>
+  <p>Study all six Matriculation-grade worked examples from Foundation to Distinction before attempting the self-check practice.</p>
+  <div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 1: Summation of First n Natural Numbers</strong></div><p><strong>Problem:</strong> Prove by mathematical induction that 1 + 2 + 3 + ⋯ + n = n(n + 1)/2 for all positive integers n.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Let P(n) be the statement 1 + 2 + ⋯ + n = n(n + 1)/2.</li><li>Base case (n = 1): LHS = 1; RHS = 1(1 + 1)/2 = 1. Since LHS = RHS, P(1) is true.</li><li>Induction hypothesis: Assume P(k) holds for some integer k ≥ 1, i.e., 1 + 2 + ⋯ + k = k(k + 1)/2.</li><li>Inductive step (n = k + 1): LHS = (1 + 2 + ⋯ + k) + (k + 1) = k(k + 1)/2 + (k + 1).</li><li>Factor (k + 1): (k + 1)(k/2 + 1) = (k + 1)(k + 2)/2 = (k + 1)[(k + 1) + 1]/2 = RHS of P(k + 1).</li><li>Conclusion: By the Principle of Mathematical Induction, P(n) holds for all positive integers n.</li></ol><p><strong>Final Answer:</strong> Proved for all n ∈ ℤ⁺.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> (k+1) ကို common factor ထုတ်လိုက်ရင် expand လုပ်စရာမလိုဘဲ (k+1)(k+2)/2 ချက်ချင်းရပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 2: Sum of Squares Identity</strong></div><p><strong>Problem:</strong> Prove by mathematical induction that 1² + 2² + ⋯ + n² = n(n + 1)(2n + 1)/6 for all n ≥ 1.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Base case (n = 1): LHS = 1² = 1; RHS = 1(2)(3)/6 = 1. P(1) is true.</li><li>Hypothesis: Assume 1² + 2² + ⋯ + k² = k(k + 1)(2k + 1)/6 for some k ≥ 1.</li><li>Inductive step: Add (k + 1)² to both sides: LHS(k + 1) = k(k + 1)(2k + 1)/6 + (k + 1)².</li><li>Factor out (k + 1)/6: [(k + 1)/6] · [k(2k + 1) + 6(k + 1)] = [(k + 1)/6] · (2k² + 7k + 6).</li><li>Factor quadratic: 2k² + 7k + 6 = (k + 2)(2k + 3) = (k + 1 + 1)(2(k + 1) + 1).</li><li>Thus LHS(k + 1) = (k + 1)(k + 2)(2k + 3)/6 = RHS(k + 1). Hence true for all n ≥ 1.</li></ol><p><strong>Final Answer:</strong> Proved for all n ≥ 1.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> အမြဲတမ်း ဘုံကိန်း (k+1)/6 ကို အရင်ထုတ်ပြီးမှ အတွင်းက quadratic ကို factor ခွဲပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 3: Sum of Cubes Identity</strong></div><p><strong>Problem:</strong> Prove by mathematical induction that 1³ + 2³ + ⋯ + n³ = [n(n + 1)/2]² for all n ≥ 1.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Base case (n = 1): LHS = 1³ = 1; RHS = [1(2)/2]² = 1² = 1. So P(1) holds.</li><li>Hypothesis: Assume 1³ + 2³ + ⋯ + k³ = k²(k + 1)²/4 for some integer k ≥ 1.</li><li>Inductive step: LHS(k + 1) = k²(k + 1)²/4 + (k + 1)³.</li><li>Factor out (k + 1)²/4: [(k + 1)²/4] · [k² + 4(k + 1)] = [(k + 1)²/4] · (k² + 4k + 4).</li><li>Recognize perfect square: k² + 4k + 4 = (k + 2)², giving (k + 1)²(k + 2)²/4 = [(k + 1)(k + 2)/2]².</li><li>This matches RHS(k + 1). By PMI, the identity holds for all n ≥ 1.</li></ol><p><strong>Final Answer:</strong> Proved for all n ≥ 1.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> 1³ + 2³ + ⋯ + n³ က (1 + 2 + ⋯ + n)² နဲ့ အတိအကျတူပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 4: Divisibility Proof (Exponential Form)</strong></div><p><strong>Problem:</strong> Prove by mathematical induction that 7ⁿ − 1 is divisible by 6 for every positive integer n.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Base case (n = 1): 7¹ − 1 = 6 = 6(1), which is divisible by 6. P(1) holds.</li><li>Hypothesis: Assume 7ᵏ − 1 is divisible by 6 for some k ≥ 1, so 7ᵏ − 1 = 6m for some integer m (hence 7ᵏ = 6m + 1).</li><li>Inductive step: Consider 7ᵏ⁺¹ − 1 = 7 · 7ᵏ − 1.</li><li>Substitute 7ᵏ = 6m + 1: 7(6m + 1) − 1 = 42m + 7 − 1 = 42m + 6 = 6(7m + 1).</li><li>Since m is an integer, 7m + 1 is an integer, so 7ᵏ⁺¹ − 1 is divisible by 6.</li><li>Conclusion: By PMI, 6 | (7ⁿ − 1) for all n ∈ ℤ⁺.</li></ol><p><strong>Final Answer:</strong> Proved for all n ∈ ℤ⁺.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Divisibility proof မှာ 7ᵏ = 6m + 1 လို့ isolate လုပ်ပြီး 7ᵏ⁺¹ ထဲ အစားထိုးတာ အရှင်းဆုံးနည်းပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 5: Divisibility Proof with Linear &amp; Exponential Terms</strong></div><p><strong>Problem:</strong> Prove that 4ⁿ + 15n − 1 is divisible by 9 for all positive integers n.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Base case (n = 1): 4¹ + 15(1) − 1 = 18 = 9(2), divisible by 9. P(1) holds.</li><li>Hypothesis: Assume 4ᵏ + 15k − 1 = 9m for some integer m, so 4ᵏ = 9m − 15k + 1.</li><li>Inductive step: For n = k + 1, evaluate 4ᵏ⁺¹ + 15(k + 1) − 1 = 4·4ᵏ + 15k + 14.</li><li>Substitute 4ᵏ = 9m − 15k + 1: 4(9m − 15k + 1) + 15k + 14 = 36m − 60k + 4 + 15k + 14.</li><li>Combine like terms: 36m − 45k + 18 = 9(4m − 5k + 2).</li><li>Since 4m − 5k + 2 ∈ ℤ, P(k + 1) holds. By PMI, 9 divides 4ⁿ + 15n − 1 for all n ≥ 1.</li></ol><p><strong>Final Answer:</strong> Proved for all n ≥ 1.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> 4ᵏ = 9m − 15k + 1 အစားထိုးလိုက်ရင် coefficient အားလုံး (36, −45, 18) က 9 ရဲ့ ဆတိုးတွေချည်း ထွက်လာပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 6: Inequality Proof Starting at n₀ = 5</strong></div><p><strong>Problem:</strong> Prove by mathematical induction that 2ⁿ > n² for all integers n ≥ 5.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Base case (n = 5): LHS = 2⁵ = 32; RHS = 5² = 25. Since 32 > 25, P(5) is true.</li><li>Hypothesis: Assume 2ᵏ > k² for some integer k ≥ 5.</li><li>Inductive step: Multiply both sides by 2 (> 0): 2ᵏ⁺¹ = 2·2ᵏ > 2k².</li><li>We want to show 2k² > (k + 1)², i.e., 2k² − (k² + 2k + 1) = k² − 2k − 1 > 0.</li><li>Complete the square: k² − 2k − 1 = (k − 1)² − 2. For k ≥ 5, (k − 1)² − 2 ≥ 4² − 2 = 14 > 0.</li><li>Therefore 2ᵏ⁺¹ > 2k² > (k + 1)², proving P(k + 1). By PMI, 2ⁿ > n² for all integers n ≥ 5.</li></ol><p><strong>Final Answer:</strong> Proved for all integers n ≥ 5.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> n = 4 မှာ 2⁴ = 16 = 4² ဖြစ်လို့ မမှန်ပါဘူး။ Base case ကို သတ်မှတ်ထားတဲ့ n₀ = 5 ကနေ စစစ်ရပါမယ်။</div></details></div>
+</section>
+
+
+<section>
+  <h2>Interactive Induction Verifier &amp; Written Proof Workspace</h2>
+  <p>Test summation formulas numerically for any <code>n</code>, then practise writing a complete 4-step Matriculation proof.</p>
+  <div class="ctrl-row">
+    <label for="ind_formula">Formula:
+      <select id="ind_formula">
+        <option value="nat">1 + 2 + ⋯ + n = n(n+1)/2</option>
+        <option value="odd">1 + 3 + ⋯ + (2n−1) = n²</option>
+        <option value="sq">1² + 2² + ⋯ + n² = n(n+1)(2n+1)/6</option>
+        <option value="cube">1³ + 2³ + ⋯ + n³ = [n(n+1)/2]²</option>
+        <option value="div5">5ⁿ − 1 is divisible by 4</option>
+      </select>
+    </label>
+    <label for="ind_n">Value n: <input id="ind_n" type="number" min="1" max="20" value="5" style="width:80px"></label>
+  </div>
+  <output id="ind_out" class="formula-box"></output>
+  <h3>Written Proof Drill / ကိုယ်တိုင်သက်သေပြလေ့ကျင့်ရန်</h3>
+  <p><strong>Prompt:</strong> Prove by mathematical induction that <code>5ⁿ − 1</code> is divisible by 4 for all positive integers <code>n</code>.</p>
+  <textarea id="proof_box" rows="6" placeholder="1. Base case (n = 1): ...&#10;2. Hypothesis (n = k): ...&#10;3. Inductive step (n = k + 1): ...&#10;4. Conclusion: ..."></textarea>
+  <details>
+    <summary>Compare with 8-mark Model Solution</summary>
+    <ol class="steps">
+      <li><strong>Base case (2 marks):</strong> At <code>n = 1</code>, <code>5¹ − 1 = 4 = 4(1)</code>, divisible by 4. So <code>P(1)</code> holds.</li>
+      <li><strong>Hypothesis (2 marks):</strong> Assume <code>5ᵏ − 1 = 4m</code> for some integer <code>m</code> (so <code>5ᵏ = 4m + 1</code>).</li>
+      <li><strong>Inductive step (2 marks):</strong> <code>5ᵏ⁺¹ − 1 = 5·5ᵏ − 1 = 5(4m + 1) − 1 = 20m + 4 = 4(5m + 1)</code>. Since <code>5m + 1 ∈ ℤ</code>, <code>P(k + 1)</code> holds.</li>
+      <li><strong>Conclusion (2 marks):</strong> By the Principle of Mathematical Induction, <code>5ⁿ − 1</code> is divisible by 4 for all <code>n ∈ ℤ⁺</code>.</li>
+    </ol>
+  </details>
+</section>
+
+
+
+
+<section>
+  <h2>Common Exam Traps / မှားလေ့ရှိသောအချက်များ</h2>
+  <div class="trap-box">
+    <ul>
+  <li><strong>Skipping the base case:</strong> Without <code>P(n₀)</code>, a false claim like "<code>n = n + 1</code>" could satisfy the inductive step! Always prove <code>P(n₀)</code> first.</li>
+  <li><strong>Circular reasoning (assuming P(k + 1)):</strong> Never write the equation <code>P(k + 1)</code> and manipulate both sides as if it is already true. Start from <code>LHS(k + 1)</code> and derive <code>RHS(k + 1)</code>.</li>
+  <li><strong>Wrong starting value n₀:</strong> If the problem states "for all <code>n ≥ 4</code>" (e.g., <code>n! &gt; 2ⁿ</code>), the base case is <code>n = 4</code>, NOT <code>n = 1</code>.</li>
+  <li><strong>Forgetting the concluding sentence:</strong> Always explicitly invoke the Principle of Mathematical Induction in the final line.</li>
+</ul>
+  </div>
+</section>
+
+<section>
+  <h2>Interactive Self-Check Practice / လေ့ကျင့်ခန်း (12 Questions)</h2>
+  <p>Enter exact integers, decimals, or fractions (e.g., <code>-1/3</code>, <code>32/3</code>, <code>2.5</code>). Full worked solutions appear when you check your answers.</p>
+  <div class="ctrl-row">
+    <label for="level"><strong>Difficulty filter:</strong></label>
+    <select id="level">
+      <option value="All">All Levels (12)</option>
+      <option value="Foundation">Foundation (4)</option>
+      <option value="Mastery">Mastery (4)</option>
+      <option value="Distinction">Distinction (4)</option>
+    </select>
+  </div>
+  <div id="questions"></div>
+  <div class="ctrl-row">
+    <button id="grade" type="button">Check Answers</button>
+    <button id="reveal" type="button" class="sec">Show All Solutions</button>
+    <button id="reset" type="button" class="sec">Reset</button>
+  </div>
+  <output id="score" class="score-box" aria-live="polite"></output>
+</section>
+
+<nav class="bottomnav" aria-label="Adjacent chapters">
+  <a href="Mathematics_Chapter1.html">← Chapter 1</a>
+  <a href="../index.html">Mathematics Home</a>
+  <a href="Mathematics_Chapter3.html">Chapter 3 →</a>
+</nav>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function runInd(){
+  const f=$('ind_formula').value;
+  let n=Math.max(1,Math.min(20,Math.floor(Number($('ind_n').value)||1)));
+  if(f==='nat'){
+    let s=0;for(let i=1;i<=n;i++)s+=i;
+    $('ind_out').innerHTML=`At n = ${n}: LHS = 1 + ⋯ + ${n} = <strong>${s}</strong> &nbsp;|&nbsp; RHS = ${n}(${n+1})/2 = <strong>${n*(n+1)/2}</strong> ✓`;
+  }else if(f==='odd'){
+    let s=0;for(let i=1;i<=n;i++)s+=(2*i-1);
+    $('ind_out').innerHTML=`At n = ${n}: LHS = 1 + 3 + ⋯ + ${2*n-1} = <strong>${s}</strong> &nbsp;|&nbsp; RHS = ${n}² = <strong>${n*n}</strong> ✓`;
+  }else if(f==='sq'){
+    let s=0;for(let i=1;i<=n;i++)s+=i*i;
+    $('ind_out').innerHTML=`At n = ${n}: LHS = 1² + ⋯ + ${n}² = <strong>${s}</strong> &nbsp;|&nbsp; RHS = ${n}(${n+1})(${2*n+1})/6 = <strong>${n*(n+1)*(2*n+1)/6}</strong> ✓`;
+  }else if(f==='cube'){
+    let s=0;for(let i=1;i<=n;i++)s+=i*i*i;
+    const rhs=(n*(n+1)/2)**2;
+    $('ind_out').innerHTML=`At n = ${n}: LHS = 1³ + ⋯ + ${n}³ = <strong>${s}</strong> &nbsp;|&nbsp; RHS = [${n}(${n+1})/2]² = <strong>${rhs}</strong> ✓`;
+  }else{
+    const val=BigInt(5)**BigInt(n)-1n;
+    $('ind_out').innerHTML=`At n = ${n}: 5^${n} − 1 = <strong>${val}</strong> = 4 × ${val/4n} (remainder ${val%4n}) ✓`;
+  }
+}
+$('ind_formula').onchange=$('ind_n').oninput=runInd;
+runInd();
+})();
+(()=>{
+const Q=[{"tier": "Foundation", "q": "What is the base-case value n₀ for proving n! > 2ⁿ for all integers n ≥ 4?", "ans": "4", "sol": "The base case must verify the smallest permitted integer, n₀ = 4 (4! = 24 > 16 = 2⁴)."}, {"tier": "Foundation", "q": "Evaluate the sum of the first 15 positive integers: 1 + 2 + ⋯ + 15.", "ans": "120", "sol": "n(n + 1)/2 = 15 × 16 / 2 = 120."}, {"tier": "Foundation", "q": "Evaluate the sum of the first 9 positive odd integers: 1 + 3 + ⋯ + 17.", "ans": "81", "sol": "Sum of first n odd numbers is n² = 9² = 81."}, {"tier": "Foundation", "q": "In the induction hypothesis for P(n), we assume P(k) holds and then prove which statement? (Enter e.g. P(k+1))", "ans": ["P(k+1)", "k+1"], "display": "P(k+1)", "sol": "The inductive step assumes P(k) and proves P(k+1)."}, {"tier": "Mastery", "q": "Evaluate 1² + 2² + ⋯ + 10² using the sum-of-squares formula.", "ans": "385", "sol": "10(11)(21)/6 = 2310/6 = 385."}, {"tier": "Mastery", "q": "Evaluate 1³ + 2³ + ⋯ + 6³ using the sum-of-cubes formula.", "ans": "441", "sol": "[6(7)/2]² = 21² = 441."}, {"tier": "Mastery", "q": "When proving 7ⁿ − 1 is divisible by 6, substituting 7ᵏ = 6m + 1 gives 7ᵏ⁺¹ − 1 = 6(Am + 1). Find A.", "ans": "7", "sol": "7(6m + 1) − 1 = 42m + 6 = 6(7m + 1), so A = 7."}, {"tier": "Mastery", "q": "What is the (k + 1)th term added in the inductive step for 1·2 + 2·3 + ⋯ + n(n + 1)? Give its value when k = 4.", "ans": "30", "sol": "The (k + 1)th term is (k + 1)(k + 2). At k = 4, (5)(6) = 30."}, {"tier": "Distinction", "q": "Evaluate 1·2 + 2·3 + ⋯ + 9·10 using n(n + 1)(n + 2)/3.", "ans": "330", "sol": "9 × 10 × 11 / 3 = 330."}, {"tier": "Distinction", "q": "If 4ᵏ + 15k − 1 = 9m, then 4ᵏ⁺¹ + 15(k + 1) − 1 = 9(4m − Bk + 2). Find B.", "ans": "5", "sol": "4(9m − 15k + 1) + 15k + 14 = 36m − 45k + 18 = 9(4m − 5k + 2), so B = 5."}, {"tier": "Distinction", "q": "For which smallest positive integer n ≥ 1 does 2ⁿ > n² hold for ALL subsequent integers?", "ans": "5", "sol": "At n = 4, 2⁴ = 16 = 4² (false). At n = 5, 32 > 25 and 2ᵏ⁺¹ > 2k² > (k+1)² holds for all k ≥ 5."}, {"tier": "Distinction", "q": "Evaluate the telescoping sum 1/(1·2) + 1/(2·3) + ⋯ + 1/(9·10). (Enter fraction or decimal.)", "ans": "0.9", "display": "9/10", "sol": "By induction, sum to n is n/(n + 1). For n = 9, sum = 9/10 = 0.9."}];
+const $=id=>document.getElementById(id);
+function parseNum(s){
+  s=String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'');
+  if(!s)return NaN;
+  const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  const parts=s.split('/');
+  if(parts.length===2&&re.test(parts[0])&&re.test(parts[1])){
+    const den=Number(parts[1]);
+    return den!==0?Number(parts[0])/den:NaN;
+  }
+  return parts.length===1&&re.test(s)?Number(s):NaN;
+}
+function normText(s){
+  return String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'').toLowerCase();
+}
+function isMatch(userVal,ans){
+  const u=normText(userVal);
+  if(!u)return false;
+  const accepted=Array.isArray(ans)?ans:[ans];
+  for(const k of accepted){
+    if(u===normText(k))return true;
+    const un=parseNum(userVal),kn=parseNum(k);
+    if(Number.isFinite(un)&&Number.isFinite(kn)){
+      const tol=Math.max(1e-4,1e-6*Math.abs(kn));
+      if(Math.abs(un-kn)<=tol)return true;
+    }
+  }
+  return false;
+}
+function badgeClass(t){return t==='Foundation'?'badge-f':t==='Mastery'?'badge-m':'badge-d';}
+function render(){
+  const lvl=$('level').value;
+  $('questions').replaceChildren();
+  Q.forEach((q,i)=>{
+    if(lvl!=='All'&&lvl!==q.tier)return;
+    const art=document.createElement('div');
+    art.className='q-item';
+    const lbl=document.createElement('label');
+    lbl.setAttribute('for','q'+i);
+    lbl.innerHTML=`<span class="badge ${badgeClass(q.tier)}">${q.tier}</span> Q${i+1}. ${q.q}`;
+    const inp=document.createElement('input');
+    inp.id='q'+i;
+    inp.type='text';
+    inp.autocomplete='off';
+    inp.placeholder=q.placeholder||'Enter integer, decimal, or fraction (e.g. 3/2)';
+    const out=document.createElement('output');
+    out.id='f'+i;
+    art.append(lbl,inp,out);
+    $('questions').append(art);
+  });
+  $('score').textContent='';
+}
+$('grade').onclick=()=>{
+  let okCount=0,total=0;
+  Q.forEach((q,i)=>{
+    const inp=$('q'+i);
+    if(!inp)return;
+    total++;
+    const ok=isMatch(inp.value,q.ans);
+    if(ok)okCount++;
+    const fb=$('f'+i);
+    fb.className='q-fb '+(ok?'ok':'err');
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>${ok?'Correct / မှန်သည်':'Review / ပြန်လေ့လာပါ'}</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+  const pct=total?Math.round((okCount/total)*100):0;
+  $('score').textContent=`Score: ${okCount} / ${total} (${pct}%)`;
+};
+$('reveal').onclick=()=>{
+  Q.forEach((q,i)=>{
+    const fb=$('f'+i);
+    if(!fb)return;
+    fb.className='q-fb info';
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>Worked Solution</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+};
+$('level').onchange=render;
+$('reset').onclick=render;
+render();
+})();
+</script>
+</body>
+</html>

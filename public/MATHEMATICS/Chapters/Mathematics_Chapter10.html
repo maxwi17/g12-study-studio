@@ -1,1 +1,321 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 10 | Method of Integration</title><style>body{font:17px/1.65 system-ui,sans-serif;background:#f4f7fc;color:#172554;margin:0}main{max-width:850px;margin:auto;padding:20px}section,article{background:white;border:1px solid #dbe4f0;border-radius:14px;padding:20px;margin:16px 0}header{background:#172554;color:white;padding:24px;border-radius:16px}button,input,select{font:inherit;padding:9px;border:1px solid #aab8cc;border-radius:8px}button{background:#1d4ed8;color:white;cursor:pointer}input{max-width:90%}svg{width:100%;max-width:340px}small{color:#475569}output{display:block}textarea{width:100%;box-sizing:border-box;font:inherit}details{margin:12px 0}button{margin:5px}</style><main><header><h1>Chapter 10 — Method of Integration</h1><p>Foundation / Mastery / Distinction</p></header><p><a href="../index.html">← Mathematics home</a></p><p>Source: Grade 12 Mathematics Textbook GMS, printed pp. 169–193. Section titles verified from contents; explanations and questions are supplementary.</p><section><h2>10.1 Antiderivatives</h2><p>If F′(x)=f(x), then ∫f(x) dx=F(x)+C. For n≠−1, ∫xⁿ dx=xⁿ⁺¹/(n+1)+C. For x≠0, ∫1/x dx=ln|x|+C.</p><p>Differentiation ကို ပြန်လုပ်တာလို့ နားလည်နိုင်ပါတယ်။ Indefinite Integral မှာ Constant C ထည့်ဖို့ မမေ့ပါနဲ့။</p><h3>Worked example</h3><p>Find ∫(6x²−4x+3) dx.</p><details><summary>Show solution</summary><p>Integrate each term: 6x³/3−4x²/2+3x+C = 2x³−2x²+3x+C.</p></details></section><section><h2>10.2 Substitution Method</h2><p>If u=g(x), du=g′(x) dx. Rewrite the integral entirely in u before integrating.</p><p>အတွင်း Function နဲ့ သူ့ Derivative ပါလာရင် Substitution သုံးကြည့်ပါ။</p><h3>Worked example</h3><p>Find ∫2x(x²+1)³ dx.</p><details><summary>Show solution</summary><p>Let u=x²+1, du=2x dx. ∫u³ du=u⁴/4+C. Substitute back: (x²+1)⁴/4+C.</p></details></section><section><h2>10.3 Integration by Parts</h2><p>∫u dv=uv−∫v du.</p><p>Function နှစ်ခု မြှောက်ထားတဲ့အခါ u ကို differentiate လုပ်ပြီး dv ကို integrate လုပ်ပါ။</p><h3>Worked example</h3><p>Find ∫x eˣ dx.</p><details><summary>Show solution</summary><p>Let u=x, dv=eˣ dx. Then du=dx, v=eˣ. ∫xeˣ dx=xeˣ−∫eˣ dx=xeˣ−eˣ+C.</p></details></section><section><h2>10.4 Partial Fraction Method</h2><p>For a proper rational function with distinct linear factors, decompose into simpler fractions. If numerator degree ≥ denominator degree, divide first.</p><p>Denominator ကို factor ခွဲပြီး Fraction အသေးတွေ ခွဲရေးပါ။</p><h3>Worked example</h3><p>Find ∫1/[(x+1)(x+2)] dx.</p><details><summary>Show solution</summary><p>1=A(x+2)+B(x+1). At x=−1, A=1; at x=−2, B=−1. Integrate 1/(x+1)−1/(x+2): ln|x+1|−ln|x+2|+C.</p></details></section><section><h2>Interactive method selector</h2><p>ပေးထားတဲ့ Integral ကိုကြည့်ပြီး သင့်တော်တဲ့ Method ရွေးပါ။</p><label>Integral <select id="method"><option value="0">∫ 5x⁴ dx</option><option value="1">∫ 2x cos(x²) dx</option><option value="2">∫ x cos x dx</option><option value="3">∫ 1/[(x+1)(x+3)] dx</option></select></label><p><label>Method <select id="choice"><option>Antiderivatives</option><option>Substitution</option><option>Integration by Parts</option><option>Partial Fractions</option></select></label></p><button id="checkMethod">Check method</button><output id="methodResult" aria-live="polite"></output></section><section><h2>Common mistakes</h2><p>Do not omit +C. Include the derivative factor in substitution. Use ln|x| for ∫1/x dx. In Integration by Parts, remember the minus sign. Check rational functions for polynomial division first.</p></section><section><h2>Interactive practice</h2><label>Level <select id="level"><option>Foundation</option><option>Mastery</option><option>Distinction</option></select></label><div id="quiz"></div><button id="grade">Check answers</button><output id="score" aria-live="polite"></output></section><script>const qs=[["Foundation", "Coefficient of x³ in ∫6x² dx?", "2", "6/3=2."], ["Foundation", "Exponent of x in ∫x⁴ dx?", "5", "Add one to exponent."], ["Foundation", "Coefficient of x in ∫7 dx?", "7", "7x+C."], ["Foundation", "If u=x², what is du/dx at x=3?", "6", "2x=6."], ["Mastery", "Coefficient of (x²+1)⁴ in ∫2x(x²+1)³ dx?", "0.25", "Substitute u=x²+1; integrate u³."], ["Mastery", "Coefficient of sin x in ∫3 cos x dx?", "3", "Derivative of sin x is cos x."], ["Mastery", "Coefficient of x²eˣ in ∫x²eˣ dx?", "1", "By parts twice: eˣ(x²−2x+2)+C."], ["Mastery", "A in 1/[(x+1)(x+2)]=A/(x+1)+B/(x+2)?", "1", "Set x=−1 after clearing denominators."], ["Distinction", "Coefficient of ln|2x+1| in ∫1/(2x+1) dx?", "0.5", "Substitute u=2x+1."], ["Distinction", "Coefficient of x cos x in ∫x sin x dx?", "-1", "By parts: −x cos x+sin x+C."], ["Distinction", "A in 2/[(x−1)(x+3)]=A/(x−1)+B/(x+3)?", "0.5", "At x=1: 2=4A."], ["Distinction", "Coefficient of x² in ∫x ln x dx (x>0), expressed as (x²/2)ln x + Ax²+C?", "-0.25", "By parts: u=ln x, dv=x dx."]];function numeric(s){s=String(s).trim().replaceAll('−','-');const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;const parts=s.split('/');if(parts.length>2||!parts.every(x=>re.test(x)))return NaN;const a=Number(parts[0]),b=parts.length===2?Number(parts[1]):1;return b!==0&&Number.isFinite(a/b)?a/b:NaN;}function matches(v,key){v=v.replaceAll('−','-');if(!v)return false;if(v.toLowerCase()===key.toLowerCase())return true;const a=numeric(v),b=numeric(key);return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(b));}const $=id=>document.getElementById(id);function render(){ $("quiz").replaceChildren();qs.filter(q=>q[0]===$("level").value).forEach((q,i)=>{let a=document.createElement("article");let p=document.createElement("p");p.textContent=q[1];let input=document.createElement("input");input.setAttribute("aria-label",q[1]);let out=document.createElement("output");a.append(p,input,out);$("quiz").append(a)});$("score").textContent=""}$("level").onchange=render;$("grade").onclick=()=>{let n=0;let list=qs.filter(q=>q[0]===$("level").value);[...$("quiz").children].forEach((a,i)=>{let v=a.querySelector("input").value.trim().replace(/\s/g,"");let ok=matches(v,list[i][2]);n+=Number(ok);a.querySelector("output").textContent=(ok?"Correct. ":"Answer: "+list[i][2]+". ")+list[i][3]});$("score").textContent=n+" / "+list.length};render();const explanations=['Use the power rule: x⁵+C.','u=x², du=2x dx; sin(x²)+C.','u=x, dv=cos x dx; x sin x+cos x+C.','1/2 ln|x+1|−1/2 ln|x+3|+C.'];$('checkMethod').onclick=()=>{$('methodResult').textContent=($('method').selectedIndex===$('choice').selectedIndex?'Correct. ':'Suggested method: '+$('choice').options[$('method').selectedIndex].text+'. ')+explanations[$('method').selectedIndex]};$('method').onchange=()=>{$('methodResult').textContent=''};</script></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 10 | Method of Integration</title>
+<style>
+body{font:16.5px/1.68 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7fc;color:#172554;margin:0}
+main{max-width:900px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:26px 24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.15)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe}
+.topnav,.bottomnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:14px 0;font-weight:600}
+.topnav a,.bottomnav a{color:#1d4ed8;text-decoration:none;background:#fff;border:1px solid #dbe4f0;padding:8px 14px;border-radius:10px}
+.topnav a:hover,.bottomnav a:hover{border-color:#1d4ed8;background:#eff6ff}
+section,article{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:22px;margin:16px 0}
+h2{margin:0 0 12px;font-size:22px;color:#172554;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+h3{margin:16px 0 8px;font-size:18px;color:#1e3a8a}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.formula-box p,.formula-box li{margin:5px 0}
+.formula-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.formula-table th,.formula-table td{border:1px solid #dbe4f0;padding:9px 11px;text-align:left;vertical-align:top}
+.formula-table th{background:#eff6ff;color:#172554;font-weight:700}
+.formula-table tr:nth-child(even) td{background:#f8fafc}
+.my-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 14px;margin:10px 0;color:#1e3a8a;font-size:15.5px}
+.trap-box{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:10px;padding:14px 16px;margin:12px 0}
+.trap-box ul{margin:6px 0 0;padding-left:20px}
+.trap-box li{margin:6px 0}
+.ex-card{background:#fbfdff;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:14px 0}
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+.badge-f{background:#dcfce7;color:#166534}
+.badge-m{background:#dbeafe;color:#1d4ed8}
+.badge-d{background:#fef3c7;color:#92400e}
+.steps{margin:8px 0 0;padding-left:20px}
+.steps li{margin:6px 0}
+details{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fff}
+summary{cursor:pointer;font-weight:650;color:#1d4ed8}
+button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #94a3b8;border-radius:8px}
+button{background:#1d4ed8;color:#fff;border-color:#1d4ed8;cursor:pointer;font-weight:600;margin:4px 6px 4px 0}
+button:hover{background:#1e40af}
+button.sec{background:#fff;color:#172554;border-color:#94a3b8}
+button.sec:hover{background:#f1f5f9}
+input[type=text],input:not([type]){width:min(100%,320px)}
+textarea{width:100%;box-sizing:border-box}
+svg{width:100%;max-width:380px;display:block;margin:10px 0}
+small{color:#475569}
+output{display:block;margin-top:8px}
+.q-item{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px 16px;margin:12px 0}
+.q-item label{display:block;font-weight:600;margin-bottom:6px}
+.q-fb{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:15px}
+.q-fb.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.q-fb.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+.q-fb.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.score-box{font-weight:700;font-size:18px;margin-top:12px;color:#172554}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+code{background:#eff6ff;padding:2px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+@media(max-width:600px){main{padding:12px}section,article{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Chapter 10 — Method of Integration</h1>
+  <p>Antiderivatives, Substitution, Parts, Trig Integrals & Partial Fractions · Foundation / Mastery / Distinction</p>
+</header>
+
+<nav class="topnav" aria-label="Chapter navigation">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="../Centers/Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="../Centers/Mathematics_Common_Mistakes_Center.html">Common Mistakes</a>
+</nav>
+
+<p><small>Aligned with Myanmar Grade 12 Mathematics Textbook (Ch 10, pp. 169–193). Verified supplementary worked examples and drills.</small></p>
+
+<section>
+  <h2>Learning Objectives / သင်ယူမှုရည်ရွယ်ချက်</h2>
+  <p>Evaluate indefinite and definite integrals using standard formulas, u-substitution, single/repeated/cyclic integration by parts, trigonometric identities, and partial fraction decomposition.</p>
+  <div class="my-note" lang="my">Standard integrals များ၊ u-substitution၊ Integration by Parts (LIATE/Repeated/Cyclic)၊ Trigonometric integrals နှင့် Partial Fractions ခွဲ၍ Integrate လုပ်နည်းများကို ကျွမ်းကျင်စွာတွက်ချက်နိုင်ရန်။</div>
+</section>
+
+
+<section>
+  <h2>10.1 Standard Antiderivatives &amp; u-Substitution</h2>
+  <table class="formula-table">
+    <thead><tr><th>Standard Integral</th><th>Result (always include <code>+ C</code>!)</th></tr></thead>
+    <tbody>
+      <tr><td><code>∫ xⁿ dx</code> (<code>n ≠ −1</code>) &nbsp;|&nbsp; <code>∫ (1/x) dx</code></td><td><code>xⁿ⁺¹/(n + 1) + C</code> &nbsp;|&nbsp; <code>ln|x| + C</code></td></tr>
+      <tr><td><code>∫ e^(ax) dx</code> &nbsp;|&nbsp; <code>∫ aˣ dx</code></td><td><code>(1/a)e^(ax) + C</code> &nbsp;|&nbsp; <code>aˣ/(ln a) + C</code></td></tr>
+      <tr><td><code>∫ sin(ax) dx</code> &nbsp;|&nbsp; <code>∫ cos(ax) dx</code></td><td><code>−(1/a)cos(ax) + C</code> &nbsp;|&nbsp; <code>(1/a)sin(ax) + C</code></td></tr>
+      <tr><td><code>∫ sec²(ax) dx</code> &nbsp;|&nbsp; <code>∫ csc²(ax) dx</code></td><td><code>(1/a)tan(ax) + C</code> &nbsp;|&nbsp; <code>−(1/a)cot(ax) + C</code></td></tr>
+      <tr><td><code>∫ sec x tan x dx</code> &nbsp;|&nbsp; <code>∫ csc x cot x dx</code></td><td><code>sec x + C</code> &nbsp;|&nbsp; <code>−csc x + C</code></td></tr>
+      <tr><td><code>∫ dx / (a² + x²)</code> &nbsp;|&nbsp; <code>∫ dx / √(a² − x²)</code></td><td><code>(1/a) arctan(x/a) + C</code> &nbsp;|&nbsp; <code>arcsin(x/a) + C</code></td></tr>
+    </tbody>
+  </table>
+  <div class="formula-box">
+    <p><strong>u-Substitution (Reverse Chain Rule):</strong> Set <code>u = g(x)</code> so <code>du = g′(x) dx</code>. Rewrite the <em>entire</em> integral in terms of <code>u</code>, integrate, then substitute back (or change limits for definite integrals!).</p>
+    <p><strong>Quick Pattern:</strong> <code>∫ [f′(x) / f(x)] dx = ln|f(x)| + C</code> (e.g., <code>∫ tan x dx = −ln|cos x| + C = ln|sec x| + C</code>).</p>
+  </div>
+</section>
+
+<section>
+  <h2>10.2 Integration by Parts, Trig Integrals &amp; Partial Fractions</h2>
+  <div class="formula-box">
+    <p><strong>Integration by Parts (Reverse Product Rule):</strong> <code>∫ u dv = u v − ∫ v du</code>.</p>
+    <p><strong>LIATE Priority for choosing <code>u</code>:</strong> <strong>L</strong>ogarithmic (<code>ln x</code>) → <strong>I</strong>nverse trig (<code>arctan x</code>) → <strong>A</strong>lgebraic (<code>xⁿ</code>) → <strong>T</strong>rigonometric (<code>sin x</code>) → <strong>E</strong>xponential (<code>eˣ</code>).</p>
+    <p><strong>Repeated / Tabular Parts:</strong> For <code>∫ xⁿ e^(ax) dx</code> or <code>∫ xⁿ sin(ax) dx</code>, differentiate <code>u</code> repeatedly to 0 while integrating <code>dv</code>, alternating signs <code>+, −, +, −</code>.</p>
+    <p><strong>Cyclic Parts:</strong> For <code>∫ e^(ax) sin(bx) dx</code>, integrate by parts twice until the original integral <code>I</code> reappears on the RHS, then solve algebraically for <code>I</code>.</p>
+  </div>
+  <div class="formula-box">
+    <p><strong>Trigonometric Integrals:</strong></p>
+    <ul>
+      <li>Odd power of <code>sin</code> or <code>cos</code>: peel off one factor for <code>du</code> and convert the remaining even power with <code>sin²x + cos²x = 1</code>.</li>
+      <li>Even powers only (<code>sin²x</code>, <code>cos²x</code>): use half-angle identities <code>sin²x = (1 − cos 2x)/2</code> and <code>cos²x = (1 + cos 2x)/2</code>.</li>
+      <li><code>sec/tan</code> integrals: use <code>1 + tan²x = sec²x</code> (keep <code>sec²x dx</code> for <code>u = tan x</code>, or <code>sec x tan x dx</code> for <code>u = sec x</code>).</li>
+    </ul>
+    <p><strong>Partial Fractions (for proper rational <code>P(x)/Q(x)</code>, i.e., <code>deg P &lt; deg Q</code>; divide first if improper!):</strong></p>
+    <ul>
+      <li>Distinct linear <code>(x − a)(x − b)</code> → <code>A/(x − a) + B/(x − b)</code>.</li>
+      <li>Repeated linear <code>(x − a)²</code> → <code>A/(x − a) + B/(x − a)²</code>.</li>
+      <li>Irreducible quadratic <code>(x² + c²)</code> → <code>(Ax + B)/(x² + c²)</code>.</li>
+    </ul>
+  </div>
+  <div class="my-note" lang="my">Partial fractions ခွဲမယ်ဆိုရင် ပိုင်းဝေ degree က ပိုင်းခြေ degree ထက် ငယ်ရဲ့လား အရင်စစ်ပါ။ တူနေရင် သို့မဟုတ် ကြီးနေရင် Polynomial Long Division အရင်လုပ်ပြီးမှ Partial Fractions ခွဲပါ။</div>
+</section>
+
+
+<section>
+  <h2>Step-by-Step Worked Examples / အဆင့်ဆင့်တွက်ချက်ပြသခြင်း</h2>
+  <p>Study all six Matriculation-grade worked examples from Foundation to Distinction before attempting the self-check practice.</p>
+  <div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 1: u-Substitution with Algebraic Adjustment</strong></div><p><strong>Problem:</strong> Evaluate ∫ x √(2x + 1) dx.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Let u = 2x + 1 ⇒ du = 2 dx ⇒ dx = du/2, and express x = (u − 1)/2.</li><li>Substitute everything into u: ∫ [(u − 1)/2] · u^(1/2) · (du/2) = (1/4) ∫ (u^(3/2) − u^(1/2)) du.</li><li>Integrate term by term: (1/4) [ (2/5)u^(5/2) − (2/3)u^(3/2) ] + C.</li><li>Simplify and substitute u = 2x + 1: (1/10)(2x + 1)^(5/2) − (1/6)(2x + 1)^(3/2) + C.</li></ol><p><strong>Final Answer:</strong> (1/10)(2x + 1)^(5/2) − (1/6)(2x + 1)^(3/2) + C.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> u-substitution လုပ်တဲ့အခါ ကျန်နေတဲ့ x ကိုပါ u နဲ့ပြောင်းရေးမှ integral တစ်ခုလုံး u ဖြစ်သွားပါမယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 2: Integration by Parts with Logarithm (LIATE)</strong></div><p><strong>Problem:</strong> Evaluate ∫ x ln x dx (for x > 0).</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>By LIATE, Logarithmic comes before Algebraic: choose u = ln x and dv = x dx.</li><li>Compute du = (1/x) dx and v = x²/2.</li><li>Apply ∫ u dv = uv − ∫ v du: (x²/2) ln x − ∫ (x²/2)(1/x) dx.</li><li>Simplify the remaining integral: (x²/2) ln x − (1/2) ∫ x dx = (x²/2) ln x − x²/4 + C.</li></ol><p><strong>Final Answer:</strong> (x²/2) ln x − x²/4 + C.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> ln x ပါလာတိုင်း u = ln x ထားပါ (ဘာလို့လဲဆိုတော့ ln x ကို differentiate လုပ်ရင် 1/x ဖြစ်ပြီး ပျောက်သွားလို့ပါ)။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 3: Repeated Integration by Parts</strong></div><p><strong>Problem:</strong> Evaluate ∫ x² e^(2x) dx.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>First parts: u = x², dv = e^(2x) dx ⇒ du = 2x dx, v = (1/2)e^(2x).</li><li>Result: (1/2)x² e^(2x) − ∫ x e^(2x) dx.</li><li>Second parts on ∫ x e^(2x) dx: u = x, dv = e^(2x) dx ⇒ du = dx, v = (1/2)e^(2x).</li><li>Gives: (1/2)x e^(2x) − ∫ (1/2)e^(2x) dx = (1/2)x e^(2x) − (1/4)e^(2x).</li><li>Subtract carefully (watch signs!): (1/2)x² e^(2x) − [(1/2)x e^(2x) − (1/4)e^(2x)] + C = e^(2x)(x²/2 − x/2 + 1/4) + C.</li></ol><p><strong>Final Answer:</strong> e^(2x)(x²/2 − x/2 + 1/4) + C.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> ဒုတိယအကြိမ် integration by parts ရလဒ်ကို နှုတ်တဲ့အခါ ကွင်းစကွင်းပိတ် [ ] ထည့်ရေးမှ sign မမှားမှာပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 4: Trigonometric Integrals (Odd Power &amp; Half-Angle)</strong></div><p><strong>Problem:</strong> Evaluate (a) ∫ sin³x cos²x dx and (b) ∫ cos²(3x) dx.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>(a) Sine has odd power 3: peel off one sin x and rewrite sin²x = 1 − cos²x.</li><li>∫ (1 − cos²x) cos²x sin x dx. Let u = cos x ⇒ du = −sin x dx.</li><li>−∫ (u² − u⁴) du = −(u³/3 − u⁵/5) + C = (1/5)cos⁵x − (1/3)cos³x + C.</li><li>(b) Use half-angle identity cos²(3x) = (1 + cos 6x)/2.</li><li>∫ (1/2 + (1/2)cos 6x) dx = x/2 + (1/12)sin(6x) + C.</li></ol><p><strong>Final Answer:</strong> (a) (1/5)cos⁵x − (1/3)cos³x + C; &nbsp;(b) x/2 + (1/12)sin(6x) + C.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> cos²(3x) ကို (1 + cos 6x)/2 ပြောင်းတဲ့အခါ ထောင့် 3x က နှစ်ဆ 6x ဖြစ်သွားတာကို သတိထားပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 5: Partial Fractions (Distinct &amp; Repeated Linear Factors)</strong></div><p><strong>Problem:</strong> Evaluate ∫ (5x + 1) / [(x − 1)(x + 2)] dx and ∫ (3x + 2) / (x + 1)² dx.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Part 1: Set (5x + 1)/[(x − 1)(x + 2)] = A/(x − 1) + B/(x + 2) ⇒ 5x + 1 = A(x + 2) + B(x − 1).</li><li>Substitute x = 1: 6 = 3A ⇒ A = 2. Substitute x = −2: −9 = −3B ⇒ B = 3.</li><li>Integrate: ∫ [2/(x − 1) + 3/(x + 2)] dx = 2 ln|x − 1| + 3 ln|x + 2| + C.</li><li>Part 2 (repeated factor): (3x + 2)/(x + 1)² = A/(x + 1) + B/(x + 1)² ⇒ 3x + 2 = A(x + 1) + B.</li><li>Set x = −1 ⇒ B = −1; compare x-coefficients ⇒ A = 3.</li><li>Integrate: ∫ [3/(x + 1) − (x + 1)⁻²] dx = 3 ln|x + 1| + 1/(x + 1) + C.</li></ol><p><strong>Final Answer:</strong> (a) 2 ln|x − 1| + 3 ln|x + 2| + C; &nbsp;(b) 3 ln|x + 1| + 1/(x + 1) + C.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Repeated factor (x + 1)² မှာ A/(x+1) + B/(x+1)² နှစ်ကိန်းလုံးပါရပါမယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 6: Cyclic Integration by Parts (∫ eˣ sin x dx)</strong></div><p><strong>Problem:</strong> Evaluate I = ∫ eˣ sin x dx.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>First parts: u = sin x, dv = eˣ dx ⇒ du = cos x dx, v = eˣ. Thus I = eˣ sin x − ∫ eˣ cos x dx.</li><li>Second parts on ∫ eˣ cos x dx (keep the SAME type for u!): u = cos x, dv = eˣ dx ⇒ du = −sin x dx, v = eˣ.</li><li>∫ eˣ cos x dx = eˣ cos x + ∫ eˣ sin x dx = eˣ cos x + I.</li><li>Substitute back: I = eˣ sin x − (eˣ cos x + I) = eˣ(sin x − cos x) − I.</li><li>Move −I to the left: 2I = eˣ(sin x − cos x) ⇒ I = (1/2)eˣ(sin x − cos x) + C.</li></ol><p><strong>Final Answer:</strong> (1/2)eˣ(sin x − cos x) + C.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> ဒုတိယအကြိမ် parts မှာ u ကို trig ပဲ ဆက်ထားရပါမယ် (ပြောင်းပြန်ထားမိရင် 0 = 0 ဖြစ်သွားတတ်ပါတယ်)။</div></details></div>
+</section>
+
+
+<section>
+  <h2>Interactive Integration Method Selector (8 Classic Exam Integrals)</h2>
+  <p>Inspect each integral and identify the best Matriculation technique before revealing the full strategy.</p>
+  <div class="ctrl-row">
+    <label for="m_int">Integral:
+      <select id="m_int">
+        <option value="0">∫ (6x² − 4x + 5) dx</option>
+        <option value="1">∫ 2x cos(x²) dx</option>
+        <option value="2">∫ x e^(3x) dx</option>
+        <option value="3">∫ (3x + 5)/[(x + 1)(x + 2)] dx</option>
+        <option value="4">∫ sin³x cos²x dx</option>
+        <option value="5">∫ x ln x dx</option>
+        <option value="6">∫ x / (x² + 9) dx</option>
+        <option value="7">∫ cos²(2x) dx</option>
+      </select>
+    </label>
+    <label for="m_choice">Best Method:
+      <select id="m_choice">
+        <option value="std">Direct Standard Antiderivatives</option>
+        <option value="sub">u-Substitution</option>
+        <option value="parts">Integration by Parts</option>
+        <option value="pf">Partial Fractions</option>
+        <option value="trig">Trigonometric Identity + Substitution</option>
+      </select>
+    </label>
+    <button id="m_btn" type="button">Check Method</button>
+  </div>
+  <output id="m_out" class="formula-box" aria-live="polite"></output>
+</section>
+
+
+
+
+<section>
+  <h2>Common Exam Traps / မှားလေ့ရှိသောအချက်များ</h2>
+  <div class="trap-box">
+    <ul>
+  <li><strong>Forgetting + C on indefinite integrals:</strong> Every indefinite integral represents a family of antiderivatives — omitting <code>+ C</code> costs marks on every question!</li>
+  <li><strong>Missing the 1/a factor on linear substitutions:</strong> <code>∫ cos(3x) dx = (1/3) sin(3x) + C</code>, NOT <code>sin(3x) + C</code> or <code>3 sin(3x) + C</code>.</li>
+  <li><strong>Using power rule for n = −1:</strong> <code>∫ x⁻¹ dx = ln|x| + C</code> (with absolute value bars!), NEVER <code>x⁰/0</code>.</li>
+  <li><strong>Distributing the minus sign in Integration by Parts:</strong> In <code>uv − ∫ v du</code>, if <code>v</code> is negative (e.g., <code>v = −cos x</code>), <code>− ∫ (−cos x) dx = + ∫ cos x dx</code>!</li>
+  <li><strong>Applying partial fractions to an improper rational function:</strong> If <code>deg(numerator) ≥ deg(denominator)</code> (e.g. <code>x²/(x² − 1)</code>), perform polynomial division FIRST.</li>
+</ul>
+  </div>
+</section>
+
+<section>
+  <h2>Interactive Self-Check Practice / လေ့ကျင့်ခန်း (12 Questions)</h2>
+  <p>Enter exact integers, decimals, or fractions (e.g., <code>-1/3</code>, <code>32/3</code>, <code>2.5</code>). Full worked solutions appear when you check your answers.</p>
+  <div class="ctrl-row">
+    <label for="level"><strong>Difficulty filter:</strong></label>
+    <select id="level">
+      <option value="All">All Levels (12)</option>
+      <option value="Foundation">Foundation (4)</option>
+      <option value="Mastery">Mastery (4)</option>
+      <option value="Distinction">Distinction (4)</option>
+    </select>
+  </div>
+  <div id="questions"></div>
+  <div class="ctrl-row">
+    <button id="grade" type="button">Check Answers</button>
+    <button id="reveal" type="button" class="sec">Show All Solutions</button>
+    <button id="reset" type="button" class="sec">Reset</button>
+  </div>
+  <output id="score" class="score-box" aria-live="polite"></output>
+</section>
+
+<nav class="bottomnav" aria-label="Adjacent chapters">
+  <a href="Mathematics_Chapter9.html">← Chapter 9</a>
+  <a href="../index.html">Mathematics Home</a>
+  <a href="Mathematics_Chapter11.html">Chapter 11 →</a>
+</nav>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const bank=[
+  ['std','Direct Power Rule term-by-term: 2x³ − 2x² + 5x + C.'],
+  ['sub','u-Substitution: let u = x², du = 2x dx ⇒ ∫ cos u du = sin(x²) + C.'],
+  ['parts','Integration by Parts (LIATE): u = x, dv = e^(3x) dx ⇒ (x/3)e^(3x) − (1/9)e^(3x) + C.'],
+  ['pf','Partial Fractions: 2/(x + 1) + 1/(x + 2) ⇒ 2 ln|x + 1| + ln|x + 2| + C.'],
+  ['trig','Trig Integral (odd sine power): sin³x = (1 − cos²x)sin x, u = cos x ⇒ (1/5)cos⁵x − (1/3)cos³x + C.'],
+  ['parts','Integration by Parts (LIATE): u = ln x, dv = x dx ⇒ (x²/2) ln x − x²/4 + C.'],
+  ['sub','u-Substitution: u = x² + 9, du = 2x dx ⇒ (1/2) ln(x² + 9) + C.'],
+  ['trig','Trig Half-Angle Identity: cos²(2x) = (1 + cos 4x)/2 ⇒ x/2 + (1/8)sin(4x) + C.']
+];
+const labels={std:'Direct Standard Antiderivatives',sub:'u-Substitution',parts:'Integration by Parts',pf:'Partial Fractions',trig:'Trigonometric Identity + Substitution'};
+$('m_btn').onclick=()=>{
+  const idx=Number($('m_int').value);
+  const [ans,exp]=bank[idx];
+  const ok=$('m_choice').value===ans;
+  $('m_out').innerHTML=`<strong>${ok?'Correct! / မှန်သည်':'Best Method: '+labels[ans]}</strong><br>${exp}`;
+};
+$('m_int').onchange=()=>{$('m_out').textContent='Choose a method and click Check Method.';};
+$('m_out').textContent='Choose a method and click Check Method.';
+})();
+(()=>{
+const Q=[{"tier": "Foundation", "q": "Evaluate ∫₀² (3x² + 2x) dx.", "ans": "12", "sol": "[x³ + x²]₀² = (8 + 4) − 0 = 12."}, {"tier": "Foundation", "q": "What is the coefficient of sin(4x) in ∫ cos(4x) dx?", "ans": "0.25", "display": "1/4", "sol": "∫ cos(4x) dx = (1/4) sin(4x) + C."}, {"tier": "Foundation", "q": "If F′(x) = 6x² and F(1) = 5, find F(2).", "ans": "19", "sol": "F(x) = 2x³ + C. F(1) = 2 + C = 5 ⇒ C = 3 ⇒ F(2) = 2(8) + 3 = 19."}, {"tier": "Foundation", "q": "What is the coefficient of (x² + 1)⁴ in ∫ 2x(x² + 1)³ dx?", "ans": "0.25", "display": "1/4", "sol": "u = x² + 1, du = 2x dx ⇒ ∫ u³ du = u⁴/4 + C = (1/4)(x² + 1)⁴ + C."}, {"tier": "Mastery", "q": "Find A in the partial fraction decomposition (5x + 1)/[(x − 1)(x + 2)] = A/(x − 1) + B/(x + 2).", "ans": "2", "sol": "5x + 1 = A(x + 2) + B(x − 1). At x = 1: 6 = 3A ⇒ A = 2."}, {"tier": "Mastery", "q": "Evaluate ∫₀^(π/2) sin(x) cos²(x) dx.", "ans": "1/3", "display": "1/3", "sol": "u = cos x, du = −sin x dx ⇒ ∫₀¹ u² du = [u³/3]₀¹ = 1/3."}, {"tier": "Mastery", "q": "In ∫ x sin(2x) dx = A x cos(2x) + B sin(2x) + C, find A.", "ans": "-0.5", "display": "-1/2", "sol": "u = x, dv = sin(2x)dx ⇒ v = −(1/2)cos(2x). uv − ∫vdu = −(1/2)x cos(2x) + (1/4)sin(2x) + C ⇒ A = −1/2."}, {"tier": "Mastery", "q": "Evaluate ∫₀^(π) cos²(x) dx divided by π (e.g. enter 1/2 for π/2).", "ans": "0.5", "display": "1/2", "sol": "∫₀^π (1 + cos 2x)/2 dx = [x/2 + (sin 2x)/4]₀^π = π/2 ⇒ divided by π is 1/2."}, {"tier": "Distinction", "q": "Evaluate ∫₁^e (ln x / x) dx.", "ans": "0.5", "display": "1/2", "sol": "u = ln x, du = dx/x. Bounds u = 0 to 1: ∫₀¹ u du = [u²/2]₀¹ = 1/2."}, {"tier": "Distinction", "q": "In ∫ x² e^(2x) dx = e^(2x)(Ax² + Bx + D) + C, find the constant term D.", "ans": "0.25", "display": "1/4", "sol": "By repeated parts: e^(2x)(x²/2 − x/2 + 1/4) + C ⇒ D = 1/4."}, {"tier": "Distinction", "q": "Find B in (3x + 2)/(x + 1)² = A/(x + 1) + B/(x + 1)².", "ans": "-1", "sol": "3x + 2 = A(x + 1) + B. Set x = −1: −3 + 2 = B ⇒ B = −1."}, {"tier": "Distinction", "q": "Evaluate ∫₀^1 [1 / (1 + x²)] dx divided by π.", "ans": "0.25", "display": "1/4", "sol": "[arctan x]₀¹ = π/4 − 0 = π/4 ⇒ divided by π is 1/4."}];
+const $=id=>document.getElementById(id);
+function parseNum(s){
+  s=String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'');
+  if(!s)return NaN;
+  const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  const parts=s.split('/');
+  if(parts.length===2&&re.test(parts[0])&&re.test(parts[1])){
+    const den=Number(parts[1]);
+    return den!==0?Number(parts[0])/den:NaN;
+  }
+  return parts.length===1&&re.test(s)?Number(s):NaN;
+}
+function normText(s){
+  return String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'').toLowerCase();
+}
+function isMatch(userVal,ans){
+  const u=normText(userVal);
+  if(!u)return false;
+  const accepted=Array.isArray(ans)?ans:[ans];
+  for(const k of accepted){
+    if(u===normText(k))return true;
+    const un=parseNum(userVal),kn=parseNum(k);
+    if(Number.isFinite(un)&&Number.isFinite(kn)){
+      const tol=Math.max(1e-4,1e-6*Math.abs(kn));
+      if(Math.abs(un-kn)<=tol)return true;
+    }
+  }
+  return false;
+}
+function badgeClass(t){return t==='Foundation'?'badge-f':t==='Mastery'?'badge-m':'badge-d';}
+function render(){
+  const lvl=$('level').value;
+  $('questions').replaceChildren();
+  Q.forEach((q,i)=>{
+    if(lvl!=='All'&&lvl!==q.tier)return;
+    const art=document.createElement('div');
+    art.className='q-item';
+    const lbl=document.createElement('label');
+    lbl.setAttribute('for','q'+i);
+    lbl.innerHTML=`<span class="badge ${badgeClass(q.tier)}">${q.tier}</span> Q${i+1}. ${q.q}`;
+    const inp=document.createElement('input');
+    inp.id='q'+i;
+    inp.type='text';
+    inp.autocomplete='off';
+    inp.placeholder=q.placeholder||'Enter integer, decimal, or fraction (e.g. 3/2)';
+    const out=document.createElement('output');
+    out.id='f'+i;
+    art.append(lbl,inp,out);
+    $('questions').append(art);
+  });
+  $('score').textContent='';
+}
+$('grade').onclick=()=>{
+  let okCount=0,total=0;
+  Q.forEach((q,i)=>{
+    const inp=$('q'+i);
+    if(!inp)return;
+    total++;
+    const ok=isMatch(inp.value,q.ans);
+    if(ok)okCount++;
+    const fb=$('f'+i);
+    fb.className='q-fb '+(ok?'ok':'err');
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>${ok?'Correct / မှန်သည်':'Review / ပြန်လေ့လာပါ'}</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+  const pct=total?Math.round((okCount/total)*100):0;
+  $('score').textContent=`Score: ${okCount} / ${total} (${pct}%)`;
+};
+$('reveal').onclick=()=>{
+  Q.forEach((q,i)=>{
+    const fb=$('f'+i);
+    if(!fb)return;
+    fb.className='q-fb info';
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>Worked Solution</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+};
+$('level').onchange=render;
+$('reset').onclick=render;
+render();
+})();
+</script>
+</body>
+</html>

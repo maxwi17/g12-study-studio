@@ -1,1 +1,302 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 11 | Application of Integration</title><style>body{font:17px/1.65 system-ui,sans-serif;background:#f4f7fc;color:#172554;margin:0}main{max-width:850px;margin:auto;padding:20px}section,article{background:white;border:1px solid #dbe4f0;border-radius:14px;padding:20px;margin:16px 0}header{background:#172554;color:white;padding:24px;border-radius:16px}button,input,select{font:inherit;padding:9px;border:1px solid #aab8cc;border-radius:8px}button{background:#1d4ed8;color:white;cursor:pointer}input{max-width:90%}svg{width:100%;max-width:340px}small{color:#475569}output{display:block}textarea{width:100%;box-sizing:border-box;font:inherit}details{margin:12px 0}button{margin:5px}</style><main><header><h1>Chapter 11 — Application of Integration</h1><p>Foundation / Mastery / Distinction</p></header><p><a href="../index.html">← Mathematics home</a></p><p>Source: Grade 12 Mathematics Textbook GMS, printed pp. 194 onward. Section titles verified from contents; explanations and questions are supplementary.</p><section><h2>11.1 Introduction</h2><p>Integration can calculate accumulated quantities, areas and volumes.</p><p>Area နဲ့ Volume ရှာဖို့ အပိုင်းငယ်တွေကို စုပေါင်းတဲ့ သဘောတရားကို သုံးပါတယ်။</p><h3>Worked example</h3><p>A rectangle has width 3 and height 2. Find its area.</p><details><summary>Show solution</summary><p>Area = 3 × 2 = 6 square units.</p></details></section><section><h2>11.2 Definite Integral</h2><p>If F′=f and f is continuous on [a,b], ∫ₐᵇ f(x) dx = F(b)−F(a).</p><p>Upper Limit ကို အစားထိုးပြီး Lower Limit အတွက် ရလာတဲ့တန်ဖိုးကို နုတ်ပါ။</p><h3>Worked example</h3><p>Evaluate ∫₀² 3x² dx.</p><details><summary>Show solution</summary><p>F(x)=x³. F(2)−F(0)=8−0=8.</p></details></section><section><h2>11.3 Area between the curve and x-axis</h2><p>Area = ∫ₐᵇ |f(x)| dx. Split at sign changes.</p><p>Graph က x-axis အောက်မှာရှိရင် Integral တန်ဖိုး negative ဖြစ်နိုင်ပါတယ်။ Area အတွက် positive တန်ဖိုးယူပါ။</p><h3>Worked example</h3><p>Find the area between y=x−1 and the x-axis from x=0 to x=2.</p><details><summary>Show solution</summary><p>Split at x=1. ∫₀¹(1−x) dx + ∫₁²(x−1) dx = 1/2+1/2=1.</p></details></section><section><h2>11.4 Area between Two Curves</h2><p>Area = ∫ₐᵇ (upper function − lower function) dx. Split where ordering changes.</p><p>Intersection Points တွေရှာပြီး အပေါ် Graph ထဲက အောက် Graph ကို နုတ်ပါ။</p><h3>Worked example</h3><p>Find the area enclosed by y=x and y=x².</p><details><summary>Show solution</summary><p>x=x² gives x=0,1. On [0,1], x≥x². ∫₀¹(x−x²) dx = 1/2−1/3=1/6.</p></details></section><section><h2>11.5 Volumes Using Cross-Sections</h2><p>For cross-sectional area A(x), V=∫ₐᵇ A(x) dx.</p><p>Cross-section တစ်ခုရဲ့ Area Formula ကို အရင်ရှာပြီး Integration လုပ်ပါ။</p><h3>Worked example</h3><p>Square cross-sections have side x, for 0≤x≤3. Find volume.</p><details><summary>Show solution</summary><p>A(x)=x². V=∫₀³ x² dx = 27/3=9 cubic units.</p></details></section><section><h2>Interactive area explorer</h2><p>Area under y=x² from 0 to b. Upper Limit ပြောင်းပြီး Area ကို ကြည့်ပါ။</p><label>Upper limit b <input id="bound" type="range" min="0" max="3" step="0.1" value="2"></label><svg viewBox="0 0 340 250" role="img" aria-label="Shaded area under parabola"><path d="M30 220H330 M30 220V10" stroke="#172554" fill="none"/><path id="shade" fill="#93c5fd"/><path id="curve" stroke="#1d4ed8" stroke-width="2" fill="none"/><text x="315" y="240">x</text><text x="10" y="15">y</text></svg><output id="area" aria-live="polite"></output></section><section><h2>Common mistakes</h2><p>Do not add +C to a definite integral. Subtract lower-limit value from upper-limit value. Split areas at intersections and sign changes. Use square units for area and cubic units for volume.</p></section><section><h2>Interactive practice</h2><label>Level <select id="level"><option>Foundation</option><option>Mastery</option><option>Distinction</option></select></label><div id="quiz"></div><button id="grade">Check answers</button><output id="score" aria-live="polite"></output></section><script>const qs=[["Foundation", "Evaluate ∫₀² x dx.", "2", "[x²/2]₀²=2."], ["Foundation", "Evaluate ∫₁³ 2 dx.", "4", "2(3−1)=4."], ["Foundation", "Evaluate ∫₀³ x² dx.", "9", "27/3=9."], ["Foundation", "Area of a square cross-section with side 4?", "16", "4²=16."], ["Mastery", "Evaluate ∫₁² 3x² dx.", "7", "8−1=7."], ["Mastery", "Area between y=x−1 and x-axis on [0,2]?", "1", "Two triangles each area 1/2."], ["Mastery", "Area between y=4 and y=x² on [0,2]?", "5.333333333333333", "8−8/3=16/3."], ["Mastery", "Volume with A(x)=2x on [0,3]?", "9", "[x²]₀³=9."], ["Distinction", "Area enclosed by y=x and y=x²?", "0.16666666666666666", "1/2−1/3=1/6."], ["Distinction", "Area between y=x²−1 and x-axis on [−1,1]?", "1.3333333333333333", "Integrate 1−x² to obtain 4/3."], ["Distinction", "Volume with square cross-section side 2x on [0,3]?", "36", "Integrate 4x²: 4×27/3=36."], ["Distinction", "Area enclosed by y=2x and y=x²?", "1.3333333333333333", "Intersections 0,2; integral 4−8/3=4/3."]];function numeric(s){s=String(s).trim().replaceAll('−','-');const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;const parts=s.split('/');if(parts.length>2||!parts.every(x=>re.test(x)))return NaN;const a=Number(parts[0]),b=parts.length===2?Number(parts[1]):1;return b!==0&&Number.isFinite(a/b)?a/b:NaN;}function matches(v,key){v=v.replaceAll('−','-');if(!v)return false;if(v.toLowerCase()===key.toLowerCase())return true;const a=numeric(v),b=numeric(key);return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=0.0001;}const $=id=>document.getElementById(id);function render(){ $("quiz").replaceChildren();qs.filter(q=>q[0]===$("level").value).forEach((q,i)=>{let a=document.createElement("article");let p=document.createElement("p");p.textContent=q[1];let input=document.createElement("input");input.setAttribute("aria-label",q[1]);let out=document.createElement("output");a.append(p,input,out);$("quiz").append(a)});$("score").textContent=""}$("level").onchange=render;$("grade").onclick=()=>{let n=0;let list=qs.filter(q=>q[0]===$("level").value);[...$("quiz").children].forEach((a,i)=>{let v=a.querySelector("input").value.trim().replace(/\s/g,"");if(/^[-+]?\d+\/\d+$/.test(v)){let [a,b]=v.split("/").map(Number);if(b)v=String(a/b)}let ok=matches(v,list[i][2]);n+=Number(ok);a.querySelector("output").textContent=(ok?"Correct. ":"Answer: "+list[i][2]+". ")+list[i][3]});$("score").textContent=n+" / "+list.length};render();function graph(){let b=Number($("bound").value),point=x=>`${30+95*x},${220-22*x*x}`,curve=Array.from({length:101},(_,i)=>point(3*i/100)).join(" L"),area=Array.from({length:101},(_,i)=>point(b*i/100)).join(" L");$("curve").setAttribute("d","M"+curve);$("shade").setAttribute("d","M30,220 L"+area+` L${30+95*b},220 Z`);$("area").textContent=`b = ${b}; Area = b³/3 = ${(b**3/3).toFixed(4)} square units`;}$("bound").oninput=graph;graph();</script></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 11 | Application of Integration</title>
+<style>
+body{font:16.5px/1.68 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7fc;color:#172554;margin:0}
+main{max-width:900px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:26px 24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.15)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe}
+.topnav,.bottomnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:14px 0;font-weight:600}
+.topnav a,.bottomnav a{color:#1d4ed8;text-decoration:none;background:#fff;border:1px solid #dbe4f0;padding:8px 14px;border-radius:10px}
+.topnav a:hover,.bottomnav a:hover{border-color:#1d4ed8;background:#eff6ff}
+section,article{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:22px;margin:16px 0}
+h2{margin:0 0 12px;font-size:22px;color:#172554;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+h3{margin:16px 0 8px;font-size:18px;color:#1e3a8a}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.formula-box p,.formula-box li{margin:5px 0}
+.formula-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.formula-table th,.formula-table td{border:1px solid #dbe4f0;padding:9px 11px;text-align:left;vertical-align:top}
+.formula-table th{background:#eff6ff;color:#172554;font-weight:700}
+.formula-table tr:nth-child(even) td{background:#f8fafc}
+.my-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 14px;margin:10px 0;color:#1e3a8a;font-size:15.5px}
+.trap-box{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:10px;padding:14px 16px;margin:12px 0}
+.trap-box ul{margin:6px 0 0;padding-left:20px}
+.trap-box li{margin:6px 0}
+.ex-card{background:#fbfdff;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:14px 0}
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+.badge-f{background:#dcfce7;color:#166534}
+.badge-m{background:#dbeafe;color:#1d4ed8}
+.badge-d{background:#fef3c7;color:#92400e}
+.steps{margin:8px 0 0;padding-left:20px}
+.steps li{margin:6px 0}
+details{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fff}
+summary{cursor:pointer;font-weight:650;color:#1d4ed8}
+button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #94a3b8;border-radius:8px}
+button{background:#1d4ed8;color:#fff;border-color:#1d4ed8;cursor:pointer;font-weight:600;margin:4px 6px 4px 0}
+button:hover{background:#1e40af}
+button.sec{background:#fff;color:#172554;border-color:#94a3b8}
+button.sec:hover{background:#f1f5f9}
+input[type=text],input:not([type]){width:min(100%,320px)}
+textarea{width:100%;box-sizing:border-box}
+svg{width:100%;max-width:380px;display:block;margin:10px 0}
+small{color:#475569}
+output{display:block;margin-top:8px}
+.q-item{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px 16px;margin:12px 0}
+.q-item label{display:block;font-weight:600;margin-bottom:6px}
+.q-fb{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:15px}
+.q-fb.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.q-fb.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+.q-fb.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.score-box{font-weight:700;font-size:18px;margin-top:12px;color:#172554}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+code{background:#eff6ff;padding:2px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+@media(max-width:600px){main{padding:12px}section,article{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Chapter 11 — Application of Integration</h1>
+  <p>Definite Integrals, Areas Between Curves & Volumes of Revolution · Foundation / Mastery / Distinction</p>
+</header>
+
+<nav class="topnav" aria-label="Chapter navigation">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="../Centers/Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="../Centers/Mathematics_Common_Mistakes_Center.html">Common Mistakes</a>
+</nav>
+
+<p><small>Aligned with Myanmar Grade 12 Mathematics Textbook (Ch 11, pp. 194 onward) plus Disk & Washer revolution methods.</small></p>
+
+<section>
+  <h2>Learning Objectives / သင်ယူမှုရည်ရွယ်ချက်</h2>
+  <p>Evaluate definite integrals using FTC and symmetry, compute geometric areas under and between curves (dx and dy), and calculate volumes via cross-sections, Disk Method, and Washer Method.</p>
+  <div class="my-note" lang="my">Definite integral နှင့် FTC ဂုဏ်သတ္တိများ၊ Curve အောက်နှင့် Curve နှစ်ခုကြား Area ရှာခြင်း၊ Cross-section Volume နှင့် x-axis / y-axis ပတ်လည် Disk & Washer Volume of Revolution များကို ကျွမ်းကျင်စွာတွက်ချက်နိုင်ရန်။</div>
+</section>
+
+
+<section>
+  <h2>11.1 Definite Integrals &amp; Fundamental Theorem of Calculus</h2>
+  <div class="formula-box">
+    <p><strong>Fundamental Theorem of Calculus (FTC):</strong> If <code>F′(x) = f(x)</code> on <code>[a, b]</code>, then <code>∫ₐᵇ f(x) dx = F(b) − F(a)</code> (no <code>+ C</code> needed because it cancels).</p>
+    <p><strong>Key Properties:</strong></p>
+    <ul>
+      <li><code>∫ₐᵃ f(x) dx = 0</code> &nbsp;|&nbsp; <code>∫ₐᵇ f(x) dx = −∫ᵇₐ f(x) dx</code> &nbsp;|&nbsp; <code>∫ₐᵇ f(x) dx = ∫ₐᶜ f(x) dx + ∫ᶜᵇ f(x) dx</code>.</li>
+      <li><strong>Symmetry on <code>[−a, a]</code>:</strong> If <code>f</code> is <em>even</em> (<code>f(−x) = f(x)</code>), <code>∫₋ₐᵃ f(x) dx = 2 ∫₀ᵃ f(x) dx</code>. If <code>f</code> is <em>odd</em> (<code>f(−x) = −f(x)</code>), <code>∫₋ₐᵃ f(x) dx = 0</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>11.2 Areas Under &amp; Between Curves</h2>
+  <table class="formula-table">
+    <thead><tr><th>Region Type</th><th>Area Formula</th><th>Key Step / မှတ်ချက်</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Area between <code>y = f(x)</code> and x-axis on <code>[a, b]</code></strong></td><td><code>A = ∫ₐᵇ |f(x)| dx</code></td><td>Find x-intercepts where <code>f(x) = 0</code> inside <code>(a, b)</code> and split! Negate any sub-interval where <code>f(x) &lt; 0</code>.</td></tr>
+      <tr><td><strong>Area between two curves (vertical strips)</strong></td><td><code>A = ∫ₐᵇ [f_upper(x) − f_lower(x)] dx</code></td><td>Solve <code>f(x) = g(x)</code> for intersection limits <code>a, b</code>; verify which curve is on top.</td></tr>
+      <tr><td><strong>Area between two curves (horizontal strips)</strong></td><td><code>A = ∫ᶜᵈ [x_right(y) − x_left(y)] dy</code></td><td>Use when curves are given as <code>x = f(y)</code> (e.g., sideways parabolas <code>x = y²</code>).</td></tr>
+    </tbody>
+  </table>
+  <div class="my-note" lang="my">Geometric Area ဟာ ဘယ်တော့မှ negative မဖြစ်ပါဘူး။ Curve က x-axis အောက်ရောက်နေတဲ့အပိုင်းကို <code>−∫ f(x) dx</code> (သို့) <code>|∫ f(x) dx|</code> ယူပြီး အပေါင်းဖြစ်အောင် ပေါင်းရပါမယ်။</div>
+</section>
+
+<section>
+  <h2>11.3 Volumes: Cross-Sections, Disk Method &amp; Washer Method</h2>
+  <div class="formula-box">
+    <p><strong>1. General Cross-Sectional Volume:</strong> If cross-sections perpendicular to the x-axis have known area <code>A(x)</code> on <code>[a, b]</code>:</p>
+    <p><code>V = ∫ₐᵇ A(x) dx</code> &nbsp; (e.g., squares of side <code>s = y</code>: <code>A(x) = y²</code>; semicircles of diameter <code>y</code>: <code>A(x) = (π/8)y²</code>).</p>
+    <p><strong>2. Disk Method (Solid of Revolution — flush against axis):</strong></p>
+    <ul>
+      <li>Revolving <code>y = f(x) ≥ 0</code> about the <strong>x-axis</strong> on <code>[a, b]</code>: <code>V = π ∫ₐᵇ [f(x)]² dx</code>.</li>
+      <li>Revolving <code>x = g(y) ≥ 0</code> about the <strong>y-axis</strong> on <code>[c, d]</code>: <code>V = π ∫ᶜᵈ [g(y)]² dy</code>.</li>
+    </ul>
+    <p><strong>3. Washer Method (Hollow Solid — gap between region and axis):</strong></p>
+    <ul>
+      <li>About the <strong>x-axis</strong> (outer radius <code>R(x)</code>, inner radius <code>r(x)</code>): <code>V = π ∫ₐᵇ ( [R(x)]² − [r(x)]² ) dx</code>.</li>
+      <li>About the <strong>y-axis</strong> (outer radius <code>R(y)</code>, inner radius <code>r(y)</code>): <code>V = π ∫ᶜᵈ ( [R(y)]² − [r(y)]² ) dy</code>.</li>
+    </ul>
+  </div>
+  <div class="my-note" lang="my">Washer method မှာ <strong><code>R² − r²</code></strong> ဖြစ်ပြီး <code>(R − r)²</code> လုံးဝမဟုတ်ပါဘူး! ပြီးတော့ <code>π</code> ကို formula ရှေ့မှာ မြှောက်ထားဖို့ ဘယ်တော့မှ မမေ့ပါနဲ့။</div>
+</section>
+
+
+<section>
+  <h2>Step-by-Step Worked Examples / အဆင့်ဆင့်တွက်ချက်ပြသခြင်း</h2>
+  <p>Study all six Matriculation-grade worked examples from Foundation to Distinction before attempting the self-check practice.</p>
+  <div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 1: Area Between a Curve and x-Axis with Sign Change</strong></div><p><strong>Problem:</strong> Find the total geometric area bounded by y = x² − 4, the x-axis, x = 0, and x = 3.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Find where y = x² − 4 crosses the x-axis on [0, 3]: x² − 4 = 0 ⇒ x = 2.</li><li>On [0, 2], x² − 4 ≤ 0 (below x-axis); on [2, 3], x² − 4 ≥ 0 (above x-axis). Split at x = 2!</li><li>A₁ = ∫₀² (4 − x²) dx = [4x − x³/3]₀² = 8 − 8/3 = 16/3.</li><li>A₂ = ∫₂³ (x² − 4) dx = [x³/3 − 4x]₂³ = (9 − 12) − (8/3 − 8) = −3 − (−16/3) = 7/3.</li><li>Total area = A₁ + A₂ = 16/3 + 7/3 = 23/3 square units.</li></ol><p><strong>Final Answer:</strong> 23/3 square units.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> မခွဲဘဲ ∫₀³ (x² − 4) dx တွက်မိရင် −3 (signed area) ပဲရပြီး မှားပါလိမ့်မယ်။ x = 2 မှာ ခွဲတွက်မှ 23/3 ရပါမယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 2: Area Enclosed Between Two Curves</strong></div><p><strong>Problem:</strong> Find the area enclosed by y = 6x − x² and y = x².</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Find intersection points: 6x − x² = x² ⇒ 2x² − 6x = 0 ⇒ 2x(x − 3) = 0 ⇒ x = 0, 3.</li><li>Test midpoint x = 1: 6(1) − 1 = 5 > 1² = 1, so y = 6x − x² is the upper curve.</li><li>Set up integral: A = ∫₀³ [(6x − x²) − x²] dx = ∫₀³ (6x − 2x²) dx.</li><li>Evaluate: [3x² − (2/3)x³]₀³ = (27 − 18) − 0 = 9 square units.</li></ol><p><strong>Final Answer:</strong> 9 square units.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Intersection points တွေရှာပြီး အလယ်တန်ဖိုးတစ်ခု အစားထိုးစစ်ရင် ဘယ် curve က အပေါ်လဲ ချက်ချင်းသိပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 3: Area Between Two Curves Using Horizontal Strips (dy)</strong></div><p><strong>Problem:</strong> Find the area enclosed by the sideways parabola x = y² and the line x = y + 2.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Find intersection y-values: y² = y + 2 ⇒ y² − y − 2 = 0 ⇒ (y − 2)(y + 1) = 0 ⇒ y = −1, 2.</li><li>On [−1, 2], test y = 0: line gives x = 2 > parabola x = 0, so x_right = y + 2 and x_left = y².</li><li>Integrate w.r.t. y: A = ∫₋₁² (y + 2 − y²) dy = [y²/2 + 2y − y³/3]₋₁².</li><li>Upper (y = 2): 2 + 4 − 8/3 = 10/3. Lower (y = −1): 1/2 − 2 + 1/3 = −7/6.</li><li>Subtract: 10/3 − (−7/6) = 20/6 + 7/6 = 27/6 = 9/2 square units.</li></ol><p><strong>Final Answer:</strong> 9/2 = 4.5 square units.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> x = y² လို ဘေးတိုက် parabola တွေမှာ y နဲ့ integrate လုပ်တာ (x_right − x_left) က ပိုင်းခွဲစရာမလိုဘဲ အများကြီးလွယ်ပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 4: Volume of Revolution About the x-Axis (Disk Method)</strong></div><p><strong>Problem:</strong> Find the volume of the solid generated by revolving the region under y = √x on [0, 4] about the x-axis.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>The region is flush against the x-axis, so each cross-section is a circular disk of radius R(x) = √x.</li><li>Disk formula: V = π ∫₀⁴ [R(x)]² dx = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx.</li><li>Evaluate: π [x²/2]₀⁴ = π (16/2 − 0) = 8π cubic units.</li></ol><p><strong>Final Answer:</strong> 8π cubic units.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> x-axis ပတ်လည်လှည့်ရင် radius R(x) = y ဖြစ်ပြီး V = π ∫ y² dx ပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 5: Volume of Revolution About the x-Axis (Washer Method)</strong></div><p><strong>Problem:</strong> Find the volume formed by revolving the region bounded by y = x and y = x² (for 0 ≤ x ≤ 1) about the x-axis.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Intersections are x = 0 and x = 1. On [0, 1], x ≥ x², so outer radius R(x) = x and inner radius r(x) = x².</li><li>Apply Washer Method (use R² − r², NOT (R − r)²!): V = π ∫₀¹ (x² − (x²)²) dx = π ∫₀¹ (x² − x⁴) dx.</li><li>Integrate: π [x³/3 − x⁵/5]₀¹ = π (1/3 − 1/5) = (2/15)π cubic units.</li></ol><p><strong>Final Answer:</strong> 2π/15 cubic units.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Washer method မှာ π ∫ (R² − r²) dx ဖြစ်ပါတယ်။ π ∫ (x − x²)² dx လို့ ရေးမိရင် လုံးဝမှားပါမယ်!</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 6: Volume of Revolution About the y-Axis (Disk &amp; Washer in y)</strong></div><p><strong>Problem:</strong> Find the volume formed by revolving the region bounded by y = x², y = 4, and the y-axis (in Quadrant I) about the y-axis.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Since we revolve about the y-axis and the region touches the y-axis, use horizontal disks with variable y.</li><li>Solve y = x² for x (x ≥ 0 in Q I): x = √y. Thus disk radius is R(y) = √y.</li><li>Limits in y: from y = 0 to y = 4.</li><li>Compute: V = π ∫₀⁴ [R(y)]² dy = π ∫₀⁴ y dy = π [y²/2]₀⁴ = 8π cubic units.</li></ol><p><strong>Final Answer:</strong> 8π cubic units.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> y-axis ပတ်လည် Disk/Washer သုံးရင် equation ကို x = g(y) ပြောင်းပြီး y-limits တွေနဲ့ dy integrate လုပ်ရပါမယ်။</div></details></div>
+</section>
+
+
+<section>
+  <h2>Interactive Area &amp; Disk Volume Explorer for y = x² on [0, b]</h2>
+  <p>Adjust upper limit <code>b</code> to compare the shaded Area <code>∫₀ᵇ x² dx = b³/3</code> and the x-axis Disk Revolution Volume <code>π ∫₀ᵇ x⁴ dx = π b⁵/5</code>.</p>
+  <div class="ctrl-row">
+    <label>Upper limit b: <input id="av_b" type="range" min="0.2" max="3" step="0.1" value="2"> <strong id="av_bv">2.0</strong></label>
+  </div>
+  <svg viewBox="0 0 340 240" role="img" aria-label="Shaded area under y equals x squared" style="background:#fff;border:1px solid #cbd5e1;border-radius:10px">
+    <path d="M30 215H330 M30 215V10" stroke="#172554" fill="none"/>
+    <path id="av_shade" fill="#93c5fd" opacity="0.8"/>
+    <path id="av_curve" stroke="#1d4ed8" stroke-width="2.5" fill="none"/>
+    <text x="316" y="232" font-size="13">x</text>
+    <text x="12" y="18" font-size="13">y</text>
+  </svg>
+  <output id="av_out" class="formula-box" aria-live="polite"></output>
+</section>
+
+
+
+
+<section>
+  <h2>Common Exam Traps / မှားလေ့ရှိသောအချက်များ</h2>
+  <div class="trap-box">
+    <ul>
+  <li><strong>Writing (R − r)² instead of R² − r² in Washer Method:</strong> Washer area is <code>πR² − πr² = π(R² − r²)</code>, NOT <code>π(R − r)²</code>!</li>
+  <li><strong>Forgetting π in revolution volumes:</strong> Disk and washer cross-sections are circles, so <code>π</code> MUST appear in front of the integral.</li>
+  <li><strong>Reporting negative area:</strong> If a curve dips below the x-axis, split at x-intercepts and integrate <code>|f(x)|</code>.</li>
+  <li><strong>Using x-limits with dy (or y-limits with dx):</strong> When revolving about the y-axis with disks (<code>π∫ x² dy</code>), always convert limits to <code>y</code>-values!</li>
+  <li><strong>Subtracting in the wrong order:</strong> Definite integral is <code>F(upper) − F(lower)</code>, never <code>F(lower) − F(upper)</code>.</li>
+</ul>
+  </div>
+</section>
+
+<section>
+  <h2>Interactive Self-Check Practice / လေ့ကျင့်ခန်း (12 Questions)</h2>
+  <p>Enter exact integers, decimals, or fractions (e.g., <code>-1/3</code>, <code>32/3</code>, <code>2.5</code>). Full worked solutions appear when you check your answers.</p>
+  <div class="ctrl-row">
+    <label for="level"><strong>Difficulty filter:</strong></label>
+    <select id="level">
+      <option value="All">All Levels (12)</option>
+      <option value="Foundation">Foundation (4)</option>
+      <option value="Mastery">Mastery (4)</option>
+      <option value="Distinction">Distinction (4)</option>
+    </select>
+  </div>
+  <div id="questions"></div>
+  <div class="ctrl-row">
+    <button id="grade" type="button">Check Answers</button>
+    <button id="reveal" type="button" class="sec">Show All Solutions</button>
+    <button id="reset" type="button" class="sec">Reset</button>
+  </div>
+  <output id="score" class="score-box" aria-live="polite"></output>
+</section>
+
+<nav class="bottomnav" aria-label="Adjacent chapters">
+  <a href="Mathematics_Chapter10.html">← Chapter 10</a>
+  <a href="../index.html">Mathematics Home</a>
+  <span></span>
+</nav>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function draw(){
+  const b=+$('av_b').value;
+  $('av_bv').textContent=b.toFixed(1);
+  const pt=x=>`${(30+95*x).toFixed(1)},${(215-21*x*x).toFixed(1)}`;
+  const curve=Array.from({length:101},(_,i)=>pt(3*i/100)).join(' L');
+  const area=Array.from({length:101},(_,i)=>pt(b*i/100)).join(' L');
+  $('av_curve').setAttribute('d','M'+curve);
+  $('av_shade').setAttribute('d','M30,215 L'+area+` L${(30+95*b).toFixed(1)},215 Z`);
+  const A=(b**3)/3;
+  const Vcoeff=(b**5)/5;
+  $('av_out').innerHTML=`<strong>b = ${b.toFixed(1)}</strong><br>Area under y = x² on [0, ${b.toFixed(1)}]: <strong>b³/3 = ${A.toFixed(4)}</strong> sq units<br>Disk Volume about x-axis: <strong>π·b⁵/5 = ${Vcoeff.toFixed(4)}π ≈ ${(Vcoeff*Math.PI).toFixed(4)}</strong> cubic units`;
+}
+$('av_b').oninput=draw;
+draw();
+})();
+(()=>{
+const Q=[{"tier": "Foundation", "q": "Evaluate ∫₁³ (2x + 1) dx.", "ans": "10", "sol": "[x² + x]₁³ = (9 + 3) − (1 + 1) = 12 − 2 = 10."}, {"tier": "Foundation", "q": "Evaluate ∫₋₂² (x³ + 5x) dx using symmetry.", "ans": "0", "sol": "f(x) = x³ + 5x is an odd function on symmetric interval [−2, 2], so the integral is 0."}, {"tier": "Foundation", "q": "Find the area under y = 3x² from x = 0 to x = 2.", "ans": "8", "sol": "[x³]₀² = 8 − 0 = 8 square units."}, {"tier": "Foundation", "q": "Find the geometric area between y = x − 2 and the x-axis on [0, 4].", "ans": "4", "sol": "Split at x = 2: ∫₀²(2 − x)dx + ∫₂⁴(x − 2)dx = 2 + 2 = 4."}, {"tier": "Mastery", "q": "Find the area enclosed by y = 4 − x² and the x-axis.", "ans": "32/3", "display": "32/3", "sol": "Roots x = ±2. Even symmetry: 2 ∫₀²(4 − x²)dx = 2[4x − x³/3]₀² = 2(8 − 8/3) = 32/3."}, {"tier": "Mastery", "q": "Find the area enclosed by y = 3x and y = x².", "ans": "4.5", "display": "9/2", "sol": "Intersections x = 0, 3. ∫₀³(3x − x²)dx = [3x²/2 − x³/3]₀³ = 27/2 − 9 = 9/2."}, {"tier": "Mastery", "q": "Revolve y = 2x on [0, 3] about the x-axis. If Volume = kπ, find k.", "ans": "36", "sol": "V = π ∫₀³ (2x)² dx = π ∫₀³ 4x² dx = π [4x³/3]₀³ = 36π ⇒ k = 36."}, {"tier": "Mastery", "q": "A solid has base y = 0 to y = √x on [0, 4] with square cross-sections perpendicular to the x-axis. Find its volume.", "ans": "8", "sol": "Side s = √x ⇒ A(x) = x ⇒ V = ∫₀⁴ x dx = [x²/2]₀⁴ = 8."}, {"tier": "Distinction", "q": "Revolve the region between y = x and y = x² on [0, 1] about the x-axis. If Volume = kπ, find k.", "ans": "2/15", "display": "2/15", "sol": "Washer: π ∫₀¹(x² − x⁴)dx = π(1/3 − 1/5) = (2/15)π ⇒ k = 2/15."}, {"tier": "Distinction", "q": "Revolve the region bounded by y = x², y = 9, and the y-axis (Q I) about the y-axis. If Volume = kπ, find k.", "ans": "40.5", "display": "81/2", "sol": "x = √y ⇒ V = π ∫₀⁹ y dy = π[y²/2]₀⁹ = (81/2)π ⇒ k = 81/2 = 40.5."}, {"tier": "Distinction", "q": "Find the area enclosed by x = y² and x = y + 2.", "ans": "4.5", "display": "9/2", "sol": "y = −1 to 2: ∫₋₁²(y + 2 − y²)dy = 10/3 − (−7/6) = 9/2."}, {"tier": "Distinction", "q": "Find the geometric area between y = x² − 4 and the x-axis on [0, 3].", "ans": "23/3", "display": "23/3", "sol": "Split at x = 2: ∫₀²(4 − x²)dx + ∫₂³(x² − 4)dx = 16/3 + 7/3 = 23/3."}];
+const $=id=>document.getElementById(id);
+function parseNum(s){
+  s=String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'');
+  if(!s)return NaN;
+  const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  const parts=s.split('/');
+  if(parts.length===2&&re.test(parts[0])&&re.test(parts[1])){
+    const den=Number(parts[1]);
+    return den!==0?Number(parts[0])/den:NaN;
+  }
+  return parts.length===1&&re.test(s)?Number(s):NaN;
+}
+function normText(s){
+  return String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'').toLowerCase();
+}
+function isMatch(userVal,ans){
+  const u=normText(userVal);
+  if(!u)return false;
+  const accepted=Array.isArray(ans)?ans:[ans];
+  for(const k of accepted){
+    if(u===normText(k))return true;
+    const un=parseNum(userVal),kn=parseNum(k);
+    if(Number.isFinite(un)&&Number.isFinite(kn)){
+      const tol=Math.max(1e-4,1e-6*Math.abs(kn));
+      if(Math.abs(un-kn)<=tol)return true;
+    }
+  }
+  return false;
+}
+function badgeClass(t){return t==='Foundation'?'badge-f':t==='Mastery'?'badge-m':'badge-d';}
+function render(){
+  const lvl=$('level').value;
+  $('questions').replaceChildren();
+  Q.forEach((q,i)=>{
+    if(lvl!=='All'&&lvl!==q.tier)return;
+    const art=document.createElement('div');
+    art.className='q-item';
+    const lbl=document.createElement('label');
+    lbl.setAttribute('for','q'+i);
+    lbl.innerHTML=`<span class="badge ${badgeClass(q.tier)}">${q.tier}</span> Q${i+1}. ${q.q}`;
+    const inp=document.createElement('input');
+    inp.id='q'+i;
+    inp.type='text';
+    inp.autocomplete='off';
+    inp.placeholder=q.placeholder||'Enter integer, decimal, or fraction (e.g. 3/2)';
+    const out=document.createElement('output');
+    out.id='f'+i;
+    art.append(lbl,inp,out);
+    $('questions').append(art);
+  });
+  $('score').textContent='';
+}
+$('grade').onclick=()=>{
+  let okCount=0,total=0;
+  Q.forEach((q,i)=>{
+    const inp=$('q'+i);
+    if(!inp)return;
+    total++;
+    const ok=isMatch(inp.value,q.ans);
+    if(ok)okCount++;
+    const fb=$('f'+i);
+    fb.className='q-fb '+(ok?'ok':'err');
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>${ok?'Correct / မှန်သည်':'Review / ပြန်လေ့လာပါ'}</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+  const pct=total?Math.round((okCount/total)*100):0;
+  $('score').textContent=`Score: ${okCount} / ${total} (${pct}%)`;
+};
+$('reveal').onclick=()=>{
+  Q.forEach((q,i)=>{
+    const fb=$('f'+i);
+    if(!fb)return;
+    fb.className='q-fb info';
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>Worked Solution</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+};
+$('level').onchange=render;
+$('reset').onclick=render;
+render();
+})();
+</script>
+</body>
+</html>

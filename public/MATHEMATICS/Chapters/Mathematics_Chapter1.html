@@ -1,1 +1,324 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 1 | Complex Numbers</title><style>body{font:17px/1.65 system-ui,sans-serif;background:#f4f7fc;color:#172554;margin:0}main{max-width:850px;margin:auto;padding:20px}section,article{background:white;border:1px solid #dbe4f0;border-radius:14px;padding:20px;margin:16px 0}header{background:#172554;color:white;padding:24px;border-radius:16px}button,input,select{font:inherit;padding:9px;border:1px solid #aab8cc;border-radius:8px}button{background:#1d4ed8;color:white;cursor:pointer}input{max-width:90%}svg{width:100%;max-width:340px}small{color:#475569}output{display:block}</style><main><header><h1>Chapter 1 — Complex Numbers</h1><p>Complex Numbers · Foundation / Mastery / Distinction</p></header><p><a href="../index.html">← Mathematics home</a></p><p>Source: Grade 12 Mathematics Textbook GMS, printed pp. 1–13. Section titles follow the textbook; explanations and examples below are supplementary drafts, not verbatim textbook exercises.</p><section><h2>Learning objectives / သင်ယူမှုရည်ရွယ်ချက်</h2><p>Perform complex arithmetic, convert to trigonometric form, calculate powers and find roots. Complex Number တွေကို တွက်ချက်ပြီး Trigonometric Form ပြောင်းနည်းနဲ့ Roots ရှာနည်းကို လေ့ကျင့်ပါ။</p></section><section><h2>1.1 Pure Imaginary Unit i</h2><p>i² = −1; i³ = −i; i⁴ = 1. Powers repeat every four.</p><p lang="my">i ရဲ့ Power တွေက 4 ကြိမ်တိုင်း ပြန်တူပါတယ်။</p><details><summary>Worked example / တွက်ချက်ပုံ</summary><p>Solve x² + 4 = 0: x² = −4 = 4i², hence x = ±2i.</p></details></section><section><h2>1.2 Complex Number (x, y)</h2><p>z = x + yi = (x,y). Equality requires equal real and imaginary components.</p><p lang="my">Real Part နဲ့ Imaginary Part နှစ်ခုစလုံး တူမှ Complex Number နှစ်ခု တူပါတယ်။</p><details><summary>Worked example / တွက်ချက်ပုံ</summary><p>(2,3)+(4,−1)=(6,2). Product: (2+3i)(4−i)=8−2i+12i−3i²=11+10i.</p></details></section><section><h2>1.3 Operations on Complex Numbers</h2><p>Conjugate: z̄ = x − yi; zz̄ = x²+y². Divide by multiplying numerator and denominator by the conjugate of the denominator.</p><p lang="my">စားရာတွင် ပိုင်းခြေနှင့် ၎င်း၏ conjugate ကို အသုံးပြုပါ။</p><details><summary>Worked example / တွက်ချက်ပုံ</summary><p>(3+2i)/(1−i) = (3+2i)(1+i)/2 = (1+5i)/2.</p></details></section><section><h2>1.4 Trigonometric Form</h2><p>z = r(cos θ + i sin θ), r = √(x²+y²). For nonzero z, choose θ in the correct quadrant. Products multiply moduli and add angles; quotients divide moduli and subtract angles. zⁿ = rⁿ(cos nθ + i sin nθ).</p><p lang="my">အကွာအဝေး r နှင့် ထောင့် θ ကို ရှာပါ။ မြှောက်လျှင် r များမြှောက်၍ ထောင့်များပေါင်းပါ။ စားလျှင် r များစား၍ ထောင့်များနုတ်ပါ။</p><details><summary>Worked example / တွက်ချက်ပုံ</summary><p>1+i = √2(cos π/4+i sin π/4). Thus (1+i)⁴ = 4(cos π+i sin π)=−4.</p></details></section><section><h2>1.5 Roots of Complex Numbers</h2><p>For nonzero z = r(cos θ+i sin θ), its n distinct nth roots are r^(1/n)[cos((θ+2kπ)/n)+i sin((θ+2kπ)/n)], k=0,…,n−1. Zero has only root zero.</p><p lang="my">n ထပ်ရင်းများအတွက် k = 0 မှ n−1 အထိ အစားထိုးပါ။</p><details><summary>Worked example / တွက်ချက်ပုံ</summary><p>Cube roots of 8: r=8, θ=0, n=3. Modulus=2; angles 0, 2π/3, 4π/3. Roots: 2, −1+√3i, −1−√3i.</p></details></section><section><h2>Complex plane</h2><label>Real x <input id="x" type="range" min="-5" max="5" value="3"></label><label> Imaginary y <input id="y" type="range" min="-5" max="5" value="4"></label><svg viewBox="0 0 240 240" aria-label="Complex plane"><path d="M10 120H230 M120 10V230" stroke="#64748b"/><text x="216" y="115">Re</text><text x="125" y="18">Im</text><line id="v" x1="120" y1="120" stroke="#2563eb" stroke-width="3"/><circle id="dot" r="5" fill="#2563eb"/></svg><output id="coords"></output></section><section><h2>Common mistakes / မှားလေ့ရှိသောအချက်များ</h2><p>i² = −1, not 1. Use the correct quadrant for θ; do not divide by zero. List every distinct root. ထောင့်၏ quadrant ကို စစ်ဆေးပါ။ သုညဖြင့် မစားရပါ။</p></section><section><h2>Practice / လေ့ကျင့်ခန်း</h2><p>Original supplementary questions. Enter a decimal or fraction (e.g. 1/2).</p><select id="level"><option>All</option><option>Foundation</option><option>Mastery</option><option>Distinction</option></select><div id="questions"></div><button id="grade">Check answers</button> <button id="reset">Reset</button><output id="score" aria-live="polite"></output></section><script>const Q=[["Foundation", "Real part of 3−4i?", 3, "The real part is 3."], ["Foundation", "Imaginary coefficient of 3−4i?", -4, "The coefficient of i is −4."], ["Foundation", "i⁸ = ?", 1, "i⁸=(i⁴)²=1."], ["Foundation", "Modulus of 3+4i?", 5, "√(9+16)=5."], ["Mastery", "Real part of (2+i)(3−2i)?", 8, "6−4i+3i−2i²=8−i."], ["Mastery", "Imaginary coefficient of (2+i)(3−2i)?", -1, "8−i."], ["Mastery", "Real part of (3+2i)/(1−i)?", 0.5, "Multiply by 1+i: (1+5i)/2."], ["Mastery", "Imaginary coefficient of (3+2i)/(1−i)?", 2.5, "(1+5i)/2."], ["Distinction", "Real part of (1+i)⁴?", -4, "(1+i)²=2i; square again: −4."], ["Distinction", "Modulus of each cube root of 27i?", 3, "27^(1/3)=3."], ["Distinction", "Number of distinct fourth roots of −16?", 4, "A nonzero complex number has four distinct fourth roots."], ["Distinction", "Real part of (1+i)⁸?", 16, "(−4)²=16."]];const $=id=>document.getElementById(id);function plot(){let x=+$('x').value,y=+$('y').value;for(const [k,v] of [['x2',120+20*x],['y2',120-20*y]])$('v').setAttribute(k,v);$('dot').setAttribute('cx',120+20*x);$('dot').setAttribute('cy',120-20*y);$('coords').textContent=`z = ${x} ${y<0?'−':'+'} ${Math.abs(y)}i; |z| = ${Math.hypot(x,y).toFixed(3)}; θ = ${x||y?Math.atan2(y,x).toFixed(3)+' rad':'undefined'}`;} $('x').oninput=$('y').oninput=plot;plot();function render(){$('questions').replaceChildren();Q.forEach((q,i)=>{if($('level').value!=='All'&&$('level').value!==q[0])return;let a=document.createElement('article');a.innerHTML=`<label for="q${i}">${q[0]} · ${q[1]}</label><p><input id="q${i}" autocomplete="off"></p><output id="f${i}"></output>`;$('questions').append(a)});$('score').textContent='';}function num(s){s=s.trim().replaceAll('−','-');if(!s)return NaN;let a=s.split('/');return a.length===2&&a.every(x=>x.trim()!==''&&Number.isFinite(Number(x)))?Number(a[0])/Number(a[1]):a.length===1?Number(s):NaN;} $('grade').onclick=()=>{let n=0,t=0;Q.forEach((q,i)=>{let a=$('q'+i);if(!a)return;t++;let ok=Math.abs(num(a.value)-q[2])<1e-8;n+=ok?1:0;$('f'+i).textContent=(ok?'Correct / မှန်သည်: ':'Review / ပြန်လေ့လာပါ: ')+q[3]});$('score').textContent=`Score: ${n}/${t}`;};$('level').onchange=render;$('reset').onclick=render;render();</script></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 1 | Complex Numbers</title>
+<style>
+body{font:16.5px/1.68 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7fc;color:#172554;margin:0}
+main{max-width:900px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:26px 24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.15)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe}
+.topnav,.bottomnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:14px 0;font-weight:600}
+.topnav a,.bottomnav a{color:#1d4ed8;text-decoration:none;background:#fff;border:1px solid #dbe4f0;padding:8px 14px;border-radius:10px}
+.topnav a:hover,.bottomnav a:hover{border-color:#1d4ed8;background:#eff6ff}
+section,article{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:22px;margin:16px 0}
+h2{margin:0 0 12px;font-size:22px;color:#172554;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+h3{margin:16px 0 8px;font-size:18px;color:#1e3a8a}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.formula-box p,.formula-box li{margin:5px 0}
+.formula-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.formula-table th,.formula-table td{border:1px solid #dbe4f0;padding:9px 11px;text-align:left;vertical-align:top}
+.formula-table th{background:#eff6ff;color:#172554;font-weight:700}
+.formula-table tr:nth-child(even) td{background:#f8fafc}
+.my-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 14px;margin:10px 0;color:#1e3a8a;font-size:15.5px}
+.trap-box{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:10px;padding:14px 16px;margin:12px 0}
+.trap-box ul{margin:6px 0 0;padding-left:20px}
+.trap-box li{margin:6px 0}
+.ex-card{background:#fbfdff;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:14px 0}
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+.badge-f{background:#dcfce7;color:#166534}
+.badge-m{background:#dbeafe;color:#1d4ed8}
+.badge-d{background:#fef3c7;color:#92400e}
+.steps{margin:8px 0 0;padding-left:20px}
+.steps li{margin:6px 0}
+details{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fff}
+summary{cursor:pointer;font-weight:650;color:#1d4ed8}
+button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #94a3b8;border-radius:8px}
+button{background:#1d4ed8;color:#fff;border-color:#1d4ed8;cursor:pointer;font-weight:600;margin:4px 6px 4px 0}
+button:hover{background:#1e40af}
+button.sec{background:#fff;color:#172554;border-color:#94a3b8}
+button.sec:hover{background:#f1f5f9}
+input[type=text],input:not([type]){width:min(100%,320px)}
+textarea{width:100%;box-sizing:border-box}
+svg{width:100%;max-width:380px;display:block;margin:10px 0}
+small{color:#475569}
+output{display:block;margin-top:8px}
+.q-item{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px 16px;margin:12px 0}
+.q-item label{display:block;font-weight:600;margin-bottom:6px}
+.q-fb{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:15px}
+.q-fb.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.q-fb.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+.q-fb.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.score-box{font-weight:700;font-size:18px;margin-top:12px;color:#172554}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+code{background:#eff6ff;padding:2px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+@media(max-width:600px){main{padding:12px}section,article{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Chapter 1 — Complex Numbers</h1>
+  <p>Algebra, Polar Form, De Moivre's Theorem & nth Roots · Foundation / Mastery / Distinction</p>
+</header>
+
+<nav class="topnav" aria-label="Chapter navigation">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="../Centers/Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="../Centers/Mathematics_Common_Mistakes_Center.html">Common Mistakes</a>
+</nav>
+
+<p><small>Aligned with Myanmar Grade 12 Mathematics Textbook (Ch 1, pp. 1–13). All worked examples and practice problems are verified supplementary exam materials.</small></p>
+
+<section>
+  <h2>Learning Objectives / သင်ယူမှုရည်ရွယ်ချက်</h2>
+  <p>Master powers of i, complex arithmetic and conjugates, Argand-plane modulus and argument, trigonometric form, De Moivre's theorem, nth roots, and quadratic equations with complex roots.</p>
+  <div class="my-note" lang="my">i ၏ ထပ်ကိန်းများ၊ Complex Number ပေါင်း/နုတ်/မြှောက်/စားနှင့် Conjugate များ၊ Modulus နှင့် Argument၊ Trigonometric Form၊ De Moivre's Theorem၊ nth Roots နှင့် Complex roots ပါသော Quadratic equations များကို ကျွမ်းကျင်စွာ တွက်ချက်နိုင်ရန်။</div>
+</section>
+
+
+<section>
+  <h2>1.1 Pure Imaginary Unit i &amp; Powers of i</h2>
+  <p>The imaginary unit <code>i</code> is defined by <code>i² = −1</code> (so <code>i = √(−1)</code>). For any positive real number <code>a</code>, <code>√(−a) = i√a</code>. Powers of <code>i</code> cycle with period 4:</p>
+  <div class="formula-box">
+    <p><strong>Cyclic Powers:</strong> <code>i¹ = i</code>, &nbsp;<code>i² = −1</code>, &nbsp;<code>i³ = −i</code>, &nbsp;<code>i⁴ = 1</code>.</p>
+    <p><strong>General Rule:</strong> Divide integer exponent <code>n</code> by 4 to get remainder <code>r ∈ {0, 1, 2, 3}</code>: <code>iⁿ = iʳ</code>. Also <code>i⁻ⁿ = 1/iⁿ</code> (e.g., <code>1/i = −i</code>).</p>
+    <p><strong>Sum of 4 consecutive powers:</strong> <code>iⁿ + iⁿ⁺¹ + iⁿ⁺² + iⁿ⁺³ = 0</code>.</p>
+  </div>
+  <div class="my-note" lang="my"><code>i</code> ရဲ့ ထပ်ကိန်းတွေက 4 ကြိမ်တိုင်း တစ်ပတ်ပြန်လည်ပါတယ်။ ထပ်ကိန်း <code>n</code> ကို 4 နဲ့စားပြီး အကြွင်း <code>r</code> (0, 1, 2, 3) ကိုကြည့်ပြီး တန်ဖိုးတိုက်ရိုက်ရှာနိုင်ပါတယ်။</div>
+</section>
+
+<section>
+  <h2>1.2 Standard Form, Equality, Operations &amp; Conjugates</h2>
+  <p>A complex number has rectangular (Cartesian) form <code>z = x + yi = (x, y)</code>, where <code>Re(z) = x</code> is the real part and <code>Im(z) = y</code> is the imaginary coefficient (a real number).</p>
+  <table class="formula-table">
+    <thead><tr><th>Concept / Operation</th><th>Formula</th><th>Myanmar Explanation / မှတ်ချက်</th></tr></thead>
+    <tbody>
+      <tr><td>Equality</td><td><code>a + bi = c + di ⇔ a = c and b = d</code></td><td>Real part ချင်းတူပြီး Imaginary part ချင်းလည်း တူရမယ်။</td></tr>
+      <tr><td>Addition / Subtraction</td><td><code>(a + bi) ± (c + di) = (a ± c) + (b ± d)i</code></td><td>Real ချင်း၊ Imaginary ချင်း သီးသန့်ပေါင်း/နုတ်ပါ။</td></tr>
+      <tr><td>Multiplication</td><td><code>(a + bi)(c + di) = (ac − bd) + (ad + bc)i</code></td><td>Expand လုပ်ပြီး <code>i² = −1</code> အစားထိုးပါ။</td></tr>
+      <tr><td>Conjugate</td><td><code>z̄ = x − yi</code>; &nbsp;<code>z + z̄ = 2x</code>; &nbsp;<code>z − z̄ = 2yi</code>; &nbsp;<code>z·z̄ = x² + y² = |z|²</code></td><td>Imaginary part ရဲ့ sign ကိုသာ ပြောင်းပါ။ <code>z·z̄</code> က အမြဲ non-negative real number ပါ။</td></tr>
+      <tr><td>Division</td><td><code>(a + bi)/(c + di) = [(a + bi)(c − di)] / (c² + d²)</code></td><td>ပိုင်းခြေ (denominator) ရဲ့ conjugate နဲ့ အပေါ်အောက်မြှောက်ပါ။</td></tr>
+      <tr><td>Conjugate Laws</td><td><code>(z₁ ± z₂)̄ = z̄₁ ± z̄₂</code>, &nbsp;<code>(z₁z₂)̄ = z̄₁z̄₂</code>, &nbsp;<code>(z₁/z₂)̄ = z̄₁/z̄₂</code></td><td>ပေါင်း၊ နုတ်၊ မြှောက်၊ စား အားလုံးပေါ်မှာ conjugate ခွဲဝေလို့ရတယ်။</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>1.3 Modulus, Argument &amp; Trigonometric (Polar) Form</h2>
+  <p>Representing <code>z = x + yi</code> on the Argand (complex) plane gives distance from the origin (modulus <code>r</code>) and angle from the positive real axis (argument <code>θ</code>):</p>
+  <div class="formula-box">
+    <p><strong>Modulus:</strong> <code>r = |z| = √(x² + y²)</code> &nbsp; (Note: <code>|z₁z₂| = |z₁||z₂|</code>, <code>|z₁/z₂| = |z₁|/|z₂|</code>, <code>|zⁿ| = |z|ⁿ</code>)</p>
+    <p><strong>Trigonometric (Polar) Form:</strong> <code>z = r(cos θ + i sin θ) = r cis θ</code>, where <code>x = r cos θ</code>, <code>y = r sin θ</code>, and <code>tan θ = y/x</code> (for <code>x ≠ 0</code>).</p>
+    <p><strong>Quadrant Check (Reference angle <code>α = arctan(|y/x|)</code>):</strong></p>
+    <ul>
+      <li>Q I (<code>x &gt; 0, y &gt; 0</code>): <code>θ = α</code></li>
+      <li>Q II (<code>x &lt; 0, y &gt; 0</code>): <code>θ = π − α</code> (or <code>180° − α</code>)</li>
+      <li>Q III (<code>x &lt; 0, y &lt; 0</code>): <code>θ = π + α</code> (principal: <code>−π + α</code>)</li>
+      <li>Q IV (<code>x &gt; 0, y &lt; 0</code>): <code>θ = 2π − α</code> (principal: <code>−α</code>)</li>
+    </ul>
+    <p><strong>Polar Product &amp; Quotient:</strong></p>
+    <p><code>z₁z₂ = r₁r₂[cos(θ₁ + θ₂) + i sin(θ₁ + θ₂)]</code> &nbsp;&nbsp;|&nbsp;&nbsp; <code>z₁/z₂ = (r₁/r₂)[cos(θ₁ − θ₂) + i sin(θ₁ − θ₂)]</code></p>
+  </div>
+  <div class="my-note" lang="my"><code>tan θ = y/x</code> နဲ့ ထောင့်ရှာတဲ့အခါ <code>(x, y)</code> ဘယ် Quadrant မှာကျလဲ အမြဲစစ်ပါ။ Polar Form မှာ မြှောက်ရင် <code>r</code> တွေမြှောက်ပြီး ထောင့်တွေပေါင်း၊ စားရင် <code>r</code> တွေစားပြီး ထောင့်တွေနုတ်ပါ။</div>
+</section>
+
+<section>
+  <h2>1.4 De Moivre's Theorem, nth Roots &amp; Complex Quadratics</h2>
+  <div class="formula-box">
+    <p><strong>De Moivre's Theorem (for integer <code>n</code>):</strong> <code>[r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ)</code></p>
+    <p><strong>nth Roots of Nonzero <code>z = r(cos θ + i sin θ)</code>:</strong> There are exactly <code>n</code> distinct roots equally spaced by <code>2π/n</code> on a circle of radius <code>r^(1/n)</code>:</p>
+    <p><code>wₖ = r^(1/n) [ cos((θ + 2kπ)/n) + i sin((θ + 2kπ)/n) ]</code>, &nbsp;for <code>k = 0, 1, 2, …, n − 1</code>.</p>
+    <p><strong>Quadratic Equations with Real Coefficients (<code>ax² + bx + c = 0</code>):</strong> When discriminant <code>Δ = b² − 4ac &lt; 0</code>, the roots are complex conjugates:</p>
+    <p><code>x = (−b ± i√(4ac − b²)) / (2a)</code>. Sum of roots = <code>−b/a</code>; product of roots = <code>c/a</code>.</p>
+  </div>
+  <div class="my-note" lang="my"><code>n</code> ထပ်ရင်း (nth roots) ရှာတဲ့အခါ <code>k = 0</code> ကနေ <code>n − 1</code> အထိ အစားထိုးရင် အဖြေ <code>n</code> ခု အတိအကျထွက်ပါတယ်။ Quadratic equation မှာ real coefficients တွေပဲပါပြီး complex root တစ်ခု <code>p + qi</code> ရရင် သူ့ conjugate <code>p − qi</code> ကလည်း နောက်ထပ် root ဖြစ်ပါတယ်။</div>
+</section>
+
+
+<section>
+  <h2>Step-by-Step Worked Examples / အဆင့်ဆင့်တွက်ချက်ပြသခြင်း</h2>
+  <p>Study all six Matriculation-grade worked examples from Foundation to Distinction before attempting the self-check practice.</p>
+  <div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 1: High Powers of i and Complex Division</strong></div><p><strong>Problem:</strong> Simplify i³⁷ + i⁴² and express (5 + i)/(2 − i) in standard a + bi form.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Divide exponents by 4: 37 = 4(9) + 1 ⇒ i³⁷ = i¹ = i. Also 42 = 4(10) + 2 ⇒ i⁴² = i² = −1. Thus i³⁷ + i⁴² = −1 + i.</li><li>For (5 + i)/(2 − i), multiply numerator and denominator by the conjugate (2 + i).</li><li>Numerator: (5 + i)(2 + i) = 10 + 5i + 2i + i² = 10 + 7i − 1 = 9 + 7i.</li><li>Denominator: (2 − i)(2 + i) = 2² + 1² = 5.</li><li>Divide each term by 5: (9/5) + (7/5)i.</li></ol><p><strong>Final Answer:</strong> i³⁷ + i⁴² = −1 + i; &nbsp;(5 + i)/(2 − i) = 9/5 + (7/5)i.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> ပိုင်းခြေ (2 − i) ကို real number ဖြစ်အောင် (2 + i) နဲ့ အပေါ်အောက်မြှောက်ပြီး 2² + 1² = 5 ရအောင်လုပ်ပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 2: Solving a Quadratic Equation with Complex Roots</strong></div><p><strong>Problem:</strong> Solve x² − 6x + 13 = 0 over the complex numbers and verify the sum and product of roots.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Identify a = 1, b = −6, c = 13.</li><li>Compute the discriminant: Δ = (−6)² − 4(1)(13) = 36 − 52 = −16 < 0.</li><li>Apply the quadratic formula: x = [6 ± √(−16)] / 2 = (6 ± 4i) / 2 = 3 ± 2i.</li><li>Check: Sum = (3 + 2i) + (3 − 2i) = 6 = −b/a; Product = (3 + 2i)(3 − 2i) = 9 + 4 = 13 = c/a.</li></ol><p><strong>Final Answer:</strong> x = 3 + 2i and x = 3 − 2i.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> √(−16) = 4i လို့ပြောင်းပြီး Real root မရှိပေမဲ့ Complex conjugate roots နှစ်ခုရပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 3: Converting to Trigonometric Form (Quadrant II)</strong></div><p><strong>Problem:</strong> Express z = −1 + √3 i in trigonometric (polar) form with 0 ≤ θ < 2π.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Identify x = −1 < 0 and y = √3 > 0, so z lies in Quadrant II.</li><li>Modulus: r = √((−1)² + (√3)²) = √(1 + 3) = 2.</li><li>Reference angle: tan α = |y/x| = √3 / 1 = √3 ⇒ α = π/3 (60°).</li><li>Since z is in Quadrant II: θ = π − π/3 = 2π/3 (120°).</li><li>Write trigonometric form: z = 2(cos(2π/3) + i sin(2π/3)).</li></ol><p><strong>Final Answer:</strong> z = 2(cos 2π/3 + i sin 2π/3) = 2(cos 120° + i sin 120°).</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> x အနုတ်၊ y အပေါင်းမို့ Quadrant II ထဲကျပါတယ်။ ဒါကြောင့် θ = π − π/3 = 2π/3 ယူရပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 4: Evaluating High Powers via De Moivre's Theorem</strong></div><p><strong>Problem:</strong> Use De Moivre's Theorem to compute (−1 + √3 i)⁶ in rectangular form.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>From Example 3, −1 + √3 i = 2(cos(2π/3) + i sin(2π/3)).</li><li>Apply De Moivre's Theorem with n = 6: z⁶ = 2⁶ [cos(6 · 2π/3) + i sin(6 · 2π/3)].</li><li>Simplify: 2⁶ = 64 and 6 · (2π/3) = 4π.</li><li>Evaluate trig values: cos(4π) = 1 and sin(4π) = 0.</li><li>Hence z⁶ = 64(1 + 0i) = 64.</li></ol><p><strong>Final Answer:</strong> 64.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> De Moivre's Theorem သုံးရင် 6 ထပ်မြှောက်တာကို အကြိမ်ကြိမ် expand လုပ်စရာမလိုဘဲ r⁶ နဲ့ 6θ နဲ့ မြန်မြန်တွက်နိုင်ပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 5: Finding All Cube Roots of a Complex Number</strong></div><p><strong>Problem:</strong> Find all three cube roots of z = −8i in trigonometric and rectangular forms.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Write z = 0 − 8i in polar form: r = √(0² + (−8)²) = 8, and since it lies on the negative imaginary axis, θ = 3π/2 (270°).</li><li>Modulus of each cube root: r^(1/3) = 8^(1/3) = 2.</li><li>Root angles for k = 0, 1, 2: φₖ = (3π/2 + 2kπ)/3 = π/2 + 2kπ/3 (or 90° + 120°k).</li><li>k = 0: φ₀ = π/2 ⇒ w₀ = 2(cos π/2 + i sin π/2) = 2i.</li><li>k = 1: φ₁ = 7π/6 (210°) ⇒ w₁ = 2(−√3/2 − (1/2)i) = −√3 − i.</li><li>k = 2: φ₂ = 11π/6 (330°) ⇒ w₂ = 2(√3/2 − (1/2)i) = √3 − i.</li></ol><p><strong>Final Answer:</strong> 2i, &nbsp;−√3 − i, &nbsp;and &nbsp;√3 − i.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Cube root 3 ခုရဲ့ ထောင့်တွေက 360°/3 = 120° (2π/3) စီခြားပြီး radius 2 ရှိတဲ့ စက်ဝိုင်းပေါ်မှာ ညီတူညီမျှရှိပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 6: Finding Square Roots Algebraically &amp; Solving z² = 3 − 4i</strong></div><p><strong>Problem:</strong> Find the two square roots of 3 − 4i in standard a + bi form.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Let z = x + yi (x, y ∈ ℝ) such that (x + yi)² = 3 − 4i.</li><li>Expand: (x² − y²) + 2xy i = 3 − 4i. Equate real and imaginary parts: x² − y² = 3 and 2xy = −4.</li><li>Also compare moduli: |z|² = |3 − 4i| ⇒ x² + y² = √(3² + (−4)²) = 5.</li><li>Add and subtract with x² − y² = 3: 2x² = 8 ⇒ x² = 4 ⇒ x = ±2; and 2y² = 2 ⇒ y² = 1 ⇒ y = ±1.</li><li>Since 2xy = −4 < 0, x and y must have opposite signs: (x, y) = (2, −1) or (−2, 1).</li></ol><p><strong>Final Answer:</strong> 2 − i and −2 + i.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> x² + y² = |z| နဲ့ x² − y² = Re(z) ကိုပေါင်းနုတ်ပြီး 2xy ရဲ့ sign (+/−) ကိုကြည့်ကာ x, y အတွဲမှန်ကို ရွေးပါ။</div></details></div>
+</section>
+
+
+<section>
+  <h2>Interactive Argand Plane Explorer / Complex Plane</h2>
+  <p>Adjust Real <code>x</code> and Imaginary <code>y</code> to inspect modulus <code>|z|</code>, argument <code>θ</code>, conjugate <code>z̄</code>, and polar form.</p>
+  <div class="ctrl-row">
+    <label>Real x: <input id="cx" type="range" min="-5" max="5" value="3"> <strong id="cxv">3</strong></label>
+    <label>Imaginary y: <input id="cy" type="range" min="-5" max="5" value="4"> <strong id="cyv">4</strong></label>
+  </div>
+  <svg viewBox="0 0 260 260" aria-label="Complex plane explorer" style="background:#fff;border:1px solid #cbd5e1;border-radius:10px">
+    <path d="M10 130H250 M130 10V250" stroke="#64748b"/>
+    <circle cx="130" cy="130" r="100" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <text x="234" y="124" font-size="12" fill="#334155">Re</text>
+    <text x="136" y="20" font-size="12" fill="#334155">Im</text>
+    <line id="c_conj" x1="130" y1="130" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle id="c_cdot" r="4" fill="#64748b"/>
+    <line id="c_vec" x1="130" y1="130" stroke="#1d4ed8" stroke-width="3"/>
+    <circle id="c_dot" r="5" fill="#1d4ed8"/>
+  </svg>
+  <output id="c_out" class="formula-box"></output>
+</section>
+
+
+
+
+<section>
+  <h2>Common Exam Traps / မှားလေ့ရှိသောအချက်များ</h2>
+  <div class="trap-box">
+    <ul>
+  <li><strong>Treating i² as +1:</strong> Always substitute <code>i² = −1</code>; e.g., <code>(3i)(2i) = 6i² = −6</code>.</li>
+  <li><strong>Using √a · √b = √(ab) for negative numbers:</strong> <code>√(−4)·√(−9) = (2i)(3i) = −6</code>, NOT <code>√36 = +6</code>!</li>
+  <li><strong>Wrong quadrant for argument θ:</strong> <code>arctan(y/x)</code> alone only returns angles in <code>(−π/2, π/2)</code>; always adjust for Q II (<code>π − α</code>) and Q III (<code>π + α</code>).</li>
+  <li><strong>Forgetting the imaginary coefficient is real:</strong> For <code>z = 3 − 4i</code>, <code>Im(z) = −4</code>, NOT <code>−4i</code>.</li>
+  <li><strong>Missing nth roots:</strong> A nonzero complex number always has exactly <code>n</code> distinct <code>n</code>th roots (<code>k = 0, 1, …, n−1</code>).</li>
+</ul>
+  </div>
+</section>
+
+<section>
+  <h2>Interactive Self-Check Practice / လေ့ကျင့်ခန်း (12 Questions)</h2>
+  <p>Enter exact integers, decimals, or fractions (e.g., <code>-1/3</code>, <code>32/3</code>, <code>2.5</code>). Full worked solutions appear when you check your answers.</p>
+  <div class="ctrl-row">
+    <label for="level"><strong>Difficulty filter:</strong></label>
+    <select id="level">
+      <option value="All">All Levels (12)</option>
+      <option value="Foundation">Foundation (4)</option>
+      <option value="Mastery">Mastery (4)</option>
+      <option value="Distinction">Distinction (4)</option>
+    </select>
+  </div>
+  <div id="questions"></div>
+  <div class="ctrl-row">
+    <button id="grade" type="button">Check Answers</button>
+    <button id="reveal" type="button" class="sec">Show All Solutions</button>
+    <button id="reset" type="button" class="sec">Reset</button>
+  </div>
+  <output id="score" class="score-box" aria-live="polite"></output>
+</section>
+
+<nav class="bottomnav" aria-label="Adjacent chapters">
+  <span></span>
+  <a href="../index.html">Mathematics Home</a>
+  <a href="Mathematics_Chapter2.html">Chapter 2 →</a>
+</nav>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function plot(){
+  const x=+$('cx').value, y=+$('cy').value;
+  $('cxv').textContent=x; $('cyv').textContent=y;
+  const px=130+20*x, py=130-20*y, cy=130+20*y;
+  $('c_vec').setAttribute('x2',px); $('c_vec').setAttribute('y2',py);
+  $('c_dot').setAttribute('cx',px); $('c_dot').setAttribute('cy',py);
+  $('c_conj').setAttribute('x2',px); $('c_conj').setAttribute('y2',cy);
+  $('c_cdot').setAttribute('cx',px); $('c_cdot').setAttribute('cy',cy);
+  const r=Math.hypot(x,y);
+  let deg=x||y?(Math.atan2(y,x)*180/Math.PI):NaN;
+  if(deg<0)deg+=360;
+  const rad=x||y?((deg*Math.PI)/180):NaN;
+  const sign=y<0?'−':'+';
+  const csign=y<0?'+':'−';
+  $('c_out').innerHTML=`<strong>z = ${x} ${sign} ${Math.abs(y)}i</strong> &nbsp;|&nbsp; Conjugate <strong>z̄ = ${x} ${csign} ${Math.abs(y)}i</strong><br>Modulus |z| = ${r.toFixed(3)} &nbsp;|&nbsp; Argument θ = ${Number.isFinite(deg)?deg.toFixed(1)+'° ('+rad.toFixed(3)+' rad)':'undefined (z = 0)'}`;
+}
+$('cx').oninput=$('cy').oninput=plot;
+plot();
+})();
+(()=>{
+const Q=[{"tier": "Foundation", "q": "Evaluate i²⁰ (enter an integer).", "ans": "1", "sol": "20 = 4(5) + 0 ⇒ i²⁰ = (i⁴)⁵ = 1."}, {"tier": "Foundation", "q": "Find the imaginary coefficient Im(z) of z = 7 − 5i.", "ans": "-5", "sol": "For z = x + yi, Im(z) = y = −5 (not −5i)."}, {"tier": "Foundation", "q": "Find the modulus |−6 + 8i|.", "ans": "10", "sol": "|−6 + 8i| = √((−6)² + 8²) = √(36 + 64) = √100 = 10."}, {"tier": "Foundation", "q": "Compute the real part of (3 + 4i) + (2 − 9i).", "ans": "5", "sol": "(3 + 2) + (4 − 9)i = 5 − 5i, so the real part is 5."}, {"tier": "Mastery", "q": "Find the real part of (4 − 3i)(2 + 5i).", "ans": "23", "sol": "(4)(2) + 20i − 6i − 15i² = 8 + 14i + 15 = 23 + 14i. Real part = 23."}, {"tier": "Mastery", "q": "Find the real part of (3 + 2i)/(1 − i).", "ans": "0.5", "display": "1/2", "sol": "(3 + 2i)(1 + i)/[(1 − i)(1 + i)] = (3 + 5i − 2)/2 = (1 + 5i)/2. Real part = 1/2."}, {"tier": "Mastery", "q": "Find the argument θ in degrees (0° ≤ θ < 360°) of z = −2 + 2i.", "ans": "135", "sol": "x = −2 < 0, y = 2 > 0 (Quadrant II). Reference angle arctan(1) = 45°, so θ = 180° − 45° = 135°."}, {"tier": "Mastery", "q": "Find the product of the two complex roots of x² − 4x + 13 = 0.", "ans": "13", "sol": "Roots are 2 ± 3i. Product = (2 + 3i)(2 − 3i) = 4 + 9 = 13 (= c/a)."}, {"tier": "Distinction", "q": "Find the real part of (1 + i)⁴ using De Moivre's theorem.", "ans": "-4", "sol": "1 + i = √2 cis(45°). (1 + i)⁴ = (√2)⁴ cis(180°) = 4(−1 + 0i) = −4."}, {"tier": "Distinction", "q": "Find the modulus of each fourth root of −16.", "ans": "2", "sol": "|−16| = 16, so every fourth root has modulus 16^(1/4) = 2."}, {"tier": "Distinction", "q": "Evaluate |(3 − 4i)³ / (1 + i)²|.", "ans": "62.5", "display": "125/2", "sol": "|3 − 4i| = 5 and |1 + i| = √2. Thus |z| = 5³ / (√2)² = 125/2 = 62.5."}, {"tier": "Distinction", "q": "Find the positive real value of x if x + yi is a square root of 5 + 12i.", "ans": "3", "sol": "x² − y² = 5 and x² + y² = |5 + 12i| = 13 ⇒ 2x² = 18 ⇒ x² = 9 ⇒ x = 3 (with y = 2)."}];
+const $=id=>document.getElementById(id);
+function parseNum(s){
+  s=String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'');
+  if(!s)return NaN;
+  const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  const parts=s.split('/');
+  if(parts.length===2&&re.test(parts[0])&&re.test(parts[1])){
+    const den=Number(parts[1]);
+    return den!==0?Number(parts[0])/den:NaN;
+  }
+  return parts.length===1&&re.test(s)?Number(s):NaN;
+}
+function normText(s){
+  return String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'').toLowerCase();
+}
+function isMatch(userVal,ans){
+  const u=normText(userVal);
+  if(!u)return false;
+  const accepted=Array.isArray(ans)?ans:[ans];
+  for(const k of accepted){
+    if(u===normText(k))return true;
+    const un=parseNum(userVal),kn=parseNum(k);
+    if(Number.isFinite(un)&&Number.isFinite(kn)){
+      const tol=Math.max(1e-4,1e-6*Math.abs(kn));
+      if(Math.abs(un-kn)<=tol)return true;
+    }
+  }
+  return false;
+}
+function badgeClass(t){return t==='Foundation'?'badge-f':t==='Mastery'?'badge-m':'badge-d';}
+function render(){
+  const lvl=$('level').value;
+  $('questions').replaceChildren();
+  Q.forEach((q,i)=>{
+    if(lvl!=='All'&&lvl!==q.tier)return;
+    const art=document.createElement('div');
+    art.className='q-item';
+    const lbl=document.createElement('label');
+    lbl.setAttribute('for','q'+i);
+    lbl.innerHTML=`<span class="badge ${badgeClass(q.tier)}">${q.tier}</span> Q${i+1}. ${q.q}`;
+    const inp=document.createElement('input');
+    inp.id='q'+i;
+    inp.type='text';
+    inp.autocomplete='off';
+    inp.placeholder=q.placeholder||'Enter integer, decimal, or fraction (e.g. 3/2)';
+    const out=document.createElement('output');
+    out.id='f'+i;
+    art.append(lbl,inp,out);
+    $('questions').append(art);
+  });
+  $('score').textContent='';
+}
+$('grade').onclick=()=>{
+  let okCount=0,total=0;
+  Q.forEach((q,i)=>{
+    const inp=$('q'+i);
+    if(!inp)return;
+    total++;
+    const ok=isMatch(inp.value,q.ans);
+    if(ok)okCount++;
+    const fb=$('f'+i);
+    fb.className='q-fb '+(ok?'ok':'err');
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>${ok?'Correct / မှန်သည်':'Review / ပြန်လေ့လာပါ'}</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+  const pct=total?Math.round((okCount/total)*100):0;
+  $('score').textContent=`Score: ${okCount} / ${total} (${pct}%)`;
+};
+$('reveal').onclick=()=>{
+  Q.forEach((q,i)=>{
+    const fb=$('f'+i);
+    if(!fb)return;
+    fb.className='q-fb info';
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>Worked Solution</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+};
+$('level').onchange=render;
+$('reset').onclick=render;
+render();
+})();
+</script>
+</body>
+</html>

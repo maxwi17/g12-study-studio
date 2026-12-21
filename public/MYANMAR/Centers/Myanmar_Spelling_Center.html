@@ -1,1 +1,686 @@
-<!doctype html><html lang="my"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>သတ်ပုံ</title><style>body{font:17px/1.9 sans-serif;background:#f3f6fa;color:#172554;margin:0}main{max-width:850px;margin:auto;padding:18px}section{background:white;border-radius:14px;padding:18px;margin:16px 0}button,input,select{font:inherit;padding:9px;border:1px solid #b6c5db;border-radius:8px}button{background:#1745a0;color:white;margin:5px}label{display:block}input[type=text]{max-width:95%}.result{font-weight:bold}</style><main><h1>သတ်ပုံ</h1><p>ဖြည့်စွက်လေ့ကျင့်ခန်း — သင်ရိုးမူရင်း မေးခွန်းများ မဟုတ်ပါ။</p><section><h2>လေ့ကျင့်နည်း</h2><p>မှန်ကန်သော စာလုံးပေါင်းကို ရွေးပါ။ ထို့နောက် မှန်ကန်သော စာလုံးကို ကြည့်၍ ဖျောက်ထားပြီး ပြန်ရေးပါ။</p><label>လေ့ကျင့်မှုပုံစံ <select id="mode"><option value="choose">အဖြေမှန်ရွေး</option><option value="recall">ကြည့်၍ ပြန်ရေး</option></select></label><button id="start">စတင်ရန် / ပြန်လေ့ကျင့်ရန်</button><p id="score"></p></section><section id="quiz"></section></main><script>const data=[["အကျိုးကျေးဇူး", "အကျိုးကျေးဇူးး"], ["ပတ်ဝန်းကျင်", "ပတ်ဝန်းကြင်"], ["ကြိုးစား", "ကျိုးစား"], ["စည်းကမ်း", "စီးကမ်း"], ["အတွေ့အကြုံ", "အတွေ့အကျုံ"], ["အခွင့်အရေး", "အခွင့်အယေး"], ["ရည်ရွယ်ချက်", "ရည်ရွယ်ခြက်"], ["သင်ခန်းစာ", "သင်ခန်းဆာ"], ["ကျန်းမာရေး", "ကြန်းမာရေး"], ["တာဝန်", "တာဝံ"], ["အောင်မြင်မှု", "အောင်မြင်မူ"], ["ယဉ်ကျေးမှု", "ယဉ်ကြေးမှု"], ["စာပေ", "စာပယ်"], ["လေ့ကျင့်ခြင်း", "လေ့ကျင့်ချင်း"], ["အကြောင်းအရာ", "အကျောင်းအရာ"], ["အရေးကြီး", "အရေးကျီး"], ["နားလည်", "နားလယ်"]];let order=[],i=0,correct=0,answered=false;const $=id=>document.getElementById(id);function start(){order=data.slice().sort(()=>Math.random()-.5);i=0;correct=0;render()}function render(){answered=false;$('score').textContent=`မှန်ကန်သောအဖြေ ${correct} / ${i}`;const box=$('quiz');box.replaceChildren();if(i===order.length){box.textContent=`လေ့ကျင့်ပြီးပါပြီ။ ရမှတ် ${correct}/${order.length}`;return}const [a,b]=order[i];const title=document.createElement('h2');title.textContent=`မေးခွန်း ${i+1}/${order.length}`;box.append(title);const feedback=document.createElement('p');feedback.setAttribute('aria-live','polite');const next=document.createElement('button');next.textContent='နောက်တစ်ပုဒ်';next.disabled=true;next.onclick=()=>{i++;render()};function check(v){if(answered)return;answered=true;const ok=v.trim().normalize('NFC')===a.normalize('NFC');if(ok)correct++;feedback.textContent=(ok?'မှန်ပါသည်။ ':'မှားပါသည်။ ')+ 'အဖြေမှန် — '+a;next.disabled=false;box.querySelectorAll('input,button').forEach(el=>{if(el!==next)el.disabled=true})}if($('mode').value==='choose'){for(const v of Math.random()<.5?[a,b]:[b,a]){const btn=document.createElement('button');btn.textContent=v;btn.onclick=()=>check(v);box.append(btn)}}else{const word=document.createElement('p');word.textContent=a;const hide=document.createElement('button');hide.textContent='ဖျောက်ရန်';const input=document.createElement('input');input.type='text';input.disabled=true;input.placeholder='အလွတ်ရေးပါ';const submit=document.createElement('button');submit.textContent='စစ်ဆေးရန်';submit.disabled=true;hide.onclick=()=>{word.hidden=true;hide.disabled=true;input.disabled=false;submit.disabled=false;input.focus()};submit.onclick=()=>check(input.value);box.append(word,hide,input,submit)}box.append(feedback,next)}$('start').onclick=start;$('mode').onchange=start;start();</script></html>
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>သတ်ပုံလေ့ကျင့်ရေးစင်တာ — ဒွါဒသမတန်း မြန်မာစာ</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab-btn {
+  font: inherit; font-size: 15px; font-weight: 700;
+  padding: 9px 16px; border-radius: 12px;
+  border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer;
+}
+.tab-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+.filter-bar input, .filter-bar select {
+  font: inherit; font-size: 15px; padding: 9px 12px;
+  border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--ink);
+}
+.filter-bar input { flex: 1 1 220px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.pill {
+  font: inherit; font-size: 13.5px; font-weight: 600;
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer;
+}
+.pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.stats-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  background: var(--surface-alt); padding: 12px 16px; border-radius: 12px; margin-bottom: 14px;
+  font-weight: 700; color: var(--navy);
+}
+.card-meta { font-size: 12.5px; color: var(--brand); font-weight: 700; margin-bottom: 4px; }
+.weak-btn {
+  margin-top: 8px; font: inherit; font-size: 13px; padding: 4px 10px;
+  border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--muted); cursor: pointer;
+}
+.weak-btn.is-weak { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-alt); color: var(--navy); font-weight: 700; }
+.correct-word { color: var(--good); font-weight: 700; }
+.wrong-word { color: var(--bad); text-decoration: line-through; }
+.essay-box { background: #fffbf5; border: 1px solid #f0dfd0; border-radius: 14px; padding: 18px 20px; margin: 12px 0; }
+.essay-box p { text-indent: 1.8em; margin-bottom: 10px; }
+.bank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.bank-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.bank-card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--brand); }
+.bank-card ul { margin: 0; padding-left: 18px; }
+textarea.draft-area {
+  width: 100%; min-height: 120px; font: inherit; padding: 12px;
+  border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px;
+}
+.check-item { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.check-item input { margin-top: 6px; transform: scale(1.15); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="nav-pair">
+      <a href="Myanmar_Vocabulary_Center.html">← ခက်ဆစ်စင်တာ</a>
+      <a href="Myanmar_Essay_Center.html">စာစီစာကုံးစင်တာ →</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">CENTER 06 · ဒွါဒသမတန်း မြန်မာစာ</div>
+    <h1>သတ်ပုံလေ့ကျင့်ရေးစင်တာ (Spelling Center)</h1>
+    <div class="hero-meta">
+      <span>အမေးများသော သတ်ပုံ — 50 စုံ</span>
+      <span>ရွေးချယ်ဖြေဆို · ဖျောက်၍ပြန်ရေး · ၁၀ ပုဒ်စမ်းသပ်စာမေးပွဲ</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabDrill">လေ့ကျင့်ခန်း (ရွေးချယ် / ပြန်ရေး)</button>
+    <button type="button" class="tab-btn" id="tabTest">သတ်ပုံစာမေးပွဲ (၁၀ ပုဒ်)</button>
+    <button type="button" class="tab-btn" id="tabRef">သတ်ပုံမှတ်စုဇယား (50 လုံး)</button>
+  </div>
+
+  <section id="drillPanel" class="card">
+    <h2>သတ်ပုံလေ့ကျင့်ခန်း</h2>
+    <div class="filter-bar">
+      <select id="drillMode" aria-label="လေ့ကျင့်မှုပုံစံ">
+        <option value="choose">ပုံစံ (၁) — မှန်ကန်သော သတ်ပုံရွေးချယ်ရန်</option>
+        <option value="recall">ပုံစံ (၂) — ကြည့်၍ ဖျောက်ပြီး အလွတ်ပြန်ရေးရန်</option>
+      </select>
+      <button type="button" class="btn" id="restartDrill">အစမှ ပြန်လေ့ကျင့်မည်</button>
+    </div>
+    <div class="stats-bar">
+      <span id="drillProgress"></span>
+      <span id="drillScore"></span>
+    </div>
+    <div id="drillBox"></div>
+  </section>
+
+  <section id="testPanel" class="card" hidden>
+    <h2>တက္ကသိုလ်ဝင်တန်းပုံစံ သတ်ပုံစာမေးပွဲ (၁၀ မှတ်)</h2>
+    <div class="quiz-header">
+      <span class="score-pill" id="testScore">ရမှတ် — ၀ / ၁၀</span>
+      <button type="button" class="btn" id="newTest">မေးခွန်းအသစ် ၁၀ ပုဒ် ထုတ်မည်</button>
+    </div>
+    <div id="testBox"></div>
+  </section>
+
+  <section id="refPanel" class="card" hidden>
+    <h2>ဒွါဒသမတန်း အမေးများသော သတ်ပုံအမှန်/အမှား မှတ်စုဇယား</h2>
+    <div class="filter-bar">
+      <input id="refSearch" type="search" placeholder="သတ်ပုံစကားလုံး ရှာဖွေရန်..." aria-label="သတ်ပုံရှာဖွေရန်">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>စဉ်</th><th>သတ်ပုံအမှန်</th><th>မှားလေ့ရှိသောပုံစံ</th><th>မှတ်သားရန် ရှင်းလင်းချက်</th></tr></thead>
+        <tbody id="refBody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const PAIRS = [["သဒ္ဓါတရား", "သဒ္ဒါတရား", "ယုံကြည်ကြည်ညိုမှုကို ‘သဒ္ဓါ’ (ဓအောက်ခြိုက်) ဟုပေါင်းပြီး ဘာသာစကားစည်းကမ်းကို ‘သဒ္ဒါ’ (ဒထွေး) ဟုပေါင်းသည်။"], ["မြန်မာသဒ္ဒါ", "မြန်မာသဒ္ဓါ", "ဘာသာစကားစည်းမျဉ်းကို ‘သဒ္ဒါ’ (ဒထွေးဆင့်) ဟု ပေါင်းရသည်။"], ["အတ္ထုပ္ပတ္တိ", "အတ္ထုပ္ပတိ", "တဝမ်းပူဆင့် ‘တ္တိ’ နှင့် ပစောက်ဆင့် ‘ပ္ပ’ မှန်ကန်စွာ ပေါင်းရသည်။"], ["အဋ္ဌသာလိနီ", "အဌသာလိနီ", "ဋသံလျင်းချိတ်နှင့် ဌဝမ်းဘဲဆင့် ‘ဋ္ဌ’ ဟု ပေါင်းရသည်။"], ["ဝိသုဒ္ဓိမဂ်", "ဝိသုဒ္ဓိမက်", "ဒထွေး+ဓအောက်ခြိုက်ဆင့် ‘ဒ္ဓိ’ နှင့် ဂငယ်သတ် ‘မဂ်’ ဖြစ်သည်။"], ["ပဋိသန္ဓေ", "ပတိသန္ဓေ", "ဋသံလျင်းချိတ် ‘ဋိ’ နှင့် နငယ်+ဓအောက်ခြိုက်ဆင့် ‘န္ဓေ’ ဖြစ်သည်။"], ["သဗ္ဗညုတဉာဏ်", "သဗ္ဗညုတညဏ်", "ဉာဏ်ပညာကို ဉကြီး+ရေးချ+ဏကြီးသတ် ‘ဉာဏ်’ ဟု ပေါင်းရသည်။"], ["ဣန္ဒြေ", "အိန္ဒြေ", "သီးခြားသရ ‘ဣ’ နှင့် နငယ်+ဒထွေးရရစ်ဆင့် ‘န္ဒြေ’ ဖြစ်သည်။"], ["ဥပဒ္ဒဝေါ", "ဥပဒဝေါ", "ဘေးအန္တရာယ်ကို ဒထွေးနှစ်လုံးဆင့် ‘ဒ္ဒ’ ဖြင့် ‘ဥပဒ္ဒဝေါ’ ဟု ပေါင်းသည်။"], ["လောကဓံ", "လောကဒံ", "ဓအောက်ခြိုက်သေးသေးတင် ‘ဓံ’ ဖြစ်သည်။"], ["ပဉ္စသီ", "ပဉ္စသီလ်", "ငါးပါးသီလကို ဉလေး+စလုံးဆင့် ‘ပဉ္စသီ’ ဟု ပေါင်းသည်။"], ["ကိတ္တိမသား", "ကိတိမသား", "မွေးစားသားကို တဝမ်းပူဆင့် ‘တ္တိ’ ဖြင့် ‘ကိတ္တိမသား’ ဟု ပေါင်းသည်။"], ["နိဿရည်း", "နိသရည်း", "လိုက်နာဖွယ်နည်းနာကို သနှစ်လုံးဆင့် ‘ဿ’ နှင့် ညသတ် ‘ရည်း’ ဟု ပေါင်းသည်။"], ["ဝသုန္ဓရေ", "ဝသုန်ဓရေ", "မြေကြီးကို နငယ်+ဓအောက်ခြိုက်ဆင့် ‘န္ဓ’ ဖြင့် ‘ဝသုန္ဓရေ’ ဟု ပေါင်းသည်။"], ["မဟာဒါန်", "မဟာဒံ", "ကြီးမြတ်သောအလှူကို ဒါ+နသတ် ‘ဒါန်’ ဟု ပေါင်းသည်။"], ["အနဂ္ဃရတနာ", "အနဂဃရတနာ", "ဂငယ်+ဃကြီးဆင့် ‘ဂ္ဃ’ ဖြင့် ‘အနဂ္ဃရတနာ’ ဟု ပေါင်းသည်။"], ["သုဒဿနာ", "သုဒသနာ", "သိကြားမင်းစံရာမြို့ကို သနှစ်လုံးဆင့် ‘ဿ’ ဖြင့် ‘သုဒဿနာ’ ဟု ပေါင်းသည်။"], ["ဗီရဏီ", "ဗီရနီ", "ဏကြီး ‘ဏီ’ ဖြင့် ‘ဗီရဏီ’ ဟု ပေါင်းသည်။"], ["မာဏဝီ", "မာနဝီ", "မိန်းမပျိုကို ဏကြီး ‘ဏ’ ဖြင့် ‘မာဏဝီ’ ဟု ပေါင်းသည်။"], ["ပြာသာဒ်", "ပြာသာတ်", "အမိုးဘုံဆင့်အဆောက်အအုံကို ဒထွေးသတ် ‘သာဒ်’ ဟု ပေါင်းသည်။"], ["ကမ္ဗလာ", "ကံဗလာ", "သားမွေးအခင်းကို မ+ဗဆင့် ‘မ္ဗ’ ဖြင့် ‘ကမ္ဗလာ’ ဟု ပေါင်းသည်။"], ["သင်္ဂဟ", "သင်ဂဟ", "မိတ်ဆွေအပေါင်းအသင်းကို ငသတ်ကင်းစီး ‘င်္ဂ’ ဖြင့် ‘သင်္ဂဟ’ ဟု ပေါင်းသည်။"], ["ပါမောက္ခ", "ပါမောက်ခ", "ကကြီး+ခခွေးဆင့် ‘က္ခ’ ဖြင့် ‘ပါမောက္ခ’ ဟု ပေါင်းသည်။"], ["ကဝိဗျူဟာ", "ကဝိပြူဟာ", "ဗလချိုက်ယပင့် ‘ဗျူ’ ဖြင့် ‘ကဝိဗျူဟာ’ ဟု ပေါင်းသည်။"], ["နိပါတ်တော်", "နိပတ်တော်", "ငါးရာ့ငါးဆယ်ဇာတ်ဝတ္ထုကို ‘ပါတ်’ (ရေးချ+တသတ်) ဟု ပေါင်းသည်။"], ["သုခုမ", "သုကုမ", "သိမ်မွေ့သောအနုပညာကို ခခွေး ‘ခု’ ဖြင့် ‘သုခုမ’ ဟု ပေါင်းသည်။"], ["သိင်္ဂီ", "သိင်ဂီ", "ရွှေကောင်းကို ငသတ်ကင်းစီး ‘င်္ဂီ’ ဖြင့် ‘သိင်္ဂီ’ ဟု ပေါင်းသည်။"], ["သမ္ဘာ", "သံဘာ", "ဘုန်းကံပါရမီကို မ+ဘကုန်းဆင့် ‘မ္ဘာ’ ဖြင့် ‘သမ္ဘာ’ ဟု ပေါင်းသည်။"], ["ဥကင်", "ဥက္ကင်", "ရာဇပလ္လင်အထွတ်ကို ‘ဥကင်’ ဟု ပေါင်းသည်။"], ["ဥက္ကဋ္ဌ", "ဥက္ကဌ", "အကြီးအမှူးကို ကကြီးဆင့် ‘က္က’ နှင့် ဋ+ဌဆင့် ‘ဋ္ဌ’ ဖြင့် ‘ဥက္ကဋ္ဌ’ ဟု ပေါင်းသည်။"], ["စည်းကမ်း", "စီးကမ်း", "လိုက်နာရမည့်စည်းမျဉ်းကို ညသတ် ‘စည်း’ နှင့် မသတ် ‘ကမ်း’ ဟု ပေါင်းသည်။"], ["ပတ်ဝန်းကျင်", "ပတ်ဝန်းကြင်", "ကကြီးယပင့် ‘ကျင်’ ဖြင့် ‘ပတ်ဝန်းကျင်’ ဟု ပေါင်းသည်။"], ["ယဉ်ကျေးမှု", "ယဉ်ကြေးမှု", "ကကြီးယပင့် ‘ကျေး’ ဖြင့် ‘ယဉ်ကျေးမှု’ ဟု ပေါင်းသည်။"], ["ကြိုးစား", "ကျိုးစား", "ကကြီးရရစ် ‘ကြိုး’ ဖြင့် ‘ကြိုးစား’ ဟု ပေါင်းသည်။"], ["အတွေ့အကြုံ", "အတွေ့အကျုံ", "ကကြီးရရစ် ‘ကြုံ’ ဖြင့် ‘အတွေ့အကြုံ’ ဟု ပေါင်းသည်။"], ["ရည်ရွယ်ချက်", "ရည်ရွယ်ခြက်", "ချက် (ယပင့်) ဖြင့် ‘ရည်ရွယ်ချက်’ ဟု ပေါင်းသည်။"], ["ကျန်းမာရေး", "ကြန်းမာရေး", "ကကြီးယပင့် ‘ကျန်း’ ဖြင့် ‘ကျန်းမာရေး’ ဟု ပေါင်းသည်။"], ["အကျိုးကျေးဇူး", "အကြိုးကျေးဇူး", "ကကြီးယပင့် ‘ကျိုး’ ဖြင့် ‘အကျိုးကျေးဇူး’ ဟု ပေါင်းသည်။"], ["အကြောင်းအရာ", "အကျောင်းအရာ", "ကကြီးရရစ် ‘ကြောင်း’ ဖြင့် ‘အကြောင်းအရာ’ ဟု ပေါင်းသည်။"], ["လေ့ကျင့်ခြင်း", "လေ့ကျင့်ချင်း", "ကြိယာနာမ်ပြု ‘ခြင်း’ (ရရစ်) ဖြင့် ပေါင်းရသည်။"], ["ဆောင်ရွက်", "ဆောင်ယွက်", "ရကောက်ဝဆွဲ ‘ရွက်’ ဖြင့် ‘ဆောင်ရွက်’ ဟု ပေါင်းသည်။"], ["လျှောက်ထား", "ရှောက်ထား", "လ+ယပင့်+ဟထိုး ‘လျှောက်’ ဖြင့် ပေါင်းရသည်။"], ["စည်းလုံးညီညွတ်", "စီးလုံးညီညွတ်", "ညသတ် ‘စည်း’ နှင့် ည+ဝဆွဲ+တသတ် ‘ညွတ်’ ဖြစ်သည်။"], ["အသိအမှတ်ပြု", "အသိအမတ်ပြု", "မ+ဟထိုး+တသတ် ‘မှတ်’ ဖြင့် ပေါင်းသည်။"], ["ဝတ္တရား", "ဝတ်တရား", "တာဝန်ဝတ္တရားကို တဝမ်းပူဆင့် ‘ဝတ္တရား’ ဟု ပေါင်းသည်။"], ["ဗဟုသုတ", "ဗဟုသုတ္တ", "အကြားအမြင်ပညာကို တဝမ်းပူတစ်လုံးတည်း ‘ဗဟုသုတ’ ဟု ပေါင်းသည်။"], ["ဘာသန္တရ", "ဘာသန်တရ", "နငယ်+တဝမ်းပူဆင့် ‘န္တ’ ဖြင့် ‘ဘာသန္တရ’ ဟု ပေါင်းသည်။"], ["စကြဝဠာ", "စကြာဝဠာ", "စကြဝဠာကို ရေးချမပါဘဲ ‘စကြဝဠာ’ (ဠကြီး) ဟု ပေါင်းသည်။"], ["မေတ္တာ", "မေတာ", "တဝမ်းပူဆင့် ‘တ္တာ’ ဖြင့် ‘မေတ္တာ’ ဟု ပေါင်းသည်။"], ["သစ္စာ", "သစ်စာ", "စလုံးဆင့် ‘စ္စာ’ ဖြင့် ‘သစ္စာ’ ဟု ပေါင်းသည်။"]];
+
+function shuffle(a) {
+  const arr = a.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+let order = [], idx = 0, correct = 0, answered = false;
+
+function startDrill() {
+  order = shuffle(PAIRS);
+  idx = 0;
+  correct = 0;
+  renderDrill();
+}
+
+function renderDrill() {
+  answered = false;
+  document.getElementById('drillProgress').textContent = 'မေးခွန်း — ' + Math.min(idx + 1, order.length) + ' / ' + order.length;
+  document.getElementById('drillScore').textContent = 'မှန်ကန်မှု — ' + correct + ' / ' + idx;
+  const box = document.getElementById('drillBox');
+  box.replaceChildren();
+
+  if (idx >= order.length) {
+    const done = document.createElement('div');
+    done.className = 'q-fb good';
+    done.textContent = 'လေ့ကျင့်ခန်း ပြီးဆုံးပါပြီ။ စုစုပေါင်းရမှတ် — ' + correct + ' / ' + order.length;
+    box.append(done);
+    return;
+  }
+
+  const [good, bad, note] = order[idx];
+  const mode = document.getElementById('drillMode').value;
+  const blk = document.createElement('div');
+  blk.className = 'q-block';
+
+  const fb = document.createElement('div');
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'btn';
+  nextBtn.textContent = 'နောက်တစ်ပုဒ် →';
+  nextBtn.style.marginTop = '12px';
+  nextBtn.disabled = true;
+  nextBtn.onclick = () => { idx++; renderDrill(); };
+
+  function evaluate(val) {
+    if (answered) return;
+    answered = true;
+    const ok = val.trim().normalize('NFC') === good.normalize('NFC');
+    if (ok) correct++;
+    fb.className = 'q-fb ' + (ok ? 'good' : 'bad');
+    fb.textContent = (ok ? '✓ မှန်ကန်ပါသည်။ ' : '✕ မှားယွင်းပါသည်။ အဖြေမှန် — ' + good + '။ ') + note;
+    nextBtn.disabled = false;
+    document.getElementById('drillScore').textContent = 'မှန်ကန်မှု — ' + correct + ' / ' + (idx + 1);
+    blk.querySelectorAll('button.q-opt, input, button.act-btn').forEach(el => el.disabled = true);
+  }
+
+  if (mode === 'choose') {
+    const t = document.createElement('div');
+    t.className = 'q-title';
+    t.textContent = 'မှန်ကန်သော မြန်မာသတ်ပုံကို ရွေးချယ်ပါ။';
+    blk.append(t);
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    const choices = Math.random() < 0.5 ? [good, bad] : [bad, good];
+    choices.forEach(ch => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'q-opt';
+      b.textContent = ch;
+      b.onclick = () => {
+        evaluate(ch);
+        b.classList.add(ch === good ? 'selected-good' : 'selected-bad');
+      };
+      opts.append(b);
+    });
+    blk.append(opts);
+  } else {
+    const t = document.createElement('div');
+    t.className = 'q-title';
+    t.textContent = 'အောက်ပါသတ်ပုံအမှန်ကို မှတ်သားပြီး ဖျောက်၍ အလွတ်ပြန်ရေးပါ။';
+    const wordEl = document.createElement('div');
+    wordEl.style.cssText = 'font-size:1.5rem;font-weight:800;color:var(--brand);margin:10px 0;';
+    wordEl.textContent = good;
+    const hideBtn = document.createElement('button');
+    hideBtn.type = 'button';
+    hideBtn.className = 'btn btn-outline act-btn';
+    hideBtn.textContent = 'စာလုံးဖျောက်၍ ရေးမည်';
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.placeholder = 'သတ်ပုံအမှန်ကို ဤနေရာတွင် ရိုက်ထည့်ပါ...';
+    inp.disabled = true;
+    inp.style.cssText = 'display:block;width:100%;max-width:420px;margin:10px 0;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;';
+    const chk = document.createElement('button');
+    chk.type = 'button';
+    chk.className = 'btn act-btn';
+    chk.textContent = 'စစ်ဆေးမည်';
+    chk.disabled = true;
+    hideBtn.onclick = () => {
+      wordEl.hidden = true;
+      hideBtn.disabled = true;
+      inp.disabled = false;
+      chk.disabled = false;
+      inp.focus();
+    };
+    chk.onclick = () => evaluate(inp.value);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !chk.disabled) evaluate(inp.value); });
+    blk.append(t, wordEl, hideBtn, inp, chk);
+  }
+
+  blk.append(fb, nextBtn);
+  box.append(blk);
+}
+
+// 10-question test mode
+let testQ = [], testA = [];
+function startTest() {
+  testQ = shuffle(PAIRS).slice(0, 10).map(([g, b, n]) => {
+    const opts = Math.random() < 0.5 ? [g, b] : [b, g];
+    return { good: g, opts, ans: opts.indexOf(g), note: n };
+  });
+  testA = Array(testQ.length).fill(-1);
+  renderTest();
+}
+
+function renderTest() {
+  const box = document.getElementById('testBox');
+  box.replaceChildren();
+  let right = 0, done = 0;
+  testQ.forEach((item, i) => {
+    const c = testA[i];
+    if (c >= 0) { done++; if (c === item.ans) right++; }
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (i + 1) + '။ မှန်ကန်သော သတ်ပုံကို ရွေးပါ။';
+    blk.append(title);
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    item.opts.forEach((o, j) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'q-opt';
+      b.textContent = o;
+      if (c >= 0) {
+        b.disabled = true;
+        if (j === c && j === item.ans) b.classList.add('selected-good');
+        else if (j === c && j !== item.ans) b.classList.add('selected-bad');
+        else if (j === item.ans) b.classList.add('reveal-good');
+      }
+      b.onclick = () => { testA[i] = j; renderTest(); };
+      opts.append(b);
+    });
+    blk.append(opts);
+    if (c >= 0) {
+      const fb = document.createElement('div');
+      const ok = c === item.ans;
+      fb.className = 'q-fb ' + (ok ? 'good' : 'bad');
+      fb.textContent = (ok ? '✓ မှန်ကန်ပါသည်။ ' : '✕ မှားယွင်းပါသည်။ အဖြေမှန် — ' + item.good + '။ ') + item.note;
+      blk.append(fb);
+    }
+    box.append(blk);
+  });
+  document.getElementById('testScore').textContent = 'ရမှတ် — ' + right + ' / ' + testQ.length + ' (ဖြေဆိုပြီး ' + done + '/' + testQ.length + ')';
+}
+
+function renderRef() {
+  const q = document.getElementById('refSearch').value.trim();
+  const tbody = document.getElementById('refBody');
+  tbody.replaceChildren();
+  PAIRS.filter(([g, b, n]) => !q || g.includes(q) || b.includes(q) || n.includes(q)).forEach(([g, b, n], i) => {
+    const tr = document.createElement('tr');
+    const td0 = document.createElement('td'); td0.textContent = String(i + 1);
+    const td1 = document.createElement('td'); td1.className = 'correct-word'; td1.textContent = g;
+    const td2 = document.createElement('td'); td2.className = 'wrong-word'; td2.textContent = b;
+    const td3 = document.createElement('td'); td3.textContent = n;
+    tr.append(td0, td1, td2, td3);
+    tbody.append(tr);
+  });
+}
+
+function showTab(tab) {
+  ['tabDrill','tabTest','tabRef'].forEach(id => document.getElementById(id).classList.toggle('active', id === tab));
+  document.getElementById('drillPanel').hidden = tab !== 'tabDrill';
+  document.getElementById('testPanel').hidden = tab !== 'tabTest';
+  document.getElementById('refPanel').hidden = tab !== 'tabRef';
+  if (tab === 'tabTest' && !testQ.length) startTest();
+}
+
+document.getElementById('tabDrill').onclick = () => showTab('tabDrill');
+document.getElementById('tabTest').onclick = () => showTab('tabTest');
+document.getElementById('tabRef').onclick = () => showTab('tabRef');
+document.getElementById('restartDrill').onclick = startDrill;
+document.getElementById('drillMode').onchange = startDrill;
+document.getElementById('newTest').onclick = startTest;
+document.getElementById('refSearch').addEventListener('input', renderRef);
+
+startDrill();
+renderRef();
+</script>
+</body>
+</html>

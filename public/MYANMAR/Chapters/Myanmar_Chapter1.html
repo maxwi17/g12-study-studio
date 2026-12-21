@@ -1,1 +1,561 @@
-<!doctype html><html lang="my"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>အခြေခံသင်ခန်းစာ — အခန်း ၁</title><style>*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:18px;background:#faf7f1;color:#30251e;font:17px/1.9 sans-serif}header,section{background:white;padding:20px;border-radius:14px;margin:14px 0}header{background:#75432c;color:white}button,input,textarea{font:inherit}button{padding:10px 14px;border:1px solid #ad927e;border-radius:9px;background:white;color:#39291f;margin:4px;cursor:pointer}button.active{background:#75432c;color:white}textarea{width:100%;min-height:90px}small{color:#65584e}header small{color:white}.good{color:#16713c}.bad{color:#a32a22}</style><header><small>ဒွါဒသမတန်း မြန်မာစာ · အပိုင်း (၁)</small><h1>စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံများ</h1></header><p>သင်ရိုးစာမျက်နှာ ၁–၆ ကို အခြေခံထားသော ရှင်းလင်းချက်မူကြမ်း။ မူရင်းစာသားအတိုင်း ကူးယူထားခြင်းမဟုတ်ပါ။</p><nav id="levels"></nav><main id="lesson"></main><section><h2>လေ့ကျင့်ခန်း</h2><p id="score"></p><div id="quiz"></div><button id="reset">ပြန်လည်ဖြေဆိုရန်</button></section><section><h2>ကွက်လပ်ဖြည့်</h2><p>စကားပြောနှုန်းနှင့် ဆိုင်သော သဘောတရားမှာ အသံ ______ သဘောတရား ဖြစ်သည်။</p><input id="blank" aria-label="အဖြေ"><button id="check">စစ်ဆေးရန်</button><p id="feedback" aria-live="polite"></p></section><section><h2>ကိုးကားချက်</h2><p>ဒွါဒသမတန်း မြန်မာစာ သင်ရိုးစာအုပ်၊ စာမျက်နှာ ၁–၆။ အထူးထုတ်စာအုပ်၏ မေးခွန်းပုံစံကို ကိုးကားထားသည်။ လေ့ကျင့်ခန်းများသည် ထပ်ဆောင်းရေးသားထားသော မေးခွန်းများဖြစ်သည်။</p></section><script>const lessons=[["အသံအနိမ့်အမြင့်သဘောတရား", "၁–၂", "စကားပြောရာတွင် အသံအနိမ့်အမြင့် ပြောင်းလဲခြင်းဖြင့် ပြောလိုသော သဘောထားနှင့် ခံစားချက်ကို ဖော်ပြနိုင်သည်။", "တူညီသော စကားကိုပင် အသံအနိမ့်အမြင့် ပြောင်း၍ ပြောဆိုကြည့်ပါ။ မေးမြန်းခြင်း၊ အံ့ဩခြင်းနှင့် အတည်ပြုခြင်းတို့၏ ကွာခြားချက်ကို သတိပြုပါ။", "စကားပြောသူ၏ ရည်ရွယ်ချက်ကို အသံအနိမ့်အမြင့်က မည်သို့ အထောက်အကူပြုသနည်း။"], ["အသံအလေးအပေါ့သဘောတရား", "၃–၄", "စကားပြောရာတွင် အရေးပါသော စကားလုံးကို ဖိ၍ ပြောဆိုခြင်းဖြင့် ဆိုလိုရင်းကို ပိုမိုပေါ်လွင်စေနိုင်သည်။", "“မောင်မောင် မနက်ဖြန် ကျောင်းသွားမယ်” ဟူသော စကားတွင် မောင်မောင်၊ မနက်ဖြန်၊ ကျောင်း ဟူသော စကားလုံးတို့ကို တစ်လှည့်စီ ဖိ၍ ပြောကြည့်ပါ။", "အသံအလေးအပေါ့ ပြောင်းလဲခြင်းကြောင့် အာရုံစိုက်ရမည့် အချက် မည်သို့ပြောင်းလဲသနည်း။"], ["အသံအနှေးအမြန်သဘောတရား", "၅–၆", "စကားပြောနှုန်းကို အကြောင်းအရာနှင့် နားထောင်သူတို့အလိုက် သင့်တော်စွာ ပြောင်းလဲသင့်သည်။", "အရေးကြီးသော အချက်ကို ဖြည်းဖြည်းနှင့် ရှင်းလင်းစွာ ပြောကြည့်ပါ။ မြန်လွန်းခြင်းနှင့် နှေးလွန်းခြင်းတို့ကို နှိုင်းယှဉ်ပါ။", "နားထောင်သူ နားလည်လွယ်စေရန် စကားပြောနှုန်းကို မည်သို့ ချိန်ညှိမည်နည်း။"]],qs=[["အသံအနိမ့်အမြင့်သည် ပြောလိုသော ခံစားချက်ကို ဖော်ပြရာတွင် အထောက်အကူပြုသည်။", ["မှန်", "မှား"], 0, "အသံအနိမ့်အမြင့်ဖြင့် ခံစားချက်ကို ဖော်ပြနိုင်သည်။"], ["စကားလုံးတစ်လုံးကို ဖိ၍ ပြောခြင်းသည် အသံအလေးအပေါ့နှင့် ဆိုင်သည်။", ["မှန်", "မှား"], 0, "ဖိ၍ပြောခြင်းက အရေးပါသော အချက်ကို ပေါ်လွင်စေသည်။"], ["စကားကို အမြဲတမ်း မြန်မြန်ပြောသင့်သည်။", ["မှန်", "မှား"], 1, "အခြေအနေအလိုက် ပြောနှုန်းကို ချိန်ညှိသင့်သည်။"], ["စကားပြောနှုန်းနှင့် သက်ဆိုင်သော သဘောတရားမှာ အဘယ်နည်း။", ["အသံအလေးအပေါ့", "အသံအနှေးအမြန်", "အသံအနိမ့်အမြင့်"], 1, "အနှေးအမြန်သည် ပြောဆိုသည့်နှုန်းနှင့် ဆိုင်သည်။"], ["အရေးကြီးသော စကားလုံးကို ပေါ်လွင်စေရန် မည်သည့်နည်းကို သုံးနိုင်သနည်း။", ["ဖိ၍ပြောခြင်း", "အမြဲမြန်မြန်ပြောခြင်း", "စကားမပြောခြင်း"], 0, "ဖိ၍ပြောခြင်းသည် အာရုံစိုက်စေသည်။"], ["စကားပြောနှုန်းကို မည်သည့်အချက်အလိုက် ချိန်ညှိသင့်သနည်း။", ["နားထောင်သူနှင့် အကြောင်းအရာ", "အချိန်တိုရန်သာ", "အမြန်ဆုံးဖြစ်ရန်သာ"], 0, "နားထောင်သူနှင့် အကြောင်းအရာကို ထည့်သွင်းစဉ်းစားရသည်။"]];let level=0,answers=Array(qs.length).fill(-1);const $=id=>document.getElementById(id);function render(){ $('levels').innerHTML='';['အခြေခံအဆင့်','ကျွမ်းကျင်အဆင့်','ဂုဏ်ထူးအဆင့်'].forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.className=i===level?'active':'';b.onclick=()=>{level=i;render()};$('levels').append(b)});$('lesson').innerHTML=lessons.map(l=>`<section><h2>${l[0]}</h2><small>သင်ရိုးစာမျက်နှာ ${l[1]}</small><p>${l[2]}</p>${level>0?`<h3>လေ့ကျင့်ရန် သာဓက</h3><p>${l[3]}</p>`:''}${level>1?`<h3>ရေးသားဖြေဆိုရန်</h3><p>${l[4]}</p><textarea aria-label="ရေးသားဖြေဆိုရန်"></textarea><details><summary>အဖြေတွင် ပါဝင်သင့်သော အချက်များ</summary>${l[2]} ${l[3]}</details>`:''}</section>`).join('')}function quiz(){ $('quiz').innerHTML='';qs.forEach((q,i)=>{let d=document.createElement('div');d.innerHTML=`<p>${i+1}။ ${q[0]}</p>`;q[1].forEach((o,j)=>{let b=document.createElement('button');b.textContent=o;b.className=answers[i]===j?'active':'';b.onclick=()=>{answers[i]=j;quiz()};d.append(b)});if(answers[i]>=0){let f=document.createElement('p');f.className=answers[i]===q[2]?'good':'bad';f.textContent=(answers[i]===q[2]?'မှန်ပါသည်။ ':'မှားပါသည်။ ')+q[3];d.append(f)}$('quiz').append(d)});$('score').textContent='ရမှတ် — '+answers.filter((a,i)=>a===qs[i][2]).length+'/'+qs.length} $('reset').onclick=()=>{answers.fill(-1);quiz()};$('check').onclick=()=>{$('feedback').textContent=$('blank').value.normalize('NFC').replace(/\s/g,'')==='အနှေးအမြန်'?'မှန်ပါသည်။':'အဖြေမှန် — အနှေးအမြန်'};render();quiz();</script></html>
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံများ — ဒွါဒသမတန်း မြန်မာစာ</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="သင်ခန်းစာ လမ်းညွှန်">
+    <a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="nav-pair"><a href="Myanmar_Chapter2.html">အခန်း (၂) အပြောနည်းလမ်းများ →</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">အပိုင်း (၁) · အပြောသင်ခန်းစာ · အခန်း (၁)</div>
+    <h1>စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံများ</h1>
+    <div class="hero-meta">
+      <span>စာရေးသူ/စာဆို — ဘာသာဗေဒနှင့် သဒ္ဒဗေဒ ကိုးကားချက်</span>
+      <span>ခေတ်/အမျိုးအစား — ခေတ်သစ်ဘာသာဗေဒ (အပြောသင်ခန်းစာ)</span>
+      <span>သင်ရိုးစာမျက်နှာ — ၁–၆</span>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="အပိုင်းအလိုက် သွားရန်">
+    <a href="#overview">အနှစ်ချုပ်</a>
+    <a href="#vocab">ခက်ဆစ်</a>
+    <a href="#appreciation">စာပေအနုပညာ</a>
+    <a href="#qa">မေးခွန်းနှင့်အဖြေ</a>
+    <a href="#quiz-sec">လေ့ကျင့်ခန်း Quiz</a>
+    <a href="#scans">မူရင်းစာမျက်နှာ</a>
+  </nav>
+
+  <section id="overview" class="card">
+    <h2>သင်ခန်းစာ အနှစ်ချုပ်နှင့် အဓိကအချက်များ</h2>
+    <p>ထိထိရောက်ရောက် စကားပြောဆိုဆက်သွယ်ရာတွင် စကားလုံးများ၏ အနက်အဓိပ္ပာယ်သာမက စကားသံကို အလှဆင်ပေးသည့် မွမ်းမံသံများ (Suprasegmental Features) ဖြစ်သော အသံအနိမ့်အမြင့်၊ အသံအလေးအပေါ့နှင့် အသံအနှေးအမြန် သဘောတရား ၃ ရပ်သည် အလွန်အရေးပါသည်။</p><p>အသံအနိမ့်အမြင့်နှင့် ဝါကျနိမ့်မြင့်သံများသည် အပြောစကား၏ လေယူလေသိမ်းနှင့် ထင်ရှားပေါ်လွင်မှုကို ဖန်တီးပေးသည်။ အသံကြိုး၏ အလျား၊ အထူအပါးနှင့် တင်းအားပေါ်မူတည်၍ တုန်ခါမှုကြိမ်နှုန်း ကွဲပြားရာ အမျိုးသားများ၏ အသံကြိုးသည် ပိုရှည်သဖြင့် အမျိုးသမီးနှင့် ကလေးများထက် အသံပိုနိမ့်၍ လေးနက်သည်။</p><p>အသံအလေးအပေါ့ (Stress) သည် စကားလုံးတစ်ခုကို လေအင်အားများများသုံး၍ အထူးအားထုတ်ရွတ်ဆိုခြင်းဖြင့် ဆိုလိုရင်းကို ပိုမိုပေါ်လွင်စေသည်။ အသံအနှေးအမြန် (Speech Rate) ကိုမူ ပြောသည့်အကြောင်းအရာနှင့် နားထောင်သူပရိသတ်၏ နားလည်နိုင်စွမ်းအလိုက် သင့်လျော်စွာ ချိန်ညှိပြောဆိုရသည်။</p>
+    <div class="keypoints">
+      <h3>သင်ခန်းစာဆိုလိုရင်း (စာမေးပွဲအတွက် မဖြစ်မနေ မှတ်သားရန်)</h3>
+      <ul><li>အသံအနိမ့်အမြင့်သည် မည်သည့်ဘာသာစကားတွင်မဆို အတိမ်းအစောင်းမခံနိုင်သော သဘောတရားဖြစ်ပြီး လွဲမှားပါက အဓိပ္ပာယ်အမှားနှင့် ရှုပ်ထွေးမှု ဖြစ်ပေါ်စေသည်။</li><li>စကားသံတစ်ခုချင်းစီ၏ ပုံမှန်နိမ့်မြင့်သံသည် အသံကြိုးတုန်ခါမှုကြိမ်နှုန်း (အသံကြိုး၏ အလျား၊ အထူအပါး၊ တင်းအား) အပေါ် မူတည်သည်။</li><li>အသံအလေးအပေါ့တွင် စကားလုံးအသံအလေးအပေါ့နှင့် ဝါကျအသံအလေးအပေါ့ ဟူ၍ နှစ်မျိုးရှိသည်။</li><li>စကားပြောနှုန်းကို တစ်သမတ်တည်းမထားဘဲ နားထောင်သူပရိသတ်၊ မိခင်ဘာသာစကား ကွာခြားမှုနှင့် ပြောသည့်အကြောင်းအရာအလိုက် ချိန်ညှိရမည်။</li></ul>
+    </div>
+  </section>
+
+  <section id="vocab" class="card">
+    <h2>အဓိက ဘာသာဗေဒဝေါဟာရများ</h2>
+    <div class="vocab-controls">
+      <input id="vocabSearch" type="search" placeholder="ခက်ဆစ် သို့မဟုတ် အဓိပ္ပာယ် ရှာဖွေရန်..." aria-label="ခက်ဆစ်ရှာဖွေရန်">
+      <button type="button" class="btn btn-outline" id="toggleFlash">အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်</button>
+    </div>
+    <div id="vocabGrid" class="vocab-grid"></div>
+  </section>
+
+  <section id="appreciation" class="card">
+    <h2>သာဓကနှင့် လက်တွေ့အသုံးချပုံ</h2>
+    <div class="appreciation-box"><h3>၁။ အသံအလေးအပေါ့ သာဓက (“မောင်မောင် မနေ့က မန္တလေးကို မီးရထားနဲ့ သွားတယ်”)</h3><p>“မောင်မောင်” ကို အလေးအနက် ဖိပြောလျှင် အခြားသူမဟုတ်ဘဲ မောင်မောင်သာ သွားကြောင်း ပေါ်လွင်သည်။</p><p>“မနေ့က” ကို ဖိပြောလျှင် အချိန်ကာလကို အဓိကထားကြောင်း ပေါ်လွင်ပြီး၊ “မန္တလေးကို” ကို ဖိပြောလျှင် သွားသည့်နေရာ၊ “မီးရထားနဲ့” ကို ဖိပြောလျှင် စီးနင်းသည့်ယာဉ်ကို အာရုံစိုက်စေသည်။ ဤသို့ ဖိပြောသည့် စကားလုံးတစ်လုံးသည် အသံလေးဖြစ်ပြီး ကျန်စကားလုံးများသည် အသံပေါ့များ ဖြစ်သွားကြသည်။</p></div><div class="appreciation-box"><h3>၂။ အသံအနှေးအမြန်ကို ချိန်ညှိရန် လိုအပ်သည့် အခြေအနေများ</h3><p>အရပ်ဒေသတစ်ခုမှ အခြားအရပ်ဒေသသို့ ပြောင်းရွှေ့ပြောဆိုရသည့်အခါ၊ ဖောက်သည်များ သို့မဟုတ် လုပ်ဖော်ကိုင်ဖက်များရှေ့တွင် ဟောပြောပွဲပြုလုပ်သည့်အခါနှင့် မိခင်ဘာသာစကားမတူသူများအား ပြောဆိုသည့်အခါ စကားပြောနှုန်းကို လျှော့ချ၍ ရှင်းလင်းစွာ ပြောဆိုသင့်သည်။</p></div>
+  </section>
+
+  <section id="qa" class="card">
+    <h2>စာမေးပွဲပုံစံ မေးခွန်းနှင့် နမူနာအဖြေများ</h2>
+    <div style="margin-bottom:10px;">
+      <button type="button" class="btn btn-outline" id="toggleAllQa">နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်</button>
+    </div>
+    <div id="qaList"><details class="qa-item"><summary>1။ အသံအနိမ့်အမြင့်သည် မည်သည့်အတွက်ကြောင့် အတိမ်းအစောင်းမခံနိုင်သော သဘောတရားတစ်ရပ် ဖြစ်နေပါသနည်း။</summary><div class="qa-ans">အသံအနိမ့်အမြင့်နှင့် ဝါကျနိမ့်မြင့်သံများ တိမ်းစောင်းလွဲချော်လျှင် သတ်မှတ်ထားသော အနက်အဓိပ္ပာယ်ကို မရရှိနိုင်တော့ပေ။ မှန်ကန်သော ဝါကျနိမ့်မြင့်သံနှင့် နိမ့်မြင့်သံအဆင့်တို့ကို မသုံးနိုင်ခဲ့လျှင် မလိုလားအပ်သော အဓိပ္ပာယ်အမှားများ ထွက်ပေါ်လာနိုင်ပြီး လက်ရှိအခြေအနေနှင့် မဆိုင်သကဲ့သို့ ဖြစ်နေတတ်ကာ နာသူတွင် ရှုပ်ထွေးမှုနှင့် ငြီးငွေ့မှုတို့ကို ဖြစ်ပေါ်စေသောကြောင့် အတိမ်းအစောင်းမခံနိုင်သော သဘောတရားဖြစ်သည်။</div></details><details class="qa-item"><summary>2။ စကားသံတစ်ခုချင်း၏ ပုံမှန်နိမ့်မြင့်သံသည် မည်သည်အပေါ်တွင် မူတည်နေပါသနည်း။</summary><div class="qa-ans">စကားသံတစ်ခုချင်း၏ ပုံမှန်နိမ့်မြင့်သံသည် လှုပ်ရှားနေသော အသံကြိုးနှင့် ယင်းအသံကြိုး၏ တုန်ခါမှုကြိမ်နှုန်းအပေါ်တွင် မူတည်နေသည်။ အသံကြိုးတုန်ခါမှုကြိမ်နှုန်းသည် အသံကြိုး၏ အလျား၊ အထူအပါးနှင့် တင်းအားတို့အပေါ်တွင် လုံးလုံးလျားလျား တည်မှီဖြစ်ပေါ်သည်။</div></details><details class="qa-item"><summary>3။ အသံအလေးအပေါ့ သဘောတရားကို သာဓကဖြင့် ရှင်းပြပါ။</summary><div class="qa-ans">အသံအလေးအပေါ့ဆိုသည်မှာ အခြေအနေအရ အရေးကြီးသော စကားလုံးတစ်ခုကို လေအင်အားများများသုံး၍ အထူးအားထုတ် ရွတ်ဆိုခြင်းဖြစ်သည်။ ဥပမာ- “မောင်မောင် မနေ့က မန္တလေးကို မီးရထားနဲ့ သွားတယ်” ဟူသော ဝါကျတွင် “မောင်မောင်” ကို ဖိပြောလျှင် မောင်မောင်သာ အရေးကြီးပြီး ကျန်စကားလုံးများ အသံပေါ့သွားသည်။ ထို့အတူ “မနေ့က”၊ “မန္တလေးကို”၊ “မီးရထားနဲ့” တို့ကို တစ်လှည့်စီ ဖိပြောခြင်းဖြင့် ဆိုလိုရင်းအာရုံစိုက်မှု ပြောင်းလဲသွားသည်။</div></details><details class="qa-item"><summary>4။ စကားပြောနှုန်းကို မည်သည့်အချက်များအလိုက် ပြောင်းလဲချိန်ညှိသင့်သနည်း။</summary><div class="qa-ans">စကားပြောနှုန်းကို တစ်သမတ်တည်း မထားဘဲ ပြောသည့်အကြောင်းအရာ၏ အရေးပါမှု၊ နားထောင်သူပရိသတ်၏ နားလည်နိုင်စွမ်း၊ အရပ်ဒေသနှင့် လေယူလေသိမ်း ကွာခြားမှု၊ ပြောဆိုသည့်ဘာသာစကားသည် မိခင်ဘာသာစကား ဟုတ်မဟုတ် စသည့်အချက်များအလိုက် ဆီလျော်အောင် ပြောင်းလဲချိန်ညှိသင့်သည်။</div></details></div>
+  </section>
+
+  <section id="quiz-sec" class="card">
+    <h2>အလိုအလျောက် အမှတ်ပေး လေ့ကျင့်ခန်း (Interactive Quiz)</h2>
+    <div class="quiz-header">
+      <span class="score-pill" id="quizScore">ရမှတ် — ၀ / 6</span>
+      <button type="button" class="btn btn-outline" id="quizReset">ပြန်လည်ဖြေဆိုရန်</button>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <section id="scans">
+    <details class="scan-details">
+      <summary>မူရင်းသင်ရိုးစာမျက်နှာများ ကြည့်ရန် (သင်ရိုးစာမျက်နှာ ၁–၆ · စာမျက်နှာ 6 မျက်နှာ)</summary>
+      <div class="scan-list"><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 7</figcaption><img loading="lazy" src="../Centers/qa_pages/7.jpg" alt="စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံများ စာမျက်နှာ 7"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 8</figcaption><img loading="lazy" src="../Centers/qa_pages/8.jpg" alt="စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံများ စာမျက်နှာ 8"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 9</figcaption><img loading="lazy" src="../Centers/qa_pages/9.jpg" alt="စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံများ စာမျက်နှာ 9"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 10</figcaption><img loading="lazy" src="../Centers/qa_pages/10.jpg" alt="စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံများ စာမျက်နှာ 10"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 11</figcaption><img loading="lazy" src="../Centers/qa_pages/11.jpg" alt="စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံများ စာမျက်နှာ 11"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 12</figcaption><img loading="lazy" src="../Centers/qa_pages/12.jpg" alt="စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံများ စာမျက်နှာ 12"></figure></div>
+    </details>
+  </section>
+</div>
+
+<script>
+const VOCAB = [["မွမ်းမံသံ", "စကားသံများကို အဓိပ္ပာယ်နှင့် ခံစားချက်ပေါ်လွင်စေရန် ဖြည့်စွက်ပေးသော အသံအနိမ့်အမြင့်၊ အလေးအပေါ့၊ အနှေးအမြန်တို့။"], ["ဝါကျနိမ့်မြင့်သံ", "ဝါကျတစ်ခုလုံး၏ အတက်အကျ လေယူလေသိမ်းသံ။"], ["အသံကြိုးတုန်ခါမှုကြိမ်နှုန်း", "အသံကြိုး၏ အလျား၊ အထူအပါးနှင့် တင်းအားတို့ကြောင့် ဖြစ်ပေါ်သော တုန်ခါမှုအကြိမ်ရေ။"], ["ပုံမှန်နိမ့်မြင့်သံ", "လူတစ်ဦးချင်းစီ၏ သဘာဝအတိုင်း သက်သောင့်သက်သာ ပြောဆိုနိုင်သော ပျမ်းမျှအသံအဆင့်။"], ["အသံအလေးအပေါ့", "အရေးကြီးသော စကားလုံးကို လေအင်အားပိုသုံး၍ ဖိပြောခြင်းနှင့် ကျန်စကားလုံးများကို ပေါ့၍ပြောခြင်း။"], ["သံပြောင်းသံလွှဲ", "ပြောသူ၏ ခံစားမှုနှင့် အခြေအနေအရ အသံအလေးအပေါ့ ပြောင်းလဲရွတ်ဆိုမှု။"], ["အသံအနှေးအမြန်", "တစ်မိနစ်အတွင်း ပြောဆိုသော စကားလုံးနှုန်း (စကားပြောနှုန်း)။"], ["လေယူလေသိမ်း", "စကားပြောရာတွင် အသံတက်ကျ၊ ရပ်နား၊ ဖိဖော့ပြုလုပ်ပုံဟန်။"]];
+const QUIZ = [{"q": "စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံ သဘောတရား သုံးရပ်မှာ အဘယ်နည်း။", "opts": ["အနိမ့်အမြင့်၊ အလေးအပေါ့၊ အနှေးအမြန်", "အနိမ့်အမြင့်၊ အတိုအရှည်၊ အကျယ်အကျဉ်း", "အလေးအပေါ့၊ သတ်ပုံ၊ ဝါကျဖွဲ့ထုံး", "အနှေးအမြန်၊ ကာရန်၊ အလင်္ကာ"], "ans": 0, "exp": "အခန်း (၁) တွင် အသံအနိမ့်အမြင့်၊ အသံအလေးအပေါ့နှင့် အသံအနှေးအမြန် သဘောတရား ၃ ရပ်ကို ဖော်ပြထားသည်။"}, {"q": "အသံကြိုး၏ တုန်ခါမှုကြိမ်နှုန်းသည် မည်သည့်အချက်များအပေါ် မူတည်သနည်း။", "opts": ["အသံကြိုး၏ အလျား၊ အထူအပါးနှင့် တင်းအား", "နှုတ်ခမ်းအရောင်နှင့် သွားအရေအတွက်", "စာဖတ်နှုန်းနှင့် မှတ်ဉာဏ်", "အခန်းအကျယ်အဝန်းနှင့် မိုက်ခရိုဖုန်း"], "ans": 0, "exp": "အသံကြိုးတုန်ခါမှုကြိမ်နှုန်းသည် အသံကြိုး၏ အလျား၊ အထူအပါးနှင့် တင်းအားတို့အပေါ် တည်မှီသည်။"}, {"q": "အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးနှင့် ကလေးများထက် ယေဘုယျအားဖြင့် မည်သို့ရှိသနည်း။", "opts": ["ပို၍မြင့်ပြီး စူးရှသည်", "ပိုမိုနိမ့်ကျပြီး လေးနက်သည်", "လုံးဝတူညီသည်", "အမြဲတမ်းတိုးသည်"], "ans": 1, "exp": "အမျိုးသားများတွင် ပိုမိုရှည်လျားသော အသံကြိုးရှိသဖြင့် အသံပိုမိုနိမ့်ကျပြီး လေးနက်သည်။"}, {"q": "စကားလုံးတစ်လုံးကို လေအင်အားများများသုံး၍ အထူးအားထုတ်ရွတ်ဆိုခြင်းသည် မည်သည့်သဘောတရားနည်း။", "opts": ["အသံအနိမ့်အမြင့်", "အသံအလေးအပေါ့", "အသံအနှေးအမြန်", "အရပ်အနား"], "ans": 1, "exp": "လေအင်အားပိုသုံး၍ ဖိရွတ်ဆိုခြင်းသည် အသံအလေးအပေါ့ (Stress) သဘောတရားဖြစ်သည်။"}, {"q": "“မောင်မောင် မနေ့က မန္တလေးကို မီးရထားနဲ့ သွားတယ်” တွင် “မနေ့က” ကို ဖိပြောလျှင် ကျန်စကားလုံးများ မည်သို့ဖြစ်သနည်း။", "opts": ["အသံလေးများဖြစ်သွားသည်", "အသံပေါ့များဖြစ်သွားသည်", "အဓိပ္ပာယ်ပျောက်သွားသည်", "ဝါကျမှားသွားသည်"], "ans": 1, "exp": "အာရုံစိုက်ဖိပြောသည့် စကားလုံးသာ အသံလေးဖြစ်ပြီး ကျန်စကားလုံးများသည် အသံပေါ့များ ဖြစ်သွားသည်။"}, {"q": "ပြောဆိုနေသည့် ဘာသာစကားသည် မိခင်ဘာသာစကား မဟုတ်ခဲ့လျှင် စကားပြောနှုန်းကို မည်သို့ပြုသင့်သနည်း။", "opts": ["ပိုမိုမြန်ဆန်စွာ ပြောသင့်သည်", "လျှော့ချ၍ ဖြည်းဖြည်းရှင်းလင်းစွာ ပြောသင့်သည်", "တစ်သမတ်တည်း အမြန်ပြောသင့်သည်", "အသံအကျယ်ဆုံးဖြင့် ပြောသင့်သည်"], "ans": 1, "exp": "လေယူလေသိမ်းကွာခြားနိုင်သဖြင့် စကားပြောနှုန်းကို လျှော့ချပြောဆိုခြင်းက ပရိသတ်နားလည်ရန် အထောက်အကူပြုသည်။"}];
+const STORE_KEY = "g12_mya_quiz_Myanmar_Chapter1.html";
+
+const vocabGrid = document.getElementById('vocabGrid');
+const vocabSearch = document.getElementById('vocabSearch');
+const toggleFlash = document.getElementById('toggleFlash');
+let flashMode = false;
+
+function renderVocab() {
+  const q = vocabSearch.value.trim();
+  vocabGrid.replaceChildren();
+  vocabGrid.className = 'vocab-grid' + (flashMode ? ' flash-mode' : '');
+  const filtered = VOCAB.filter(([w, m]) => !q || w.includes(q) || m.includes(q));
+  if (!filtered.length) {
+    const p = document.createElement('p');
+    p.textContent = 'ရှာဖွေသော ခက်ဆစ် မတွေ့ပါ။';
+    vocabGrid.append(p);
+    return;
+  }
+  filtered.forEach(([w, m]) => {
+    const item = document.createElement('div');
+    item.className = 'vocab-item';
+    item.title = flashMode ? 'နှိပ်၍ အဓိပ္ပာယ်ကြည့်ရန်' : '';
+    const wd = document.createElement('div');
+    wd.className = 'vocab-word';
+    wd.textContent = w;
+    const mn = document.createElement('div');
+    mn.className = 'vocab-meaning';
+    mn.textContent = m;
+    item.append(wd, mn);
+    item.onclick = () => { if (flashMode) item.classList.toggle('revealed'); };
+    vocabGrid.append(item);
+  });
+}
+
+vocabSearch.addEventListener('input', renderVocab);
+toggleFlash.addEventListener('click', () => {
+  flashMode = !flashMode;
+  toggleFlash.textContent = flashMode ? 'အဓိပ္ပာယ်အားလုံး ပြန်ပြမည်' : 'အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်';
+  renderVocab();
+});
+
+const toggleAllQa = document.getElementById('toggleAllQa');
+let qaExpanded = false;
+toggleAllQa.addEventListener('click', () => {
+  qaExpanded = !qaExpanded;
+  document.querySelectorAll('#qaList details').forEach(d => { d.open = qaExpanded; });
+  toggleAllQa.textContent = qaExpanded ? 'နမူနာအဖြေအားလုံး ပိတ်ရန်' : 'နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်';
+});
+
+let answers = Array(QUIZ.length).fill(-1);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (Array.isArray(saved) && saved.length === QUIZ.length) answers = saved;
+} catch (e) {}
+
+function saveAnswers() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  box.replaceChildren();
+  let right = 0;
+  let done = 0;
+  QUIZ.forEach((item, idx) => {
+    const chosen = answers[idx];
+    if (chosen >= 0) {
+      done++;
+      if (chosen === item.ans) right++;
+    }
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (idx + 1) + '။ ' + item.q;
+    blk.append(title);
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-opt';
+      btn.textContent = optText;
+      if (chosen >= 0) {
+        btn.disabled = true;
+        if (oIdx === chosen && oIdx === item.ans) btn.classList.add('selected-good');
+        else if (oIdx === chosen && oIdx !== item.ans) btn.classList.add('selected-bad');
+        else if (oIdx === item.ans) btn.classList.add('reveal-good');
+      }
+      btn.onclick = () => {
+        answers[idx] = oIdx;
+        saveAnswers();
+        renderQuiz();
+      };
+      opts.append(btn);
+    });
+    blk.append(opts);
+    if (chosen >= 0) {
+      const fb = document.createElement('div');
+      const ok = chosen === item.ans;
+      fb.className = 'q-fb ' + (ok ? 'good' : 'bad');
+      fb.textContent = (ok ? '✓ မှန်ကန်ပါသည်။ ' : '✕ မှားယွင်းပါသည်။ ') + item.exp;
+      blk.append(fb);
+    }
+    box.append(blk);
+  });
+  document.getElementById('quizScore').textContent = 'ရမှတ် — ' + right + ' / ' + QUIZ.length + ' (ဖြေဆိုပြီး ' + done + '/' + QUIZ.length + ')';
+}
+
+document.getElementById('quizReset').addEventListener('click', () => {
+  answers = Array(QUIZ.length).fill(-1);
+  saveAnswers();
+  renderQuiz();
+});
+
+renderVocab();
+renderQuiz();
+</script>
+</body>
+</html>

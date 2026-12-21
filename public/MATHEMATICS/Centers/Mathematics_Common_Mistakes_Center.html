@@ -1,1 +1,190 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mathematics Common Mistakes Center</title><style>body{font:17px system-ui,sans-serif;background:#f0f5f9;color:#17283b;margin:0}header,main{max-width:850px;margin:auto;padding:20px}header{background:#173c62;color:white;max-width:none}article{background:white;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 8px #0001}button,select,input{font:inherit;padding:10px;border:1px solid #b4c4d2;border-radius:8px;margin:5px}button{cursor:pointer;background:#176b69;color:white} .wrong{color:#a52a32}.right{color:#14664b}textarea{width:100%;box-sizing:border-box;font:inherit}small{color:#52677b}</style><div style="padding:10px 16px;background:#eef3fa"><a style="color:#174780;font:600 15px system-ui" href="../index.html">← Mathematics home</a></div><header><h1>Common Mistakes Center</h1><p>Find the error • Correct it • Remember the rule</p></header><main><p>Supplementary error-identification activities, not official textbook questions.</p><label>Chapter <select id="chapter"><option value="0">All chapters</option></select></label><label><input type="checkbox" id="pending">Unreviewed only</label><p id="progress"></p><div id="cards"></div></main><script>const data=[[1, "Complex multiplication", "i² = 1", "i² = −1", "i ကို square လုပ်ရင် −1 ရပါတယ်။"], [1, "Modulus", "|3+4i| = 7", "|3+4i| = √(9+16) = 5", "Real Part နဲ့ Imaginary Part ကို တိုက်ရိုက်မပေါင်းပါနဲ့။"], [2, "Base case", "Assume P(k); prove P(k+1); done.", "First verify P(1) if the claim starts at 1. Then prove P(k) ⇒ P(k+1).", "Base Case ကို အရင်စစ်ပါ။"], [2, "Induction hypothesis", "Assume P(k+1) is true.", "Assume P(k) and derive P(k+1).", "သက်သေပြရမယ့် statement ကို ကြိုမယူဆပါနဲ့။"], [3, "Distance", "Distance from (0,0,0) to (1,2,2) = 5", "√(1²+2²+2²) = 3", "Coordinate difference တွေကို square လုပ်ပါ။"], [3, "Sphere radius", "x²+y²+z²=25 has radius 25", "r=√25=5", "Right-hand side က radius squared ဖြစ်ပါတယ်။"], [4, "Scalar product", "(1,2,3)·(2,1,0) = (2,2,0)", "1×2+2×1+3×0=4", "Scalar Product ရဲ့အဖြေက number တစ်ခုပါ။"], [4, "Vector angle", "cos θ = a·b", "cos θ = (a·b)/(|a||b|), for nonzero vectors", "Magnitude နှစ်ခုရဲ့ product နဲ့ စားဖို့ မမေ့ပါနဲ့။"], [5, "Combination", "Choose 2 from 5: 5P2=20", "5C2=5!/(2!3!)=10", "Order အရေးမကြီးရင် Combination သုံးပါ။"], [5, "Zero factorial", "0! = 0", "0! = 1", "Zero factorial ကို 1 လို့ မှတ်ထားပါ။"], [6, "Circle centre", "(x−2)²+(y+3)²=16: centre (−2,3)", "Centre (2,−3), radius 4", "Bracket ထဲက sign ကို ပြောင်းပြီး centre ရှာပါ။"], [6, "Parabola focus", "x²=8y: focus (0,8)", "4p=8 ⇒ p=2; focus (0,2)", "Standard Form x²=4py နဲ့ တိုက်စစ်ပါ။"], [7, "Sine derivative", "d(sin x)/dx = −cos x", "d(sin x)/dx = cos x (radians)", "Negative sign က cosine derivative မှာ ပါပါတယ်။"], [7, "Period", "sin(3x) has period 6π", "Period = 2π/3", "2π ကို frequency parameter နဲ့ စားပါ။"], [8, "Logarithm law", "ln(a+b)=ln a+ln b", "ln(ab)=ln a+ln b, a,b>0", "Log law ကို addition အတွက် မသုံးပါနဲ့။"], [8, "Exponential derivative", "d(2ˣ)/dx=2ˣ", "d(2ˣ)/dx=2ˣ ln 2", "Base e မဟုတ်ရင် ln(base) ထည့်ပါ။"], [9, "Normal slope", "Tangent slope 2 ⇒ normal slope −2", "Normal slope = −1/2", "Negative reciprocal ယူပါ။"], [9, "Stationary point", "f′(x)=0 always means maximum", "For f(x)=x², f′(0)=0 but x=0 is a minimum.", "Derivative sign ပြောင်းပုံကို စစ်ပါ။"], [10, "Integration constant", "∫2x dx=x²", "∫2x dx=x²+C", "Indefinite Integral မှာ +C ထည့်ပါ။"], [10, "Substitution", "∫cos(2x) dx=sin(2x)+C", "∫cos(2x) dx=½sin(2x)+C", "Inner function ရဲ့ derivative factor ကို စစ်ပါ။"], [11, "Definite integral", "∫₀² x dx = 2² = 4", "[x²/2]₀² = 2", "Antiderivative ကို အရင်ရှာပြီး limits ထည့်ပါ။"], [11, "Geometric area", "Area under y=−2 from x=0 to 3 is −6", "Area = ∫₀³ |−2| dx = 6", "Geometric Area က negative မဖြစ်ပါဘူး။"]];const chapter=document.getElementById('chapter'),pending=document.getElementById('pending'),cards=document.getElementById('cards');let done=[];try{done=JSON.parse(localStorage.getItem('mathMistakesV1')||'[]');if(!Array.isArray(done))done=[]}catch{};for(let i=1;i<=11;i++){let o=document.createElement('option');o.value=i;o.textContent='Chapter '+i;chapter.append(o)}function render(){document.getElementById('progress').textContent=done.filter(i=>Number.isInteger(i)&&i>=0&&i<data.length).length+' / '+data.length+' reviewed';cards.replaceChildren();data.forEach(([ch,title,wrong,right,tip],i)=>{if(+chapter.value&&+chapter.value!==ch||pending.checked&&done.includes(i))return;let a=document.createElement('article');a.innerHTML=`<small>Chapter ${ch}</small><h2>${title}</h2><p class="wrong">Incorrect working: ${wrong}</p><label>What is wrong? <textarea rows="2" placeholder="ကိုယ်တိုင် အမှားရှာကြည့်ပါ။"></textarea></label><details><summary>Reveal correction</summary><p class="right">${right}</p><p>${tip}</p></details><button>${done.includes(i)?'Mark unreviewed':'Mark reviewed'}</button>`;a.querySelector('button').onclick=()=>{done=done.includes(i)?done.filter(x=>x!==i):[...done,i];try{localStorage.setItem('mathMistakesV1',JSON.stringify(done))}catch{}render()};cards.append(a)});if(!cards.children.length)cards.textContent='No matching activities.'}chapter.onchange=pending.onchange=render;render();</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics Common Mistakes Center</title>
+<style>
+body{font:16.5px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;background:#f0f5f9;color:#17283b;margin:0}
+.topbar{padding:12px 18px;background:#eef3fa;border-bottom:1px solid #d7e2ef;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.topbar a{color:#174780;font:650 15px system-ui;text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+header{background:linear-gradient(135deg,#173c62,#145369);color:#fff;padding:28px 20px}
+header .wrap,main{max-width:920px;margin:auto}
+main{padding:20px}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px)}
+header p{margin:4px 0 0;color:#dbeafe}
+.toolbar{background:#fff;border:1px solid #d5e0ec;border-radius:14px;padding:16px 18px;margin:14px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.toolbar input[type=search],.toolbar select{font:inherit;padding:9px 12px;border:1px solid #b4c4d2;border-radius:8px}
+.toolbar input[type=search]{flex:1 1 220px}
+.stat-pill{background:#eff6ff;color:#173c62;border:1px solid #bfdbfe;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px}
+article.trap-card,section.drill-box{background:#fff;border:1px solid #d5e0ec;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+article.trap-card.done{border-left:5px solid #15803d}
+.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.ch-tag{background:#e0f2fe;color:#0369a1;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.status-tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.status-tag.ok{background:#dcfce7;color:#166534}
+.status-tag.todo{background:#fef3c7;color:#92400e}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.wrong-box{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 14px;color:#991b1b}
+.right-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;color:#166534}
+.my-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 14px;color:#1e3a8a;margin-top:10px;font-size:15px}
+button{font:inherit;padding:9px 14px;border:1px solid #176b69;border-radius:8px;cursor:pointer;background:#176b69;color:#fff;font-weight:600;margin:6px 6px 0 0}
+button:hover{background:#115351}
+button.sec{background:#fff;color:#173c62;border-color:#94a3b8}
+button.sec:hover{background:#f1f5f9}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px;border:1px solid #b4c4d2;border-radius:8px;margin-top:6px}
+details{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#f8fafc}
+summary{cursor:pointer;font-weight:650;color:#174780}
+.drill-q{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px 16px;margin:12px 0}
+.drill-opts{display:grid;gap:8px;margin:10px 0}
+.drill-opts label{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:9px 12px;cursor:pointer}
+.drill-opts label:hover{border-color:#176b69;background:#f0fdfa}
+.fb{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:15px}
+.fb.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.fb.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+h2{margin:0 0 8px;color:#173c62}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="#drill">Jump to Trap-Spotter Drill ↓</a>
+</div>
+<header>
+  <div class="wrap">
+    <h1>Mathematics Common Mistakes Center (33 Exam Traps)</h1>
+    <p>Spot the Matriculation trap • Compare Wrong vs. Right working • Master all 11 Chapters</p>
+    <p lang="my">စာမေးပွဲမှာ အမှတ်အလကားလျော့စေတဲ့ အဖြစ်အများဆုံး အမှား ၃၃ မျိုးကို အခန်းအလိုက် လေ့လာပြီး Trap-Spotter Drill နဲ့ စစ်ဆေးပါ။</p>
+  </div>
+</header>
+<main>
+  <div class="toolbar">
+    <label for="chapter"><strong>Chapter:</strong></label>
+    <select id="chapter"><option value="0">All 11 Chapters (33 traps)</option></select>
+    <input id="search" type="search" placeholder="Search trap (e.g. Washer, Phase shift, Log, Base case)...">
+    <label><input type="checkbox" id="pending"> Unreviewed only</label>
+    <span id="progress" class="stat-pill">0 / 33 reviewed</span>
+    <button id="clearProg" type="button" class="sec">Reset Progress</button>
+  </div>
+
+  <div id="cards"></div>
+
+  <section id="drill" class="drill-box">
+    <h2>Quick Trap-Spotter Drill (12 Questions Across All 11 Chapters)</h2>
+    <p>Choose the trap-free, mathematically correct option for each Matriculation scenario and click <strong>Grade Trap-Spotter Drill</strong>.</p>
+    <div id="drillList"></div>
+    <button id="gradeDrill" type="button">Grade Trap-Spotter Drill</button>
+    <button id="resetDrill" type="button" class="sec">Reset Drill</button>
+    <p id="drillScore" style="font-weight:700;font-size:18px;margin-top:12px" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+(()=>{
+const data=[{"ch": 1, "title": "Treating √(−a)·√(−b) as √(ab)", "wrong": "√(−4) · √(−9) = √((−4)(−9)) = √36 = +6", "right": "√(−4) · √(−9) = (2i)(3i) = 6i² = −6", "rule": "Always pull out i = √(−1) FIRST before multiplying square roots of negative numbers.", "my": "အနုတ်ကိန်းတွေကို square root အောက်မှာ တိုက်ရိုက်မမြှောက်ပါနဲ့။ i ကို အရင်ထုတ်ပြီးမှ မြှောက်ပါ (i² = −1)။"}, {"ch": 1, "title": "Wrong Quadrant for Polar Argument θ", "wrong": "For z = −1 + √3i, tan θ = −√3 ⇒ θ = −π/3 (or −60°)", "right": "x = −1 < 0, y = √3 > 0 lies in Quadrant II ⇒ θ = π − π/3 = 2π/3 (120°)", "rule": "Plot (x, y) on the Argand plane first! arctan(y/x) alone fails in Quadrants II and III.", "my": "tan θ = y/x တွက်ရုံနဲ့ မပြီးပါဘူး။ (x, y) ဘယ် Quadrant မှာကျလဲ အမြဲစစ်ပြီး π − α သို့မဟုတ် π + α ချိန်ပါ။"}, {"ch": 1, "title": "Writing Im(z) with i Included & Missing nth Roots", "wrong": "For z = 3 − 4i, Im(z) = −4i; and cube root of 8 is only 2.", "right": "Im(z) = −4 (a real number). Nonzero 8 has 3 distinct cube roots: 2, −1 + √3i, −1 − √3i.", "rule": "Im(x + yi) = y ∈ ℝ. Every nonzero complex number has exactly n distinct nth roots (k = 0, …, n − 1).", "my": "Imaginary part မှာ i မပါရပါဘူး (coefficient သက်သက်ပါ)။ nth root ရှာရင် k = 0 မှ n−1 အထိ အဖြေ n ခုလုံး ရေးရပါမယ်။"}, {"ch": 2, "title": "Skipping or Misstating the Base Case n₀", "wrong": "Assume P(k) is true ⇒ prove P(k + 1) ⇒ done. (Or testing n = 1 for 'n ≥ 5'.)", "right": "Always verify P(n₀) at the exact starting integer n₀ stated in the problem before the inductive step.", "rule": "Without a true base case, false claims like 'n = n + 1' satisfy P(k) ⇒ P(k + 1)!", "my": "Base Case မပါရင် Induction သက်သေပြချက် လုံးဝမပြည့်စုံပါဘူး။ n ≥ 4 သို့မဟုတ် n ≥ 5 ပေးထားရင် အဲဒီကိန်းကနေ စစစ်ပါ။"}, {"ch": 2, "title": "Circular Proof — Assuming P(k + 1) to Prove P(k + 1)", "wrong": "Write 1 + ⋯ + (k+1) = (k+1)(k+2)/2 and manipulate BOTH sides simultaneously.", "right": "Start ONLY from LHS of P(k + 1), substitute the P(k) hypothesis, and algebraically derive RHS of P(k + 1).", "rule": "Never treat the statement you are trying to prove as already known! Work one-sided from LHS to RHS.", "my": "သက်သေပြရမယ့် P(k+1) ညီမျှခြင်းကို ကြိုမှန်တယ်လို့ ယူဆပြီး နှစ်ဖက်လုံး ပြိုင်တူ မတွက်ရပါဘူး။"}, {"ch": 2, "title": "Reversing Inequality Direction or Dropping the Bridging Step", "wrong": "From 2ᵏ > k², writing 2ᵏ⁺¹ > 2k² ⇒ hence 2ᵏ⁺¹ > (k + 1)² with no justification.", "right": "Explicitly prove the bridge 2k² > (k + 1)² for k ≥ 5 because k² − 2k − 1 = (k − 1)² − 2 ≥ 14 > 0.", "rule": "Inequality induction requires proving intermediate ≥ target using the bound k ≥ n₀.", "my": "Inequality induction မှာ ကြားခံတန်ဖိုး (2k²) က ပစ်မှတ် (k+1)² ထက်ကြီးကြောင်း k ≥ n₀ ကိုသုံးပြီး သီးခြားပြပေးရပါမယ်။"}, {"ch": 3, "title": "Using the Same Parameter t for Two Different 3D Lines", "wrong": "Set (1 + t, 2t, 3 − t) = (2 + t, 1 + 3t, 4 − 2t) to test intersection.", "right": "Use independent parameters t and s: (1 + t, 2t, 3 − t) = (2 + s, 1 + 3s, 4 − 2s), then check ALL 3 coordinates!", "rule": "Two objects moving on intersecting lines need not reach the intersection point at the same parameter value.", "my": "မျဉ်းနှစ်ကြောင်း ဆုံ/မဆုံစစ်ရင် parameter မတူအောင် t နဲ့ s ခွဲထားပြီး x, y, z သုံးခုလုံး ပြေလည်မလည် စစ်ရပါမယ်။"}, {"ch": 3, "title": "Sign Error in Point-to-Plane Distance Formula", "wrong": "Distance from (1, 2, −2) to 2x + 2y − z = 11: |2 + 4 + 2 + 11| / 3 = 19/3.", "right": "Rewrite as 2x + 2y − z − 11 = 0 first (D = −11): |2 + 4 + 2 − 11| / 3 = |−3|/3 = 1.", "rule": "Always move every term to the left (Ax + By + Cz + D = 0) before substituting into |Ax₁ + By₁ + Cz₁ + D|/√(A² + B² + C²).", "my": "Point-to-plane distance တွက်ခင် ညာဘက်ကိန်းကို ဘယ်ဘက်ရွှေ့ပြီး 0 ဖြစ်အောင် အရင်ပြောင်းပါ။"}, {"ch": 3, "title": "Confusing Sphere Radius r with r² & Direction Ratios with Cosines", "wrong": "x² + y² + z² = 25 has radius 25; direction ratios (2, 3, 6) satisfy 2² + 3² + 6² = 1.", "right": "r = √25 = 5; divide (2, 3, 6) by √49 = 7 to get direction cosines (2/7, 3/7, 6/7).", "rule": "RHS of standard sphere equation is r². Direction cosines are unit-normalized direction ratios.", "my": "Sphere ညာဘက်မှာ r² ဖြစ်တာကြောင့် square root ယူမှ radius ရပါမယ်။ Direction cosines ဆိုရင် magnitude နဲ့ စားရပါမယ်။"}, {"ch": 4, "title": "Confusing Dot Product (Scalar) with Cross Product (Vector)", "wrong": "(1, 2, 3) · (2, 1, 0) = (2, 2, 0); or cos θ = a · b.", "right": "(1, 2, 3) · (2, 1, 0) = 2 + 2 + 0 = 4 (a scalar). Angle uses cos θ = (a · b)/(|a||b|).", "rule": "Dot product produces a real number; cross product produces a perpendicular 3D vector.", "my": "Scalar Product ရဲ့အဖြေက ဂဏန်းတစ်လုံးတည်းပါ။ Angle ရှာရင် magnitude နှစ်ခုမြှောက်လဒ်နဲ့ ပြန်စားဖို့ မမေ့ပါနဲ့။"}, {"ch": 4, "title": "Missing the Minus Sign in Cross Product j-Component & Anti-Commutativity", "wrong": "For (1, 2, 0) × (0, 1, 3): j-component = 1(3) − 0(0) = +3; and a × b = b × a.", "right": "j-component = −(1·3 − 0·0) = −3, giving (6, −3, 1). Always b × a = −(a × b).", "rule": "Cofactor expansion has alternating signs (+i, −j, +k). Verify by checking a · (a × b) = 0!", "my": "Determinant ဖြန့်တဲ့အခါ j ရှေ့မှာ minus (−) ပါပါတယ်။ တွက်ပြီးရင် a နဲ့ dot product 0 ဖြစ်မဖြစ် စစ်ပါ။"}, {"ch": 4, "title": "Forgetting ½ for Triangle Area & |b|² in Vector Projection", "wrong": "Triangle area with vertices A, B, C is |A × B|; proj_b(a) = [(a · b)/|b|] b.", "right": "Form edge vectors AB = B − A, AC = C − A; Area = ½|AB × AC|. Vector proj_b(a) = [(a · b)/|b|²] b.", "rule": "Parallelogram = |a × b|, Triangle = ½|AB × AC|. Vector projection divides by |b|² (scalar projection divides by |b|).", "my": "Triangle area မှာ vertex တွေကို တိုက်ရိုက် cross မလုပ်ဘဲ AB, AC ရှာပြီး 1/2 နဲ့ မြှောက်ပါ။"}, {"ch": 5, "title": "Confusing Permutations (Order Matters) vs Combinations & 0! = 0", "wrong": "Choose a committee of 3 from 8: ⁸P₃ = 336. Also 0! = 0.", "right": "Committee roles are identical (order doesn't matter): ⁸C₃ = 56. By definition 0! = 1.", "rule": "Ask: 'If I swap two chosen people, is it a different outcome?' Yes → ⁿPᵣ; No → ⁿCᵣ.", "my": "အစီအစဉ် အရေးမကြီးတဲ့ ကော်မတီရွေးတာမျိုးမှာ Combination (ⁿCᵣ) သုံးပါ။ 0! = 1 လို့ အမြဲမှတ်ပါ။"}, {"ch": 5, "title": "Double-Counting in 'At Least One' Committee Problems", "wrong": "Committee of 3 from 4 girls & 5 boys with ≥ 1 girl: ⁴C₁ × ⁸C₂ = 4 × 28 = 112.", "right": "Disjoint cases or complement: ⁹C₃ − ⁵C₃ = 84 − 10 = 74 (or ⁴C₁⁵C₂ + ⁴C₂⁵C₁ + ⁴C₃ = 40 + 30 + 4 = 74).", "rule": "Never pick 1 'guaranteed' member then fill freely from the rest — that counts 2-girl groups twice and 3-girl groups 3 times!", "my": "'အနည်းဆုံးတစ်ယောက်' ကို တစ်ယောက်အရင်ရွေးပြီး ကျန်တာရောရွေးရင် ထပ်တွက်မိ (double-count) ပါတယ်။ Case ခွဲတွက် သို့မဟုတ် Complement သုံးပါ။"}, {"ch": 5, "title": "Forgetting Internal Permutations in Blocks & Leading-Zero Digit Traps", "wrong": "5 people with 2 together = 4! = 24; 3-digit numbers from {0,1,2,3} without repeat = ⁴P₃ = 24.", "right": "Together: 4! × 2! = 48. 3-digit numbers (first digit ≠ 0): 3 × 3 × 2 = 18.", "rule": "Multiply by k! inside every tied block of size k. Always exclude 0 from the leading digit of an n-digit number.", "my": "အတူတွဲထားတဲ့ block အတွင်းက လူတွေ နေရာလဲနိုင်တာ (2!, 3!) နဲ့ ထပ်မြှောက်ပါ။ ဂဏန်းစီရင် ရှေ့ဆုံးမှာ 0 မထားရပါဘူး။"}, {"ch": 6, "title": "Sign Reversal on Centre/Vertex & Confusing 4p with p", "wrong": "(x − 2)² + (y + 3)² = 16 has centre (−2, 3), radius 16; x² = 8y has focus (0, 8).", "right": "Centre (2, −3), radius √16 = 4. For x² = 8y, 4p = 8 ⇒ p = 2 ⇒ focus (0, 2).", "rule": "Flip the signs inside (x − h)² and (y − k)². Always divide the linear coefficient by 4 to get parabola focal length p.", "my": "ကွင်းထဲက sign ပြောင်းပြီး centre/vertex ဖတ်ပါ။ Parabola မှာ 4p ကို 4 နဲ့စားမှ p ရပါမယ်။"}, {"ch": 6, "title": "Swapping Ellipse vs Hyperbola Focal Formula c²", "wrong": "For hyperbola x²/9 − y²/16 = 1: c² = 16 − 9 = 7.", "right": "Hyperbola uses PLUS: c² = a² + b² = 9 + 16 = 25 ⇒ c = 5 (e = 5/3 > 1). Ellipse uses MINUS: c² = a² − b² (e < 1).", "rule": "Opposite sign from the standard equation! Ellipse (+) → c² = a² − b²; Hyperbola (−) → c² = a² + b².", "my": "Equation ထဲက sign နဲ့ ပြောင်းပြန်မှတ်ပါ — Ellipse (+) မှာ c² = a² − b² ဖြစ်ပြီး Hyperbola (−) မှာ c² = a² + b² ပါ။"}, {"ch": 6, "title": "Forgetting the Leading Factor When Completing the Square", "wrong": "4x² − 16x + y² = 0 ⇒ 4(x² − 4x + 4) + y² = 0 + 4.", "right": "Adding +4 inside 4(…) adds 4 × 4 = 16 to LHS ⇒ 4(x − 2)² + y² = 16 ⇒ (x − 2)²/4 + y²/16 = 1.", "rule": "Always multiply the completed square constant by the factored coefficient outside the bracket!", "my": "ကွင်းအပြင်မှာ 4 (သို့မဟုတ် −9) ဘုံထုတ်ထားရင် ကွင်းထဲပေါင်းထည့်တဲ့ကိန်းကို အပြင်ကိန်းနဲ့မြှောက်ပြီး ညာဘက်မှာ ပေါင်း/နုတ်ပါ။"}, {"ch": 7, "title": "Unfactored Phase Shift & Wrong Period Formula", "wrong": "y = −3 sin(2x − π/2) has amplitude −3, period 4π, and phase shift π/2.", "right": "Factor: y = −3 sin(2(x − π/4)) ⇒ amplitude |−3| = 3, period 2π/2 = π, phase shift π/4 right.", "rule": "Always factor b out of (bx − c) as b(x − c/b). Period is 2π/|b| for sin/cos and π/|b| for tan/cot.", "my": "Amplitude က အမြဲ positive ပါ။ Period ကို 2π/b တွက်ပြီး Phase shift ဖတ်ခင် x ရှေ့က b ကို ဘုံထုတ်ပါ။"}, {"ch": 7, "title": "Ignoring Inverse Trig Principal Ranges & Confusing sin⁻¹x with csc x", "wrong": "arcsin(sin(5π/6)) = 5π/6; and sin⁻¹x = 1/sin x.", "right": "arcsin range is [−π/2, π/2], so arcsin(sin(5π/6)) = arcsin(1/2) = π/6. Note sin⁻¹x ≠ (sin x)⁻¹.", "rule": "Inverse trig outputs MUST lie inside their principal intervals: arcsin ∈ [−π/2, π/2], arccos ∈ [0, π], arctan ∈ (−π/2, π/2).", "my": "arcsin(sin θ) ဟာ θ က [−π/2, π/2] ပြင်ပရောက်နေရင် θ တိုက်ရိုက်မထွက်ပါဘူး။ Principal range ထဲက တန်ဖိုးတူထောင့်ကို ယူရပါမယ်။"}, {"ch": 7, "title": "Trig Derivative Sign Errors & Dividing Out Solutions in Equations", "wrong": "(sin x)′ = −cos x; and solving sin x cos x = sin x by dividing both sides by sin x gives only cos x = 1.", "right": "(sin x)′ = +cos x, (cos x)′ = −sin x. Factor instead: sin x(cos x − 1) = 0 ⇒ sin x = 0 OR cos x = 1!", "rule": "Co-functions (cos, cot, csc) have NEGATIVE derivatives! Never divide an equation by a variable expression that can equal 0.", "my": "c နဲ့စတဲ့ trig function (cos, cot, csc) တွေ differentiate လုပ်မှ minus sign ပါပါတယ်။ Equation မှာ sin x နဲ့ မချေဘဲ factor ခွဲပါ။"}, {"ch": 8, "title": "Applying Log Laws to Sums Instead of Products", "wrong": "ln(a + b) = ln a + ln b; and ln(a)/ln(b) = ln(a − b).", "right": "ln(ab) = ln a + ln b and ln(a/b) = ln a − ln b (for a, b > 0). ln(a + b) cannot be split!", "rule": "Logarithms convert multiplication/division INSIDE the log into addition/subtraction OUTSIDE.", "my": "log(a + b) ကို ခွဲလို့မရပါဘူး။ မြှောက်ထားတဲ့ log(ab) ကိုပဲ log a + log b ခွဲလို့ရပါတယ်။"}, {"ch": 8, "title": "Keeping Extraneous Roots That Make Log Arguments ≤ 0", "wrong": "log₂ x + log₂(x − 2) = 3 ⇒ x² − 2x − 8 = 0 ⇒ solutions x = 4 and x = −2.", "right": "Domain requires x > 0 and x − 2 > 0 (so x > 2). Reject x = −2 ⇒ unique solution x = 4.", "rule": "Always substitute solutions back into the ORIGINAL logarithmic equation to verify every argument is strictly positive.", "my": "Log equation ဖြေပြီးတိုင်း argument > 0 ဖြစ်မဖြစ် စစ်ပြီး အနုတ်ဖြစ်စေတဲ့ root ကို ပယ်ပါ။"}, {"ch": 8, "title": "Forgetting ln(a) on Non-e Bases & Using Power Rule on xˣ", "wrong": "d(2ˣ)/dx = 2ˣ (or x·2^(x−1)); d(xˣ)/dx = x·x^(x−1) = xˣ.", "right": "d(2ˣ)/dx = 2ˣ ln 2; and for y = xˣ, take ln y = x ln x ⇒ dy/dx = xˣ(ln x + 1).", "rule": "Non-e exponentials/logs always carry a ln(base) factor. Variable-base variable-exponent requires logarithmic differentiation!", "my": "Base e မဟုတ်ရင် ln(base) အမြဲပါပါတယ်။ xˣ လို အောက်ခြေရော power မှာပါ x ပါရင် ln ယူပြီး differentiate လုပ်ပါ။"}, {"ch": 9, "title": "Taking −m Instead of −1/m for Normal Line Slope", "wrong": "Tangent slope m = 3 ⇒ Normal slope = −3.", "right": "Perpendicular slopes satisfy m_t · m_n = −1 ⇒ Normal slope = −1/3.", "rule": "Normal slope is the NEGATIVE RECIPROCAL of the tangent slope (and if m_t = 0, the normal is vertical x = a).", "my": "Normal slope က sign ပြောင်းရုံမက ပြောင်းပြန်လှန် (−1/m) ရပါမယ်။"}, {"ch": 9, "title": "Assuming f′(c) = 0 Automatically Means a Maximum or Minimum", "wrong": "For f(x) = x³, f′(0) = 0 ⇒ x = 0 is a local minimum.", "right": "f′(x) = 3x² ≥ 0 on both sides of 0 (no sign change!) ⇒ x = 0 is an inflection point, not an extremum.", "rule": "Always verify a sign change of f′ (First Derivative Test) or f″(c) ≠ 0 (Second Derivative Test), and check endpoints on [a, b].", "my": "f′(c) = 0 ဖြစ်ရုံနဲ့ max/min မသေချာပါဘူး။ f′ sign ပြောင်းလဲမှု (သို့) f″(c) ရဲ့ sign ကို အမြဲစစ်ပါ။"}, {"ch": 9, "title": "Plugging Instantaneous Numbers Before Differentiating in Related Rates", "wrong": "For ladder x² + y² = 100 at x = 6: plug in 6² + y² = 100 ⇒ differentiate ⇒ 2y(dy/dt) = 0 ⇒ dy/dt = 0!", "right": "Differentiate FIRST: 2x(dx/dt) + 2y(dy/dt) = 0; THEN substitute x = 6, y = 8, dx/dt = 0.6 ⇒ dy/dt = −0.45.", "rule": "Only truly constant quantities (like ladder length 10 m) may be substituted before differentiating w.r.t. t!", "my": "ပြောင်းလဲနေတဲ့ တန်ဖိုးတွေကို d/dt မလုပ်ခင် ကြိုအစားထိုးရင် derivative 0 ဖြစ်ပြီး မှားပါမယ်။ Differentiate လုပ်ပြီးမှ အစားထိုးပါ။"}, {"ch": 10, "title": "Omitting + C & Missing the 1/a Chain-Rule Factor", "wrong": "∫ cos(2x) dx = sin(2x) (or 2 sin(2x)); ∫ (1/x) dx = ln x.", "right": "∫ cos(2x) dx = (1/2) sin(2x) + C; ∫ (1/x) dx = ln|x| + C.", "rule": "Always differentiate your answer mentally to check! Indefinite integrals need + C, and linear inner ax divides by a.", "my": "Indefinite integral မှာ +C မမေ့ပါနဲ့။ cos(2x) ကို integrate လုပ်ရင် 2 နဲ့ ပြန်စားရပါမယ်။"}, {"ch": 10, "title": "Sign Error in Integration by Parts (uv − ∫ v du)", "wrong": "∫ x sin x dx with u = x, v = −cos x written as −x cos x − ∫ cos x dx = −x cos x − sin x + C.", "right": "−∫(−cos x) dx = +∫ cos x dx ⇒ −x cos x + sin x + C.", "rule": "Keep parentheses around negative v when writing uv − ∫ v du, and check by differentiating your result!", "my": "v က အနုတ်ဖြစ်နေရင် −∫ v du မှာ အနုတ်နှစ်ခုမြှောက်ပြီး အပေါင်း (+) ဖြစ်သွားတာကို သတိထားပါ။"}, {"ch": 10, "title": "Applying Partial Fractions to Improper Rational Functions", "wrong": "Decompose x²/[(x − 1)(x + 2)] directly as A/(x − 1) + B/(x + 2).", "right": "deg(num) = 2 ≥ deg(den) = 2 ⇒ divide first: 1 + (2 − x)/[(x − 1)(x + 2)], then apply partial fractions!", "rule": "Partial fractions require strictly proper fractions (deg numerator < deg denominator). Always check degrees first.", "my": "ပိုင်းဝေ degree က ပိုင်းခြေ degree နဲ့ တူနေရင်/ကြီးနေရင် Polynomial long division အရင်လုပ်ပါ။"}, {"ch": 11, "title": "Not Splitting Area Integrals When the Curve Crosses the x-Axis", "wrong": "Area between y = x² − 4 and x-axis on [0, 3] is ∫₀³ (x² − 4) dx = −3.", "right": "Root at x = 2 splits the region: ∫₀² (4 − x²) dx + ∫₂³ (x² − 4) dx = 16/3 + 7/3 = 23/3.", "rule": "Geometric area is ∫ |f(x)| dx ≥ 0. Solve f(x) = 0 inside (a, b) before integrating!", "my": "Curve က x-axis ကိုဖြတ်သွားရင် ဖြတ်မှတ်မှာ ခွဲပြီး အပေါင်း area တွေချည်း ပေါင်းရပါမယ်။"}, {"ch": 11, "title": "Writing (R − r)² Instead of R² − r² in Washer Method", "wrong": "Volume between y = x and y = x² revolved about x-axis: π ∫₀¹ (x − x²)² dx = π/30.", "right": "Washer area is πR² − πr²: V = π ∫₀¹ (x² − (x²)²) dx = π ∫₀¹ (x² − x⁴) dx = 2π/15.", "rule": "Outer circle area minus inner hole area = π(R² − r²), NEVER π(R − r)²!", "my": "Washer method မှာ အပြင်စက်ဝိုင်းထဲက အတွင်းအပေါက်ကို နုတ်တာမို့ R² − r² ပါ — (R − r)² လုံးဝမဟုတ်ပါဘူး။"}, {"ch": 11, "title": "Forgetting π or Using x-Limits with dy in Revolution Volumes", "wrong": "Revolve y = x² (0 ≤ x ≤ 2) about y-axis: V = ∫₀² y dy = 2.", "right": "Include π AND convert limits to y (y = 0 to y = 4): V = π ∫₀⁴ y dy = 8π.", "rule": "Disk/Washer formulas ALWAYS include π, and integration limits must match the differential variable (dx → x-limits, dy → y-limits).", "my": "Revolution volume မှာ π အမြဲပါပြီး dy နဲ့ integrate လုပ်ရင် limit တွေကို y တန်ဖိုးပြောင်းထည့်ရပါမယ်။"}];
+const drill=[{"ch": 1, "q": "A student simplifies √(−9) · √(−16) = √144 = 12. What is the correct value?", "opts": ["12", "−12", "12i", "−12i"], "ans": 1, "exp": "Pull out i first: √(−9)·√(−16) = (3i)(4i) = 12i² = −12."}, {"ch": 1, "q": "What is the correct polar argument θ ∈ [0, 2π) for z = −1 − i?", "opts": ["π/4", "3π/4", "5π/4", "7π/4"], "ans": 2, "exp": "Both x = −1 < 0 and y = −1 < 0 lie in Quadrant III ⇒ θ = π + π/4 = 5π/4."}, {"ch": 2, "q": "To prove n! > 2ⁿ for all integers n ≥ 4 by induction, which base case must be verified?", "opts": ["n = 0", "n = 1", "n = 3", "n = 4"], "ans": 3, "exp": "Always start at the stated minimum integer n₀ = 4 (4! = 24 > 16 = 2⁴)."}, {"ch": 3, "q": "What is the perpendicular distance from (0, 0, 0) to the plane 2x + 2y + z = 9?", "opts": ["9", "3", "−3", "9/5"], "ans": 1, "exp": "Rewrite 2x + 2y + z − 9 = 0 ⇒ d = |0 + 0 + 0 − 9| / √(4 + 4 + 1) = 9/3 = 3."}, {"ch": 4, "q": "For vectors a and b, which formula gives the VECTOR projection of a onto b?", "opts": ["(a · b) / |b|", "[(a · b) / |b|] b", "[(a · b) / |b|²] b", "[(a · b) / |a|²] b"], "ans": 2, "exp": "Vector projection onto b is [(a · b)/|b|²] b (dividing by |b|² gives unit vector b̂ twice)."}, {"ch": 5, "q": "A committee of 3 from 4 girls and 5 boys must have at least 1 girl. Why is ⁴C₁ × ⁸C₂ = 112 wrong, and what is the true count?", "opts": ["Under-counts; true count is 120", "Double-counts multi-girl committees; true count is 74", "Order matters; use ⁹P₃ = 504", "Should be ⁴C₁ + ⁸C₂ = 32"], "ans": 1, "exp": "Complement method: ⁹C₃ − ⁵C₃ = 84 − 10 = 74. Picking 1 girl first double-counts 2-girl and triple-counts 3-girl committees."}, {"ch": 6, "q": "For the hyperbola x²/16 − y²/9 = 1, what is the focal distance c?", "opts": ["√7", "5", "7", "25"], "ans": 1, "exp": "For hyperbolas, c² = a² + b² = 16 + 9 = 25 ⇒ c = 5."}, {"ch": 7, "q": "What is the phase shift of y = 2 sin(3x − π/2)?", "opts": ["π/2 right", "π/6 right", "π/6 left", "3π/2 right"], "ans": 1, "exp": "Factor out 3: 3(x − π/6) ⇒ phase shift is π/6 units to the right."}, {"ch": 8, "q": "What is the derivative of y = 3ˣ + xˣ (for x > 0)?", "opts": ["3ˣ + x·x^(x−1)", "3ˣ ln 3 + xˣ(ln x + 1)", "x·3^(x−1) + xˣ ln x", "3ˣ/ln 3 + xˣ(ln x + 1)"], "ans": 1, "exp": "(3ˣ)′ = 3ˣ ln 3 and logarithmic differentiation gives (xˣ)′ = xˣ(ln x + 1)."}, {"ch": 9, "q": "At a point where the tangent to y = f(x) has slope m = −2, what is the slope of the normal line?", "opts": ["2", "−1/2", "1/2", "−2"], "ans": 2, "exp": "Normal slope = −1/m = −1/(−2) = +1/2."}, {"ch": 10, "q": "Which antiderivative is correct for ∫ sin(3x) dx?", "opts": ["3 cos(3x) + C", "−3 cos(3x) + C", "(1/3) cos(3x) + C", "−(1/3) cos(3x) + C"], "ans": 3, "exp": "d/dx[−(1/3) cos(3x)] = −(1/3)(−3 sin(3x)) = sin(3x) ✓."}, {"ch": 11, "q": "Revolving the region between y = 2 and y = x on [0, 2] about the x-axis gives which Washer integral?", "opts": ["π ∫₀² (2 − x)² dx", "π ∫₀² (4 − x²) dx", "∫₀² (4 − x²) dx", "π ∫₀² (x² − 4) dx"], "ans": 1, "exp": "Outer radius R = 2, inner radius r = x ⇒ Washer volume = π ∫₀² (R² − r²) dx = π ∫₀² (4 − x²) dx."}];
+const $=id=>document.getElementById(id);
+const chapter=$('chapter'), pending=$('pending'), search=$('search'), cards=$('cards');
+
+let done=[];
+try{
+  done=JSON.parse(localStorage.getItem('mathMistakesV1')||'[]');
+  if(!Array.isArray(done))done=[];
+}catch{done=[];}
+
+function saveDone(){
+  try{localStorage.setItem('mathMistakesV1',JSON.stringify(done));}catch{}
+}
+
+for(let i=1;i<=11;i++){
+  const o=document.createElement('option');
+  o.value=i;
+  o.textContent='Chapter '+i;
+  chapter.append(o);
+}
+
+function renderCards(){
+  const validDone=done.filter(i=>Number.isInteger(i)&&i>=0&&i<data.length);
+  $('progress').textContent=`${validDone.length} / ${data.length} reviewed`;
+  cards.replaceChildren();
+  const q=search.value.trim().toLowerCase();
+  let shown=0;
+  data.forEach((item,i)=>{
+    if(+chapter.value&&+chapter.value!==item.ch)return;
+    if(pending.checked&&done.includes(i))return;
+    const hay=`chapter ${item.ch} ${item.title} ${item.wrong} ${item.right} ${item.rule} ${item.my}`.toLowerCase();
+    if(q&&!hay.includes(q))return;
+    shown++;
+    const reviewed=done.includes(i);
+    const art=document.createElement('article');
+    art.className='trap-card'+(reviewed?' done':'');
+    art.innerHTML=`
+      <div class="card-head">
+        <span class="ch-tag">Chapter ${item.ch} · Trap #${i+1}</span>
+        <span class="status-tag ${reviewed?'ok':'todo'}">${reviewed?'Reviewed ✓':'Needs Review'}</span>
+      </div>
+      <h2>${item.title}</h2>
+      <div class="wrong-box"><strong>✗ Common Wrong Working:</strong><br>${item.wrong}</div>
+      <label style="display:block;margin-top:10px"><strong>Diagnose the error yourself first:</strong>
+        <textarea rows="2" placeholder="ဘာကြောင့် မှားနေတာလဲ ကိုယ်တိုင်စဉ်းစားရေးကြည့်ပါ..."></textarea>
+      </label>
+      <details>
+        <summary>Reveal Correct Working &amp; Exam Rule / အမှန်ပြင်ဆင်ချက်ကြည့်ရန်</summary>
+        <div class="cmp-grid">
+          <div class="wrong-box"><strong>✗ Avoid:</strong><br>${item.wrong}</div>
+          <div class="right-box"><strong>✓ Correct Working:</strong><br>${item.right}</div>
+        </div>
+        <p><strong>Exam Rule:</strong> ${item.rule}</p>
+        <div class="my-box" lang="my"><strong>မှတ်ထားရမည့်စည်းမျဉ်း:</strong> ${item.my}</div>
+      </details>
+      <button type="button" class="${reviewed?'sec':''}">${reviewed?'Mark as Unreviewed':'Mark as Reviewed ✓'}</button>
+    `;
+    art.querySelector('button').onclick=()=>{
+      done=done.includes(i)?done.filter(x=>x!==i):[...done,i];
+      saveDone();
+      renderCards();
+    };
+    cards.append(art);
+  });
+  if(!shown)cards.innerHTML='<article class="trap-card"><p>No matching exam traps found. Clear your filter or search query.</p></article>';
+}
+
+chapter.onchange=pending.onchange=search.oninput=renderCards;
+$('clearProg').onclick=()=>{done=[];saveDone();renderCards();};
+renderCards();
+
+function renderDrill(){
+  $('drillList').replaceChildren();
+  drill.forEach((d,idx)=>{
+    const box=document.createElement('div');
+    box.className='drill-q';
+    let optsHtml='';
+    d.opts.forEach((opt,oi)=>{
+      optsHtml+=`<label><input type="radio" name="dq${idx}" value="${oi}"> <span>${opt}</span></label>`;
+    });
+    box.innerHTML=`<p><span class="ch-tag">Chapter ${d.ch}</span> <strong>Q${idx+1}.</strong> ${d.q}</p><div class="drill-opts">${optsHtml}</div><div id="dfb${idx}"></div>`;
+    $('drillList').append(box);
+  });
+  $('drillScore').textContent='';
+}
+
+$('gradeDrill').onclick=()=>{
+  let okCount=0;
+  drill.forEach((d,idx)=>{
+    const sel=document.querySelector(`input[name="dq${idx}"]:checked`);
+    const fb=$('dfb'+idx);
+    const ok=sel&&Number(sel.value)===d.ans;
+    if(ok)okCount++;
+    fb.className='fb '+(ok?'ok':'err');
+    fb.innerHTML=`<strong>${ok?'Correct! / မှန်သည်':'Trap Hit! / ပြန်စစ်ပါ'}</strong> (Correct option: <strong>${d.opts[d.ans]}</strong>)<br>${d.exp}`;
+  });
+  const pct=Math.round((okCount/drill.length)*100);
+  $('drillScore').textContent=`Trap-Spotter Score: ${okCount} / ${drill.length} (${pct}%)`;
+};
+$('resetDrill').onclick=renderDrill;
+renderDrill();
+})();
+</script>
+</body>
+</html>
