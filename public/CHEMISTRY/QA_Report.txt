@@ -1,0 +1,167 @@
+CHEMISTRY — PILOT BUILD QA
+2026-12-08
+
+20 HTML files: syntax, relative links, initial Chromium rendering at 390px passed. Chapter 8 horizontal overflow corrected and retested. Browser set_content used because navigation blocked; persistence, actual navigation, timer expiry, correct-answer scoring and full center interactions not verified. Five exams blank submission returned 0/30. Seven chapter grade buttons clicked. Academic review incomplete: all definitions, equations, calculations, Burmese translations, supplementary sources and textbook exercises require teacher review. Original mock papers; not official. Section B self-marking.
+
+[
+  {
+    "file": "Centers/Calculation_Practice_Center.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "load only"
+  },
+  {
+    "file": "Centers/Chemical_Reaction_Center.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "load only"
+  },
+  {
+    "file": "Centers/Definition_Center.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "load only"
+  },
+  {
+    "file": "Centers/Formula_Center.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "load only"
+  },
+  {
+    "file": "Centers/Periodic_Table_Center.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "load only"
+  },
+  {
+    "file": "Centers/Revision_and_Memorization_Center.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "load only"
+  },
+  {
+    "file": "Chapters/Chemistry_Chapter1.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "grade clicked"
+  },
+  {
+    "file": "Chapters/Chemistry_Chapter2.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "load only"
+  },
+  {
+    "file": "Chapters/Chemistry_Chapter3.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "grade clicked"
+  },
+  {
+    "file": "Chapters/Chemistry_Chapter4.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "grade clicked"
+  },
+  {
+    "file": "Chapters/Chemistry_Chapter5.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "grade clicked"
+  },
+  {
+    "file": "Chapters/Chemistry_Chapter6.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "grade clicked"
+  },
+  {
+    "file": "Chapters/Chemistry_Chapter7.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "grade clicked"
+  },
+  {
+    "file": "Chapters/Chemistry_Chapter8.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "grade clicked"
+  },
+  {
+    "file": "EXAM/Mock_001/index.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "Section A: 0/30. Section B: self-mark out of 70 using the suggested guide."
+  },
+  {
+    "file": "EXAM/Mock_002/index.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "Section A: 0/30. Section B: self-mark out of 70 using the suggested guide."
+  },
+  {
+    "file": "EXAM/Mock_003/index.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "Section A: 0/30. Section B: self-mark out of 70 using the suggested guide."
+  },
+  {
+    "file": "EXAM/Mock_004/index.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "Section A: 0/30. Section B: self-mark out of 70 using the suggested guide."
+  },
+  {
+    "file": "EXAM/Mock_005/index.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "Section A: 0/30. Section B: self-mark out of 70 using the suggested guide."
+  },
+  {
+    "file": "index.html",
+    "syntax": true,
+    "broken": [],
+    "errors": [],
+    "overflow": false,
+    "action": "load only"
+  }
+]

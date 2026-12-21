@@ -1,0 +1,5 @@
+MYANMAR GRADE 12 BIOLOGY — OFFLINE PROTOTYPE
+Installation: Extract the ZIP and copy BIOLOGY into your existing Vite project's public directory. Do not replace public or any other subject. Open /BIOLOGY/index.html on the running Vite server. Enable Biology in App.jsx and route its click to window.location.href = "/BIOLOGY/index.html" using the existing subject routing pattern.
+Contents: 6 chapter drafts, 8 centers, 5 mock exams, homepage, QA report.
+Mocks: 55 questions, 100 marks, 180 minutes each. Objective answers are automatically scored; written answers are self-marked. No backend, API or login. Unfinished exams are not saved. Objective concepts recur across papers; difficulty labels are intended targets, not calibrated difficulty. New questions are original supplementary materials, not official papers. Exact textbook definitions, complete curriculum coverage and official exam format require teacher verification.
+QA: Chromium tested via direct HTML content injection because file navigation was blocked. Relative links checked on disk. Actual Vite navigation, full center interactions and real-device testing remain pending. Other subjects were not edited.

@@ -1,0 +1,1 @@
+Homepage: 23 module links verified on disk; return links verified for all 23 modules. Responsive CSS and relative module paths. Main app link ../ assumes Vite public/MATHEMATICS deployment. Browser testing pending. No academic content changed.

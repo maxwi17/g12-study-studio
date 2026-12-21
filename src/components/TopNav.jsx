@@ -1,0 +1,109 @@
+import {
+  BookMarked,
+  CalendarClock,
+  FileCheck2,
+  LayoutGrid,
+  Moon,
+  Search,
+  Sun,
+} from "lucide-react";
+
+export function TopNav({
+  activeTab,
+  onSelectTab,
+  onOpenSearch,
+  theme,
+  onToggleTheme,
+  lang,
+  onToggleLang,
+  savedCount,
+  t,
+}) {
+  const navItems = [
+    { id: "home", label: t.navHome, icon: LayoutGrid },
+    { id: "exams", label: t.navExams, icon: FileCheck2 },
+    { id: "saved", label: t.navSaved, icon: BookMarked, badge: savedCount > 0 ? savedCount : null },
+    { id: "planner", label: t.navPlanner, icon: CalendarClock },
+  ];
+
+  return (
+    <>
+      <header className="top-nav">
+        <div className="top-nav-inner">
+          <button
+            id="brand-home-btn"
+            className="brand-btn"
+            onClick={() => onSelectTab("home")}
+            aria-label="Go to G12 Study Studio home"
+          >
+            <div className="brand-mark">G12</div>
+            <div>
+              <div className="brand-title">{t.brandTitle}</div>
+              <div className="brand-subtitle">{t.brandSub}</div>
+            </div>
+          </button>
+
+          <nav className="nav-links" aria-label="Main navigation">
+            {navItems.map(({ id, label, icon: Icon, badge }) => (
+              <button
+                key={id}
+                id={`nav-${id}-btn`}
+                className={`nav-link-btn ${activeTab === id ? "active" : ""}`}
+                onClick={() => onSelectTab(id)}
+              >
+                <Icon size={15} strokeWidth={2} />
+                <span>{label}</span>
+                {badge !== null && <span className="nav-badge">{badge}</span>}
+              </button>
+            ))}
+          </nav>
+
+          <div className="nav-actions">
+            <button
+              id="global-search-btn"
+              className="search-trigger"
+              onClick={onOpenSearch}
+              aria-label={t.searchBtn}
+            >
+              <Search size={15} />
+              <span>{t.searchBtn}</span>
+              <kbd className="kbd-hint">/</kbd>
+            </button>
+
+            <button
+              id="toggle-lang-btn"
+              className="icon-pill-btn"
+              onClick={onToggleLang}
+              title="Switch English / Myanmar interface"
+            >
+              {lang === "en" ? "မြန်မာ" : "EN"}
+            </button>
+
+            <button
+              id="toggle-theme-btn"
+              className="icon-pill-btn"
+              onClick={onToggleTheme}
+              aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+              title={theme === "light" ? "Dark mode" : "Light mode"}
+            >
+              {theme === "light" ? <Moon size={15} /> : <Sun size={15} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <nav className="mobile-nav" aria-label="Mobile navigation">
+        {navItems.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            className={`mobile-nav-btn ${activeTab === id ? "active" : ""}`}
+            onClick={() => onSelectTab(id)}
+          >
+            <Icon size={18} strokeWidth={2} />
+            <span>{label}</span>
+          </button>
+        ))}
+      </nav>
+    </>
+  );
+}

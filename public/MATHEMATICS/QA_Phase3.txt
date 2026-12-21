@@ -1,0 +1,4 @@
+Phase 3 preliminary review
+11 chapter scripts passed node --check. Reviewed existing worked examples and answer keys; not a full textbook comparison.
+Changes: English labels in Chapter 1; line direction conditions in Chapter 3; horizontal parabola focus/directrix in Chapter 6; Chapter 8 graph equal axis scale and escaped inequality; fraction-aware numerical grading where common checker matched.
+Browser testing, full textbook exercises, symbolic equivalence, teacher review pending.
