@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics Mock Examination 006 — Official 4-Section National Prediction A</title>
+<style>
+:root{
+  --navy:#142b50;
+  --navy-2:#1b3d73;
+  --blue:#22529a;
+  --blue-hi:#2859a0;
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --border:#d9e2ef;
+  --ink:#17243a;
+  --muted:#526178;
+  --soft:#eef3fa;
+  --ok:#15803d;
+  --ok-bg:#ecfdf5;
+  --bad:#b91c1c;
+  --bad-bg:#fef2f2;
+  --warn:#b45309;
+  --warn-bg:#fff8e6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",sans-serif}
+.topbar{background:var(--soft);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.topbar a{color:#174780;font-weight:650;text-decoration:none;font-size:15px}
+.topbar a:hover{text-decoration:underline}
+.topbar .pill-meta{font-size:13px;color:var(--muted);font-weight:600}
+
+header.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:24px 20px 28px}
+.hero-inner{max-width:1040px;margin:auto}
+.eyebrow{display:inline-block;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#b9d9ff;margin-bottom:4px}
+.hero h1{margin:4px 0 8px;font-size:clamp(22px,3.6vw,34px);line-height:1.2}
+.hero p{margin:4px 0;color:#e1e9f5;max-width:860px;font-size:15px}
+.controls-bar{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(255,255,255,.1);padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18)}
+.controls-bar select,.controls-bar button{font:inherit;font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.3);cursor:pointer}
+.controls-bar select{background:#fff;color:var(--ink);font-weight:600}
+.btn-primary{background:#2563eb;color:#fff;border-color:#1d4ed8;font-weight:650}
+.btn-primary:hover{background:#1d4ed8}
+.btn-submit{background:#0f766e;color:#fff;border-color:#0d5f59;font-weight:650}
+.btn-submit:hover{background:#115e59}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.btn-ghost:hover{background:rgba(255,255,255,.24)}
+.clock-box{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:750;background:rgba(15,23,42,.38);padding:7px 14px;border-radius:8px;letter-spacing:.04em}
+.clock-box.urgent{background:#b91c1c;color:#fff}
+
+.sticky-nav{position:sticky;top:0;z-index:40;background:rgba(244,247,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:10px 20px}
+.sticky-inner{max-width:1040px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sec-tab{background:#fff;color:var(--navy);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:650;cursor:pointer;text-decoration:none}
+.sec-tab:hover,.sec-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.qmap-toggle{margin-left:auto;background:var(--soft);color:var(--blue);border:1px solid var(--border);border-radius:8px;padding:6px 11px;font-size:13px;font-weight:650;cursor:pointer}
+.qmap{max-width:1040px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:5px}
+.qmap[hidden]{display:none}
+.qpill{min-width:34px;height:30px;padding:0 6px;border-radius:6px;border:1px solid var(--border);background:#fff;color:var(--ink);font-size:12px;font-weight:650;cursor:pointer}
+.qpill.answered{background:#dbeafe;border-color:#60a5fa;color:#1e3a8a}
+.qpill.ok{background:var(--ok-bg);border-color:#4ade80;color:var(--ok)}
+.qpill.bad{background:var(--bad-bg);border-color:#f87171;color:var(--bad)}
+.qpill.marked{background:#ccfbf1;border-color:#2dd4bf;color:#115e59}
+
+main{max-width:1040px;margin:0 auto;padding:18px 20px 64px}
+
+.score-panel{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--blue);border-radius:14px;padding:16px 18px;margin-bottom:20px;box-shadow:0 2px 8px rgba(20,43,80,.05)}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.score-cell{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:9px 12px;text-align:center}
+.score-cell small{display:block;font-size:12px;color:var(--muted);font-weight:650}
+.score-cell b{font-size:20px;color:var(--navy)}
+.score-cell.total{background:var(--navy);color:#fff;border-color:var(--navy)}
+.score-cell.total small{color:#b9d9ff}
+.score-cell.total b{color:#fff;font-size:22px}
+.status-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tier-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:750}
+.tier-distinction{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+.tier-credit{background:#dbeafe;color:#1e40af;border:1px solid #60a5fa}
+.tier-pass{background:var(--ok-bg);color:var(--ok);border:1px solid #4ade80}
+.tier-practice{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.encourage{font-size:14px;color:var(--ink);margin:0}
+
+.sec-block{margin:26px 0 10px;scroll-margin-top:86px}
+.sec-head{background:var(--navy);color:#fff;padding:14px 18px;border-radius:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.sec-head h2{margin:0;font-size:20px}
+.sec-head span{font-size:13.5px;color:#b9d9ff;font-weight:600}
+.sec-note{background:var(--warn-bg);border:1px solid #e9d5a0;border-radius:10px;padding:10px 14px;font-size:14px;color:#78350f;margin-bottom:14px}
+
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px;scroll-margin-top:88px}
+.q-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:12.5px}
+.q-num{background:var(--navy);color:#fff;padding:3px 9px;border-radius:6px;font-weight:750}
+.q-ch{background:var(--soft);color:var(--blue);padding:3px 9px;border-radius:6px;font-weight:650}
+.q-slot{background:#e0e7ff;color:#3730a3;padding:3px 9px;border-radius:6px;font-weight:650}
+.q-marks{margin-left:auto;font-weight:750;color:var(--navy)}
+.q-text{font-size:16px;font-weight:500;margin:6px 0 12px;white-space:pre-line}
+
+.mcq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+.mcq-opt{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.mcq-opt:hover{border-color:var(--blue-hi);background:#f8fbff}
+.mcq-opt input{margin:0;accent-color:var(--blue)}
+.mcq-opt.selected{border-color:var(--blue);background:#eef4ff}
+.mcq-opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.mcq-opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+
+.short-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.short-input{flex:1 1 240px;max-width:360px;font:16px ui-monospace,SFMono-Regular,Menlo,monospace;padding:10px 12px;border:1.5px solid #94a3b8;border-radius:9px}
+.short-input:focus{outline:none;border-color:var(--blue)}
+
+textarea.work-box{width:100%;min-height:92px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font:14.5px/1.55 system-ui,sans-serif;resize:vertical;background:#fcfdff}
+textarea.work-box:focus{outline:none;border-color:var(--blue);background:#fff}
+
+.q-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px}
+.btn-sm{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:7px 13px;font-size:13.5px;font-weight:650;cursor:pointer}
+.btn-sm:hover{background:#183e7a}
+.btn-sm.secondary{background:var(--soft);color:var(--navy);border:1px solid var(--border)}
+.btn-sm.secondary:hover{background:#dde8f7}
+
+.feedback{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14.5px;border:1px solid var(--border);background:#f8fafc}
+.feedback.ok{background:var(--ok-bg);border-color:#86efac;color:#14532d}
+.feedback.bad{background:var(--bad-bg);border-color:#fca5a5;color:#7f1d1d}
+.feedback.sol{background:#f8fbff;border-color:#bfdbfe;color:var(--ink)}
+.feedback .ans-line{font-weight:750;color:var(--navy);margin-bottom:6px}
+.step-list{margin:6px 0 0;padding-left:20px}
+.step-list li{margin:5px 0;white-space:pre-line}
+.mark-tag{display:inline-block;background:#dbeafe;color:#1e3a8a;font-weight:750;font-size:12px;padding:1px 6px;border-radius:5px;margin-right:4px}
+.svg-wrap{margin-top:12px;display:flex;justify-content:center}
+.svg-wrap svg{max-width:100%;height:auto}
+
+.self-mark{margin-top:12px;padding:10px 12px;background:#eef3fa;border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.self-mark label{font-size:13.5px;font-weight:700;color:var(--navy)}
+.mark-btns{display:flex;gap:5px;flex-wrap:wrap}
+.mark-btn{min-width:34px;height:32px;border-radius:7px;border:1px solid #94a3b8;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}
+.mark-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mark-slider{width:110px;accent-color:var(--navy)}
+
+.bottom-bar{margin-top:24px;padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13.5px;text-align:center}
+@media print{.sticky-nav,.controls-bar,.q-actions,.bottom-bar{display:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../../index.html">← Back to Grade 12 Mathematics</a>
+  <span class="pill-meta">Official 4-Section Myanmar DME Format · 38 Questions · 100 Marks · 3 Hours</span>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Myanmar Grade 12 National Examination Prediction</span>
+    <h1>Mathematics Mock Examination 006 — Official 4-Section National Prediction A</h1>
+    <p>Official 2025/2026 Myanmar DME 4-Section Format · 38 Questions · 100 Marks · 3 Hours · Answer ALL Questions</p>
+    <p>Section A (10m) နှင့် Section B (20m) ကို အလိုအလျောက် အမှတ်စစ်ပေးမည်ဖြစ်ပြီး Section C (30m) နှင့် Section D (40m) ကို အဆင့်လိုက် Marking Guide ဖြင့် ကိုယ်တိုင် အမှတ်ပေး စစ်ဆေးနိုင်ပါသည်။</p>
+    <div class="controls-bar">
+      <label for="modeSelect" style="font-size:14px;font-weight:650">Mode:</label>
+      <select id="modeSelect">
+        <option value="exam">Examination Mode (3:00:00 Timer)</option>
+        <option value="practice">Practice Mode (Untimed · Instant Check)</option>
+      </select>
+      <button id="startBtn" class="btn-primary" type="button">Start Paper</button>
+      <button id="submitBtn" class="btn-submit" type="button" hidden>Submit &amp; Grade Paper</button>
+      <button id="resetBtn" class="btn-ghost" type="button">Reset</button>
+      <div id="clock" class="clock-box" aria-live="polite">3:00:00</div>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-nav" aria-label="Section quick navigation">
+  <div class="sticky-inner">
+    <button type="button" class="sec-tab active" data-filter="all">All Sections (100m)</button>
+    <button type="button" class="sec-tab" data-filter="A">Section A (10m)</button>
+    <button type="button" class="sec-tab" data-filter="B">Section B (20m)</button>
+    <button type="button" class="sec-tab" data-filter="C">Section C (30m)</button>
+    <button type="button" class="sec-tab" data-filter="D">Section D (40m)</button>
+    <button type="button" id="qmapToggle" class="qmap-toggle">Question Map (Q1–Q38) ▾</button>
+  </div>
+  <div id="qmap" class="qmap" hidden></div>
+</nav>
+
+<main>
+  <section class="score-panel" id="scorePanel" aria-label="Live score summary">
+    <div class="score-grid">
+      <div class="score-cell"><small>Section A (MCQ)</small><b id="scA">0 / 10</b></div>
+      <div class="score-cell"><small>Section B (Short)</small><b id="scB">0 / 20</b></div>
+      <div class="score-cell"><small>Section C (3m × 10)</small><b id="scC">0 / 30</b></div>
+      <div class="score-cell"><small>Section D (5m × 8)</small><b id="scD">0 / 40</b></div>
+      <div class="score-cell total"><small>Total Score</small><b id="scTotal">0 / 100</b></div>
+    </div>
+    <div class="status-row">
+      <span id="tierBadge" class="tier-badge tier-practice">Ready to Begin</span>
+      <p id="encourageMsg" class="encourage">Examination Mode (3:00:00) သို့မဟုတ် Practice Mode ကို ရွေးချယ်ပြီး စတင်ဖြေဆိုနိုင်ပါပြီ။</p>
+    </div>
+  </section>
+
+  <div id="paperContainer"></div>
+
+  <div class="bottom-bar" id="bottomBar" hidden>
+    <div>
+      <strong>Completed all 38 questions?</strong>
+      <div style="font-size:13.5px;color:#526178">Submit to auto-grade Sections A &amp; B and unlock all step-by-step marking schemes for Sections C &amp; D.</div>
+    </div>
+    <button id="submitBtnBottom" class="btn-submit" type="button" style="padding:11px 20px;border-radius:9px;border:none;font:650 15px system-ui;cursor:pointer">Submit &amp; Grade Full Paper</button>
+  </div>
+</main>
+
+<footer>
+  Myanmar Grade 12 Mathematics National Prediction Paper · Progress is saved automatically in your browser · <a href="../../index.html">Return to Mathematics Hub</a>
+</footer>
+
+<script>
+const PAPER = {"id": "006", "storageKey": "g12_math_mock006", "title": "Mathematics Mock Examination 006 — Official 4-Section National Prediction A", "shortTitle": "Mock Examination 006 — National Prediction A", "subtitle": "Official 2025/2026 Myanmar DME 4-Section Format · 38 Questions · 100 Marks · 3 Hours · Answer ALL Questions", "secA": [{"num": 1, "ch": 1, "marks": 1, "q": "If z = (3 + 4i) / (1 − 2i), what is the value of |z|?", "opts": ["5", "√5", "√5 / 5", "25"], "ans": 1, "exp": "|z| = |3 + 4i| / |1 − 2i| = √(3² + 4²) / √(1² + (−2)²) = 5 / √5 = √5."}, {"num": 2, "ch": 2, "marks": 1, "q": "In proving P(n): 2ⁿ > n² for all integers n ≥ 5 by mathematical induction, what is the base case n₀ and the value of 2ⁿ⁰ − n₀²?", "opts": ["n = 1; difference 1", "n = 4; difference 0", "n = 5; difference 7", "n = 6; difference 28"], "ans": 2, "exp": "The statement starts at n₀ = 5 (since at n = 4, 2⁴ = 16 = 4²). At n₀ = 5: 2⁵ − 5² = 32 − 25 = 7."}, {"num": 3, "ch": 3, "marks": 1, "q": "The direction cosines of a line in 3D space are (2/7, −3/7, k) where k > 0. What is the value of k?", "opts": ["4/7", "5/7", "6/7", "2/7"], "ans": 2, "exp": "Sum of squares of direction cosines equals 1: (2/7)² + (−3/7)² + k² = 1 ⇒ 4/49 + 9/49 + k² = 1 ⇒ k² = 36/49 ⇒ k = 6/7 (since k > 0)."}, {"num": 4, "ch": 4, "marks": 1, "q": "If a = 2i − j + 2k and b = i + 4j + mk are orthogonal vectors, what is the value of m?", "opts": ["−1", "1", "2", "3"], "ans": 1, "exp": "Orthogonal vectors satisfy a · b = 0 ⇒ 2(1) + (−1)(4) + 2m = 0 ⇒ −2 + 2m = 0 ⇒ m = 1."}, {"num": 5, "ch": 5, "marks": 1, "q": "If ⁿC₃ = ⁿC₇, what is the value of ⁿC₂?", "opts": ["21", "36", "45", "90"], "ans": 2, "exp": "Since ⁿCᵣ = ⁿCₙ₋ᵣ and 3 ≠ 7, we have n = 3 + 7 = 10. Hence ¹⁰C₂ = (10 × 9) / 2 = 45."}, {"num": 6, "ch": 6, "marks": 1, "q": "What is the length of the latus rectum of the parabola (y − 3)² = −12(x + 2)?", "opts": ["3", "6", "12", "24"], "ans": 2, "exp": "Comparing with (y − k)² = 4p(x − h) gives 4p = −12. The length of the latus rectum is |4p| = 12."}, {"num": 7, "ch": 7, "marks": 1, "q": "What is the exact value of sin⁻¹(sin(5π/6))?", "opts": ["5π/6", "π/6", "−π/6", "π/3"], "ans": 1, "exp": "The principal range of sin⁻¹ is [−π/2, π/2]. Since sin(5π/6) = 1/2 = sin(π/6) and π/6 ∈ [−π/2, π/2], the answer is π/6."}, {"num": 8, "ch": 8, "marks": 1, "q": "What is the derivative of y = 3^(2x) with respect to x?", "opts": ["2x · 3^(2x−1)", "3^(2x) ln 3", "2 · 3^(2x) ln 3", "3^(2x) / ln 3"], "ans": 2, "exp": "Using d/dx(aᵘ) = aᵘ (ln a) (du/dx) with a = 3 and u = 2x gives dy/dx = 2 · 3^(2x) ln 3."}, {"num": 9, "ch": 9, "marks": 1, "q": "Using the linear approximation L(x) of f(x) = √x at a = 16, what is the approximate value L(16.4)?", "opts": ["4.025", "4.05", "4.10", "4.20"], "ans": 1, "exp": "f(16) = 4 and f′(x) = 1/(2√x) ⇒ f′(16) = 1/8 = 0.125. Thus L(16.4) = 4 + 0.125(16.4 − 16) = 4 + 0.05 = 4.05."}, {"num": 10, "ch": 10, "marks": 1, "q": "What is the exact value of ∫₀^(π/4) sec² x dx?", "opts": ["0", "1/2", "1", "√2"], "ans": 2, "exp": "∫₀^(π/4) sec² x dx = [tan x]₀^(π/4) = tan(π/4) − tan(0) = 1 − 0 = 1."}], "secB": [{"num": 11, "ch": 1, "marks": 2, "q": "Find the exact value of Im((5 + i) / (2 − i)).", "displayAns": "7/5  (or 1.4)", "numericVal": 1.4, "accept": ["7/5", "1.4"], "exp": "(5 + i)(2 + i) / ((2 − i)(2 + i)) = (10 + 5i + 2i + i²) / 5 = (9 + 7i) / 5 ⇒ Im = 7/5."}, {"num": 12, "ch": 3, "marks": 2, "q": "Find the shortest distance from the point (1, −2, 3) to the plane 2x − y + 2z + 4 = 0.", "displayAns": "14/3", "numericVal": 4.666666666666667, "accept": ["14/3", "4 2/3"], "exp": "d = |2(1) − (−2) + 2(3) + 4| / √(2² + (−1)² + 2²) = |2 + 2 + 6 + 4| / √9 = 14/3."}, {"num": 13, "ch": 4, "marks": 2, "q": "Find the area of the parallelogram determined by the vectors u = (1, 2, 2) and v = (2, 1, −2).", "displayAns": "9", "numericVal": 9.0, "accept": ["9"], "exp": "u × v = (2(−2) − 2(1), 2(2) − 1(−2), 1(1) − 2(2)) = (−6, 6, −3). Area = |u × v| = √(36 + 36 + 9) = √81 = 9."}, {"num": 14, "ch": 5, "marks": 2, "q": "In how many ways can 6 people be seated around a circular table if 2 particular people must sit together?", "displayAns": "48", "numericVal": 48.0, "accept": ["48"], "exp": "Treat the 2 particular people as 1 block ⇒ 5 units around a circle: (5 − 1)! = 24. Arrange the 2 inside the block: 2! = 2. Total = 24 × 2 = 48."}, {"num": 15, "ch": 6, "marks": 2, "q": "Find the eccentricity e of the ellipse 9x² + 25y² = 225.", "displayAns": "4/5  (or 0.8)", "numericVal": 0.8, "accept": ["4/5", "0.8"], "exp": "Divide by 225: x²/25 + y²/9 = 1 ⇒ a = 5, b = 3, c = √(25 − 9) = 4 ⇒ e = c/a = 4/5."}, {"num": 16, "ch": 7, "marks": 2, "q": "Find the exact value of cos(2 tan⁻¹(3/4)).", "displayAns": "7/25  (or 0.28)", "numericVal": 0.28, "accept": ["7/25", "0.28"], "exp": "Let θ = tan⁻¹(3/4), so cos θ = 4/5 and sin θ = 3/5. Then cos(2θ) = cos²θ − sin²θ = 16/25 − 9/25 = 7/25."}, {"num": 17, "ch": 8, "marks": 2, "q": "Solve for the real number x: log₂(x − 1) + log₂(x + 1) = 3.", "displayAns": "3", "numericVal": 3.0, "accept": ["3", "x=3"], "exp": "Domain requires x > 1. Combine logs: log₂((x − 1)(x + 1)) = 3 ⇒ x² − 1 = 2³ = 8 ⇒ x² = 9 ⇒ x = 3."}, {"num": 18, "ch": 9, "marks": 2, "q": "Find the slope of the tangent line to the curve x² + xy + y² = 7 at the point (1, 2).", "displayAns": "−4/5  (or −0.8)", "numericVal": -0.8, "accept": ["-4/5", "-0.8"], "exp": "Differentiate implicitly: 2x + y + x(dy/dx) + 2y(dy/dx) = 0 ⇒ dy/dx = −(2x + y)/(x + 2y). At (1, 2): dy/dx = −(2 + 2)/(1 + 4) = −4/5."}, {"num": 19, "ch": 10, "marks": 2, "q": "Evaluate the definite integral ∫₀⁴ x √(x² + 9) dx.", "displayAns": "98/3", "numericVal": 32.666666666666664, "accept": ["98/3", "32 2/3"], "exp": "Let u = x² + 9, du = 2x dx. Bounds: x = 0 ⇒ u = 9; x = 4 ⇒ u = 25. Integral = (1/2)∫₉²⁵ u^(1/2) du = [(1/3)u^(3/2)]₉²⁵ = (125 − 27)/3 = 98/3."}, {"num": 20, "ch": 11, "marks": 2, "q": "Find the area enclosed between the parabola y = 6x − x² and the x-axis.", "displayAns": "36", "numericVal": 36.0, "accept": ["36"], "exp": "x-intercepts: 6x − x² = 0 ⇒ x = 0, 6. Area = ∫₀⁶ (6x − x²) dx = [3x² − x³/3]₀⁶ = 108 − 72 = 36."}], "secC": [{"num": 21, "ch": 1, "marks": 3, "q": "Express z = −1 + √3 i in trigonometric (polar) form and use De Moivre's Theorem to find z⁵ in a + bi form.", "finalAns": "z = 2(cos(2π/3) + i sin(2π/3));  z⁵ = −16 − 16√3 i", "steps": ["[1m] Modulus r = √((−1)² + (√3)²) = √4 = 2. Since z lies in Quadrant II and tan α = √3, θ = π − π/3 = 2π/3 (120°). So z = 2(cos(2π/3) + i sin(2π/3)).", "[1m] By De Moivre's Theorem: z⁵ = 2⁵(cos(10π/3) + i sin(10π/3)) = 32(cos(4π/3) + i sin(4π/3)).", "[1m] Since cos(4π/3) = −1/2 and sin(4π/3) = −√3/2, z⁵ = 32(−1/2 − (√3/2)i) = −16 − 16√3 i."]}, {"num": 22, "ch": 2, "marks": 3, "q": "Prove by mathematical induction that 7ⁿ − 2ⁿ is divisible by 5 for every positive integer n.", "finalAns": "Proven for all positive integers n ≥ 1 by Principle of Mathematical Induction.", "steps": ["[1m] Base case (n = 1): 7¹ − 2¹ = 5, which is divisible by 5. So P(1) holds.", "[1m] Inductive hypothesis: Assume P(k) holds for some integer k ≥ 1, i.e., 7ᵏ − 2ᵏ = 5m for some integer m.", "[1m] Inductive step (n = k + 1): 7ᵏ⁺¹ − 2ᵏ⁺¹ = 7·7ᵏ − 2·2ᵏ = 7(7ᵏ − 2ᵏ) + 5·2ᵏ = 7(5m) + 5·2ᵏ = 5(7m + 2ᵏ), which is a multiple of 5. Hence P(k + 1) holds, completing the induction."]}, {"num": 23, "ch": 3, "marks": 3, "q": "Find the symmetric equations of the line passing through A(2, −1, 4) and perpendicular to the plane 3x − 2y + 5z = 11, and find the point where this line intersects the xy-plane.", "finalAns": "(x − 2)/3 = (y + 1)/(−2) = (z − 4)/5;  xy-plane intersection: (−2/5, 3/5, 0)", "steps": ["[1m] The normal vector to the plane is n = (3, −2, 5), which serves as the direction vector of the perpendicular line.", "[1m] Symmetric equations through A(2, −1, 4): (x − 2)/3 = (y + 1)/(−2) = (z − 4)/5 (= t).", "[1m] On the xy-plane, z = 0 ⇒ t = (0 − 4)/5 = −4/5. Thus x = 2 + 3(−4/5) = −2/5 and y = −1 − 2(−4/5) = 3/5. Intersection point: (−2/5, 3/5, 0)."]}, {"num": 24, "ch": 4, "marks": 3, "q": "Given a = (1, 2, −1), b = (2, −1, 3), and c = (3, 1, 4), find the volume of the parallelepiped determined by a, b, and c using the scalar triple product.", "finalAns": "10 cubic units", "steps": ["[1m] Volume V = |a · (b × c)| = |det [1, 2, −1; 2, −1, 3; 3, 1, 4]|.", "[1m] Expand along row 1: 1((−1)(4) − 3(1)) − 2(2(4) − 3(3)) + (−1)(2(1) − (−1)(3)) = 1(−7) − 2(−1) − 1(5) = −7 + 2 − 5 = −10.", "[1m] Therefore V = |−10| = 10 cubic units."]}, {"num": 25, "ch": 5, "marks": 3, "q": "How many 4-digit even numbers greater than 4000 can be formed using the digits {1, 2, 3, 4, 5, 6} if no digit may be repeated?", "finalAns": "84", "steps": ["[1m] First digit ∈ {4, 5, 6} and last digit ∈ {2, 4, 6}. Split into disjoint cases by parity of the first digit.", "[1m] Case 1 (First digit is even: 4 or 6, 2 ways): Last digit has 2 remaining even choices; middle 2 digits chosen from remaining 4 in ⁴P₂ = 12 ways ⇒ 2 × 2 × 12 = 48.", "[1m] Case 2 (First digit is odd: 5, 1 way): Last digit has 3 even choices (2, 4, 6); middle 2 digits in ⁴P₂ = 12 ways ⇒ 1 × 3 × 12 = 36. Total = 48 + 36 = 84."]}, {"num": 26, "ch": 6, "marks": 3, "q": "Find the centre, vertices, foci, and equations of the asymptotes of the hyperbola 9x² − 16y² − 36x − 32y − 124 = 0.", "finalAns": "Centre (2, −1); Vertices (6, −1), (−2, −1); Foci (7, −1), (−3, −1); Asymptotes y + 1 = ±(3/4)(x − 2)", "steps": ["[1m] Complete the square: 9(x² − 4x + 4) − 16(y² + 2y + 1) = 124 + 36 − 16 = 144 ⇒ (x − 2)²/16 − (y + 1)²/9 = 1.", "[1m] Centre (2, −1), horizontal transverse axis with a = 4, b = 3, c = √(16 + 9) = 5. Vertices: (2 ± 4, −1) = (6, −1) and (−2, −1). Foci: (2 ± 5, −1) = (7, −1) and (−3, −1).", "[1m] Asymptotes: y + 1 = ±(3/4)(x − 2), i.e., 3x − 4y − 10 = 0 and 3x + 4y − 2 = 0."]}, {"num": 27, "ch": 7, "marks": 3, "q": "Differentiate y = tan⁻¹(2x / (1 − x²)) for |x| < 1 with respect to x and simplify your answer completely.", "finalAns": "dy/dx = 2 / (1 + x²)", "steps": ["[1m] Let u = 2x/(1 − x²). By the quotient rule: du/dx = [2(1 − x²) − 2x(−2x)] / (1 − x²)² = 2(1 + x²) / (1 − x²)².", "[1m] Compute 1 + u² = 1 + 4x²/(1 − x²)² = [(1 − x²)² + 4x²] / (1 − x²)² = (1 + x²)² / (1 − x²)².", "[1m] Chain rule: dy/dx = (du/dx) / (1 + u²) = [2(1 + x²)/(1 − x²)²] ÷ [(1 + x²)²/(1 − x²)²] = 2 / (1 + x²)."]}, {"num": 28, "ch": 8, "marks": 3, "q": "Use logarithmic differentiation to find dy/dx for y = x^(cos x), where x > 0.", "finalAns": "dy/dx = x^(cos x) · ((cos x)/x − sin x · ln x)", "steps": ["[1m] Take the natural logarithm of both sides: ln y = ln(x^(cos x)) = (cos x)(ln x).", "[1m] Differentiate implicitly with respect to x using the product rule: (1/y)(dy/dx) = (−sin x)(ln x) + (cos x)(1/x).", "[1m] Multiply both sides by y = x^(cos x): dy/dx = x^(cos x) ((cos x)/x − sin x · ln x)."]}, {"num": 29, "ch": 9, "marks": 3, "q": "Water is poured into an inverted right circular conical tank of height 12 m and top radius 4 m at a constant rate of 2 m³/min. How fast is the water level rising when the depth of the water is 6 m?", "finalAns": "1 / (2π) m/min  (≈ 0.159 m/min)", "steps": ["[1m] By similar triangles, r / h = 4 / 12 = 1/3 ⇒ r = h/3. Volume V = (1/3)πr²h = (1/3)π(h/3)²h = (π/27)h³.", "[1m] Differentiate with respect to time t: dV/dt = (π/9)h² (dh/dt).", "[1m] Substitute dV/dt = 2 and h = 6: 2 = (π/9)(36)(dh/dt) = 4π (dh/dt) ⇒ dh/dt = 2/(4π) = 1/(2π) m/min."]}, {"num": 30, "ch": 10, "marks": 3, "q": "Evaluate the indefinite integral ∫ (5x − 1) / ((x − 2)(x + 1)) dx using partial fractions.", "finalAns": "3 ln|x − 2| + 2 ln|x + 1| + C", "steps": ["[1m] Set (5x − 1)/((x − 2)(x + 1)) = A/(x − 2) + B/(x + 1) ⇒ 5x − 1 = A(x + 1) + B(x − 2).", "[1m] Put x = 2 ⇒ 9 = 3A ⇒ A = 3. Put x = −1 ⇒ −6 = −3B ⇒ B = 2.", "[1m] Integrate term by term: ∫ (3/(x − 2) + 2/(x + 1)) dx = 3 ln|x − 2| + 2 ln|x + 1| + C."]}], "secD": [{"num": 31, "ch": 1, "marks": 5, "slot": "Complex n-th Roots & Argand Plot", "q": "Solve the equation z⁴ = −8 + 8√3 i using trigonometric form. Express all four roots in both trigonometric form and exact Cartesian (a + bi) form, and describe their geometric positions on the xy-plane.", "finalAns": "z₀ = √3 + i,  z₁ = −1 + √3 i,  z₂ = −√3 − i,  z₃ = 1 − √3 i  (vertices of a square on x² + y² = 4)", "steps": ["[1m] Write w = −8 + 8√3 i in polar form: r = √((−8)² + (8√3)²) = √(64 + 192) = √256 = 16. Since w is in Quadrant II with tan α = √3, θ = 120° (2π/3). Thus z⁴ = 16(cos 120° + i sin 120°).", "[1m] Apply De Moivre's root formula: zₖ = 16^(1/4)[cos((120° + 360°k)/4) + i sin((120° + 360°k)/4)] = 2[cos(30° + 90°k) + i sin(30° + 90°k)] for k = 0, 1, 2, 3.", "[2m] Compute the 4 exact roots:\n• k = 0: z₀ = 2(cos 30° + i sin 30°) = 2(√3/2 + i/2) = √3 + i\n• k = 1: z₁ = 2(cos 120° + i sin 120°) = 2(−1/2 + (√3/2)i) = −1 + √3 i\n• k = 2: z₂ = 2(cos 210° + i sin 210°) = 2(−√3/2 − i/2) = −√3 − i\n• k = 3: z₃ = 2(cos 300° + i sin 300°) = 2(1/2 − (√3/2)i) = 1 − √3 i", "[1m] Geometric position: All 4 roots lie on the circle x² + y² = 4 (centre (0, 0), radius 2), equally spaced by 90°, forming the vertices of an inscribed square."], "svg": "<svg viewBox=\"0 0 300 250\" width=\"300\" height=\"250\" role=\"img\" aria-label=\"Four 4th roots on circle r=2\"><rect width=\"300\" height=\"250\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#d9e2ef\"/><line x1=\"25\" y1=\"125\" x2=\"275\" y2=\"125\" stroke=\"#64748b\" stroke-width=\"1.2\"/><line x1=\"150\" y1=\"15\" x2=\"150\" y2=\"235\" stroke=\"#64748b\" stroke-width=\"1.2\"/><text x=\"266\" y=\"119\" font-size=\"11\" fill=\"#475569\">x (Re)</text><text x=\"156\" y=\"25\" font-size=\"11\" fill=\"#475569\">y (Im)</text><circle cx=\"150\" cy=\"125\" r=\"76\" fill=\"none\" stroke=\"#2859a0\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><polygon points=\"215.8,87.0 112.0,59.2 84.2,163.0 188.0,190.8\" fill=\"rgba(40,89,160,0.10)\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><line x1=\"150\" y1=\"125\" x2=\"215.8\" y2=\"87.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><circle cx=\"215.8\" cy=\"87.0\" r=\"4.5\" fill=\"#1d4ed8\"/><text x=\"227.8\" y=\"81.0\" font-size=\"11\" font-weight=\"600\" fill=\"#142b50\">z₀ (√3, 1)</text><line x1=\"150\" y1=\"125\" x2=\"112.0\" y2=\"59.2\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><circle cx=\"112.0\" cy=\"59.2\" r=\"4.5\" fill=\"#1d4ed8\"/><text x=\"36.0\" y=\"51.2\" font-size=\"11\" font-weight=\"600\" fill=\"#142b50\">z₁ (−1, √3)</text><line x1=\"150\" y1=\"125\" x2=\"84.2\" y2=\"163.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><circle cx=\"84.2\" cy=\"163.0\" r=\"4.5\" fill=\"#1d4ed8\"/><text x=\"0.2\" y=\"177.0\" font-size=\"11\" font-weight=\"600\" fill=\"#142b50\">z₂ (−√3, −1)</text><line x1=\"150\" y1=\"125\" x2=\"188.0\" y2=\"190.8\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><circle cx=\"188.0\" cy=\"190.8\" r=\"4.5\" fill=\"#1d4ed8\"/><text x=\"198.0\" y=\"204.8\" font-size=\"11\" font-weight=\"600\" fill=\"#142b50\">z₃ (1, −√3)</text><text x=\"12\" y=\"242\" font-size=\"10.5\" fill=\"#475569\">Circle x² + y² = 4 (radius r = 2), 90° spacing</text></svg>"}, {"num": 32, "ch": 2, "marks": 5, "slot": "Mathematical Induction Proof", "q": "Prove by mathematical induction that for every positive integer n,\n1/(1·3) + 1/(3·5) + 1/(5·7) + … + 1/((2n − 1)(2n + 1)) = n / (2n + 1).", "finalAns": "Proven for all positive integers n ≥ 1 by Principle of Mathematical Induction.", "steps": ["[1m] Base case (n = 1): LHS = 1/(1·3) = 1/3; RHS = 1/(2(1) + 1) = 1/3. Since LHS = RHS, P(1) is true.", "[1m] Inductive hypothesis: Assume P(k) holds for some positive integer k, i.e., 1/(1·3) + 1/(3·5) + … + 1/((2k − 1)(2k + 1)) = k/(2k + 1).", "[2m] Inductive step (n = k + 1): Add the (k + 1)-th term 1/((2k + 1)(2k + 3)) to the LHS:\nLHS = k/(2k + 1) + 1/((2k + 1)(2k + 3)) = [k(2k + 3) + 1] / [(2k + 1)(2k + 3)]\n= (2k² + 3k + 1) / [(2k + 1)(2k + 3)] = [(2k + 1)(k + 1)] / [(2k + 1)(2k + 3)] = (k + 1)/(2k + 3) = (k + 1)/(2(k + 1) + 1) = RHS.", "[1m] Since P(1) is true and P(k) ⇒ P(k + 1), by the Principle of Mathematical Induction the formula holds for all positive integers n."]}, {"num": 33, "ch": 3, "marks": 5, "slot": "3D Geometry, Plane & Vector Area", "q": "Given three points A(1, −1, 2), B(2, 1, 4), and C(3, 0, 0) in 3D space:\n(a) Find AB × AC and hence find a unit vector perpendicular to plane ABC.\n(b) Calculate the area of triangle ABC.\n(c) Find the Cartesian equation of the plane through A, B, C, and compute the shortest distance from D(5, −1, 3) to this plane.", "finalAns": "(a) (−6, 6, −3); unit normal ±(−2/3, 2/3, −1/3)  (b) 9/2 sq. units  (c) 2x − 2y + z − 6 = 0; dist = 3", "steps": ["[2m] (a) AB = (2−1, 1−(−1), 4−2) = (1, 2, 2); AC = (3−1, 0−(−1), 0−2) = (2, 1, −2).\nAB × AC = (2(−2) − 2(1), 2(2) − 1(−2), 1(1) − 2(2)) = (−6, 6, −3).\n|AB × AC| = √(36 + 36 + 9) = √81 = 9.\nUnit normal vector: u = ±(1/9)(−6, 6, −3) = ±(−2/3, 2/3, −1/3).", "[1m] (b) Area of △ABC = (1/2)|AB × AC| = (1/2)(9) = 9/2 = 4.5 square units.", "[1m] (c) Using simplified normal n = (2, −2, 1) and point A(1, −1, 2): 2(x − 1) − 2(y + 1) + 1(z − 2) = 0 ⇒ 2x − 2y + z − 6 = 0.", "[1m] Shortest distance from D(5, −1, 3) to plane: d = |2(5) − 2(−1) + 3 − 6| / √(2² + (−2)² + 1²) = |10 + 2 + 3 − 6| / 3 = 9 / 3 = 3 units."]}, {"num": 34, "ch": 5, "marks": 5, "slot": "Permutations & Combinations (Committee)", "q": "A school science club has 6 senior students and 5 junior students. A committee of 5 members is to be formed. Find the number of committees possible if:\n(a) there are no restrictions;\n(b) the committee must have a majority of senior students (more seniors than juniors);\n(c) two particular senior students refuse to serve together on the same committee (with no other restriction).", "finalAns": "(a) 462   (b) 281   (c) 378", "steps": ["[1m] (a) Total students = 6 + 5 = 11. Without restrictions: ¹¹C₅ = (11 × 10 × 9 × 8 × 7) / (5 × 4 × 3 × 2 × 1) = 462.", "[2m] (b) Majority of seniors requires (3S, 2J), (4S, 1J), or (5S, 0J):\n• 3 seniors, 2 juniors: ⁶C₃ × ⁵C₂ = 20 × 10 = 200\n• 4 seniors, 1 junior: ⁶C₄ × ⁵C₁ = 15 × 5 = 75\n• 5 seniors, 0 juniors: ⁶C₅ × ⁵C₀ = 6 × 1 = 6\nTotal = 200 + 75 + 6 = 281 committees.", "[2m] (c) Use complement counting: Committees containing BOTH particular seniors require choosing the remaining 3 members from the other 9 students: ⁹C₃ = (9 × 8 × 7)/6 = 84.\nValid committees = 462 − 84 = 378."]}, {"num": 35, "ch": 6, "marks": 5, "slot": "Rotation of Coordinate Axes", "q": "Rotate the coordinate axes to eliminate the xy-term from the equation 5x² − 6xy + 5y² = 8.\n(a) Determine the smallest positive acute angle of rotation θ.\n(b) Write the rotation formulas for x and y in terms of x′ and y′, and transform the equation into standard form in the x′y′-coordinate system.\n(c) Identify the conic section, state its vertices and co-vertices in the x′y′-system (and xy-system), and sketch its graph.", "finalAns": "θ = 45°;  (x′)²/4 + (y′)²/1 = 1;  Ellipse rotated 45° CCW with a = 2, b = 1", "steps": ["[1m] (a) Identify A = 5, B = −6, C = 5. Then cot(2θ) = (A − C)/B = (5 − 5)/(−6) = 0 ⇒ 2θ = 90° ⇒ θ = 45°.", "[2m] (b) Rotation formulas for θ = 45° (cos 45° = sin 45° = 1/√2):\nx = (x′ − y′)/√2,   y = (x′ + y′)/√2.\nSubstitute into 5(x² + y²) − 6xy = 8:\n• x² + y² = [(x′ − y′)² + (x′ + y′)²]/2 = (x′)² + (y′)² ⇒ 5(x² + y²) = 5(x′)² + 5(y′)².\n• −6xy = −6[(x′)² − (y′)²]/2 = −3(x′)² + 3(y′)².\nAdding gives: 2(x′)² + 8(y′)² = 8 ⇒ (x′)²/4 + (y′)²/1 = 1.", "[2m] (c) Conic: Ellipse centred at the origin, major axis along the x′-axis (rotated 45° CCW from x-axis), with semi-major axis a = 2 and semi-minor axis b = 1.\nIn x′y′-coords: vertices (±2, 0), co-vertices (0, ±1).\nIn xy-coords: vertices (√2, √2) and (−√2, −√2); co-vertices (−√2/2, √2/2) and (√2/2, −√2/2)."], "svg": "<svg viewBox=\"0 0 300 250\" width=\"300\" height=\"250\" role=\"img\" aria-label=\"Rotated ellipse at 45 degrees\"><rect width=\"300\" height=\"250\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#d9e2ef\"/><line x1=\"25\" y1=\"125\" x2=\"275\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><line x1=\"150\" y1=\"15\" x2=\"150\" y2=\"235\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><line x1=\"78.8\" y1=\"196.2\" x2=\"221.2\" y2=\"53.8\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-dasharray=\"5 3\"/><line x1=\"221.2\" y1=\"196.2\" x2=\"78.8\" y2=\"53.8\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-dasharray=\"5 3\"/><polygon points=\"203.7,71.3 201.2,69.1 198.3,67.4 195.0,66.1 191.3,65.3 187.3,64.9 183.1,65.0 178.6,65.6 173.9,66.6 169.0,68.0 164.0,69.9 158.8,72.2 153.6,74.9 148.4,77.9 143.1,81.4 138.0,85.1 132.9,89.2 127.9,93.5 123.1,98.1 118.5,102.9 114.2,107.9 110.1,113.0 106.4,118.1 102.9,123.4 99.9,128.6 97.2,133.8 94.9,139.0 93.0,144.0 91.6,148.9 90.6,153.6 90.0,158.1 89.9,162.3 90.3,166.3 91.1,170.0 92.4,173.3 94.1,176.2 96.3,178.7 98.8,180.9 101.7,182.6 105.0,183.9 108.7,184.7 112.7,185.1 116.9,185.0 121.4,184.4 126.1,183.4 131.0,182.0 136.0,180.1 141.2,177.8 146.4,175.1 151.6,172.1 156.9,168.6 162.0,164.9 167.1,160.8 172.1,156.5 176.9,151.9 181.5,147.1 185.8,142.1 189.9,137.0 193.6,131.9 197.1,126.6 200.1,121.4 202.8,116.2 205.1,111.0 207.0,106.0 208.4,101.1 209.4,96.4 210.0,91.9 210.1,87.7 209.7,83.7 208.9,80.0 207.6,76.7 205.9,73.8 203.7,71.3\" fill=\"rgba(37,99,235,0.12)\" stroke=\"#142b50\" stroke-width=\"2.2\"/><circle cx=\"203.7\" cy=\"71.3\" r=\"4\" fill=\"#b91c1c\"/><circle cx=\"96.3\" cy=\"178.7\" r=\"4\" fill=\"#b91c1c\"/><text x=\"266\" y=\"120\" font-size=\"11\" fill=\"#64748b\">x</text><text x=\"155\" y=\"25\" font-size=\"11\" fill=\"#64748b\">y</text><text x=\"215.2\" y=\"49.8\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">x′</text><text x=\"66.8\" y=\"57.8\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">y′</text><text x=\"209.7\" y=\"74.3\" font-size=\"10.5\" fill=\"#991b1b\">V₁(2,0)′</text><text x=\"12\" y=\"242\" font-size=\"10.5\" fill=\"#475569\">Ellipse (x′)²/4 + (y′)²/1 = 1 rotated θ = 45°</text></svg>"}, {"num": 36, "ch": 7, "marks": 5, "slot": "Graphing & Analysis of Trig Function", "q": "Consider the trigonometric function f(x) = 3 cos(2x − π/3) + 1.\n(a) State the amplitude, period, phase shift, vertical shift (midline), domain, and range of f(x).\n(b) Find the 5 key quarter-period points for one complete cycle starting at x = π/6.\n(c) Sketch the graph of y = f(x) on [π/6, 7π/6] clearly labelling maximum, minimum, and midline points.", "finalAns": "Amp = 3, Period = π, Phase shift = π/6 right, Midline y = 1, Domain ℝ, Range [−2, 4]", "steps": ["[2m] (a) Rewrite f(x) = 3 cos(2(x − π/6)) + 1.\n• Amplitude = |3| = 3\n• Period = 2π / 2 = π\n• Phase shift = π/6 to the right\n• Vertical shift = +1 (midline y = 1)\n• Domain = (−∞, ∞); Range = [1 − 3, 1 + 3] = [−2, 4].", "[2m] (b) Quarter-period step = π/4. Five key points starting at x = π/6:\n• x = π/6: f = 3 cos(0) + 1 = 4 → (π/6, 4) [Max]\n• x = 5π/12: f = 3 cos(π/2) + 1 = 1 → (5π/12, 1) [Midline]\n• x = 2π/3: f = 3 cos(π) + 1 = −2 → (2π/3, −2) [Min]\n• x = 11π/12: f = 3 cos(3π/2) + 1 = 1 → (11π/12, 1) [Midline]\n• x = 7π/6: f = 3 cos(2π) + 1 = 4 → (7π/6, 4) [Max]", "[1m] (c) Plot the 5 key points smoothly as a cosine wave symmetric around x = 2π/3, oscillating between y = 4 and y = −2 about midline y = 1."], "svg": "<svg viewBox=\"0 0 320 245\" width=\"320\" height=\"245\" role=\"img\" aria-label=\"Graph of f(x) = 3 cos(2x - pi/3) + 1\"><rect width=\"320\" height=\"245\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#d9e2ef\"/><line x1=\"25\" y1=\"165\" x2=\"305\" y2=\"165\" stroke=\"#64748b\" stroke-width=\"1.2\"/><line x1=\"35\" y1=\"18\" x2=\"35\" y2=\"232\" stroke=\"#64748b\" stroke-width=\"1.2\"/><line x1=\"35\" y1=\"137\" x2=\"300\" y2=\"137\" stroke=\"#0f766e\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"242\" y=\"132\" font-size=\"10\" fill=\"#0f766e\">midline y = 1</text><polyline points=\"67.5,53.0 69.4,53.2 71.4,53.7 73.3,54.5 75.3,55.6 77.2,57.1 79.1,58.9 81.1,61.0 83.0,63.4 85.0,66.1 86.9,69.0 88.9,72.3 90.8,75.8 92.8,79.5 94.7,83.5 96.7,87.6 98.6,92.0 100.6,96.5 102.5,101.2 104.5,106.1 106.4,111.0 108.4,116.1 110.3,121.3 112.3,126.5 114.2,131.7 116.2,137.0 118.1,142.3 120.1,147.5 122.0,152.7 123.9,157.9 125.9,163.0 127.8,167.9 129.8,172.8 131.7,177.5 133.7,182.0 135.6,186.4 137.6,190.5 139.5,194.5 141.5,198.2 143.4,201.7 145.4,205.0 147.3,207.9 149.3,210.6 151.2,213.0 153.2,215.1 155.1,216.9 157.1,218.4 159.0,219.5 161.0,220.3 162.9,220.8 164.9,221.0 166.8,220.8 168.7,220.3 170.7,219.5 172.6,218.4 174.6,216.9 176.5,215.1 178.5,213.0 180.4,210.6 182.4,207.9 184.3,205.0 186.3,201.7 188.2,198.2 190.2,194.5 192.1,190.5 194.1,186.4 196.0,182.0 198.0,177.5 199.9,172.8 201.9,167.9 203.8,163.0 205.8,157.9 207.7,152.7 209.7,147.5 211.6,142.3 213.5,137.0 215.5,131.7 217.4,126.5 219.4,121.3 221.3,116.1 223.3,111.0 225.2,106.1 227.2,101.2 229.1,96.5 231.1,92.0 233.0,87.6 235.0,83.5 236.9,79.5 238.9,75.8 240.8,72.3 242.8,69.0 244.7,66.1 246.7,63.4 248.6,61.0 250.6,58.9 252.5,57.1 254.5,55.6 256.4,54.5 258.3,53.7 260.3,53.2 262.2,53.0\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><circle cx=\"67.5\" cy=\"53.0\" r=\"4\" fill=\"#b91c1c\"/><text x=\"55.5\" y=\"45.0\" font-size=\"10\" font-weight=\"600\" fill=\"#142b50\">(π/6, 4)</text><circle cx=\"116.2\" cy=\"137.0\" r=\"4\" fill=\"#b91c1c\"/><text x=\"122.2\" y=\"131.0\" font-size=\"10\" font-weight=\"600\" fill=\"#142b50\">(5π/12, 1)</text><circle cx=\"164.9\" cy=\"221.0\" r=\"4\" fill=\"#b91c1c\"/><text x=\"146.9\" y=\"236.0\" font-size=\"10\" font-weight=\"600\" fill=\"#142b50\">(2π/3, −2)</text><circle cx=\"213.5\" cy=\"137.0\" r=\"4\" fill=\"#b91c1c\"/><text x=\"219.5\" y=\"149.0\" font-size=\"10\" font-weight=\"600\" fill=\"#142b50\">(11π/12, 1)</text><circle cx=\"262.2\" cy=\"53.0\" r=\"4\" fill=\"#b91c1c\"/><text x=\"236.2\" y=\"45.0\" font-size=\"10\" font-weight=\"600\" fill=\"#142b50\">(7π/6, 4)</text><text x=\"300\" y=\"160\" font-size=\"11\" fill=\"#475569\">x</text><text x=\"41\" y=\"26\" font-size=\"11\" fill=\"#475569\">y</text><text x=\"12\" y=\"238\" font-size=\"10.5\" fill=\"#475569\">One cycle of f(x) = 3 cos(2x − π/3) + 1 on [π/6, 7π/6]</text></svg>"}, {"num": 37, "ch": 9, "marks": 5, "slot": "Complete Curve Analysis", "q": "Consider the function f(x) = 2x³ − 3x² − 12x + 5.\n(a) Find f′(x) and all critical points of f.\n(b) Determine the intervals on which f is strictly increasing and strictly decreasing.\n(c) Find all local maximum and local minimum values using the First or Second Derivative Test.\n(d) Find the point of inflection and the intervals of concavity.", "finalAns": "Critical x = −1, 2; Local max (−1, 12); Local min (2, −15); Inflection (1/2, −3/2)", "steps": ["[1m] (a) f′(x) = 6x² − 6x − 12 = 6(x² − x − 2) = 6(x − 2)(x + 1). Setting f′(x) = 0 gives critical numbers x = −1 and x = 2.", "[1m] (b) Sign of f′(x):\n• x < −1: f′(x) > 0 ⇒ strictly increasing on (−∞, −1)\n• −1 < x < 2: f′(x) < 0 ⇒ strictly decreasing on (−1, 2)\n• x > 2: f′(x) > 0 ⇒ strictly increasing on (2, ∞).", "[2m] (c) Second derivative f″(x) = 12x − 6:\n• At x = −1: f″(−1) = −18 < 0 ⇒ local maximum f(−1) = −2 − 3 + 12 + 5 = 12 at (−1, 12).\n• At x = 2: f″(2) = 18 > 0 ⇒ local minimum f(2) = 16 − 12 − 24 + 5 = −15 at (2, −15).", "[1m] (d) Set f″(x) = 12x − 6 = 0 ⇒ x = 1/2. f(1/2) = 2(1/8) − 3(1/4) − 6 + 5 = −3/2. Concave down on (−∞, 1/2), concave up on (1/2, ∞); inflection point at (1/2, −3/2)."]}, {"num": 38, "ch": 11, "marks": 5, "slot": "Area Between Curves & Washer Volume", "q": "Let R be the region in the first quadrant bounded by the parabola y = x² and the line y = 2x.\n(a) Find the points of intersection and calculate the area of region R.\n(b) Find the exact volume of the solid generated when region R is revolved completely about the x-axis using the washer method.", "finalAns": "(a) Intersections (0, 0), (2, 4); Area = 4/3 sq. units   (b) Volume = 64π / 15 cubic units", "steps": ["[2m] (a) Intersections: x² = 2x ⇒ x(x − 2) = 0 ⇒ x = 0, 2, giving (0, 0) and (2, 4). On [0, 2], 2x ≥ x², so:\nArea = ∫₀² (2x − x²) dx = [x² − x³/3]₀² = 4 − 8/3 = 4/3 square units.", "[1m] (b) Washer method about the x-axis: outer radius R(x) = 2x, inner radius r(x) = x²:\nV = π ∫₀² [(2x)² − (x²)²] dx = π ∫₀² (4x² − x⁴) dx.", "[2m] Evaluate the integral:\nV = π [4x³/3 − x⁵/5]₀² = π (32/3 − 32/5) = π ((160 − 96)/15) = 64π / 15 cubic units."], "svg": "<svg viewBox=\"0 0 300 245\" width=\"300\" height=\"245\" role=\"img\" aria-label=\"Region between y=2x and y=x^2\"><rect width=\"300\" height=\"245\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#d9e2ef\"/><line x1=\"25\" y1=\"208\" x2=\"285\" y2=\"208\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"48\" y1=\"15\" x2=\"48\" y2=\"228\" stroke=\"#64748b\" stroke-width=\"1.3\"/><polygon points=\"48.0,208.0 232.0,48.0 232.0,48.0 227.4,55.9 222.8,63.6 218.2,71.1 213.6,78.4 209.0,85.5 204.4,92.4 199.8,99.1 195.2,105.6 190.6,111.9 186.0,118.0 181.4,123.9 176.8,129.6 172.2,135.1 167.6,140.4 163.0,145.5 158.4,150.4 153.8,155.1 149.2,159.6 144.6,163.9 140.0,168.0 135.4,171.9 130.8,175.6 126.2,179.1 121.6,182.4 117.0,185.5 112.4,188.4 107.8,191.1 103.2,193.6 98.6,195.9 94.0,198.0 89.4,199.9 84.8,201.6 80.2,203.1 75.6,204.4 71.0,205.5 66.4,206.4 61.8,207.1 57.2,207.6 52.6,207.9 48.0,208.0\" fill=\"rgba(37,99,235,0.18)\" stroke=\"none\"/><line x1=\"48.0\" y1=\"208.0\" x2=\"250.4\" y2=\"32.0\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><polyline points=\"48.0,208.0 52.0,207.9 55.9,207.7 59.9,207.3 63.8,206.8 67.8,206.2 71.7,205.3 75.7,204.4 79.6,203.3 83.6,202.0 87.6,200.6 91.5,199.1 95.5,197.3 99.4,195.5 103.4,193.5 107.3,191.4 111.3,189.1 115.3,186.6 119.2,184.0 123.2,181.3 127.1,178.4 131.1,175.4 135.0,172.2 139.0,168.9 142.9,165.4 146.9,161.8 150.9,158.0 154.8,154.1 158.8,150.0 162.7,145.8 166.7,141.4 170.6,136.9 174.6,132.3 178.5,127.5 182.5,122.5 186.5,117.4 190.4,112.1 194.4,106.7 198.3,101.2 202.3,95.5 206.2,89.7 210.2,83.7 214.2,77.5 218.1,71.2 222.1,64.8 226.0,58.2 230.0,51.5 233.9,44.6 237.9,37.6 241.8,30.4 245.8,23.1\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><line x1=\"158.4\" y1=\"150.4\" x2=\"158.4\" y2=\"112.0\" stroke=\"#b91c1c\" stroke-width=\"2.5\"/><circle cx=\"48.0\" cy=\"208.0\" r=\"3.8\" fill=\"#142b50\"/><circle cx=\"232.0\" cy=\"48.0\" r=\"3.8\" fill=\"#142b50\"/><text x=\"238.0\" y=\"52.0\" font-size=\"11\" font-weight=\"600\" fill=\"#142b50\">(2, 4)</text><text x=\"130.8\" y=\"104.0\" font-size=\"11\" fill=\"#1d4ed8\">y = 2x</text><text x=\"190.6\" y=\"138.0\" font-size=\"11\" fill=\"#0f766e\">y = x²</text><text x=\"162.4\" y=\"132.0\" font-size=\"10\" fill=\"#b91c1c\">washer</text><text x=\"12\" y=\"238\" font-size=\"10.5\" fill=\"#475569\">Region R: Area = 4/3, Washer Vol about x-axis = 64π/15</text></svg>"}]};
+const STORAGE_KEY = PAPER.storageKey;
+const EXAM_SECONDS = 10800; // 3 hours
+
+const defaultState = () => ({
+  mode: "exam",
+  started: false,
+  submitted: false,
+  remainingSec: EXAM_SECONDS,
+  secA: {},
+  secB: {},
+  secCWork: {},
+  secCMarks: {},
+  secDWork: {},
+  secDMarks: {},
+  checked: {},
+  revealed: {}
+});
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    return Object.assign(defaultState(), JSON.parse(raw));
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+let state = loadState();
+let timerId = null;
+let activeFilter = "all";
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+// Deterministic fraction / numeric / expression parser (no eval)
+function parseMathValue(raw) {
+  if (raw == null) return NaN;
+  let s = String(raw).trim().toLowerCase();
+  if (!s) return NaN;
+  s = s.replace(/−|–|—/g, "-")
+       .replace(/degrees?|deg|°/g, "")
+       .replace(/^[a-z]\s*=\s*/i, "")
+       .replace(/,/g, "")
+       .trim();
+  // Mixed fraction e.g. "4 2/3" or "-4 2/3"
+  const mixed = s.match(/^([+-]?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if (mixed) {
+    const whole = Number(mixed[1]);
+    const num = Number(mixed[2]);
+    const den = Number(mixed[3]);
+    if (den === 0) return NaN;
+    return whole < 0 ? whole - num / den : whole + num / den;
+  }
+  // Simple fraction a/b
+  const frac = s.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*\/\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/);
+  if (frac) {
+    const den = Number(frac[2]);
+    return den === 0 ? NaN : Number(frac[1]) / den;
+  }
+  // Plain decimal / integer
+  if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) {
+    return Number(s);
+  }
+  // Simple sqrt expressions like sqrt(5), 3*sqrt(2)/2
+  const cleaned = s.replace(/\s+/g, "").replace(/√(\d+(?:\.\d+)?)/g, "sqrt($1)").replace(/π/g, "pi");
+  if (/^[0-9+\-*/().a-z]+$/.test(cleaned)) {
+    const tokens = cleaned.match(/sqrt|pi|\d+(?:\.\d+)?|[+\-*/()]/g);
+    if (!tokens || tokens.join("") !== cleaned) return NaN;
+    let pos = 0;
+    function parseExpr() {
+      let val = parseTerm();
+      while (tokens[pos] === "+" || tokens[pos] === "-") {
+        const op = tokens[pos++];
+        const rhs = parseTerm();
+        val = op === "+" ? val + rhs : val - rhs;
+      }
+      return val;
+    }
+    function parseTerm() {
+      let val = parseFactor();
+      while (tokens[pos] === "*" || tokens[pos] === "/") {
+        const op = tokens[pos++];
+        const rhs = parseFactor();
+        val = op === "*" ? val * rhs : (rhs === 0 ? NaN : val / rhs);
+      }
+      return val;
+    }
+    function parseFactor() {
+      if (tokens[pos] === "+") { pos++; return parseFactor(); }
+      if (tokens[pos] === "-") { pos++; return -parseFactor(); }
+      if (tokens[pos] === "sqrt") {
+        pos++;
+        if (tokens[pos] !== "(") return NaN;
+        pos++;
+        const v = parseExpr();
+        if (tokens[pos] !== ")") return NaN;
+        pos++;
+        return v < 0 ? NaN : Math.sqrt(v);
+      }
+      if (tokens[pos] === "pi") { pos++; return Math.PI; }
+      if (tokens[pos] === "(") {
+        pos++;
+        const v = parseExpr();
+        if (tokens[pos] !== ")") return NaN;
+        pos++;
+        return v;
+      }
+      if (pos < tokens.length && /^\d/.test(tokens[pos])) {
+        return Number(tokens[pos++]);
+      }
+      return NaN;
+    }
+    const res = parseExpr();
+    return pos === tokens.length ? res : NaN;
+  }
+  return NaN;
+}
+
+function normalizeStr(s) {
+  return String(s || "").trim().toLowerCase()
+    .replace(/−|–|—/g, "-")
+    .replace(/degrees?|deg|°/g, "")
+    .replace(/\s+/g, "");
+}
+
+function isSecBCorrect(q, raw) {
+  if (!raw || !String(raw).trim()) return false;
+  const norm = normalizeStr(raw);
+  if (Array.isArray(q.accept)) {
+    for (const a of q.accept) {
+      if (norm === normalizeStr(a)) return true;
+    }
+  }
+  const v = parseMathValue(raw);
+  return Number.isFinite(v) && Math.abs(v - q.numericVal) < 1e-4;
+}
+
+function formatClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  return h + ":" + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatStepHtml(stepText) {
+  const esc = escapeHtml(stepText);
+  return esc.replace(/\[(\d+m)\]/g, '<span class="mark-tag">[$1]</span>');
+}
+
+function canReveal(qNum) {
+  return state.submitted || (state.mode === "practice" && state.revealed[qNum]);
+}
+
+function canShowAutoGrade(qNum) {
+  return state.submitted || (state.mode === "practice" && state.checked[qNum]);
+}
+
+function computeScores() {
+  let a = 0, b = 0, c = 0, d = 0;
+  for (const q of PAPER.secA) {
+    if (canShowAutoGrade(q.num) && state.secA[q.num] === q.ans) a += q.marks;
+  }
+  for (const q of PAPER.secB) {
+    if (canShowAutoGrade(q.num) && isSecBCorrect(q, state.secB[q.num])) b += q.marks;
+  }
+  for (const q of PAPER.secC) {
+    c += Number(state.secCMarks[q.num] || 0);
+  }
+  for (const q of PAPER.secD) {
+    d += Number(state.secDMarks[q.num] || 0);
+  }
+  return { a, b, c, d, total: a + b + c + d };
+}
+
+function updateScorePanel() {
+  const sc = computeScores();
+  document.getElementById("scA").textContent = sc.a + " / 10";
+  document.getElementById("scB").textContent = sc.b + " / 20";
+  document.getElementById("scC").textContent = sc.c + " / 30";
+  document.getElementById("scD").textContent = sc.d + " / 40";
+  document.getElementById("scTotal").textContent = sc.total + " / 100";
+
+  const badge = document.getElementById("tierBadge");
+  const msg = document.getElementById("encourageMsg");
+  const anyGraded = state.submitted || Object.keys(state.checked).length > 0 || sc.c > 0 || sc.d > 0;
+
+  if (!state.started && !anyGraded) {
+    badge.className = "tier-badge tier-practice";
+    badge.textContent = "Ready to Begin";
+    msg.textContent = "Examination Mode (3:00:00) သို့မဟုတ် Practice Mode ကို ရွေးချယ်ပြီး စတင်ဖြေဆိုနိုင်ပါပြီ။";
+  } else if (!anyGraded) {
+    badge.className = "tier-badge tier-credit";
+    badge.textContent = state.mode === "exam" ? "Exam In Progress" : "Practice Active";
+    msg.textContent = state.mode === "exam"
+      ? "စာမေးပွဲ ဖြေဆိုနေဆဲဖြစ်ပါသည်။ အားလုံးပြီးဆုံးပါက Submit & Grade Paper ကို နှိပ်ပါ။"
+      : "မေးခွန်းတစ်ပုဒ်ချင်းစီကို Check Answer / Reveal Solution နှိပ်၍ ချက်ချင်းစစ်ဆေးနိုင်ပါသည်။";
+  } else if (sc.total >= 80) {
+    badge.className = "tier-badge tier-distinction";
+    badge.textContent = "Distinction (80+) · ဂုဏ်ထူးအဆင့်";
+    msg.textContent = "အလွန်ထူးချွန်ပါတယ်! ဂုဏ်ထူး (D) ရရှိနိုင်တဲ့ အဆင့်အတန်းကို ပိုင်ဆိုင်ထားပါပြီ။ ဆက်လက်ထိန်းသိမ်းထားပါ!";
+  } else if (sc.total >= 65) {
+    badge.className = "tier-badge tier-credit";
+    badge.textContent = "Credit (65–79) · အဆင့်မြင့် အောင်မြင်မှု";
+    msg.textContent = "အရမ်းကောင်းပါတယ်! Section C နှင့် Section D ရဲ့ တွက်နည်းအဆင့်လေးတွေကို ထပ်မံလေ့ကျင့်ရင် ဂုဏ်ထူး (80+) သေချာပေါက် ရနိုင်ပါတယ်။";
+  } else if (sc.total >= 40) {
+    badge.className = "tier-badge tier-pass";
+    badge.textContent = "Pass (40–64) · အောင်မြင်သည်";
+    msg.textContent = "အောင်မှတ်ကျော်လွန်ပြီး ကောင်းမွန်တဲ့ အခြေခံရှိပါပြီ။ မှားခဲ့တဲ့ ပုစ္ဆာတွေရဲ့ အဖြေရှင်းလင်းချက်ကို ပြန်လည်လေ့လာပြီး ထပ်မံကြိုးစားပါ။";
+  } else {
+    badge.className = "tier-badge tier-practice";
+    badge.textContent = "Keep Practicing (<40) · ဆက်လက်ကြိုးစားပါ";
+    msg.textContent = "စိတ်မပျက်ပါနဲ့! Practice Mode နဲ့ တစ်ပုဒ်ချင်းစီရဲ့ Formula နဲ့ တွက်နည်းအဆင့်တွေကို ပြန်လေ့ကျင့်ပြီး ထပ်မံဖြေဆိုကြည့်ပါ။";
+  }
+  renderQuestionMap();
+}
+
+function renderQuestionMap() {
+  const map = document.getElementById("qmap");
+  map.replaceChildren();
+  const all = [
+    ...PAPER.secA.map(q => ({ num: q.num, sec: "A", q })),
+    ...PAPER.secB.map(q => ({ num: q.num, sec: "B", q })),
+    ...PAPER.secC.map(q => ({ num: q.num, sec: "C", q })),
+    ...PAPER.secD.map(q => ({ num: q.num, sec: "D", q }))
+  ];
+  for (const item of all) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "qpill";
+    b.textContent = "Q" + item.num;
+    if (item.sec === "A") {
+      if (canShowAutoGrade(item.num)) {
+        b.classList.add(state.secA[item.num] === item.q.ans ? "ok" : "bad");
+      } else if (state.secA[item.num] !== undefined) {
+        b.classList.add("answered");
+      }
+    } else if (item.sec === "B") {
+      if (canShowAutoGrade(item.num)) {
+        b.classList.add(isSecBCorrect(item.q, state.secB[item.num]) ? "ok" : "bad");
+      } else if (state.secB[item.num] && String(state.secB[item.num]).trim()) {
+        b.classList.add("answered");
+      }
+    } else if (item.sec === "C") {
+      if (state.secCMarks[item.num] !== undefined) b.classList.add("marked");
+      else if (state.secCWork[item.num] && state.secCWork[item.num].trim()) b.classList.add("answered");
+    } else if (item.sec === "D") {
+      if (state.secDMarks[item.num] !== undefined) b.classList.add("marked");
+      else if (state.secDWork[item.num] && state.secDWork[item.num].trim()) b.classList.add("answered");
+    }
+    b.onclick = () => {
+      if (activeFilter !== "all" && activeFilter !== item.sec) setFilter("all");
+      const el = document.getElementById("q-" + item.num);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    map.appendChild(b);
+  }
+}
+
+function buildSelfMarkControl(q, isSecD) {
+  const maxM = q.marks;
+  const store = isSecD ? state.secDMarks : state.secCMarks;
+  const cur = store[q.num] !== undefined ? Number(store[q.num]) : 0;
+
+  const wrap = document.createElement("div");
+  wrap.className = "self-mark";
+  const lbl = document.createElement("label");
+  lbl.textContent = `Self-Mark (0–${maxM}m):`;
+  wrap.appendChild(lbl);
+
+  const btnGroup = document.createElement("div");
+  btnGroup.className = "mark-btns";
+  const slider = document.createElement("input");
+  slider.type = "range";
+  slider.min = "0";
+  slider.max = String(maxM);
+  slider.step = "1";
+  slider.value = String(cur);
+  slider.className = "mark-slider";
+
+  const valTag = document.createElement("strong");
+  valTag.style.fontSize = "14px";
+  valTag.textContent = `${cur} / ${maxM}`;
+
+  function applyMark(val) {
+    const n = Number(val);
+    store[q.num] = n;
+    slider.value = String(n);
+    valTag.textContent = `${n} / ${maxM}`;
+    Array.from(btnGroup.children).forEach((btn, idx) => {
+      btn.classList.toggle("active", idx === n);
+    });
+    saveState();
+    updateScorePanel();
+  }
+
+  for (let k = 0; k <= maxM; k++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mark-btn" + (store[q.num] === k ? " active" : "");
+    btn.textContent = String(k);
+    btn.onclick = () => applyMark(k);
+    btnGroup.appendChild(btn);
+  }
+  slider.oninput = () => applyMark(slider.value);
+
+  wrap.appendChild(btnGroup);
+  wrap.appendChild(slider);
+  wrap.appendChild(valTag);
+  return wrap;
+}
+
+function renderPaper() {
+  const container = document.getElementById("paperContainer");
+  container.replaceChildren();
+  const bottomBar = document.getElementById("bottomBar");
+
+  if (!state.started) {
+    bottomBar.hidden = true;
+    const intro = document.createElement("div");
+    intro.className = "q-card";
+    intro.innerHTML = `
+      <h2 style="margin:0 0 8px;color:#142b50">Official 4-Section Exam Blueprint (${PAPER.shortTitle})</h2>
+      <p style="margin:0 0 10px">Answer <strong>ALL 38 questions</strong> (Total: <strong>100 marks</strong> · Time allowed: <strong>3 Hours</strong>):</p>
+      <ul style="margin:0 0 14px;padding-left:20px">
+        <li><strong>Section A (Q1–Q10):</strong> 10 Multiple-Choice Questions × 1 mark = <strong>10 marks</strong> (auto-graded)</li>
+        <li><strong>Section B (Q11–Q20):</strong> 10 Short Direct-Answer Questions × 2 marks = <strong>20 marks</strong> (auto-graded; accepts fractions &amp; equivalent decimals)</li>
+        <li><strong>Section C (Q21–Q30):</strong> 10 Structured Problem-Solving &amp; Proof Questions × 3 marks = <strong>30 marks</strong> (step-by-step guide + self-marking)</li>
+        <li><strong>Section D (Q31–Q38):</strong> 8 Long Distinction Problems × 5 marks = <strong>40 marks</strong> (full DME slots including Complex Roots, Induction, 3D Geometry, Counting, Rotation of Axes, Graphing, Calculus &amp; Integration)</li>
+      </ul>
+      <p style="margin:0;color:#526178">Select <strong>Examination Mode</strong> or <strong>Practice Mode</strong> in the header above and click <strong>Start Paper</strong> to begin.</p>
+    `;
+    container.appendChild(intro);
+    return;
+  }
+
+  bottomBar.hidden = state.submitted;
+
+  // --- SECTION A ---
+  const secAEl = document.createElement("section");
+  secAEl.id = "section-A";
+  secAEl.className = "sec-block";
+  secAEl.hidden = activeFilter !== "all" && activeFilter !== "A";
+  secAEl.innerHTML = `<div class="sec-head"><h2>Section A — Multiple-Choice Questions (Q1–Q10)</h2><span>10 × 1 mark = 10 marks · Auto-Graded</span></div>`;
+  const letters = ["A", "B", "C", "D"];
+  for (const q of PAPER.secA) {
+    const card = document.createElement("article");
+    card.className = "q-card";
+    card.id = "q-" + q.num;
+    card.innerHTML = `
+      <div class="q-meta"><span class="q-num">Q${q.num}</span><span class="q-ch">Chapter ${q.ch}</span><span class="q-marks">1 mark</span></div>
+      <div class="q-text">${escapeHtml(q.q)}</div>
+    `;
+    const grid = document.createElement("div");
+    grid.className = "mcq-grid";
+    const graded = canShowAutoGrade(q.num);
+    q.opts.forEach((optText, idx) => {
+      const lbl = document.createElement("label");
+      lbl.className = "mcq-opt";
+      const picked = state.secA[q.num] === idx;
+      if (graded) {
+        if (idx === q.ans) lbl.classList.add("correct");
+        else if (picked) lbl.classList.add("wrong");
+      } else if (picked) {
+        lbl.classList.add("selected");
+      }
+      const inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "q-" + q.num;
+      inp.value = String(idx);
+      inp.checked = picked;
+      inp.disabled = state.submitted;
+      inp.onchange = () => {
+        state.secA[q.num] = idx;
+        saveState();
+        renderPaper();
+        updateScorePanel();
+      };
+      const sp = document.createElement("span");
+      sp.innerHTML = `<strong>${letters[idx]}.</strong> ${escapeHtml(optText)}`;
+      lbl.appendChild(inp);
+      lbl.appendChild(sp);
+      grid.appendChild(lbl);
+    });
+    card.appendChild(grid);
+
+    if (state.mode === "practice" && !state.submitted) {
+      const acts = document.createElement("div");
+      acts.className = "q-actions";
+      const chk = document.createElement("button");
+      chk.type = "button";
+      chk.className = "btn-sm";
+      chk.textContent = state.checked[q.num] ? "Re-check Answer" : "Check Answer";
+      chk.onclick = () => {
+        state.checked[q.num] = true;
+        saveState();
+        renderPaper();
+        updateScorePanel();
+      };
+      acts.appendChild(chk);
+      card.appendChild(acts);
+    }
+
+    if (graded) {
+      const ok = state.secA[q.num] === q.ans;
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (ok ? "ok" : "bad");
+      fb.innerHTML = `<div class="ans-line">${ok ? "✓ Correct (1 / 1 mark)" : "✗ Incorrect (0 / 1 mark)"} · Correct Option: ${letters[q.ans]}. ${escapeHtml(q.opts[q.ans])}</div><div>${escapeHtml(q.exp)}</div>`;
+      card.appendChild(fb);
+    }
+    secAEl.appendChild(card);
+  }
+  container.appendChild(secAEl);
+
+  // --- SECTION B ---
+  const secBEl = document.createElement("section");
+  secBEl.id = "section-B";
+  secBEl.className = "sec-block";
+  secBEl.hidden = activeFilter !== "all" && activeFilter !== "B";
+  secBEl.innerHTML = `
+    <div class="sec-head"><h2>Section B — Short Direct-Answer Questions (Q11–Q20)</h2><span>10 × 2 marks = 20 marks · Auto-Graded</span></div>
+    <div class="sec-note"><strong>Instruction:</strong> Write only the solution — no working needed. (အဖြေသာရေးပါ — တွက်ချက်မှုပြရန်မလိုပါ။) Equivalent fractions and decimals (e.g. <code>7/5</code> or <code>1.4</code>, <code>14/3</code>) are accepted automatically.</div>
+  `;
+  for (const q of PAPER.secB) {
+    const card = document.createElement("article");
+    card.className = "q-card";
+    card.id = "q-" + q.num;
+    card.innerHTML = `
+      <div class="q-meta"><span class="q-num">Q${q.num}</span><span class="q-ch">Chapter ${q.ch}</span><span class="q-marks">2 marks</span></div>
+      <div class="q-text">${escapeHtml(q.q)}</div>
+    `;
+    const row = document.createElement("div");
+    row.className = "short-row";
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.className = "short-input";
+    inp.placeholder = "Enter exact answer (e.g. 14/3, -4/5, 48)";
+    inp.value = state.secB[q.num] || "";
+    inp.disabled = state.submitted;
+    inp.oninput = () => {
+      state.secB[q.num] = inp.value;
+      saveState();
+      renderQuestionMap();
+    };
+    row.appendChild(inp);
+
+    if (state.mode === "practice" && !state.submitted) {
+      const chk = document.createElement("button");
+      chk.type = "button";
+      chk.className = "btn-sm";
+      chk.textContent = "Check Answer";
+      chk.onclick = () => {
+        state.checked[q.num] = true;
+        saveState();
+        renderPaper();
+        updateScorePanel();
+      };
+      row.appendChild(chk);
+    }
+    card.appendChild(row);
+
+    if (canShowAutoGrade(q.num)) {
+      const ok = isSecBCorrect(q, state.secB[q.num]);
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (ok ? "ok" : "bad");
+      fb.innerHTML = `<div class="ans-line">${ok ? "✓ Correct (2 / 2 marks)" : "✗ Incorrect (0 / 2 marks)"} · Official Answer: ${escapeHtml(q.displayAns)}</div><div>${escapeHtml(q.exp)}</div>`;
+      card.appendChild(fb);
+    }
+    secBEl.appendChild(card);
+  }
+  container.appendChild(secBEl);
+
+  // --- SECTION C ---
+  const secCEl = document.createElement("section");
+  secCEl.id = "section-C";
+  secCEl.className = "sec-block";
+  secCEl.hidden = activeFilter !== "all" && activeFilter !== "C";
+  secCEl.innerHTML = `
+    <div class="sec-head"><h2>Section C — Structured Problem-Solving &amp; Proofs (Q21–Q30)</h2><span>10 × 3 marks = 30 marks · Self-Marked</span></div>
+    <div class="sec-note">Show clear working steps in the box below (or on paper), then compare against the step-by-step marking scheme and award your marks (0–3).</div>
+  `;
+  for (const q of PAPER.secC) {
+    const card = document.createElement("article");
+    card.className = "q-card";
+    card.id = "q-" + q.num;
+    card.innerHTML = `
+      <div class="q-meta"><span class="q-num">Q${q.num}</span><span class="q-ch">Chapter ${q.ch}</span><span class="q-marks">3 marks</span></div>
+      <div class="q-text">${escapeHtml(q.q)}</div>
+    `;
+    const ta = document.createElement("textarea");
+    ta.className = "work-box";
+    ta.placeholder = "Write your step-by-step working / proof here (တွက်ချက်မှုအဆင့်များ ရေးပါ)...";
+    ta.value = state.secCWork[q.num] || "";
+    ta.oninput = () => {
+      state.secCWork[q.num] = ta.value;
+      saveState();
+      renderQuestionMap();
+    };
+    card.appendChild(ta);
+
+    if (state.mode === "practice" && !state.submitted) {
+      const acts = document.createElement("div");
+      acts.className = "q-actions";
+      const rev = document.createElement("button");
+      rev.type = "button";
+      rev.className = "btn-sm secondary";
+      rev.textContent = state.revealed[q.num] ? "Hide Worked Solution" : "Reveal Step-by-Step Solution";
+      rev.onclick = () => {
+        state.revealed[q.num] = !state.revealed[q.num];
+        saveState();
+        renderPaper();
+      };
+      acts.appendChild(rev);
+      card.appendChild(acts);
+    }
+
+    if (canReveal(q.num)) {
+      const fb = document.createElement("div");
+      fb.className = "feedback sol";
+      fb.innerHTML = `<div class="ans-line">Answer: ${escapeHtml(q.finalAns)}</div><ol class="step-list">${q.steps.map(s => `<li>${formatStepHtml(s)}</li>`).join("")}</ol>`;
+      card.appendChild(fb);
+      card.appendChild(buildSelfMarkControl(q, false));
+    }
+    secCEl.appendChild(card);
+  }
+  container.appendChild(secCEl);
+
+  // --- SECTION D ---
+  const secDEl = document.createElement("section");
+  secDEl.id = "section-D";
+  secDEl.className = "sec-block";
+  secDEl.hidden = activeFilter !== "all" && activeFilter !== "D";
+  secDEl.innerHTML = `
+    <div class="sec-head"><h2>Section D — Long Distinction Problems (Q31–Q38)</h2><span>8 × 5 marks = 40 marks · Self-Marked</span></div>
+    <div class="sec-note">Authentic 8-slot Myanmar DME Distinction questions. Follow each <code>[1m]</code>/<code>[2m]</code> step carefully when self-marking (0–5 marks).</div>
+  `;
+  for (const q of PAPER.secD) {
+    const card = document.createElement("article");
+    card.className = "q-card";
+    card.id = "q-" + q.num;
+    card.innerHTML = `
+      <div class="q-meta"><span class="q-num">Q${q.num}</span><span class="q-ch">Chapter ${q.ch}</span><span class="q-slot">${escapeHtml(q.slot)}</span><span class="q-marks">5 marks</span></div>
+      <div class="q-text">${escapeHtml(q.q)}</div>
+    `;
+    const ta = document.createElement("textarea");
+    ta.className = "work-box";
+    ta.style.minHeight = "120px";
+    ta.placeholder = "Write your full solution, derivations, and final conclusions here...";
+    ta.value = state.secDWork[q.num] || "";
+    ta.oninput = () => {
+      state.secDWork[q.num] = ta.value;
+      saveState();
+      renderQuestionMap();
+    };
+    card.appendChild(ta);
+
+    if (state.mode === "practice" && !state.submitted) {
+      const acts = document.createElement("div");
+      acts.className = "q-actions";
+      const rev = document.createElement("button");
+      rev.type = "button";
+      rev.className = "btn-sm secondary";
+      rev.textContent = state.revealed[q.num] ? "Hide Worked Solution" : "Reveal Step-by-Step Solution";
+      rev.onclick = () => {
+        state.revealed[q.num] = !state.revealed[q.num];
+        saveState();
+        renderPaper();
+      };
+      acts.appendChild(rev);
+      card.appendChild(acts);
+    }
+
+    if (canReveal(q.num)) {
+      const fb = document.createElement("div");
+      fb.className = "feedback sol";
+      fb.innerHTML = `<div class="ans-line">Answer: ${escapeHtml(q.finalAns)}</div><ol class="step-list">${q.steps.map(s => `<li>${formatStepHtml(s)}</li>`).join("")}</ol>` + (q.svg ? `<div class="svg-wrap">${q.svg}</div>` : "");
+      card.appendChild(fb);
+      card.appendChild(buildSelfMarkControl(q, true));
+    }
+    secDEl.appendChild(card);
+  }
+  container.appendChild(secDEl);
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  document.querySelectorAll(".sec-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === f);
+  });
+  ["A", "B", "C", "D"].forEach(sec => {
+    const el = document.getElementById("section-" + sec);
+    if (el) el.hidden = f !== "all" && f !== sec;
+  });
+  if (f !== "all") {
+    const target = document.getElementById("section-" + f);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  const clockEl = document.getElementById("clock");
+  if (state.mode !== "exam" || !state.started || state.submitted) {
+    clockEl.textContent = state.mode === "practice" ? "Untimed" : formatClock(state.remainingSec);
+    clockEl.classList.remove("urgent");
+    return;
+  }
+  function tick() {
+    clockEl.textContent = formatClock(state.remainingSec);
+    clockEl.classList.toggle("urgent", state.remainingSec <= 600);
+    if (state.remainingSec <= 0) {
+      finishPaper(true);
+      return;
+    }
+    state.remainingSec -= 1;
+    if (state.remainingSec % 5 === 0) saveState();
+  }
+  tick();
+  timerId = setInterval(tick, 1000);
+}
+
+function stopTimer() {
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+}
+
+function finishPaper(autoExpired) {
+  if (state.submitted) return;
+  if (!autoExpired && !confirm("Submit this paper and reveal all official marking schemes?")) return;
+  state.submitted = true;
+  stopTimer();
+  saveState();
+  syncControls();
+  renderPaper();
+  updateScorePanel();
+  document.getElementById("scorePanel").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function syncControls() {
+  const modeSel = document.getElementById("modeSelect");
+  const startBtn = document.getElementById("startBtn");
+  const submitBtn = document.getElementById("submitBtn");
+  modeSel.value = state.mode;
+  modeSel.disabled = state.started;
+  startBtn.hidden = state.started;
+  submitBtn.hidden = !state.started || state.submitted;
+  const clockEl = document.getElementById("clock");
+  if (state.mode === "practice") {
+    clockEl.textContent = "Untimed";
+    clockEl.classList.remove("urgent");
+  } else {
+    clockEl.textContent = formatClock(state.remainingSec);
+  }
+}
+
+document.getElementById("modeSelect").addEventListener("change", e => {
+  state.mode = e.target.value;
+  saveState();
+  syncControls();
+});
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  state.mode = document.getElementById("modeSelect").value;
+  state.started = true;
+  saveState();
+  syncControls();
+  renderPaper();
+  updateScorePanel();
+  startTimer();
+});
+
+document.getElementById("submitBtn").addEventListener("click", () => finishPaper(false));
+document.getElementById("submitBtnBottom").addEventListener("click", () => finishPaper(false));
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Reset all answers, working, self-marks, and timer for this paper?")) return;
+  stopTimer();
+  localStorage.removeItem(STORAGE_KEY);
+  state = defaultState();
+  activeFilter = "all";
+  syncControls();
+  renderPaper();
+  updateScorePanel();
+});
+
+document.querySelectorAll(".sec-tab").forEach(btn => {
+  btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+});
+
+document.getElementById("qmapToggle").addEventListener("click", () => {
+  const map = document.getElementById("qmap");
+  map.hidden = !map.hidden;
+  document.getElementById("qmapToggle").textContent = map.hidden ? "Question Map (Q1–Q38) ▾" : "Question Map (Q1–Q38) ▴";
+});
+
+// Initial boot
+syncControls();
+renderPaper();
+updateScorePanel();
+if (state.started && !state.submitted && state.mode === "exam") {
+  startTimer();
+}
+</script>
+</body>
+</html>

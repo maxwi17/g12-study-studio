@@ -1,1 +1,462 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mathematics Formula Center</title><style>body{margin:0;background:#f4f7fc;color:#172554;font:17px/1.7 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:20px}header{background:#172554;color:white;padding:24px;border-radius:16px}article,section{background:white;border:1px solid #dbe4f0;padding:18px;border-radius:14px;margin:12px 0}input,select,button{font:inherit;padding:10px;border:1px solid #aab8cc;border-radius:8px;max-width:100%;box-sizing:border-box}button{background:#1d4ed8;color:white;cursor:pointer}label{display:block;margin:8px 0}input[type=search]{width:100%}h2{font-size:1.15em}p{overflow-wrap:anywhere}summary{cursor:pointer}small{color:#475569}</style><main><header><h1>Formula Center</h1><p>All 11 chapters · Quick reference and recall practice</p></header><p><a href="../index.html">← Mathematics home</a></p><p>Based on the Phase 3 chapter drafts. Supplementary reference, not a complete textbook formula transcription.</p><section><label>Search formulas <input type="search" id="search" placeholder="e.g. modulus, integration, circle"></label><label>Chapter <select id="chapter"><option value="0">All chapters</option></select></label><label><input type="checkbox" id="recall"> Recall mode — hide formulas until revealed</label><label><input type="checkbox" id="saved"> Show bookmarked topics only</label><output id="count" aria-live="polite"></output></section><div id="cards"></div></main><script>const data=[{"ch": 1, "title": "1.1 Pure Imaginary Unit i", "formula": "i² = −1; i³ = −i; i⁴ = 1. Powers repeat every four.", "mm": "i ရဲ့ Power တွေက 4 ကြိမ်တိုင်း ပြန်တူပါတယ်။", "example": "Solve x² + 4 = 0: x² = −4 = 4i², hence x = ±2i."}, {"ch": 1, "title": "1.2 Complex Number (x, y)", "formula": "z = x + yi = (x,y). Equality requires equal real and imaginary components.", "mm": "Real Part နဲ့ Imaginary Part နှစ်ခုစလုံး တူမှ Complex Number နှစ်ခု တူပါတယ်။", "example": "(2,3)+(4,−1)=(6,2). Product: (2+3i)(4−i)=8−2i+12i−3i²=11+10i."}, {"ch": 1, "title": "1.3 Operations on Complex Numbers", "formula": "Conjugate: z̄ = x − yi; zz̄ = x²+y². Divide by multiplying numerator and denominator by the conjugate of the denominator.", "mm": "စားရာတွင် ပိုင်းခြေနှင့် ၎င်း၏ conjugate ကို အသုံးပြုပါ။", "example": "(3+2i)/(1−i) = (3+2i)(1+i)/2 = (1+5i)/2."}, {"ch": 1, "title": "1.4 Trigonometric Form", "formula": "z = r(cos θ + i sin θ), r = √(x²+y²). For nonzero z, choose θ in the correct quadrant. Products multiply moduli and add angles; quotients divide moduli and subtract angles. zⁿ = rⁿ(cos nθ + i sin nθ).", "mm": "အကွာအဝေး r နှင့် ထောင့် θ ကို ရှာပါ။ မြှောက်လျှင် r များမြှောက်၍ ထောင့်များပေါင်းပါ။ စားလျှင် r များစား၍ ထောင့်များနုတ်ပါ။", "example": "1+i = √2(cos π/4+i sin π/4). Thus (1+i)⁴ = 4(cos π+i sin π)=−4."}, {"ch": 1, "title": "1.5 Roots of Complex Numbers", "formula": "For nonzero z = r(cos θ+i sin θ), its n distinct nth roots are r^(1/n)[cos((θ+2kπ)/n)+i sin((θ+2kπ)/n)], k=0,…,n−1. Zero has only root zero.", "mm": "n ထပ်ရင်းများအတွက် k = 0 မှ n−1 အထိ အစားထိုးပါ။", "example": "Cube roots of 8: r=8, θ=0, n=3. Modulus=2; angles 0, 2π/3, 4π/3. Roots: 2, −1+√3i, −1−√3i."}, {"ch": 2, "title": "2.1 Introduction", "formula": "Checking a few values does not prove a statement for every natural number.", "mm": "n တန်ဖိုး အနည်းငယ်နဲ့ စမ်းတွက်လို့ မှန်နေရုံနဲ့ n အားလုံးအတွက် မှန်တယ်လို့ မဆိုနိုင်ပါဘူး။ Mathematical Induction နဲ့ သက်သေပြရပါတယ်။", "example": ""}, {"ch": 2, "title": "2.2 Principle of Mathematical Induction", "formula": "P(1) is true; assume P(k) is true and prove P(k+1). Then P(n) is true for all positive integers n.", "mm": "n=1 အတွက် စစ်ပါ။ n=k အတွက် မှန်တယ်လို့ ယူဆပြီး n=k+1 အတွက် မှန်ကြောင်း ပြပါ။", "example": ""}, {"ch": 3, "title": "3.1 Coordinates of a Point in Space", "formula": "A point is represented by (x,y,z). Coordinate planes: xy: z=0; yz: x=0; zx: y=0. Distance d=√[(x₂−x₁)²+(y₂−y₁)²+(z₂−z₁)²].", "mm": "Point တစ်ခုရဲ့ နေရာကို x, y, z နဲ့ ဖော်ပြပါတယ်။ Distance ရှာရင် coordinate တစ်ခုချင်းစီရဲ့ ကွာခြားချက်ကို square တင်ပြီး ပေါင်းပါ။", "example": "d=√(2²+3²+6²)=√49=7."}, {"ch": 3, "title": "3.2 Lines", "formula": "For P(a,b,c) and nonzero direction (l,m,n), a line has coordinates (a+lt,b+mt,c+nt). When all direction components are nonzero, (x−a)/l=(y−b)/m=(z−c)/n.", "mm": "Line ပေါ်က point တွေကို parameter t ပြောင်းပြီး ရှာနိုင်ပါတယ်။ Direction component သုညဖြစ်ရင် အဲဒီ coordinate ကို constant အဖြစ်ထားပါ။", "example": "x=1+4=5; y=3−2=1; z=4+2=6. Point (5,1,6)."}, {"ch": 3, "title": "3.3 Parallel, Skew and Perpendicular Lines", "formula": "Distinct parallel lines have proportional nonzero direction vectors and do not intersect. Coincident lines also have proportional directions. Skew lines do not intersect and are not parallel. Perpendicular lines intersect at right angles; their direction components satisfy l₁l₂+m₁m₂+n₁n₂=0.", "mm": "Direction တွေ အချိုးတူလား စစ်ပါ။ မတူရင် intersection ရှိမရှိ စစ်ပါ။ Perpendicular ဖြစ်ဖို့ intersection ရှိပြီး angle 90° ဖြစ်ရပါမယ်။", "example": "1×2+2×(−1)+0×3=0. Both pass through the origin, so yes."}, {"ch": 3, "title": "3.4 Planes", "formula": "A plane has equation ax+by+cz=d, with nonzero normal (a,b,c). A line perpendicular to the plane has direction proportional to its normal.", "mm": "Plane equation ရဲ့ x, y, z coefficients တွေက normal direction ကို ပြပါတယ်။ Point ကို equation ထဲ အစားထိုးပြီး d ရှာပါ။", "example": "d=2(1)−2+3(3)=9. Equation: 2x−y+3z=9."}, {"ch": 3, "title": "3.5 Spheres", "formula": "A sphere with centre (a,b,c) and radius r has equation (x−a)²+(y−b)²+(z−c)²=r². A tangent plane is perpendicular to the radius at the point of contact.", "mm": "Centre နဲ့ radius သိရင် sphere equation ကို တိုက်ရိုက်ရေးနိုင်ပါတယ်။ Expanded equation ဖြစ်ရင် completing the square သုံးပါ။", "example": "(x−2)²+(y+3)²+(z−1)²=16. Centre (2,−3,1), radius 4."}, {"ch": 4, "title": "4.1 Vectors in Three Dimensions", "formula": "A vector a=(a₁,a₂,a₃) has magnitude |a|=√(a₁²+a₂²+a₃²). AB=B−A; unit vector=a/|a| for a≠0.", "mm": "Vector တစ်ခုမှာ magnitude နဲ့ direction ရှိပါတယ်။ AB ရှာရင် B ရဲ့ coordinates ထဲက A ရဲ့ coordinates ကို နုတ်ပါ။", "example": "AB=(3−1,5−2,9−3)=(2,3,6). |AB|=√(4+9+36)=7. Unit vector=(2/7,3/7,6/7)."}, {"ch": 4, "title": "4.2 Angle between Two Vectors and Scalar Product", "formula": "a·b=a₁b₁+a₂b₂+a₃b₃=|a||b|cos θ. For nonzero vectors, cos θ=(a·b)/(|a||b|).", "mm": "Scalar Product ရှာရင် တူညီတဲ့ component တွေကို မြှောက်ပြီး ပေါင်းပါ။ Angle ရှာဖို့ magnitude နှစ်ခုနဲ့ စားပါ။", "example": "a·b=1. |a|=|b|=√2. cos θ=1/2. θ=60°."}, {"ch": 4, "title": "4.3 Area of a Parallelogram and Vector Product", "formula": "a×b=(a₂b₃−a₃b₂, a₃b₁−a₁b₃, a₁b₂−a₂b₁). Parallelogram area=|a×b|; triangle area=½|a×b|.", "mm": "Vector Product က vector တစ်ခု ထွက်ပါတယ်။ Area ရှာဖို့ အဲဒီ vector ရဲ့ magnitude ကို ယူပါ။ Triangle ဆိုရင် ၂ နဲ့စားပါ။", "example": "a×b=(0,0,2×3−0×1)=(0,0,6). Area=6 square units. Triangle area=3."}, {"ch": 4, "title": "4.4 Lines and Planes in Space", "formula": "Line: r=a+td, d≠0. Plane: (r−a)·n=0, n≠0. Two nonparallel vectors in a plane give a normal via their vector product.", "mm": "Line အတွက် point နဲ့ direction vector လိုပါတယ်။ Plane အတွက် point နဲ့ normal vector သိရင် equation ရေးနိုင်ပါတယ်။", "example": "2(x−1)−(y−2)+3(z−3)=0. Expand: 2x−y+3z=9."}, {"ch": 5, "title": "5.1 Counting Principles", "formula": "For disjoint alternatives, add the counts. For successive choices with fixed numbers of options, multiply the counts.", "mm": "တစ်မျိုး သို့မဟုတ် တစ်မျိုး ရွေးရင် ထပ်နေမှုမရှိတဲ့ အရေအတွက်တွေကို ပေါင်းပါ။ အဆင့်ဆင့် ရွေးရင် မြှောက်ပါ။", "example": "Choose one shirt in 4 ways, then one pair of trousers in 3 ways. 4 × 3 = 12."}, {"ch": 5, "title": "5.2 Permutations", "formula": "n! = n(n−1)…1; 0! = 1. nPr = n!/(n−r)! for 0 ≤ r ≤ n.", "mm": "အစီအစဉ် ပြောင်းရင် ရလဒ်ပြောင်းတဲ့အခါ Permutation သုံးပါ။", "example": "6 choices for president, 5 remaining for secretary. 6P2 = 6 × 5 = 30."}, {"ch": 5, "title": "5.3 Combinations", "formula": "nCr = n!/[r!(n−r)!]. Order does not matter.", "mm": "အဖွဲ့ဝင် ရွေးတာမျိုးမှာ အစီအစဉ် မလိုတဲ့အတွက် Combination သုံးပါ။", "example": "8C3 = (8×7×6)/(3×2×1) = 56."}, {"ch": 5, "title": "5.4 Techniques for Some Counting Problems", "formula": "Supplementary techniques: group adjacent objects as one block; subtract unwanted cases; divide by factorials of repeated identical objects.", "mm": "အတူတူရှိရမယ့် အရာတွေကို block တစ်ခုအဖြစ် ယူပါ။ မလိုတဲ့ case တွေကို စုစုပေါင်းထဲက နုတ်နိုင်ပါတယ်။", "example": "Treat the pair as one block: 4! arrangements. Inside the block: 2! arrangements. Total 4!×2! = 48."}, {"ch": 6, "title": "6.1 Introduction", "formula": "A conic section is formed by intersecting a plane with a double cone.", "mm": "Plane နဲ့ Cone ကို ဖြတ်တဲ့ပုံစံပေါ် မူတည်ပြီး Curve ပုံစံ ပြောင်းပါတယ်။", "example": "Both squared terms have equal coefficients and the radius is 4: a circle."}, {"ch": 6, "title": "6.2 Circles", "formula": "(x−h)²+(y−k)²=r²; centre (h,k), radius r. Complete the square to convert general form.", "mm": "Centre ရဲ့ Coordinate နဲ့ Radius ကို သိရင် Equation ရေးနိုင်ပါတယ်။ General Form ဖြစ်ရင် Complete the Square လုပ်ပါ။", "example": "x²−6x+y²+4y=12. Add 9 and 4: (x−3)²+(y+2)²=25. Centre (3,−2), radius 5."}, {"ch": 6, "title": "6.3 The Parabola", "formula": "A parabola consists of points equidistant from a fixed focus and directrix. (x−h)²=4p(y−k), focus (h,k+p), directrix y=k−p. Horizontal form: (y−k)²=4p(x−h), focus (h+p,k), directrix x=h−p. In both forms p≠0.", "mm": "Vertex ကနေ Focus အထိ အကွာအဝေးက |p| ဖြစ်ပါတယ်။ p ရဲ့ sign နဲ့ Equation ပေါ်မူတည်ပြီး အပေါ်၊ အောက်၊ ဘယ်၊ ညာ ဖွင့်ပါတယ်။", "example": "h=2, k=−1, 4p=8 so p=2. Focus (2,1); directrix y=−3."}, {"ch": 6, "title": "6.4 Rotation of Axes", "formula": "For axes rotated counterclockwise by θ, x=X cosθ−Y sinθ, y=X sinθ+Y cosθ. For Ax²+Bxy+Cy², choose θ so (C−A)sin(2θ)+B cos(2θ)=0.", "mm": "Axes ကို လှည့်လိုက်ရင် Point မပြောင်းဘဲ Coordinate အသစ်ရပါတယ်။ xy term ပျောက်အောင် Angle ရွေးနိုင်ပါတယ်။", "example": "x=(X−Y)/√2, y=(X+Y)/√2. xy=(X²−Y²)/2=2, so X²−Y²=4."}, {"ch": 7, "title": "7.1 Graphs of Sine Functions", "formula": "y=a sin(b(x−c))+d. For nonzero a,b: amplitude |a|, period 2π/|b|, phase shift c, midline y=d.", "mm": "a က Graph ရဲ့ အမြင့်ကို ပြောင်းပေးပြီး b က တစ်ပတ်ပြည့်ဖို့ လိုတဲ့ အကွာအဝေးကို ပြောင်းပေးပါတယ်။", "example": "a=3, b=2. Amplitude=3; period=2π/2=π."}, {"ch": 7, "title": "7.2 Graphs of Cosine Functions", "formula": "Cosine has period 2π and range [−1,1]. cos 0=1.", "mm": "Sine နဲ့ Cosine ရဲ့ Graph ပုံစံတူပေမဲ့ စတင်တဲ့ တန်ဖိုး မတူပါဘူး။", "example": "−1≤cos x≤1, so −5≤y≤−1."}, {"ch": 7, "title": "7.3 Graphs of Other Trigonometric Functions", "formula": "tan x=sin x/cos x, period π; undefined at π/2+kπ. cot x=cos x/sin x; sec x=1/cos x; csc x=1/sin x.", "mm": "Denominator သုညဖြစ်တဲ့ နေရာမှာ Function ကို သတ်မှတ်လို့ မရပါဘူး။", "example": "Period=π/3."}, {"ch": 7, "title": "7.4 Inverse Trigonometric Functions", "formula": "arcsin x: domain [−1,1], range [−π/2,π/2]; arccos x: domain [−1,1], range [0,π]; arctan x: domain R, range (−π/2,π/2).", "mm": "Inverse Function မှာ သတ်မှတ်ထားတဲ့ Range ထဲက Angle ကို ရွေးရပါမယ်။", "example": "sin(π/6)=1/2 and π/6 is in the principal range, so π/6."}, {"ch": 7, "title": "7.5 Differentiation of Trigonometric Functions", "formula": "(sin x)′=cos x; (cos x)′=−sin x; (tan x)′=sec²x; (cot x)′=−csc²x; (sec x)′=sec x tan x; (csc x)′=−csc x cot x. Angles in radians. Apply the chain rule for composite functions.", "mm": "Function အတွင်းမှာ 2x လို expression ပါရင် Chain Rule သုံးပြီး အတွင်းက Derivative နဲ့ ထပ်မြှောက်ပါ။", "example": "Let u=3x². dy/du=cos u, du/dx=6x. Thus dy/dx=6x cos(3x²)."}, {"ch": 8, "title": "8.1 Logarithmic Functions", "formula": "logₐ x = y if and only if aʸ=x, where a>0, a≠1, x>0. Domain: (0,∞); range: all real numbers. logₐ(uv)=logₐu+logₐv; logₐ(u/v)=logₐu−logₐv; logₐ(uʳ)=r logₐu for positive u,v.", "mm": "Logarithm ဆိုတာ Base ကို ဘယ် Power တင်ရင် ပေးထားတဲ့ တန်ဖိုးရမလဲ ဆိုတာ ရှာတာပါ။", "example": "Convert to exponential form: x−1=2³=8. Therefore x=9; x−1>0."}, {"ch": 8, "title": "8.2 Differentiation of Logarithmic Functions", "formula": "(ln u)′=u′/u; (logₐ u)′=u′/(u ln a), for u>0.", "mm": "အတွင်းက Function ကို အရင် differentiate လုပ်ပြီး မူလ Function နဲ့ စားပါ။ Base e မဟုတ်ရင် ln a နဲ့ပါ စားပါ။", "example": "Let u=3x²+1. u′=6x. Hence y′=6x/(3x²+1)."}, {"ch": 8, "title": "8.3 Exponential Functions", "formula": "y=aˣ, a>0, a≠1. Domain: all real numbers; range: (0,∞). Increasing if a>1, decreasing if 0<a<1. Inverse: y=logₐx.", "mm": "Base က 1 ထက်ကြီးရင် Graph တက်သွားပြီး 0 နဲ့ 1 ကြားဆိုရင် Graph ကျသွားပါတယ်။", "example": "27=3³. Equate powers: 2x−1=3, so x=2."}, {"ch": 8, "title": "8.4 Differentiation of Exponential Functions", "formula": "(eᵘ)′=eᵘu′; (aᵘ)′=aᵘ ln(a) u′.", "mm": "Exponential Function ကို differentiate လုပ်ရင် Chain Rule သုံးပါ။ Base e မဟုတ်ရင် ln a နဲ့ ထပ်မြှောက်ပါ။", "example": "Let u=x², u′=2x. Thus y′=2x·2^(x²)·ln 2."}, {"ch": 9, "title": "9.1 Tangent Line and Normal Line", "formula": "At x=a, tangent: y−f(a)=f′(a)(x−a). Normal: y−f(a)=−(x−a)/f′(a) if f′(a)≠0; otherwise x=a.", "mm": "Point တစ်ခုမှာ Tangent ရဲ့ slope က derivative တန်ဖိုး ဖြစ်ပါတယ်။ Normal က Tangent နဲ့ ထောင့်မှန်ကျပါတယ်။", "example": "f(2)=4; f′(x)=2x; f′(2)=4. Tangent: y−4=4(x−2), so y=4x−4. Normal: y−4=−(x−2)/4."}, {"ch": 9, "title": "9.2 Maximum and Minimum", "formula": "Find critical points where f′=0 or undefined. Check sign changes of f′; if f′=0 and f″>0, local minimum; if f″<0, local maximum. Compare endpoints for absolute extrema on a closed interval.", "mm": "Derivative က positive ကနေ negative ပြောင်းရင် local maximum ဖြစ်ပါတယ်။ negative ကနေ positive ပြောင်းရင် local minimum ဖြစ်ပါတယ်။", "example": "Let width x, length 10−x. A=10x−x², 0≤x≤10. A′=10−2x=0 gives x=5. A″=−2. Endpoints give zero; maximum area=25."}, {"ch": 9, "title": "9.3 Linearization", "formula": "L(x)=f(a)+f′(a)(x−a). Near a, f(x)≈L(x).", "mm": "တွက်ရခက်တဲ့ တန်ဖိုးကို နီးစပ်ပြီး တွက်ရလွယ်တဲ့ a တန်ဖိုးနဲ့ ခန့်မှန်းနိုင်ပါတယ်။", "example": "f(x)=√x, f(4)=2, f′(4)=1/4. L(4.1)=2+(0.1)/4=2.025."}, {"ch": 10, "title": "10.1 Antiderivatives", "formula": "If F′(x)=f(x), then ∫f(x) dx=F(x)+C. For n≠−1, ∫xⁿ dx=xⁿ⁺¹/(n+1)+C. For x≠0, ∫1/x dx=ln|x|+C.", "mm": "Differentiation ကို ပြန်လုပ်တာလို့ နားလည်နိုင်ပါတယ်။ Indefinite Integral မှာ Constant C ထည့်ဖို့ မမေ့ပါနဲ့။", "example": "Integrate each term: 6x³/3−4x²/2+3x+C = 2x³−2x²+3x+C."}, {"ch": 10, "title": "10.2 Substitution Method", "formula": "If u=g(x), du=g′(x) dx. Rewrite the integral entirely in u before integrating.", "mm": "အတွင်း Function နဲ့ သူ့ Derivative ပါလာရင် Substitution သုံးကြည့်ပါ။", "example": "Let u=x²+1, du=2x dx. ∫u³ du=u⁴/4+C. Substitute back: (x²+1)⁴/4+C."}, {"ch": 10, "title": "10.3 Integration by Parts", "formula": "∫u dv=uv−∫v du.", "mm": "Function နှစ်ခု မြှောက်ထားတဲ့အခါ u ကို differentiate လုပ်ပြီး dv ကို integrate လုပ်ပါ။", "example": "Let u=x, dv=eˣ dx. Then du=dx, v=eˣ. ∫xeˣ dx=xeˣ−∫eˣ dx=xeˣ−eˣ+C."}, {"ch": 10, "title": "10.4 Partial Fraction Method", "formula": "For a proper rational function with distinct linear factors, decompose into simpler fractions. If numerator degree ≥ denominator degree, divide first.", "mm": "Denominator ကို factor ခွဲပြီး Fraction အသေးတွေ ခွဲရေးပါ။", "example": "1=A(x+2)+B(x+1). At x=−1, A=1; at x=−2, B=−1. Integrate 1/(x+1)−1/(x+2): ln|x+1|−ln|x+2|+C."}, {"ch": 11, "title": "11.1 Introduction", "formula": "Integration can calculate accumulated quantities, areas and volumes.", "mm": "Area နဲ့ Volume ရှာဖို့ အပိုင်းငယ်တွေကို စုပေါင်းတဲ့ သဘောတရားကို သုံးပါတယ်။", "example": "Area = 3 × 2 = 6 square units."}, {"ch": 11, "title": "11.2 Definite Integral", "formula": "If F′=f and f is continuous on [a,b], ∫ₐᵇ f(x) dx = F(b)−F(a).", "mm": "Upper Limit ကို အစားထိုးပြီး Lower Limit အတွက် ရလာတဲ့တန်ဖိုးကို နုတ်ပါ။", "example": "F(x)=x³. F(2)−F(0)=8−0=8."}, {"ch": 11, "title": "11.3 Area between the curve and x-axis", "formula": "Area = ∫ₐᵇ |f(x)| dx. Split at sign changes.", "mm": "Graph က x-axis အောက်မှာရှိရင် Integral တန်ဖိုး negative ဖြစ်နိုင်ပါတယ်။ Area အတွက် positive တန်ဖိုးယူပါ။", "example": "Split at x=1. ∫₀¹(1−x) dx + ∫₁²(x−1) dx = 1/2+1/2=1."}, {"ch": 11, "title": "11.4 Area between Two Curves", "formula": "Area = ∫ₐᵇ (upper function − lower function) dx. Split where ordering changes.", "mm": "Intersection Points တွေရှာပြီး အပေါ် Graph ထဲက အောက် Graph ကို နုတ်ပါ။", "example": "x=x² gives x=0,1. On [0,1], x≥x². ∫₀¹(x−x²) dx = 1/2−1/3=1/6."}, {"ch": 11, "title": "11.5 Volumes Using Cross-Sections", "formula": "For cross-sectional area A(x), V=∫ₐᵇ A(x) dx.", "mm": "Cross-section တစ်ခုရဲ့ Area Formula ကို အရင်ရှာပြီး Integration လုပ်ပါ။", "example": "A(x)=x². V=∫₀³ x² dx = 27/3=9 cubic units."}];const $=id=>document.getElementById(id);let marks=[];try{marks=JSON.parse(localStorage.getItem('math-formula-bookmarks')||'[]');if(!Array.isArray(marks))marks=[]}catch{};const names=["Complex Numbers", "Mathematical Induction", "Analytical Solid Geometry", "Vector Algebra", "Permutations and Combinations", "Conic Sections", "Trigonometric Functions", "Logarithmic and Exponential Functions", "Application of Differentiation", "Method of Integration", "Application of Integration"];names.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+'. '+n;$('chapter').append(o)});function el(tag,txt){const e=document.createElement(tag);e.textContent=txt;return e}function render(){const q=$('search').value.toLowerCase().trim(),c=Number($('chapter').value);$('cards').replaceChildren();let count=0;data.forEach((r,i)=>{if((c&&r.ch!==c)||($('saved').checked&&!marks.includes(i))||!Object.values(r).join(' ').toLowerCase().includes(q))return;count++;const a=el('article','');a.append(el('h2',r.title));const d=el('details','');d.open=!$('recall').checked;d.append(el('summary','Formula / concept'),el('p',r.formula));if(r.mm)d.append(el('p',r.mm));if(r.example)d.append(el('p','Example: '+r.example));a.append(d);const b=el('button',marks.includes(i)?'Remove bookmark':'Bookmark');b.onclick=()=>{marks=marks.includes(i)?marks.filter(x=>x!==i):[...marks,i];try{localStorage.setItem('math-formula-bookmarks',JSON.stringify(marks))}catch{}render()};a.append(b);$('cards').append(a)});$('count').textContent=count+' / '+data.length+' reference topics';if(!count)$('cards').append(el('p','No matching topics.'))}['search','chapter','recall','saved'].forEach(id=>$(id).addEventListener('input',render));render();</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics Formula Center · Grade 12</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:#172554;font:16.5px/1.68 system-ui,-apple-system,Segoe UI,sans-serif}
+.topbar{padding:11px 18px;background:#eaf0fa;border-bottom:1px solid #d5e1f2;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.topbar a{color:#173c7a;font:650 14.5px system-ui,sans-serif;text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+main{max-width:960px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:26px 24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.12)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe;font-size:15.5px}
+.stats-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stat-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;padding:4px 12px;border-radius:999px;font-size:13.5px;font-weight:600}
+section.controls{background:#fff;border:1px solid #dbe4f0;padding:18px;border-radius:14px;margin:16px 0;box-shadow:0 2px 8px rgba(23,37,84,.04)}
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{background:#f1f5f9;color:#1e3a8a;border:1px solid #cbd5e1;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:650;cursor:pointer;transition:all .15s}
+.pill:hover{background:#e0e7ff;border-color:#93c5fd}
+.pill.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+input[type=search],select{font:inherit;padding:9px 12px;border:1px solid #b4c4d8;border-radius:9px;background:#fff;color:#172554}
+input[type=search]{flex:1 1 240px}
+select{flex:0 1 260px}
+.toggles{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:6px;font-size:15px}
+.toggles label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0}
+.count-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0}
+output#count{font-weight:700;color:#1e3a8a;font-size:15px}
+article.card{background:#fff;border:1px solid #dbe4f0;padding:18px 20px;border-radius:14px;margin:12px 0;box-shadow:0 2px 6px rgba(23,37,84,.03);transition:border-color .15s}
+article.card.exam-card{border-left:5px solid #1d4ed8}
+article.card.bookmarked{border-color:#2563eb;box-shadow:0 2px 10px rgba(37,99,235,.1)}
+.card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ch-pill{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px}
+.tag-exam{background:#172554;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.tag-core{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px}
+h2{margin:4px 0 8px;font-size:1.14em;color:#172554;line-height:1.35}
+details{margin:8px 0 12px}
+summary{cursor:pointer;font-weight:650;color:#1d4ed8;user-select:none;padding:4px 0}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:10px;padding:12px 14px;margin:8px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.65;color:#0f172a;overflow-wrap:anywhere;white-space:pre-line}
+.mm-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 14px;margin:8px 0;color:#1e3a8a;font-size:15px}
+.tip-box{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;margin:8px 0;color:#92400e;font-size:14.5px}
+.ex-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 14px;margin:8px 0;color:#166534;font-size:14.8px}
+button.btn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border:1px solid #1d4ed8;border-radius:8px;background:#1d4ed8;color:#fff;cursor:pointer}
+button.btn:hover{background:#1e40af}
+button.btn.sec{background:#fff;color:#1d4ed8;border-color:#93c5fd}
+button.btn.sec:hover{background:#eff6ff}
+button.btn.saved{background:#172554;border-color:#172554;color:#fff}
+p{overflow-wrap:anywhere}
+small{color:#475569}
+@media (max-width:600px){main{padding:12px}header{padding:18px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="Mathematics_Worked_Example_Center.html">Worked Example Center</a>
+  <a href="Mathematics_Graph_Center.html">Graph &amp; Asymptote Studio</a>
+</div>
+<main>
+  <header>
+    <h1>Mathematics Formula Center</h1>
+    <p>All 11 Grade 12 Chapters · 76 Complete National Exam Formulas, Identities &amp; Recall Studio</p>
+    <p lang="my">အခန်း ၁ မှ ၁၁ အထိ တက္ကသိုလ်ဝင်တန်း စာမေးပွဲအတွက် မရှိမဖြစ် Formula ၇၆ ခု၊ မြန်မာရှင်းလင်းချက်နှင့် စာမေးပွဲအသုံးချနည်းများ။</p>
+    <div class="stats-bar">
+      <span class="stat-badge" id="stat-total">76 Formulas</span>
+      <span class="stat-badge">Chapters 1–11</span>
+      <span class="stat-badge" id="stat-saved">0 Bookmarked</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="pills" role="group" aria-label="Formula set filter">
+      <button type="button" class="pill active" data-tier="all">All Formulas (<span id="cnt-all">76</span>)</button>
+      <button type="button" class="pill" data-tier="core">Core Syllabus (45)</button>
+      <button type="button" class="pill" data-tier="exam">National Exam Essentials (<span id="cnt-exam">31</span>)</button>
+    </div>
+    <div class="filter-row">
+      <input type="search" id="search" aria-label="Search formulas" placeholder="Search formulas, e.g. roots, rotation, LIATE, washer, asymptote, PMI…">
+      <select id="chapter" aria-label="Filter by chapter"><option value="0">All 11 chapters</option></select>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="recall"> Recall mode — hide formulas until revealed</label>
+      <label><input type="checkbox" id="saved"> Show bookmarked only</label>
+    </div>
+    <div class="count-bar">
+      <output id="count" aria-live="polite"></output>
+      <div>
+        <button type="button" class="btn sec" id="btn-open-all">Reveal all</button>
+        <button type="button" class="btn sec" id="btn-close-all">Hide all</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="cards"></div>
+</main>
+<script>
+const data = [
+  // === ORIGINAL 45 CORE SYLLABUS FORMULAS (INDICES 0..44 PRESERVED FOR BOOKMARKS) ===
+  {"ch": 1, "title": "1.1 Pure Imaginary Unit i", "formula": "i² = −1; i³ = −i; i⁴ = 1. Powers repeat every four.", "mm": "i ရဲ့ Power တွေက 4 ကြိမ်တိုင်း ပြန်တူပါတယ်။", "example": "Solve x² + 4 = 0: x² = −4 = 4i², hence x = ±2i."},
+  {"ch": 1, "title": "1.2 Complex Number (x, y)", "formula": "z = x + yi = (x,y). Equality requires equal real and imaginary components.", "mm": "Real Part နဲ့ Imaginary Part နှစ်ခုစလုံး တူမှ Complex Number နှစ်ခု တူပါတယ်။", "example": "(2,3)+(4,−1)=(6,2). Product: (2+3i)(4−i)=8−2i+12i−3i²=11+10i."},
+  {"ch": 1, "title": "1.3 Operations on Complex Numbers", "formula": "Conjugate: z̄ = x − yi; zz̄ = x²+y². Divide by multiplying numerator and denominator by the conjugate of the denominator.", "mm": "စားရာတွင် ပိုင်းခြေနှင့် ၎င်း၏ conjugate ကို အသုံးပြုပါ။", "example": "(3+2i)/(1−i) = (3+2i)(1+i)/2 = (1+5i)/2."},
+  {"ch": 1, "title": "1.4 Trigonometric Form", "formula": "z = r(cos θ + i sin θ), r = √(x²+y²). For nonzero z, choose θ in the correct quadrant. Products multiply moduli and add angles; quotients divide moduli and subtract angles. zⁿ = rⁿ(cos nθ + i sin nθ).", "mm": "အကွာအဝေး r နှင့် ထောင့် θ ကို ရှာပါ။ မြှောက်လျှင် r များမြှောက်၍ ထောင့်များပေါင်းပါ။ စားလျှင် r များစား၍ ထောင့်များနုတ်ပါ။", "example": "1+i = √2(cos π/4+i sin π/4). Thus (1+i)⁴ = 4(cos π+i sin π)=−4."},
+  {"ch": 1, "title": "1.5 Roots of Complex Numbers", "formula": "For nonzero z = r(cos θ+i sin θ), its n distinct nth roots are r^(1/n)[cos((θ+2kπ)/n)+i sin((θ+2kπ)/n)], k=0,…,n−1. Zero has only root zero.", "mm": "n ထပ်ရင်းများအတွက် k = 0 မှ n−1 အထိ အစားထိုးပါ။", "example": "Cube roots of 8: r=8, θ=0, n=3. Modulus=2; angles 0, 2π/3, 4π/3. Roots: 2, −1+√3i, −1−√3i."},
+  {"ch": 2, "title": "2.1 Introduction", "formula": "Checking a few values does not prove a statement for every natural number.", "mm": "n တန်ဖိုး အနည်းငယ်နဲ့ စမ်းတွက်လို့ မှန်နေရုံနဲ့ n အားလုံးအတွက် မှန်တယ်လို့ မဆိုနိုင်ပါဘူး။ Mathematical Induction နဲ့ သက်သေပြရပါတယ်။", "example": ""},
+  {"ch": 2, "title": "2.2 Principle of Mathematical Induction", "formula": "P(1) is true; assume P(k) is true and prove P(k+1). Then P(n) is true for all positive integers n.", "mm": "n=1 အတွက် စစ်ပါ။ n=k အတွက် မှန်တယ်လို့ ယူဆပြီး n=k+1 အတွက် မှန်ကြောင်း ပြပါ။", "example": ""},
+  {"ch": 3, "title": "3.1 Coordinates of a Point in Space", "formula": "A point is represented by (x,y,z). Coordinate planes: xy: z=0; yz: x=0; zx: y=0. Distance d=√[(x₂−x₁)²+(y₂−y₁)²+(z₂−z₁)²].", "mm": "Point တစ်ခုရဲ့ နေရာကို x, y, z နဲ့ ဖော်ပြပါတယ်။ Distance ရှာရင် coordinate တစ်ခုချင်းစီရဲ့ ကွာခြားချက်ကို square တင်ပြီး ပေါင်းပါ။", "example": "d=√(2²+3²+6²)=√49=7."},
+  {"ch": 3, "title": "3.2 Lines", "formula": "For P(a,b,c) and nonzero direction (l,m,n), a line has coordinates (a+lt,b+mt,c+nt). When all direction components are nonzero, (x−a)/l=(y−b)/m=(z−c)/n.", "mm": "Line ပေါ်က point တွေကို parameter t ပြောင်းပြီး ရှာနိုင်ပါတယ်။ Direction component သုညဖြစ်ရင် အဲဒီ coordinate ကို constant အဖြစ်ထားပါ။", "example": "x=1+4=5; y=3−2=1; z=4+2=6. Point (5,1,6)."},
+  {"ch": 3, "title": "3.3 Parallel, Skew and Perpendicular Lines", "formula": "Distinct parallel lines have proportional nonzero direction vectors and do not intersect. Coincident lines also have proportional directions. Skew lines do not intersect and are not parallel. Perpendicular lines intersect at right angles; their direction components satisfy l₁l₂+m₁m₂+n₁n₂=0.", "mm": "Direction တွေ အချိုးတူလား စစ်ပါ။ မတူရင် intersection ရှိမရှိ စစ်ပါ။ Perpendicular ဖြစ်ဖို့ intersection ရှိပြီး angle 90° ဖြစ်ရပါမယ်။", "example": "1×2+2×(−1)+0×3=0. Both pass through the origin, so yes."},
+  {"ch": 3, "title": "3.4 Planes", "formula": "A plane has equation ax+by+cz=d, with nonzero normal (a,b,c). A line perpendicular to the plane has direction proportional to its normal.", "mm": "Plane equation ရဲ့ x, y, z coefficients တွေက normal direction ကို ပြပါတယ်။ Point ကို equation ထဲ အစားထိုးပြီး d ရှာပါ။", "example": "d=2(1)−2+3(3)=9. Equation: 2x−y+3z=9."},
+  {"ch": 3, "title": "3.5 Spheres", "formula": "A sphere with centre (a,b,c) and radius r has equation (x−a)²+(y−b)²+(z−c)²=r². A tangent plane is perpendicular to the radius at the point of contact.", "mm": "Centre နဲ့ radius သိရင် sphere equation ကို တိုက်ရိုက်ရေးနိုင်ပါတယ်။ Expanded equation ဖြစ်ရင် completing the square သုံးပါ။", "example": "(x−2)²+(y+3)²+(z−1)²=16. Centre (2,−3,1), radius 4."},
+  {"ch": 4, "title": "4.1 Vectors in Three Dimensions", "formula": "A vector a=(a₁,a₂,a₃) has magnitude |a|=√(a₁²+a₂²+a₃²). AB=B−A; unit vector=a/|a| for a≠0.", "mm": "Vector တစ်ခုမှာ magnitude နဲ့ direction ရှိပါတယ်။ AB ရှာရင် B ရဲ့ coordinates ထဲက A ရဲ့ coordinates ကို နုတ်ပါ။", "example": "AB=(3−1,5−2,9−3)=(2,3,6). |AB|=√(4+9+36)=7. Unit vector=(2/7,3/7,6/7)."},
+  {"ch": 4, "title": "4.2 Angle between Two Vectors and Scalar Product", "formula": "a·b=a₁b₁+a₂b₂+a₃b₃=|a||b|cos θ. For nonzero vectors, cos θ=(a·b)/(|a||b|).", "mm": "Scalar Product ရှာရင် တူညီတဲ့ component တွေကို မြှောက်ပြီး ပေါင်းပါ။ Angle ရှာဖို့ magnitude နှစ်ခုနဲ့ စားပါ။", "example": "a·b=1. |a|=|b|=√2. cos θ=1/2. θ=60°."},
+  {"ch": 4, "title": "4.3 Area of a Parallelogram and Vector Product", "formula": "a×b=(a₂b₃−a₃b₂, a₃b₁−a₁b₃, a₁b₂−a₂b₁). Parallelogram area=|a×b|; triangle area=½|a×b|.", "mm": "Vector Product က vector တစ်ခု ထွက်ပါတယ်။ Area ရှာဖို့ အဲဒီ vector ရဲ့ magnitude ကို ယူပါ။ Triangle ဆိုရင် ၂ နဲ့စားပါ။", "example": "a×b=(0,0,2×3−0×1)=(0,0,6). Area=6 square units. Triangle area=3."},
+  {"ch": 4, "title": "4.4 Lines and Planes in Space", "formula": "Line: r=a+td, d≠0. Plane: (r−a)·n=0, n≠0. Two nonparallel vectors in a plane give a normal via their vector product.", "mm": "Line အတွက် point နဲ့ direction vector လိုပါတယ်။ Plane အတွက် point နဲ့ normal vector သိရင် equation ရေးနိုင်ပါတယ်။", "example": "2(x−1)−(y−2)+3(z−3)=0. Expand: 2x−y+3z=9."},
+  {"ch": 5, "title": "5.1 Counting Principles", "formula": "For disjoint alternatives, add the counts. For successive choices with fixed numbers of options, multiply the counts.", "mm": "တစ်မျိုး သို့မဟုတ် တစ်မျိုး ရွေးရင် ထပ်နေမှုမရှိတဲ့ အရေအတွက်တွေကို ပေါင်းပါ။ အဆင့်ဆင့် ရွေးရင် မြှောက်ပါ။", "example": "Choose one shirt in 4 ways, then one pair of trousers in 3 ways. 4 × 3 = 12."},
+  {"ch": 5, "title": "5.2 Permutations", "formula": "n! = n(n−1)…1; 0! = 1. nPr = n!/(n−r)! for 0 ≤ r ≤ n.", "mm": "အစီအစဉ် ပြောင်းရင် ရလဒ်ပြောင်းတဲ့အခါ Permutation သုံးပါ။", "example": "6 choices for president, 5 remaining for secretary. 6P2 = 6 × 5 = 30."},
+  {"ch": 5, "title": "5.3 Combinations", "formula": "nCr = n!/[r!(n−r)!]. Order does not matter.", "mm": "အဖွဲ့ဝင် ရွေးတာမျိုးမှာ အစီအစဉ် မလိုတဲ့အတွက် Combination သုံးပါ။", "example": "8C3 = (8×7×6)/(3×2×1) = 56."},
+  {"ch": 5, "title": "5.4 Techniques for Some Counting Problems", "formula": "Supplementary techniques: group adjacent objects as one block; subtract unwanted cases; divide by factorials of repeated identical objects.", "mm": "အတူတူရှိရမယ့် အရာတွေကို block တစ်ခုအဖြစ် ယူပါ။ မလိုတဲ့ case တွေကို စုစုပေါင်းထဲက နုတ်နိုင်ပါတယ်။", "example": "Treat the pair as one block: 4! arrangements. Inside the block: 2! arrangements. Total 4!×2! = 48."},
+  {"ch": 6, "title": "6.1 Introduction", "formula": "A conic section is formed by intersecting a plane with a double cone.", "mm": "Plane နဲ့ Cone ကို ဖြတ်တဲ့ပုံစံပေါ် မူတည်ပြီး Curve ပုံစံ ပြောင်းပါတယ်။", "example": "Both squared terms have equal coefficients and the radius is 4: a circle."},
+  {"ch": 6, "title": "6.2 Circles", "formula": "(x−h)²+(y−k)²=r²; centre (h,k), radius r. Complete the square to convert general form.", "mm": "Centre ရဲ့ Coordinate နဲ့ Radius ကို သိရင် Equation ရေးနိုင်ပါတယ်။ General Form ဖြစ်ရင် Complete the Square လုပ်ပါ။", "example": "x²−6x+y²+4y=12. Add 9 and 4: (x−3)²+(y+2)²=25. Centre (3,−2), radius 5."},
+  {"ch": 6, "title": "6.3 The Parabola", "formula": "A parabola consists of points equidistant from a fixed focus and directrix. (x−h)²=4p(y−k), focus (h,k+p), directrix y=k−p. Horizontal form: (y−k)²=4p(x−h), focus (h+p,k), directrix x=h−p. In both forms p≠0.", "mm": "Vertex ကနေ Focus အထိ အကွာအဝေးက |p| ဖြစ်ပါတယ်။ p ရဲ့ sign နဲ့ Equation ပေါ်မူတည်ပြီး အပေါ်၊ အောက်၊ ဘယ်၊ ညာ ဖွင့်ပါတယ်။", "example": "h=2, k=−1, 4p=8 so p=2. Focus (2,1); directrix y=−3."},
+  {"ch": 6, "title": "6.4 Rotation of Axes", "formula": "For axes rotated counterclockwise by θ, x=X cosθ−Y sinθ, y=X sinθ+Y cosθ. For Ax²+Bxy+Cy², choose θ so (C−A)sin(2θ)+B cos(2θ)=0.", "mm": "Axes ကို လှည့်လိုက်ရင် Point မပြောင်းဘဲ Coordinate အသစ်ရပါတယ်။ xy term ပျောက်အောင် Angle ရွေးနိုင်ပါတယ်။", "example": "x=(X−Y)/√2, y=(X+Y)/√2. xy=(X²−Y²)/2=2, so X²−Y²=4."},
+  {"ch": 7, "title": "7.1 Graphs of Sine Functions", "formula": "y=a sin(b(x−c))+d. For nonzero a,b: amplitude |a|, period 2π/|b|, phase shift c, midline y=d.", "mm": "a က Graph ရဲ့ အမြင့်ကို ပြောင်းပေးပြီး b က တစ်ပတ်ပြည့်ဖို့ လိုတဲ့ အကွာအဝေးကို ပြောင်းပေးပါတယ်။", "example": "a=3, b=2. Amplitude=3; period=2π/2=π."},
+  {"ch": 7, "title": "7.2 Graphs of Cosine Functions", "formula": "Cosine has period 2π and range [−1,1]. cos 0=1.", "mm": "Sine နဲ့ Cosine ရဲ့ Graph ပုံစံတူပေမဲ့ စတင်တဲ့ တန်ဖိုး မတူပါဘူး။", "example": "−1≤cos x≤1, so −5≤y≤−1."},
+  {"ch": 7, "title": "7.3 Graphs of Other Trigonometric Functions", "formula": "tan x=sin x/cos x, period π; undefined at π/2+kπ. cot x=cos x/sin x; sec x=1/cos x; csc x=1/sin x.", "mm": "Denominator သုညဖြစ်တဲ့ နေရာမှာ Function ကို သတ်မှတ်လို့ မရပါဘူး။", "example": "Period=π/3."},
+  {"ch": 7, "title": "7.4 Inverse Trigonometric Functions", "formula": "arcsin x: domain [−1,1], range [−π/2,π/2]; arccos x: domain [−1,1], range [0,π]; arctan x: domain R, range (−π/2,π/2).", "mm": "Inverse Function မှာ သတ်မှတ်ထားတဲ့ Range ထဲက Angle ကို ရွေးရပါမယ်။", "example": "sin(π/6)=1/2 and π/6 is in the principal range, so π/6."},
+  {"ch": 7, "title": "7.5 Differentiation of Trigonometric Functions", "formula": "(sin x)′=cos x; (cos x)′=−sin x; (tan x)′=sec²x; (cot x)′=−csc²x; (sec x)′=sec x tan x; (csc x)′=−csc x cot x. Angles in radians. Apply the chain rule for composite functions.", "mm": "Function အတွင်းမှာ 2x လို expression ပါရင် Chain Rule သုံးပြီး အတွင်းက Derivative နဲ့ ထပ်မြှောက်ပါ။", "example": "Let u=3x². dy/du=cos u, du/dx=6x. Thus dy/dx=6x cos(3x²)."},
+  {"ch": 8, "title": "8.1 Logarithmic Functions", "formula": "logₐ x = y if and only if aʸ=x, where a>0, a≠1, x>0. Domain: (0,∞); range: all real numbers. logₐ(uv)=logₐu+logₐv; logₐ(u/v)=logₐu−logₐv; logₐ(uʳ)=r logₐu for positive u,v.", "mm": "Logarithm ဆိုတာ Base ကို ဘယ် Power တင်ရင် ပေးထားတဲ့ တန်ဖိုးရမလဲ ဆိုတာ ရှာတာပါ။", "example": "Convert to exponential form: x−1=2³=8. Therefore x=9; x−1>0."},
+  {"ch": 8, "title": "8.2 Differentiation of Logarithmic Functions", "formula": "(ln u)′=u′/u; (logₐ u)′=u′/(u ln a), for u>0.", "mm": "အတွင်းက Function ကို အရင် differentiate လုပ်ပြီး မူလ Function နဲ့ စားပါ။ Base e မဟုတ်ရင် ln a နဲ့ပါ စားပါ။", "example": "Let u=3x²+1. u′=6x. Hence y′=6x/(3x²+1)."},
+  {"ch": 8, "title": "8.3 Exponential Functions", "formula": "y=aˣ, a>0, a≠1. Domain: all real numbers; range: (0,∞). Increasing if a>1, decreasing if 0<a<1. Inverse: y=logₐx.", "mm": "Base က 1 ထက်ကြီးရင် Graph တက်သွားပြီး 0 နဲ့ 1 ကြားဆိုရင် Graph ကျသွားပါတယ်။", "example": "27=3³. Equate powers: 2x−1=3, so x=2."},
+  {"ch": 8, "title": "8.4 Differentiation of Exponential Functions", "formula": "(eᵘ)′=eᵘu′; (aᵘ)′=aᵘ ln(a) u′.", "mm": "Exponential Function ကို differentiate လုပ်ရင် Chain Rule သုံးပါ။ Base e မဟုတ်ရင် ln a နဲ့ ထပ်မြှောက်ပါ။", "example": "Let u=x², u′=2x. Thus y′=2x·2^(x²)·ln 2."},
+  {"ch": 9, "title": "9.1 Tangent Line and Normal Line", "formula": "At x=a, tangent: y−f(a)=f′(a)(x−a). Normal: y−f(a)=−(x−a)/f′(a) if f′(a)≠0; otherwise x=a.", "mm": "Point တစ်ခုမှာ Tangent ရဲ့ slope က derivative တန်ဖိုး ဖြစ်ပါတယ်။ Normal က Tangent နဲ့ ထောင့်မှန်ကျပါတယ်။", "example": "f(2)=4; f′(x)=2x; f′(2)=4. Tangent: y−4=4(x−2), so y=4x−4. Normal: y−4=−(x−2)/4."},
+  {"ch": 9, "title": "9.2 Maximum and Minimum", "formula": "Find critical points where f′=0 or undefined. Check sign changes of f′; if f′=0 and f″>0, local minimum; if f″<0, local maximum. Compare endpoints for absolute extrema on a closed interval.", "mm": "Derivative က positive ကနေ negative ပြောင်းရင် local maximum ဖြစ်ပါတယ်။ negative ကနေ positive ပြောင်းရင် local minimum ဖြစ်ပါတယ်။", "example": "Let width x, length 10−x. A=10x−x², 0≤x≤10. A′=10−2x=0 gives x=5. A″=−2. Endpoints give zero; maximum area=25."},
+  {"ch": 9, "title": "9.3 Linearization", "formula": "L(x)=f(a)+f′(a)(x−a). Near a, f(x)≈L(x).", "mm": "တွက်ရခက်တဲ့ တန်ဖိုးကို နီးစပ်ပြီး တွက်ရလွယ်တဲ့ a တန်ဖိုးနဲ့ ခန့်မှန်းနိုင်ပါတယ်။", "example": "f(x)=√x, f(4)=2, f′(4)=1/4. L(4.1)=2+(0.1)/4=2.025."},
+  {"ch": 10, "title": "10.1 Antiderivatives", "formula": "If F′(x)=f(x), then ∫f(x) dx=F(x)+C. For n≠−1, ∫xⁿ dx=xⁿ⁺¹/(n+1)+C. For x≠0, ∫1/x dx=ln|x|+C.", "mm": "Differentiation ကို ပြန်လုပ်တာလို့ နားလည်နိုင်ပါတယ်။ Indefinite Integral မှာ Constant C ထည့်ဖို့ မမေ့ပါနဲ့။", "example": "Integrate each term: 6x³/3−4x²/2+3x+C = 2x³−2x²+3x+C."},
+  {"ch": 10, "title": "10.2 Substitution Method", "formula": "If u=g(x), du=g′(x) dx. Rewrite the integral entirely in u before integrating.", "mm": "အတွင်း Function နဲ့ သူ့ Derivative ပါလာရင် Substitution သုံးကြည့်ပါ။", "example": "Let u=x²+1, du=2x dx. ∫u³ du=u⁴/4+C. Substitute back: (x²+1)⁴/4+C."},
+  {"ch": 10, "title": "10.3 Integration by Parts", "formula": "∫u dv=uv−∫v du.", "mm": "Function နှစ်ခု မြှောက်ထားတဲ့အခါ u ကို differentiate လုပ်ပြီး dv ကို integrate လုပ်ပါ။", "example": "Let u=x, dv=eˣ dx. Then du=dx, v=eˣ. ∫xeˣ dx=xeˣ−∫eˣ dx=xeˣ−eˣ+C."},
+  {"ch": 10, "title": "10.4 Partial Fraction Method", "formula": "For a proper rational function with distinct linear factors, decompose into simpler fractions. If numerator degree ≥ denominator degree, divide first.", "mm": "Denominator ကို factor ခွဲပြီး Fraction အသေးတွေ ခွဲရေးပါ။", "example": "1=A(x+2)+B(x+1). At x=−1, A=1; at x=−2, B=−1. Integrate 1/(x+1)−1/(x+2): ln|x+1|−ln|x+2|+C."},
+  {"ch": 11, "title": "11.1 Introduction", "formula": "Integration can calculate accumulated quantities, areas and volumes.", "mm": "Area နဲ့ Volume ရှာဖို့ အပိုင်းငယ်တွေကို စုပေါင်းတဲ့ သဘောတရားကို သုံးပါတယ်။", "example": "Area = 3 × 2 = 6 square units."},
+  {"ch": 11, "title": "11.2 Definite Integral", "formula": "If F′=f and f is continuous on [a,b], ∫ₐᵇ f(x) dx = F(b)−F(a).", "mm": "Upper Limit ကို အစားထိုးပြီး Lower Limit အတွက် ရလာတဲ့တန်ဖိုးကို နုတ်ပါ။", "example": "F(x)=x³. F(2)−F(0)=8−0=8."},
+  {"ch": 11, "title": "11.3 Area between the curve and x-axis", "formula": "Area = ∫ₐᵇ |f(x)| dx. Split at sign changes.", "mm": "Graph က x-axis အောက်မှာရှိရင် Integral တန်ဖိုး negative ဖြစ်နိုင်ပါတယ်။ Area အတွက် positive တန်ဖိုးယူပါ။", "example": "Split at x=1. ∫₀¹(1−x) dx + ∫₁²(x−1) dx = 1/2+1/2=1."},
+  {"ch": 11, "title": "11.4 Area between Two Curves", "formula": "Area = ∫ₐᵇ (upper function − lower function) dx. Split where ordering changes.", "mm": "Intersection Points တွေရှာပြီး အပေါ် Graph ထဲက အောက် Graph ကို နုတ်ပါ။", "example": "x=x² gives x=0,1. On [0,1], x≥x². ∫₀¹(x−x²) dx = 1/2−1/3=1/6."},
+  {"ch": 11, "title": "11.5 Volumes Using Cross-Sections", "formula": "For cross-sectional area A(x), V=∫ₐᵇ A(x) dx.", "mm": "Cross-section တစ်ခုရဲ့ Area Formula ကို အရင်ရှာပြီး Integration လုပ်ပါ။", "example": "A(x)=x². V=∫₀³ x² dx = 27/3=9 cubic units."},
+
+  // === 31 NATIONAL EXAM ESSENTIALS (INDICES 45..75 · TOTAL 76 FORMULAS) ===
+  {"ch": 1, "tier": "exam", "title": "1.6 Complex n-th Roots & Argand Polygon Geometry",
+   "formula": "z_k = r^(1/n) [cos((θ + 2kπ)/n) + i sin((θ + 2kπ)/n)],  k = 0, 1, …, n − 1\n• All n roots lie on the circle |z| = r^(1/n) centered at the origin.\n• Consecutive roots are equally spaced by angle 2π/n (vertices of a regular n-gon).\n• Sum of all n roots = 0 (for n ≥ 2).",
+   "mm": "Complex Number တစ်ခုရဲ့ n ထပ်ရင်းတွေဟာ မူလအမှတ်ကို ဗဟိုပြုတဲ့ အချင်းဝက် r^(1/n) စက်ဝိုင်းပေါ်မှာ ထောင့် 2π/n စီ ညီညာစွာ ခွဲခြားတည်ရှိပါတယ်။",
+   "tip": "Exam Tip: For z⁴ + 1 = 0, rewrite z⁴ = −1 = 1(cos π + i sin π) first! Never forget k = 0 up to n − 1 and simplify exact values like cos(π/4) = √2/2.",
+   "example": "z⁴ = −1 ⇒ r=1, θ=π ⇒ angles π/4, 3π/4, 5π/4, 7π/4 ⇒ (±1 ± i)/√2."},
+
+  {"ch": 1, "tier": "exam", "title": "1.7 Conjugate & Modulus Identities",
+   "formula": "z = x + yi,  z̄ = x − yi,  |z| = √(x² + y²)\n• z + z̄ = 2 Re(z) = 2x  |  z − z̄ = 2i Im(z) = 2yi  |  z·z̄ = |z|² = x² + y²\n• (z₁ ± z₂)̄ = z̄₁ ± z̄₂  |  (z₁z₂)̄ = z̄₁z̄₂  |  (z₁/z₂)̄ = z̄₁/z̄₂\n• |z₁z₂| = |z₁||z₂|  |  |z₁/z₂| = |z₁|/|z₂|  |  |zⁿ| = |z|ⁿ  |  |z̄| = |z|",
+   "mm": "Conjugate နှင့် Modulus ဂုဏ်သတ္တိများကို အသုံးပြုခြင်းဖြင့် ရှုပ်ထွေးသော Complex Equation များကို ချဲ့စရာမလိုဘဲ လျင်မြန်စွာ တွက်နိုင်ပါတယ်။",
+   "tip": "Exam Tip: When both z and z̄ appear in a linear equation (e.g. 3iz + 2z̄ = 3 − 3i), substitute z = x + yi and z̄ = x − yi, then equate real and imaginary parts.",
+   "example": "|(3+4i)³ / (1−i)²| = |3+4i|³ / |1−i|² = 5³ / (√2)² = 125/2."},
+
+  {"ch": 1, "tier": "exam", "title": "1.8 Quadrant Rule for Polar Argument θ",
+   "formula": "Reference acute angle α = tan⁻¹(|y/x|) for x ≠ 0:\n• Q1 (x>0, y>0): θ = α   |   Q2 (x<0, y>0): θ = π − α\n• Q3 (x<0, y<0): θ = π + α (or −π + α)   |   Q4 (x>0, y<0): θ = 2π − α (or −α)\n• Axes: +x ⇒ 0,  +y ⇒ π/2,  −x ⇒ π,  −y ⇒ 3π/2 (or −π/2)",
+   "mm": "Polar Form ပြောင်းရာတွင် x နှင့် y ရဲ့ လက္ခဏာကို ကြည့်ပြီး ဘယ် Quadrant ထဲမှာ ရှိသလဲ အရင်ဆုံးဖြတ်မှ ထောင့် θ မှန်ကန်ပါမယ်။",
+   "tip": "Exam Tip: The #1 Ch 1 mistake is writing tan⁻¹(−1) = −π/4 for z = −2 + 2i! Always plot (x, y) quickly: (−2, 2) is in Q2, so θ = π − π/4 = 3π/4.",
+   "example": "z = −2 + 2i is in Q2 with α = π/4 ⇒ r = 2√2, θ = 3π/4."},
+
+  {"ch": 2, "tier": "exam", "title": "2.3 PMI 4-Step Proof Blueprint",
+   "formula": "1. Statement: Let P(n) be the given statement for all integers n ≥ n₀.\n2. Base Case: Verify LHS = RHS (or inequality/divisibility) at n = n₀ ⇒ P(n₀) is true.\n3. Inductive Step: Assume P(k) is true for some integer k ≥ n₀. Using P(k), prove P(k+1) is true.\n4. Conclusion: By the Principle of Mathematical Induction, P(n) holds for all integers n ≥ n₀.",
+   "mm": "Mathematical Induction သက်သေပြချက်တိုင်းမှာ အဆင့် ၄ ဆင့် (P(n) သတ်မှတ် → Base Case စစ် → P(k) ယူဆပြီး P(k+1) ပြ → နိဂုံးချုပ်) စုံလင်မှ အမှတ်ပြည့်ရပါမယ်။",
+   "tip": "Exam Tip: Check the starting integer n₀ carefully! Inequalities often start at n₀ = 4, 5, or 7 (e.g., n! > 3ⁿ starts at n₀ = 7), NOT n = 1.",
+   "example": "For n! > 3ⁿ (n ≥ 7): Base check 7! = 5040 > 2187 = 3⁷ ✓."},
+
+  {"ch": 2, "tier": "exam", "title": "2.4 Standard Closed-Form Sums (PMI Classics)",
+   "formula": "• ∑(k=1..n) k = n(n+1)/2\n• ∑(k=1..n) k² = n(n+1)(2n+1)/6\n• ∑(k=1..n) k³ = [n(n+1)/2]²\n• ∑(k=1..n) k(k+1) = n(n+1)(n+2)/3\n• ∑(k=1..n) k(k+1)(k+2) = n(n+1)(n+2)(n+3)/4",
+   "mm": "ကိန်းစဉ်ပေါင်းလဒ် Formula များကို PMI ဖြင့် သက်သေပြရာတွင် P(k+1) ၏ ဘယ်ဘက်အခြမ်းကို P(k) နှင့် (k+1)-မြောက် term ပေါင်း၍ ဘုံဆခွဲကိန်း (common factor) အမြန်ထုတ်ပါ။",
+   "tip": "Exam Tip: Never expand (k+1)(k+2)(k+3) completely! Factor out the common block (k+1)(k+2)(k+3) immediately to reach the target RHS in 2 lines.",
+   "example": "n(n+1)(n+2)(n+3)/4 at n=3 gives 3·4·5·6/4 = 90 = 1·2·3 + 2·3·4 + 3·4·5 (6+24+60)."},
+
+  {"ch": 2, "tier": "exam", "title": "2.5 PMI Divisibility & Inequality Tactics",
+   "formula": "• Divisibility: Assume f(k) = m·q (q ∈ ℤ). Express f(k+1) by isolating f(k) or substituting the leading power, e.g., a^(k+1) = a·a^k.\n• Inequality: Assume A(k) > B(k). Multiply both sides by the positive growth factor of A(k+1)/A(k), then prove the middle comparison > B(k+1).",
+   "mm": "စားပြတ်ကြောင်း (Divisibility) ပြရာတွင် P(k) = m·q ဟု ယူဆ၍ P(k+1) ထဲသို့ အစားထိုးပါ။ မညီမျှချက် (Inequality) တွင် ဘက်နှစ်ဖက်ကို အပေါင်းကိန်းဖြင့် မြှောက်ပြီး ကြားခံနှိုင်းယှဉ်ချက်ဖြင့် ဆက်သွယ်ပါ။",
+   "tip": "Exam Tip: For 7^(2n−1) + 1 divisible by 8, write 7^(2k−1) = 8m − 1, then 7^(2k+1) + 1 = 49·7^(2k−1) + 1 = 49(8m − 1) + 1 = 8(49m − 6).",
+   "example": "For n! > 3ⁿ (n ≥ 7): (k+1)! = (k+1)k! > (k+1)3ᵏ > 3·3ᵏ = 3^(k+1) since k+1 ≥ 8 > 3."},
+
+  {"ch": 3, "tier": "exam", "title": "3.6 Distance from a Point to a Plane (3D)",
+   "formula": "Distance from point P(x₀, y₀, z₀) to plane ax + by + cz + d = 0:\n  D = |ax₀ + by₀ + cz₀ + d| / √(a² + b² + c²)\n• If plane is written ax + by + cz = c₀, move c₀ to LHS first: |ax₀ + by₀ + cz₀ − c₀| / √(a² + b² + c²).\n• Distance between parallel planes ax+by+cz+d₁=0 and ax+by+cz+d₂=0: |d₁ − d₂| / √(a² + b² + c²).",
+   "mm": "အမှတ် (x₀, y₀, z₀) မှ Plane ax+by+cz+d=0 သို့ ထောင့်မှန်အကွာအဝေးကို ရှာရန် အမှတ်ကို Plane ညီမျှခြင်းထဲ အစားထိုးပြီး Normal Vector ရဲ့ အလျား √(a²+b²+c²) နဲ့ စားပါ။",
+   "tip": "Exam Tip: Always rewrite ax + by + cz = c₀ as ax + by + cz − c₀ = 0 before plugging in! Forgetting the minus sign on c₀ is a classic 3-mark error.",
+   "example": "Point (2, −1, 3) to 2x − y + 2z − 5 = 0: D = |4 + 1 + 6 − 5| / √(4+1+4) = 6/3 = 2."},
+
+  {"ch": 3, "tier": "exam", "title": "3.7 Angles Between Lines & Planes in 3D",
+   "formula": "• Acute angle θ between two lines (directions d₁, d₂):  cos θ = |d₁ · d₂| / (|d₁| |d₂|)\n• Acute angle θ between two planes (normals n₁, n₂):   cos θ = |n₁ · n₂| / (|n₁| |n₂|)\n• Acute angle φ between line (d) and plane (n):        sin φ = |d · n| / (|d| |n|)",
+   "mm": "မျဉ်းနှစ်ကြောင်းကြားထောင့်နှင့် Plane နှစ်ခုကြားထောင့်အတွက် cos θ ကိုသုံးပြီး မျဉ်းနှင့် Plane ကြားထောင့်အတွက်မူ sin φ ကိုသုံးရပါတယ်။",
+   "tip": "Exam Tip: Use absolute value |·| in the numerator for the acute angle (0° ≤ θ ≤ 90°). Remember line-to-plane uses SIN φ, NOT cos!",
+   "example": "Planes 2x−y+2z=5 and x+2y−2z=7: cos θ = |2−2−4| / (3·3) = 4/9 ⇒ θ = cos⁻¹(4/9) ≈ 63.6°."},
+
+  {"ch": 3, "tier": "exam", "title": "3.8 General Sphere & Diameter Form",
+   "formula": "• General form: x² + y² + z² + 2ux + 2vy + 2wz + d = 0\n  Centre C = (−u, −v, −w),  Radius r = √(u² + v² + w² − d)  (real sphere if u²+v²+w²−d > 0)\n• Diameter endpoints A(x₁,y₁,z₁) & B(x₂,y₂,z₂):\n  (x − x₁)(x − x₂) + (y − y₁)(y − y₂) + (z − z₁)(z − z₂) = 0",
+   "mm": "General Sphere ညီမျှခြင်းတွင် x, y, z မြှောက်ဖော်ကိန်းများကို −2 ဖြင့် စားလျှင် ဗဟိုမှတ် Centre ကို ချက်ချင်းရနိုင်ပါတယ်။",
+   "tip": "Exam Tip: Divide the entire equation by the coefficient of x² first if it is not 1 (e.g. 2x²+2y²+2z²…), before reading u, v, w!",
+   "example": "x²+y²+z²−4x+6y−2z−2=0 ⇒ u=−2, v=3, w=−1, d=−2 ⇒ C(2,−3,1), r=√(4+9+1+2)=4."},
+
+  {"ch": 4, "tier": "exam", "title": "4.5 Scalar Triple Product, Volume & Coplanarity",
+   "formula": "[a b c] = a · (b × c) = det | a₁  a₂  a₃ ; b₁  b₂  b₃ ; c₁  c₂  c₃ |\n• Volume of parallelepiped with edges a, b, c:  V = |a · (b × c)|\n• Volume of tetrahedron with edges a, b, c:     V = (1/6) |a · (b × c)|\n• Coplanarity condition: vectors a, b, c are coplanar ⇔ a · (b × c) = 0",
+   "mm": "Scalar Triple Product [a b c] = a·(b×c) ရဲ့ ပကတိတန်ဖိုးဟာ Parallelepiped ရဲ့ ထုထည်ဖြစ်ပြီး တန်ဖိုး 0 ဖြစ်ပါက Vector သုံးခုစလုံး Plane တစ်ခုတည်းပေါ်မှာ (Coplanar) ရှိပါတယ်။",
+   "tip": "Exam Tip: To check if 4 points A, B, C, D are coplanar, form 3 vectors from one point (AB, AC, AD) and show AB · (AC × AD) = 0!",
+   "example": "u=(2,1,0), v=(1,3,2), w=(0,1,4) ⇒ v×w=(10,−4,1) ⇒ V = |20−4+0| = 16 cubic units."},
+
+  {"ch": 4, "tier": "exam", "title": "4.6 Scalar & Vector Projection",
+   "formula": "• Scalar projection (component) of a onto b:  comp_b(a) = (a · b) / |b|\n• Vector projection of a onto b:              proj_b(a) = [(a · b) / |b|²] b = [(a · b) / (b · b)] b\n• Perpendicular component of a to b:          a_⊥ = a − proj_b(a)",
+   "mm": "Vector a ကို Vector b ပေါ်သို့ ပုံရိပ်ချ (Projection) ရာတွင် Scalar Projection သည် ကိန်းတန်ဖိုးဖြစ်ပြီး Vector Projection သည် b ၏ လားရာအတိုင်းရှိသော Vector ဖြစ်ပါတယ်။",
+   "tip": "Exam Tip: Notice the denominator! Scalar projection divides by |b|, whereas vector projection divides by |b|² (and multiplies by vector b).",
+   "example": "a=(3,4,0) onto b=(1,0,0): comp_b(a) = 3/1 = 3; proj_b(a) = (3/1)(1,0,0) = (3,0,0)."},
+
+  {"ch": 4, "tier": "exam", "title": "4.7 Vector Section Formula & Centroid",
+   "formula": "If P divides segment AB in ratio m : n:\n• Internal division:  p = (m b + n a) / (m + n)\n• External division:  p = (m b − n a) / (m − n)   (m ≠ n)\n• Midpoint of AB:     m = (a + b) / 2   |   Centroid of △ABC:  g = (a + b + c) / 3",
+   "mm": "မျဉ်းပြတ် AB ကို m : n အချိုးဖြင့် ပိုင်းဖြတ်သော အမှတ် P ၏ Position Vector ကို ရှာရာတွင် m ကို b နှင့်မြှောက်ပြီး n ကို a နှင့်မြှောက်ရန် (cross-multiply) သတိပြုပါ။",
+   "tip": "Exam Tip: In 5-mark vector geometry proofs, express every point in terms of two basis vectors (e.g. OA = a, OC = b) and equate coefficients of independent vectors.",
+   "example": "Midpoint of A(1,3,5) and B(3,−1,7) is ((1+3)/2, (3−1)/2, (5+7)/2) = (2, 1, 6)."},
+
+  {"ch": 5, "tier": "exam", "title": "5.5 Circular Permutations & Bracelet Formula",
+   "formula": "• n distinct objects arranged in a circle (round table):      (n − 1)!\n• n distinct beads on a ring / bracelet / keychain (flippable, n ≥ 3):  (n − 1)! / 2\n• With r objects adjacent in a circle: treat block as 1 object ⇒ (n − r)! · r!",
+   "mm": "စားပွဲဝိုင်းတွင် စီစဉ်ပါက လှည့်ပတ်မှုတူညီချက်များကို ဖယ်ထုတ်ရသဖြင့် (n−1)! ဖြစ်ပြီး လက်ကောက်/သော့ချိတ်ကဲ့သို့ မှောက်လှန်၍ရပါက ၂ ဖြင့် ထပ်စားရပါတယ်။",
+   "tip": "Exam Tip: Fix 1 person/object as reference first! If a specific seat is numbered/labeled (e.g. Host's chair), the circle breaks and it becomes linear n!.",
+   "example": "6 people at a round table: (6−1)! = 120 ways. 6 distinct beads on a bracelet: 120/2 = 60 ways."},
+
+  {"ch": 5, "tier": "exam", "title": "5.6 Permutations with Repeated (Identical) Objects",
+   "formula": "Number of distinct linear arrangements of n objects where p are alike of one kind, q alike of a second kind, r alike of a third kind, …:\n  N = n! / (p! · q! · r! · …)",
+   "mm": "တူညီသော စာလုံး သို့မဟုတ် အရာဝတ္ထုများ ပါဝင်နေပါက စုစုပေါင်း n! ကို တူညီသောအရေအတွက်များ၏ Factorial များဖြင့် စားပေးရပါမယ်။",
+   "tip": "Exam Tip: Count every single letter twice before computing! For word problems like 'MATHEMATICS' (11 letters: M=2, A=2, T=2), verify 2+2+2+1+1+1+1+1 = 11.",
+   "example": "'MYANMAR' (7 letters: M=2, A=2): 7! / (2!·2!) = 5040 / 4 = 1260."},
+
+  {"ch": 5, "tier": "exam", "title": "5.7 Complement Counting & Combination Identities",
+   "formula": "• Complement rule:  N(at least one) = Total − N(none)\n• Not-together rule (2 objects):  N(not adjacent) = Total − N(together)\n• Inclusion–Exclusion:  n(A ∪ B) = n(A) + n(B) − n(A ∩ B)\n• Combination identities:  nCr = nC(n−r)  |  nCr + nC(r−1) = (n+1)Cr  |  nPr = r! · nCr",
+   "mm": "'အနည်းဆုံးတစ်ခု' သို့မဟုတ် 'အတူမရှိရ' ဆိုသော မေးခွန်းများတွင် စုစုပေါင်းအရေအတွက်ထဲမှ မလိုချင်သောအခြေအနေကို နုတ်ခြင်း (Complement) က အမြန်ဆုံးဖြစ်ပါတယ်။",
+   "tip": "Exam Tip: Watch out! If 3 or more objects must NOT be adjacent, use the Gap Method (place the others first, then choose gaps), NOT Total − All-together!",
+   "example": "6 distinct letters A–F with A, E not together: 6! − 5!·2! = 720 − 240 = 480."},
+
+  {"ch": 6, "tier": "exam", "title": "6.5 Rotation of Axes & Conic Discriminant Test",
+   "formula": "For Ax² + Bxy + Cy² + Dx + Ey + F = 0 (B ≠ 0):\n• Rotation angle θ ∈ (0, π/2):   cot 2θ = (A − C) / B\n• Coordinate substitution:       x = x' cos θ − y' sin θ,   y = x' sin θ + y' cos θ\n• Inverse transform:             x' = x cos θ + y sin θ,    y' = −x sin θ + y cos θ\n• Conic Discriminant Δ = B² − 4AC (rotation invariant):\n  Δ < 0 ⇒ Ellipse (Circle if A=C, B=0)  |  Δ = 0 ⇒ Parabola  |  Δ > 0 ⇒ Hyperbola",
+   "mm": "Ax²+Bxy+Cy² ပါသော ညီမျှခြင်းမှ xy-term ဖျောက်ရန် cot 2θ = (A−C)/B ဖြင့် ထောင့် θ ရှာပြီး x, y အစားထိုးပါ။ B²−4AC လက္ခဏာဖြင့် Conic အမျိုးအစားကို ကြိုတင်စစ်ဆေးနိုင်ပါတယ်။",
+   "tip": "Exam Tip: If A = C, then cot 2θ = 0 immediately gives 2θ = 90° ⇒ θ = 45°! Use sin θ = cos θ = 1/√2 so x = (x'−y')/√2 and y = (x'+y')/√2.",
+   "example": "5x² + 6xy + 5y² = 8: A=C=5 ⇒ θ=45°, Δ=36−100=−64<0 (Ellipse) ⇒ x'² + y'²/4 = 1."},
+
+  {"ch": 6, "tier": "exam", "title": "6.6 Ellipse, Hyperbola & Latus Rectum Lengths",
+   "formula": "• Parabola (x−h)² = 4p(y−k):  Latus rectum = |4p|,  eccentricity e = 1\n• Ellipse (x−h)²/a² + (y−k)²/b² = 1 (a > b > 0):\n  c² = a² − b²,  foci (h ± c, k),  e = c/a < 1,  Latus rectum = 2b²/a\n• Hyperbola (x−h)²/a² − (y−k)²/b² = 1:\n  c² = a² + b²,  foci (h ± c, k),  asymptotes y − k = ±(b/a)(x − h),  e = c/a > 1,  Latus rectum = 2b²/a",
+   "mm": "Ellipse တွင် c² = a² − b² ဖြစ်ပြီး Hyperbola တွင် c² = a² + b² ဖြစ်ကြောင်း မမှားပါစေနှင့်။ Latus Rectum အလျားသည် Parabola အတွက် |4p|၊ Ellipse နှင့် Hyperbola အတွက် 2b²/a ဖြစ်ပါတယ်။",
+   "tip": "Exam Tip: For an ellipse, 'a' is always the LARGER denominator (semi-major axis). For a hyperbola, 'a²' is always under the POSITIVE term!",
+   "example": "Hyperbola x²/9 − y²/16 = 1 ⇒ a=3, b=4, c=5, foci (±5,0), asymptotes y = ±(4/3)x, LR = 32/3."},
+
+  {"ch": 7, "tier": "exam", "title": "7.6 Trig Graph Parameters, Period & Asymptotes",
+   "formula": "For y = a · f(bx + c) + d = a · f(b(x + c/b)) + d  (a, b ≠ 0):\n• sin, cos:  Amplitude = |a|,  Period = 2π/|b|,  Phase shift = −c/b,  Range = [d − |a|, d + |a|]\n• tan:       No amplitude,     Period = π/|b|,   Range = ℝ,  VA: bx + c = π/2 + kπ\n• cot:       No amplitude,     Period = π/|b|,   Range = ℝ,  VA: bx + c = kπ  (k ∈ ℤ)\n• sec, csc:  Period = 2π/|b|,  Range = (−∞, d − |a|] ∪ [d + |a|, ∞)",
+   "mm": "sin/cos အတွက် Period သည် 2π/|b| ဖြစ်သော်လည်း tan/cot အတွက်မူ π/|b| သာ ဖြစ်ပါတယ်။ tan နှင့် cot တွင် Amplitude မရှိပါ။",
+   "tip": "Exam Tip: For y = 3 cot(2x), set 2x = kπ ⇒ asymptotes x = kπ/2, period = π/2, and plot 3 key points per cycle: (π/8, 3), (π/4, 0), (3π/8, −3).",
+   "example": "y = −4 sin(3x − π/2) + 5 ⇒ Amp=4, Period=2π/3, Phase shift=+π/6, Range=[1, 9]."},
+
+  {"ch": 7, "tier": "exam", "title": "7.7 Inverse Trig Principal Domains, Ranges & Identities",
+   "formula": "• sin⁻¹ x:  Domain [−1, 1],  Range [−π/2, π/2]   |  sin⁻¹(−x) = −sin⁻¹ x\n• cos⁻¹ x:  Domain [−1, 1],  Range [0, π]        |  cos⁻¹(−x) = π − cos⁻¹ x\n• tan⁻¹ x:  Domain ℝ,        Range (−π/2, π/2)   |  tan⁻¹(−x) = −tan⁻¹ x\n• Key identities: sin⁻¹ x + cos⁻¹ x = π/2;  sin(cos⁻¹ x) = cos(sin⁻¹ x) = √(1 − x²)",
+   "mm": "Inverse Trig တန်ဖိုးများရှာရာတွင် cos⁻¹(−x) သည် ဒုတိယ Quadrant [π/2, π] ထဲတွင်ရှိပြီး π − cos⁻¹ x ဖြစ်ကြောင်း အထူးသတိပြုပါ။",
+   "tip": "Exam Tip: To evaluate sin(cos⁻¹(3/5) + tan⁻¹(5/12)), let A = cos⁻¹(3/5), B = tan⁻¹(5/12), draw two right triangles (3-4-5 and 5-12-13), and use sin(A+B)!",
+   "example": "cos⁻¹(−1/2) = π − π/3 = 2π/3 (NOT −π/3!). sin⁻¹(−1/2) = −π/6."},
+
+  {"ch": 7, "tier": "exam", "title": "7.8 Core Trigonometric Identities for Equations & Calculus",
+   "formula": "• Pythagorean:  sin²x + cos²x = 1  |  1 + tan²x = sec²x  |  1 + cot²x = csc²x\n• Compound:     sin(A ± B) = sinA cosB ± cosA sinB  |  cos(A ± B) = cosA cosB ∓ sinA sinB\n• Double angle: sin 2x = 2 sinx cosx  |  cos 2x = cos²x − sin²x = 2cos²x − 1 = 1 − 2sin²x\n• Power-reduce: sin²x = (1 − cos 2x)/2  |  cos²x = (1 + cos 2x)/2",
+   "mm": "Trigonometric Equation များဖြေရှင်းရာတွင် sin²x + cos²x = 1 ဖြင့် Function တစ်မျိုးတည်းပြောင်းပြီး Factor ခွဲပါ။ Integration တွင် sin²x, cos²x အတွက် Power-reduction Formula သုံးပါ။",
+   "tip": "Exam Tip: When solving 2 cos²x − sin x − 1 = 0, replace cos²x with 1 − sin²x to get a clean quadratic in sin x, then list ALL roots in [0, 2π].",
+   "example": "∫ sin²x dx = ∫ (1 − cos 2x)/2 dx = x/2 − (sin 2x)/4 + C."},
+
+  {"ch": 8, "tier": "exam", "title": "8.5 Exponential & Logarithmic Domain & Asymptote Quick-Rules",
+   "formula": "• Exponential  y = a · b^(x − h) + k  (a ≠ 0, b > 0, b ≠ 1):\n  Domain = ℝ  |  Horizontal Asymptote: y = k  |  Key point: (h, a + k)\n  Range = (k, ∞) if a > 0;   (−∞, k) if a < 0\n• Logarithmic  y = a · log_b(x − h) + k:\n  Domain: x > h, i.e. (h, ∞)  |  Vertical Asymptote: x = h  |  Range = ℝ  |  Key point: (h + 1, k)",
+   "mm": "Exponential Graph တွင် Horizontal Asymptote (y = k) ရှိပြီး Logarithmic Graph တွင် Vertical Asymptote (x = h) နှင့် Domain x > h ရှိပါတယ်။",
+   "tip": "Exam Tip: In 5-mark graphing questions, ALWAYS draw the asymptote as a dashed line with its equation labeled, state Domain & Range, and plot at least 3 exact points!",
+   "example": "y = 3·2^(x+1)−2 ⇒ HA y=−2, Range (−2,∞). y = log₂(x−2)+3 ⇒ VA x=2, Domain (2,∞)."},
+
+  {"ch": 8, "tier": "exam", "title": "8.6 General-Base Derivatives & Change-of-Base Formula",
+   "formula": "• d/dx (aˣ) = aˣ ln a     |  d/dx (aᵘ) = aᵘ (ln a) · u'\n• d/dx (log_a x) = 1 / (x ln a)  |  d/dx (log_a u) = u' / (u ln a)\n• Change of base:  log_a x = (ln x) / (ln a) = (log_c x) / (log_c a)\n• Reciprocal identity:  log_a b = 1 / log_b a",
+   "mm": "Base e မဟုတ်သော aˣ ကို differentiate လုပ်လျှင် ln a ဖြင့် မြှောက်ရပြီး log_a x ကို differentiate လုပ်လျှင် ln a ဖြင့် စားရပါတယ်။",
+   "tip": "Exam Tip: Don't confuse d/dx(xᵃ) = a x^(a−1) (power rule, variable base) with d/dx(aˣ) = aˣ ln a (exponential rule, constant base)!",
+   "example": "d/dx [5^(3x) + log₃(2x+1)] = 3·5^(3x) ln 5 + 2 / [(2x+1) ln 3]."},
+
+  {"ch": 8, "tier": "exam", "title": "8.7 Logarithmic Differentiation (Variable Base & Exponent)",
+   "formula": "For y = [f(x)]^(g(x)) with f(x) > 0:\n1. Take ln of both sides:  ln y = g(x) · ln f(x)\n2. Differentiate implicitly:  (1/y)(dy/dx) = g'(x) ln f(x) + g(x) · f'(x)/f(x)\n3. Multiply by y:  dy/dx = [f(x)]^(g(x)) · [ g'(x) ln f(x) + g(x) f'(x)/f(x) ]",
+   "mm": "အခြေ (Base) ရော ထပ်ညွှန်း (Power) ပါ x ပါဝင်နေသော Function များ (ဥပမာ y = x^(sin x)) အတွက် ဘက်နှစ်ဖက်ကို ln ယူပြီးမှ Differentiate လုပ်ရပါမယ်။",
+   "tip": "Exam Tip: NEVER apply the power rule to y = x^(sin x) (writing sin x · x^(sin x − 1) is WRONG!). Taking ln first earns full marks.",
+   "example": "y = x^(sin x) ⇒ ln y = sin x · ln x ⇒ dy/dx = x^(sin x) [cos x · ln x + (sin x)/x]."},
+
+  {"ch": 9, "tier": "exam", "title": "9.4 Linearization & Differential Error Approximation",
+   "formula": "• Linearization at x = a:  L(x) = f(a) + f'(a)(x − a)   (gives f(x) ≈ L(x) near a)\n• Differential:  dy = f'(a) dx  where dx = Δx = x − a  ⇒  Δy ≈ dy\n• Relative error ≈ dy/y   |   Percentage error ≈ (dy/y) × 100%",
+   "mm": "အနီးစပ်ဆုံးတန်ဖိုး (Approximation) ရှာရာတွင် x နှင့် အနီးဆုံး တွက်ရလွယ်သော a တန်ဖိုးကို ရွေးပြီး L(x) = f(a) + f'(a)(x − a) တွင် အစားထိုးပါ။",
+   "tip": "Exam Tip: Always check the sign of (x − a)! For √120, pick a = 121 so x − a = 120 − 121 = −1 (negative!), giving 11 − 1/22 = 241/22.",
+   "example": "√120 ≈ 11 + (1/22)(−1) = 241/22 ≈ 10.9545 (exact √120 ≈ 10.95445)."},
+
+  {"ch": 9, "tier": "exam", "title": "9.5 Implicit Differentiation Rules",
+   "formula": "Given F(x, y) = 0, differentiate both sides w.r.t. x treating y as y(x):\n• d/dx (yⁿ) = n y^(n−1) (dy/dx)   |   d/dx (ln y) = (1/y)(dy/dx)\n• d/dx (x·y) = x(dy/dx) + y       |   d/dx (e^(xy)) = e^(xy)[y + x(dy/dx)]\n• Collect all dy/dx terms on LHS, factor out dy/dx, and divide.",
+   "mm": "y ကို x ၏ Function အဖြစ် သဘောထားပြီး y ပါသော term တိုင်းကို Differentiate လုပ်တိုင်း Chain Rule အရ dy/dx ဖြင့် ထပ်မြှောက်ပေးရပါမယ်။",
+   "tip": "Exam Tip: Product rule traps like e^(xy) or 3xy³ catch many students—always write brackets around (y + x·y') before distributing!",
+   "example": "x² + y² = 25 ⇒ 2x + 2y(dy/dx) = 0 ⇒ dy/dx = −x/y."},
+
+  {"ch": 9, "tier": "exam", "title": "9.6 1st & 2nd Derivative Tests · Extrema & Inflection Points",
+   "formula": "• Critical numbers: c where f'(c) = 0 or f'(c) undefined.\n• 1st Derivative Test: f' changes + → − at c ⇒ local MAX; − → + ⇒ local MIN; no sign change ⇒ neither.\n• 2nd Derivative Test (when f'(c) = 0): f''(c) > 0 ⇒ local MIN; f''(c) < 0 ⇒ local MAX; f''(c) = 0 ⇒ inconclusive (use 1st test!).\n• Concavity & Inflection: f'' > 0 concave UP (∪); f'' < 0 concave DOWN (∩). Inflection point where f'' changes sign.",
+   "mm": "f' ၏ လက္ခဏာဇယားဆွဲခြင်းဖြင့် တိုး/လျော့အပိုင်းနှင့် Local Extrema ကို သေချာစွာ ဆုံးဖြတ်နိုင်ပါတယ်။ f''(c)=0 ဖြစ်ပါက 1st Derivative Test ကို ပြန်သုံးရပါမယ်။",
+   "tip": "Exam Tip: Classic exam trap: for f(x) = x⁴ − 4x³, f'(0) = 0 AND f''(0) = 0, so x = 0 is an INFLECTION point, NOT a max or min!",
+   "example": "f(x) = x⁴ − 4x³: f'(x) = 4x²(x−3) ⇒ local min at (3, −27); inflection points (0, 0) & (2, −16)."},
+
+  {"ch": 10, "tier": "exam", "title": "10.5 Integration by Parts & LIATE Priority Rule",
+   "formula": "∫ u dv = u·v − ∫ v du\nChoose u using LIATE priority (highest → lowest):\n  L: Logarithmic (ln x)  →  I: Inverse trig (tan⁻¹x)  →  A: Algebraic (xⁿ)\n  →  T: Trigonometric (sin x, cos x)  →  E: Exponential (e^(ax))\n• For ∫ xⁿ e^(ax) dx, repeat Integration by Parts n times (or Tabular Method).",
+   "mm": "u နှင့် dv ရွေးချယ်ရာတွင် LIATE အစီအစဉ်အတိုင်း ရှေ့ဆုံးကျသော Function ကို u အဖြစ် ရွေးချယ်ပါက Integration အလွယ်ကူဆုံး ဖြစ်ပါတယ်။",
+   "tip": "Exam Tip: When integrating ∫ ln x dx or ∫ tan⁻¹x dx alone, set u = ln x (or tan⁻¹x) and dv = 1 dx! For ∫ x² e^(2x) dx, do two clean passes and check by differentiating.",
+   "example": "∫ x² e^(2x) dx = (1/4) e^(2x) (2x² − 2x + 1) + C."},
+
+  {"ch": 10, "tier": "exam", "title": "10.6 Standard Trigonometric & Exponential Integrals",
+   "formula": "• ∫ sin(ax) dx = −(1/a) cos(ax) + C    |  ∫ cos(ax) dx = (1/a) sin(ax) + C\n• ∫ sec²(ax) dx = (1/a) tan(ax) + C    |  ∫ csc²(ax) dx = −(1/a) cot(ax) + C\n• ∫ sec x tan x dx = sec x + C         |  ∫ csc x cot x dx = −csc x + C\n• ∫ tan x dx = −ln|cos x| + C = ln|sec x| + C   |  ∫ cot x dx = ln|sin x| + C\n• ∫ sec x dx = ln|sec x + tan x| + C   |  ∫ e^(ax) dx = (1/a) e^(ax) + C  |  ∫ aˣ dx = aˣ/(ln a) + C",
+   "mm": "Trigonometric နှင့် Exponential Integral အခြေခံ Formula များကို ကျက်မှတ်ထားပြီး အတွင်း၌ ax ပါဝင်ပါက a ဖြင့် ပြန်စားဖို့ မမေ့ပါနှင့်။",
+   "tip": "Exam Tip: Every co-function result (cos, cot, csc) gets a MINUS sign in ∫ sin, ∫ csc², ∫ csc cot. Double-check by differentiating your answer!",
+   "example": "∫ (sec²(3x) + 2ˣ) dx = (1/3) tan(3x) + 2ˣ / ln 2 + C."},
+
+  {"ch": 10, "tier": "exam", "title": "10.7 Partial Fractions Decomposition Templates",
+   "formula": "For proper rational function P(x)/Q(x) (deg P < deg Q):\n• Distinct linear:       P(x)/[(x−a)(x−b)] = A/(x−a) + B/(x−b)\n• Repeated linear:       P(x)/(x−a)² = A/(x−a) + B/(x−a)²\n• Irreducible quadratic: P(x)/[(x−a)(x²+bx+c)] = A/(x−a) + (Bx + C)/(x²+bx+c)\n• Improper (deg P ≥ deg Q): Perform polynomial long division FIRST!",
+   "mm": "ပိုင်းဝေဒီဂရီက ပိုင်းခြေဒီဂရီထက် ငယ်မှ Partial Fractions ခွဲပါ။ ကြီးနေ သို့မဟုတ် တူနေပါက ဗဟုကိန်းစားခြင်း (Long Division) အရင်လုပ်ပါ။",
+   "tip": "Exam Tip: Use the cover-up substitution trick (plugging x = a, x = b) to solve for A and B in 10 seconds with zero algebra mistakes!",
+   "example": "(5x+1)/[(x−1)(x+2)] = 2/(x−1) + 3/(x+2) ⇒ 2 ln|x−1| + 3 ln|x+2| + C."},
+
+  {"ch": 11, "tier": "exam", "title": "11.6 Cross-Section Volume Templates  V = ∫ A(x) dx",
+   "formula": "For a solid with cross-sections perpendicular to the x-axis of base span s = y_top − y_bot:\n• Square (side s):                 A(x) = s²\n• Equilateral triangle (side s):   A(x) = (√3 / 4) s²\n• Semicircle (diameter d = s):     A(x) = (π / 8) d²   (since r = d/2 ⇒ ½πr² = πd²/8)\n• Isosceles right triangle:        A(x) = (1/2) s² (leg s)  or  (1/4) s² (hypotenuse s)",
+   "mm": "Cross-section ထုထည်ရှာရာတွင် အခြေအလျား s ကို x ဖြင့် အရင်ဖော်ပြပြီး ပုံသဏ္ဌာန်အလိုက် A(x) ကို ရေးကာ a မှ b အထိ Integrate လုပ်ပါ။",
+   "tip": "Exam Tip: Most common Ch 11 mistake: using (π/2)d² instead of (π/8)d² for semicircles! Remember d is the DIAMETER, so r = d/2 and ½π(d/2)² = πd²/8.",
+   "example": "Base 2x+3y=6 (0≤x≤3), semicircle ⊥ x-axis: d=(6−2x)/3, V = (π/8)∫₀³ [(6−2x)/3]² dx = π/2."},
+
+  {"ch": 11, "tier": "exam", "title": "11.7 Disk & Washer Volumes of Revolution (x- & y-Axes)",
+   "formula": "• Disk Method about x-axis:    V = π ∫ₐᵇ [R(x)]² dx\n• Washer Method about x-axis:  V = π ∫ₐᵇ ( [R(x)]² − [r(x)]² ) dx   (R = outer, r = inner)\n• Disk Method about y-axis:    V = π ∫_c^d [R(y)]² dy\n• Washer Method about y-axis:  V = π ∫_c^d ( [R(y)]² − [r(y)]² ) dy",
+   "mm": "ဝင်ရိုးတစ်ခုကို ပတ်လည်လှည့်၍ဖြစ်သော ထုထည်ရှာရာတွင် အပြင်အချင်းဝက် R နှင့် အတွင်းအချင်းဝက် r တို့ကို နှစ်ထပ်တင်ပြီးမှ နုတ်ရပါမယ် (R² − r²)။",
+   "tip": "Exam Tip: NEVER write [R(x) − r(x)]²! Washer area is π(R² − r²), NOT π(R − r)². Also check intersection limits carefully and use even symmetry when possible!",
+   "example": "Between y=√(25−x²) & y=3 about x-axis: V = π ∫₋₄⁴ [(25−x²) − 9] dx = 256π/3."}
+];
+
+const $ = id => document.getElementById(id);
+const names = [
+  "Complex Numbers", "Mathematical Induction", "Analytical Solid Geometry",
+  "Vector Algebra", "Permutations and Combinations", "Conic Sections",
+  "Trigonometric Functions", "Logarithmic and Exponential Functions",
+  "Application of Differentiation", "Method of Integration", "Application of Integration"
+];
+
+let marks = [];
+try {
+  marks = JSON.parse(localStorage.getItem('math-formula-bookmarks') || '[]');
+  if (!Array.isArray(marks)) marks = [];
+} catch (e) { marks = []; }
+
+let activeTier = 'all';
+
+names.forEach((n, i) => {
+  const o = document.createElement('option');
+  o.value = i + 1;
+  o.textContent = (i + 1) + '. ' + n;
+  $('chapter').append(o);
+});
+
+const examCount = data.filter(d => d.tier === 'exam').length;
+$('cnt-all').textContent = data.length;
+$('cnt-exam').textContent = examCount;
+$('stat-total').textContent = data.length + ' Formulas';
+
+function el(tag, txt, cls) {
+  const e = document.createElement(tag);
+  if (txt !== undefined && txt !== null) e.textContent = txt;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function updateSavedStat() {
+  $('stat-saved').textContent = marks.length + ' Bookmarked';
+}
+
+function render() {
+  const q = $('search').value.toLowerCase().trim();
+  const c = Number($('chapter').value);
+  const onlySaved = $('saved').checked;
+  const recallMode = $('recall').checked;
+
+  $('cards').replaceChildren();
+  let count = 0;
+
+  data.forEach((r, i) => {
+    const isExam = r.tier === 'exam';
+    if (activeTier === 'core' && isExam) return;
+    if (activeTier === 'exam' && !isExam) return;
+    if (c && r.ch !== c) return;
+    if (onlySaved && !marks.includes(i)) return;
+    const hay = [r.title, r.formula, r.mm || '', r.tip || '', r.example || '', 'chapter ' + r.ch, names[r.ch - 1]].join(' ').toLowerCase();
+    if (q && !hay.includes(q)) return;
+
+    count++;
+    const isBookmarked = marks.includes(i);
+    const a = el('article', '', 'card' + (isExam ? ' exam-card' : '') + (isBookmarked ? ' bookmarked' : ''));
+
+    const top = el('div', '', 'card-top');
+    const badges = el('div', '', 'badges');
+    badges.append(el('span', 'Ch ' + r.ch + ' · ' + names[r.ch - 1], 'ch-pill'));
+    badges.append(el('span', isExam ? 'National Exam Essential' : 'Core Syllabus', isExam ? 'tag-exam' : 'tag-core'));
+    top.append(badges);
+
+    const b = el('button', isBookmarked ? '★ Bookmarked' : '☆ Bookmark', 'btn ' + (isBookmarked ? 'saved' : 'sec'));
+    b.type = 'button';
+    b.onclick = () => {
+      marks = marks.includes(i) ? marks.filter(x => x !== i) : [...marks, i];
+      try { localStorage.setItem('math-formula-bookmarks', JSON.stringify(marks)); } catch (e) {}
+      updateSavedStat();
+      render();
+    };
+    top.append(b);
+    a.append(top);
+
+    a.append(el('h2', r.title));
+
+    const d = el('details', '');
+    d.open = !recallMode;
+    d.append(el('summary', recallMode ? 'Tap to reveal formula & notes' : 'Formula, Burmese explanation & exam use'));
+    d.append(el('div', r.formula, 'formula-box'));
+    if (r.mm) {
+      const mmBox = el('div', '🇲🇲 ' + r.mm, 'mm-box');
+      mmBox.setAttribute('lang', 'my');
+      d.append(mmBox);
+    }
+    if (r.tip) d.append(el('div', '💡 ' + r.tip, 'tip-box'));
+    if (r.example) d.append(el('div', '✓ Example: ' + r.example, 'ex-box'));
+    a.append(d);
+
+    $('cards').append(a);
+  });
+
+  $('count').textContent = count + ' / ' + data.length + ' formulas shown';
+  updateSavedStat();
+  if (!count) {
+    const empty = el('article', '', 'card');
+    empty.append(el('p', 'No matching formulas. Try clearing your search or switching chapter/filter.'));
+    $('cards').append(empty);
+  }
+}
+
+document.querySelectorAll('.pill[data-tier]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pill[data-tier]').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    activeTier = btn.dataset.tier;
+    render();
+  });
+});
+
+$('btn-open-all').addEventListener('click', () => {
+  document.querySelectorAll('#cards details').forEach(d => d.open = true);
+});
+$('btn-close-all').addEventListener('click', () => {
+  document.querySelectorAll('#cards details').forEach(d => d.open = false);
+});
+
+['search', 'chapter', 'recall', 'saved'].forEach(id => $(id).addEventListener('input', render));
+render();
+</script>
+</body>
+</html>

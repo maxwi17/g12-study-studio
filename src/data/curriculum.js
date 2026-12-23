@@ -110,6 +110,8 @@ export const SUBJECTS = [
       { id: "mth-m3", code: "MOCK 003", title: "Mathematics Mock Examination 003", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Mastery", url: "/MATHEMATICS/EXAM/Mock_003/index.html" },
       { id: "mth-m4", code: "MOCK 004", title: "Mathematics Mock Examination 004", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Mastery–Distinction", url: "/MATHEMATICS/EXAM/Mock_004/index.html" },
       { id: "mth-m5", code: "MOCK 005", title: "Mathematics Mock Examination 005", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Distinction", url: "/MATHEMATICS/EXAM/Mock_005/index.html" },
+      { id: "mth-m6", code: "MOCK 006", title: "Mathematics Mock Examination 006 — Official 4-Section A", subtitle: "100 Marks · 3 Hours · DME Section A/B/C/D Format", level: "Mastery–Distinction", url: "/MATHEMATICS/EXAM/Mock_006/index.html" },
+      { id: "mth-m7", code: "MOCK 007", title: "Mathematics Mock Examination 007 — Official 4-Section B", subtitle: "100 Marks · 3 Hours · DME Section A/B/C/D Format", level: "Distinction", url: "/MATHEMATICS/EXAM/Mock_007/index.html" },
     ],
   },
   {

@@ -1,1 +1,705 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Worked Example Center</title><style>body{font:17px/1.65 system-ui,sans-serif;background:#f4f7fc;color:#172554;margin:0}main{max-width:900px;margin:auto;padding:20px}header{background:#172554;color:white;padding:24px;border-radius:16px}article,section{background:white;border:1px solid #dbe4f0;border-radius:14px;padding:18px;margin:14px 0}button,input,select,textarea{font:inherit;padding:8px;border:1px solid #aab8cc;border-radius:8px;box-sizing:border-box}button{background:#1d4ed8;color:white;cursor:pointer}textarea{width:100%;min-height:90px}input{max-width:100%}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}small{color:#475569}</style><main><header><h1>Worked Example Center</h1><p>Calculate → Check → Understand</p></header><p><a href="../index.html">← Mathematics home</a></p><p>Supplementary examples collected from the existing chapter drafts; not official textbook solutions.</p><section><label>Chapter <select id="chapter"><option value="all">All chapters</option></select></label> <label>Search <input id="search" placeholder="Topic or question"></label><p><label><input type="checkbox" id="unfinished"> Show unreviewed only</label></p><output id="count" aria-live="polite"></output></section><div id="cards"></div></main><script>const rows=[{"ch": 3, "topic": "3.1 Coordinates of a Point in Space", "q": "Find the distance between A(1,2,3) and B(3,5,9).", "solution": "d=√(2²+3²+6²)=√49=7.", "hint": "A point is represented by (x,y,z). Coordinate planes: xy: z=0; yz: x=0; zx: y=0. Distance d=√[(x₂−x₁)²+(y₂−y₁)²+(z₂−z₁)²]. Point တစ်ခုရဲ့ နေရာကို x, y, z နဲ့ ဖော်ပြပါတယ်။ Distance ရှာရင် coordinate တစ်ခုချင်းစီရဲ့ ကွာခြားချက်ကို square တင်ပြီး ပေါင်းပါ။"}, {"ch": 3, "topic": "3.2 Lines", "q": "Find the point at t=2 on (1+2t, 3−t, 4+t).", "solution": "x=1+4=5; y=3−2=1; z=4+2=6. Point (5,1,6).", "hint": "For P(a,b,c) and nonzero direction (l,m,n), a line has coordinates (a+lt,b+mt,c+nt). When all direction components are nonzero, (x−a)/l=(y−b)/m=(z−c)/n. Line ပေါ်က point တွေကို parameter t ပြောင်းပြီး ရှာနိုင်ပါတယ်။ Direction component သုညဖြစ်ရင် အဲဒီ coordinate ကို constant အဖြစ်ထားပါ။"}, {"ch": 3, "topic": "3.3 Parallel, Skew and Perpendicular Lines", "q": "Lines through the origin have directions (1,2,0) and (2,−1,3). Are they perpendicular?", "solution": "1×2+2×(−1)+0×3=0. Both pass through the origin, so yes.", "hint": "Distinct parallel lines have proportional nonzero direction vectors and do not intersect. Coincident lines also have proportional directions. Skew lines do not intersect and are not parallel. Perpendicular lines intersect at right angles; their direction components satisfy l₁l₂+m₁m₂+n₁n₂=0. Direction တွေ အချိုးတူလား စစ်ပါ။ မတူရင် intersection ရှိမရှိ စစ်ပါ။ Perpendicular ဖြစ်ဖို့ intersection ရှိပြီး angle 90° ဖြစ်ရပါမယ်။"}, {"ch": 3, "topic": "3.4 Planes", "q": "Find the plane through (1,2,3) with normal (2,−1,3).", "solution": "d=2(1)−2+3(3)=9. Equation: 2x−y+3z=9.", "hint": "A plane has equation ax+by+cz=d, with nonzero normal (a,b,c). A line perpendicular to the plane has direction proportional to its normal. Plane equation ရဲ့ x, y, z coefficients တွေက normal direction ကို ပြပါတယ်။ Point ကို equation ထဲ အစားထိုးပြီး d ရှာပါ။"}, {"ch": 3, "topic": "3.5 Spheres", "q": "Find the centre and radius of x²+y²+z²−4x+6y−2z=2.", "solution": "(x−2)²+(y+3)²+(z−1)²=16. Centre (2,−3,1), radius 4.", "hint": "A sphere with centre (a,b,c) and radius r has equation (x−a)²+(y−b)²+(z−c)²=r². A tangent plane is perpendicular to the radius at the point of contact. Centre နဲ့ radius သိရင် sphere equation ကို တိုက်ရိုက်ရေးနိုင်ပါတယ်။ Expanded equation ဖြစ်ရင် completing the square သုံးပါ။"}, {"ch": 4, "topic": "4.1 Vectors in Three Dimensions", "q": "Find AB and its magnitude for A(1,2,3), B(3,5,9).", "solution": "AB=(3−1,5−2,9−3)=(2,3,6). |AB|=√(4+9+36)=7. Unit vector=(2/7,3/7,6/7).", "hint": "A vector a=(a₁,a₂,a₃) has magnitude |a|=√(a₁²+a₂²+a₃²). AB=B−A; unit vector=a/|a| for a≠0. Vector တစ်ခုမှာ magnitude နဲ့ direction ရှိပါတယ်။ AB ရှာရင် B ရဲ့ coordinates ထဲက A ရဲ့ coordinates ကို နုတ်ပါ။"}, {"ch": 4, "topic": "4.2 Angle between Two Vectors and Scalar Product", "q": "Find the angle between (1,1,0) and (1,0,1).", "solution": "a·b=1. |a|=|b|=√2. cos θ=1/2. θ=60°.", "hint": "a·b=a₁b₁+a₂b₂+a₃b₃=|a||b|cos θ. For nonzero vectors, cos θ=(a·b)/(|a||b|). Scalar Product ရှာရင် တူညီတဲ့ component တွေကို မြှောက်ပြီး ပေါင်းပါ။ Angle ရှာဖို့ magnitude နှစ်ခုနဲ့ စားပါ။"}, {"ch": 4, "topic": "4.3 Area of a Parallelogram and Vector Product", "q": "Find the area of a parallelogram with sides (2,0,0) and (1,3,0).", "solution": "a×b=(0,0,2×3−0×1)=(0,0,6). Area=6 square units. Triangle area=3.", "hint": "a×b=(a₂b₃−a₃b₂, a₃b₁−a₁b₃, a₁b₂−a₂b₁). Parallelogram area=|a×b|; triangle area=½|a×b|. Vector Product က vector တစ်ခု ထွက်ပါတယ်။ Area ရှာဖို့ အဲဒီ vector ရဲ့ magnitude ကို ယူပါ။ Triangle ဆိုရင် ၂ နဲ့စားပါ။"}, {"ch": 4, "topic": "4.4 Lines and Planes in Space", "q": "Find the plane through (1,2,3) with normal (2,−1,3).", "solution": "2(x−1)−(y−2)+3(z−3)=0. Expand: 2x−y+3z=9.", "hint": "Line: r=a+td, d≠0. Plane: (r−a)·n=0, n≠0. Two nonparallel vectors in a plane give a normal via their vector product. Line အတွက် point နဲ့ direction vector လိုပါတယ်။ Plane အတွက် point နဲ့ normal vector သိရင် equation ရေးနိုင်ပါတယ်။"}, {"ch": 5, "topic": "5.1 Counting Principles", "q": "There are 4 shirts and 3 trousers. How many outfits?", "solution": "Choose one shirt in 4 ways, then one pair of trousers in 3 ways. 4 × 3 = 12.", "hint": "For disjoint alternatives, add the counts. For successive choices with fixed numbers of options, multiply the counts. တစ်မျိုး သို့မဟုတ် တစ်မျိုး ရွေးရင် ထပ်နေမှုမရှိတဲ့ အရေအတွက်တွေကို ပေါင်းပါ။ အဆင့်ဆင့် ရွေးရင် မြှောက်ပါ။"}, {"ch": 5, "topic": "5.2 Permutations", "q": "Choose a president and secretary from 6 students.", "solution": "6 choices for president, 5 remaining for secretary. 6P2 = 6 × 5 = 30.", "hint": "n! = n(n−1)…1; 0! = 1. nPr = n!/(n−r)! for 0 ≤ r ≤ n. အစီအစဉ် ပြောင်းရင် ရလဒ်ပြောင်းတဲ့အခါ Permutation သုံးပါ။"}, {"ch": 5, "topic": "5.3 Combinations", "q": "Choose 3 students from 8.", "solution": "8C3 = (8×7×6)/(3×2×1) = 56.", "hint": "nCr = n!/[r!(n−r)!]. Order does not matter. အဖွဲ့ဝင် ရွေးတာမျိုးမှာ အစီအစဉ် မလိုတဲ့အတွက် Combination သုံးပါ။"}, {"ch": 5, "topic": "5.4 Techniques for Some Counting Problems", "q": "Arrange 5 distinct books if two specified books must be together.", "solution": "Treat the pair as one block: 4! arrangements. Inside the block: 2! arrangements. Total 4!×2! = 48.", "hint": "Supplementary techniques: group adjacent objects as one block; subtract unwanted cases; divide by factorials of repeated identical objects. အတူတူရှိရမယ့် အရာတွေကို block တစ်ခုအဖြစ် ယူပါ။ မလိုတဲ့ case တွေကို စုစုပေါင်းထဲက နုတ်နိုင်ပါတယ်။"}, {"ch": 6, "topic": "6.1 Introduction", "q": "Identify x²+y²=16.", "solution": "Both squared terms have equal coefficients and the radius is 4: a circle.", "hint": "A conic section is formed by intersecting a plane with a double cone. Plane နဲ့ Cone ကို ဖြတ်တဲ့ပုံစံပေါ် မူတည်ပြီး Curve ပုံစံ ပြောင်းပါတယ်။"}, {"ch": 6, "topic": "6.2 Circles", "q": "Find the centre and radius of x²+y²−6x+4y−12=0.", "solution": "x²−6x+y²+4y=12. Add 9 and 4: (x−3)²+(y+2)²=25. Centre (3,−2), radius 5.", "hint": "(x−h)²+(y−k)²=r²; centre (h,k), radius r. Complete the square to convert general form. Centre ရဲ့ Coordinate နဲ့ Radius ကို သိရင် Equation ရေးနိုင်ပါတယ်။ General Form ဖြစ်ရင် Complete the Square လုပ်ပါ။"}, {"ch": 6, "topic": "6.3 The Parabola", "q": "Find focus and directrix of (x−2)²=8(y+1).", "solution": "h=2, k=−1, 4p=8 so p=2. Focus (2,1); directrix y=−3.", "hint": "A parabola consists of points equidistant from a fixed focus and directrix. (x−h)²=4p(y−k), focus (h,k+p), directrix y=k−p. Horizontal form: (y−k)²=4p(x−h), focus (h+p,k), directrix x=h−p. In both forms p≠0. Vertex ကနေ Focus အထိ အကွာအဝေးက |p| ဖြစ်ပါတယ်။ p ရဲ့ sign နဲ့ Equation ပေါ်မူတည်ပြီး အပေါ်၊ အောက်၊ ဘယ်၊ ညာ ဖွင့်ပါတယ်။"}, {"ch": 6, "topic": "6.4 Rotation of Axes", "q": "Rotate xy=2 by θ=45° and find the new equation.", "solution": "x=(X−Y)/√2, y=(X+Y)/√2. xy=(X²−Y²)/2=2, so X²−Y²=4.", "hint": "For axes rotated counterclockwise by θ, x=X cosθ−Y sinθ, y=X sinθ+Y cosθ. For Ax²+Bxy+Cy², choose θ so (C−A)sin(2θ)+B cos(2θ)=0. Axes ကို လှည့်လိုက်ရင် Point မပြောင်းဘဲ Coordinate အသစ်ရပါတယ်။ xy term ပျောက်အောင် Angle ရွေးနိုင်ပါတယ်။"}, {"ch": 7, "topic": "7.1 Graphs of Sine Functions", "q": "Find amplitude and period of y=3 sin 2x.", "solution": "a=3, b=2. Amplitude=3; period=2π/2=π.", "hint": "y=a sin(b(x−c))+d. For nonzero a,b: amplitude |a|, period 2π/|b|, phase shift c, midline y=d. a က Graph ရဲ့ အမြင့်ကို ပြောင်းပေးပြီး b က တစ်ပတ်ပြည့်ဖို့ လိုတဲ့ အကွာအဝေးကို ပြောင်းပေးပါတယ်။"}, {"ch": 7, "topic": "7.2 Graphs of Cosine Functions", "q": "Find the range of y=2 cos x−3.", "solution": "−1≤cos x≤1, so −5≤y≤−1.", "hint": "Cosine has period 2π and range [−1,1]. cos 0=1. Sine နဲ့ Cosine ရဲ့ Graph ပုံစံတူပေမဲ့ စတင်တဲ့ တန်ဖိုး မတူပါဘူး။"}, {"ch": 7, "topic": "7.3 Graphs of Other Trigonometric Functions", "q": "Find the period of tan 3x.", "solution": "Period=π/3.", "hint": "tan x=sin x/cos x, period π; undefined at π/2+kπ. cot x=cos x/sin x; sec x=1/cos x; csc x=1/sin x. Denominator သုညဖြစ်တဲ့ နေရာမှာ Function ကို သတ်မှတ်လို့ မရပါဘူး။"}, {"ch": 7, "topic": "7.4 Inverse Trigonometric Functions", "q": "Find arcsin(1/2).", "solution": "sin(π/6)=1/2 and π/6 is in the principal range, so π/6.", "hint": "arcsin x: domain [−1,1], range [−π/2,π/2]; arccos x: domain [−1,1], range [0,π]; arctan x: domain R, range (−π/2,π/2). Inverse Function မှာ သတ်မှတ်ထားတဲ့ Range ထဲက Angle ကို ရွေးရပါမယ်။"}, {"ch": 7, "topic": "7.5 Differentiation of Trigonometric Functions", "q": "Differentiate y=sin(3x²).", "solution": "Let u=3x². dy/du=cos u, du/dx=6x. Thus dy/dx=6x cos(3x²).", "hint": "(sin x)′=cos x; (cos x)′=−sin x; (tan x)′=sec²x; (cot x)′=−csc²x; (sec x)′=sec x tan x; (csc x)′=−csc x cot x. Angles in radians. Apply the chain rule for composite functions. Function အတွင်းမှာ 2x လို expression ပါရင် Chain Rule သုံးပြီး အတွင်းက Derivative နဲ့ ထပ်မြှောက်ပါ။"}, {"ch": 8, "topic": "8.1 Logarithmic Functions", "q": "Solve log₂(x−1)=3.", "solution": "Convert to exponential form: x−1=2³=8. Therefore x=9; x−1>0.", "hint": "logₐ x = y if and only if aʸ=x, where a>0, a≠1, x>0. Domain: (0,∞); range: all real numbers. logₐ(uv)=logₐu+logₐv; logₐ(u/v)=logₐu−logₐv; logₐ(uʳ)=r logₐu for positive u,v. Logarithm ဆိုတာ Base ကို ဘယ် Power တင်ရင် ပေးထားတဲ့ တန်ဖိုးရမလဲ ဆိုတာ ရှာတာပါ။"}, {"ch": 8, "topic": "8.2 Differentiation of Logarithmic Functions", "q": "Differentiate y=ln(3x²+1).", "solution": "Let u=3x²+1. u′=6x. Hence y′=6x/(3x²+1).", "hint": "(ln u)′=u′/u; (logₐ u)′=u′/(u ln a), for u>0. အတွင်းက Function ကို အရင် differentiate လုပ်ပြီး မူလ Function နဲ့ စားပါ။ Base e မဟုတ်ရင် ln a နဲ့ပါ စားပါ။"}, {"ch": 8, "topic": "8.3 Exponential Functions", "q": "Solve 3^(2x−1)=27.", "solution": "27=3³. Equate powers: 2x−1=3, so x=2.", "hint": "y=aˣ, a>0, a≠1. Domain: all real numbers; range: (0,∞). Increasing if a>1, decreasing if 0<a<1. Inverse: y=logₐx. Base က 1 ထက်ကြီးရင် Graph တက်သွားပြီး 0 နဲ့ 1 ကြားဆိုရင် Graph ကျသွားပါတယ်။"}, {"ch": 8, "topic": "8.4 Differentiation of Exponential Functions", "q": "Differentiate y=2^(x²).", "solution": "Let u=x², u′=2x. Thus y′=2x·2^(x²)·ln 2.", "hint": "(eᵘ)′=eᵘu′; (aᵘ)′=aᵘ ln(a) u′. Exponential Function ကို differentiate လုပ်ရင် Chain Rule သုံးပါ။ Base e မဟုတ်ရင် ln a နဲ့ ထပ်မြှောက်ပါ။"}, {"ch": 9, "topic": "9.1 Tangent Line and Normal Line", "q": "Find tangent and normal to y=x² at x=2.", "solution": "f(2)=4; f′(x)=2x; f′(2)=4. Tangent: y−4=4(x−2), so y=4x−4. Normal: y−4=−(x−2)/4.", "hint": "At x=a, tangent: y−f(a)=f′(a)(x−a). Normal: y−f(a)=−(x−a)/f′(a) if f′(a)≠0; otherwise x=a. Point တစ်ခုမှာ Tangent ရဲ့ slope က derivative တန်ဖိုး ဖြစ်ပါတယ်။ Normal က Tangent နဲ့ ထောင့်မှန်ကျပါတယ်။"}, {"ch": 9, "topic": "9.2 Maximum and Minimum", "q": "A rectangle has perimeter 20. Find its maximum area.", "solution": "Let width x, length 10−x. A=10x−x², 0≤x≤10. A′=10−2x=0 gives x=5. A″=−2. Endpoints give zero; maximum area=25.", "hint": "Find critical points where f′=0 or undefined. Check sign changes of f′; if f′=0 and f″>0, local minimum; if f″<0, local maximum. Compare endpoints for absolute extrema on a closed interval. Derivative က positive ကနေ negative ပြောင်းရင် local maximum ဖြစ်ပါတယ်။ negative ကနေ positive ပြောင်းရင် local minimum ဖြစ်ပါတယ်။"}, {"ch": 9, "topic": "9.3 Linearization", "q": "Approximate √4.1 using a=4.", "solution": "f(x)=√x, f(4)=2, f′(4)=1/4. L(4.1)=2+(0.1)/4=2.025.", "hint": "L(x)=f(a)+f′(a)(x−a). Near a, f(x)≈L(x). တွက်ရခက်တဲ့ တန်ဖိုးကို နီးစပ်ပြီး တွက်ရလွယ်တဲ့ a တန်ဖိုးနဲ့ ခန့်မှန်းနိုင်ပါတယ်။"}, {"ch": 10, "topic": "10.1 Antiderivatives", "q": "Find ∫(6x²−4x+3) dx.", "solution": "Integrate each term: 6x³/3−4x²/2+3x+C = 2x³−2x²+3x+C.", "hint": "If F′(x)=f(x), then ∫f(x) dx=F(x)+C. For n≠−1, ∫xⁿ dx=xⁿ⁺¹/(n+1)+C. For x≠0, ∫1/x dx=ln|x|+C. Differentiation ကို ပြန်လုပ်တာလို့ နားလည်နိုင်ပါတယ်။ Indefinite Integral မှာ Constant C ထည့်ဖို့ မမေ့ပါနဲ့။"}, {"ch": 10, "topic": "10.2 Substitution Method", "q": "Find ∫2x(x²+1)³ dx.", "solution": "Let u=x²+1, du=2x dx. ∫u³ du=u⁴/4+C. Substitute back: (x²+1)⁴/4+C.", "hint": "If u=g(x), du=g′(x) dx. Rewrite the integral entirely in u before integrating. အတွင်း Function နဲ့ သူ့ Derivative ပါလာရင် Substitution သုံးကြည့်ပါ။"}, {"ch": 10, "topic": "10.3 Integration by Parts", "q": "Find ∫x eˣ dx.", "solution": "Let u=x, dv=eˣ dx. Then du=dx, v=eˣ. ∫xeˣ dx=xeˣ−∫eˣ dx=xeˣ−eˣ+C.", "hint": "∫u dv=uv−∫v du. Function နှစ်ခု မြှောက်ထားတဲ့အခါ u ကို differentiate လုပ်ပြီး dv ကို integrate လုပ်ပါ။"}, {"ch": 10, "topic": "10.4 Partial Fraction Method", "q": "Find ∫1/[(x+1)(x+2)] dx.", "solution": "1=A(x+2)+B(x+1). At x=−1, A=1; at x=−2, B=−1. Integrate 1/(x+1)−1/(x+2): ln|x+1|−ln|x+2|+C.", "hint": "For a proper rational function with distinct linear factors, decompose into simpler fractions. If numerator degree ≥ denominator degree, divide first. Denominator ကို factor ခွဲပြီး Fraction အသေးတွေ ခွဲရေးပါ။"}, {"ch": 11, "topic": "11.1 Introduction", "q": "A rectangle has width 3 and height 2. Find its area.", "solution": "Area = 3 × 2 = 6 square units.", "hint": "Integration can calculate accumulated quantities, areas and volumes. Area နဲ့ Volume ရှာဖို့ အပိုင်းငယ်တွေကို စုပေါင်းတဲ့ သဘောတရားကို သုံးပါတယ်။"}, {"ch": 11, "topic": "11.2 Definite Integral", "q": "Evaluate ∫₀² 3x² dx.", "solution": "F(x)=x³. F(2)−F(0)=8−0=8.", "hint": "If F′=f and f is continuous on [a,b], ∫ₐᵇ f(x) dx = F(b)−F(a). Upper Limit ကို အစားထိုးပြီး Lower Limit အတွက် ရလာတဲ့တန်ဖိုးကို နုတ်ပါ။"}, {"ch": 11, "topic": "11.3 Area between the curve and x-axis", "q": "Find the area between y=x−1 and the x-axis from x=0 to x=2.", "solution": "Split at x=1. ∫₀¹(1−x) dx + ∫₁²(x−1) dx = 1/2+1/2=1.", "hint": "Area = ∫ₐᵇ |f(x)| dx. Split at sign changes. Graph က x-axis အောက်မှာရှိရင် Integral တန်ဖိုး negative ဖြစ်နိုင်ပါတယ်။ Area အတွက် positive တန်ဖိုးယူပါ။"}, {"ch": 11, "topic": "11.4 Area between Two Curves", "q": "Find the area enclosed by y=x and y=x².", "solution": "x=x² gives x=0,1. On [0,1], x≥x². ∫₀¹(x−x²) dx = 1/2−1/3=1/6.", "hint": "Area = ∫ₐᵇ (upper function − lower function) dx. Split where ordering changes. Intersection Points တွေရှာပြီး အပေါ် Graph ထဲက အောက် Graph ကို နုတ်ပါ။"}, {"ch": 11, "topic": "11.5 Volumes Using Cross-Sections", "q": "Square cross-sections have side x, for 0≤x≤3. Find volume.", "solution": "A(x)=x². V=∫₀³ x² dx = 27/3=9 cubic units.", "hint": "For cross-sectional area A(x), V=∫ₐᵇ A(x) dx. Cross-section တစ်ခုရဲ့ Area Formula ကို အရင်ရှာပြီး Integration လုပ်ပါ။"}];const $=id=>document.getElementById(id);let reviewed={};try{reviewed=JSON.parse(localStorage.getItem('mathWorkedReviewed')||'{}')||{}}catch(e){};for(let i=1;i<=11;i++){const o=document.createElement('option');o.value=i;o.textContent='Chapter '+i;$('chapter').append(o)}function el(tag,t){const n=document.createElement(tag);n.textContent=t;return n}function render(){const target=$('cards');target.replaceChildren();let count=0;rows.forEach((r,i)=>{if($('chapter').value!=='all'&&Number($('chapter').value)!==r.ch)return;if($('unfinished').checked&&reviewed[i])return;if(!(r.topic+' '+r.q+' '+r.hint).toLowerCase().includes($('search').value.trim().toLowerCase()))return;count++;const a=el('article','');a.append(el('small','Chapter '+r.ch),el('h2',r.topic),el('p',r.q));const t=el('textarea','');t.placeholder='အရင် ကိုယ်တိုင်တွက်ကြည့်ပါ။';t.setAttribute('aria-label','Your working for '+r.topic);a.append(t);for(const [label,content] of [['Show method / hint',r.hint],['Show worked solution',r.solution]]){const d=el('details','');d.append(el('summary',label),el('p',content));a.append(d)}const b=el('button',reviewed[i]?'Reviewed ✓ (undo)':'Mark as reviewed');b.onclick=()=>{reviewed[i]=!reviewed[i];try{localStorage.setItem('mathWorkedReviewed',JSON.stringify(reviewed))}catch(e){};b.textContent=reviewed[i]?'Reviewed ✓ (undo)':'Mark as reviewed';update(count);if($('unfinished').checked)render()};a.append(b);target.append(a)});update(count)}function update(n){$('count').textContent=n+' examples shown • '+rows.filter((r,i)=>reviewed[i]).length+'/'+rows.length+' reviewed'}for(const id of ['chapter','search','unfinished'])$(id).addEventListener('input',render);render();</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics Worked Example Center · Grade 12</title>
+<style>
+*{box-sizing:border-box}
+body{font:16.5px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;background:#f4f7fc;color:#172554;margin:0}
+.topbar{padding:11px 18px;background:#eaf0fa;border-bottom:1px solid #d5e1f2;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.topbar a{color:#173c7a;font:650 14.5px system-ui,sans-serif;text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+main{max-width:960px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:26px 24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.12)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe;font-size:15.5px}
+.stats-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stat-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;padding:4px 12px;border-radius:999px;font-size:13.5px;font-weight:600}
+section.controls{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 8px rgba(23,37,84,.04)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{background:#f1f5f9;color:#1e3a8a;border:1px solid #cbd5e1;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:650;cursor:pointer;transition:all .15s}
+.pill:hover{background:#e0e7ff;border-color:#93c5fd}
+.pill.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+input[type=search],select{font:inherit;padding:9px 12px;border:1px solid #b4c4d8;border-radius:9px;background:#fff;color:#172554}
+input[type=search]{flex:1 1 240px}
+select{flex:0 1 260px}
+.toggles{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding-top:10px;border-top:1px solid #e2e8f0}
+.toggles label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:15px}
+output#count{font-weight:700;color:#1e3a8a;font-size:15px}
+article.card{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 6px rgba(23,37,84,.03)}
+article.card.sec-c{border-left:5px solid #2563eb}
+article.card.sec-d{border-left:5px solid #172554}
+article.card.done{background:#fafdff;border-color:#93c5fd}
+.card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ch-pill{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px}
+.tag-std{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px}
+.tag-3m{background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd;font-size:12.5px;font-weight:750;padding:2px 10px;border-radius:999px}
+.tag-5m{background:#172554;color:#fff;font-size:12.5px;font-weight:750;padding:2px 10px;border-radius:999px}
+.tag-done{background:#dcfce7;color:#166534;border:1px solid #86efac;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+h2{margin:4px 0 8px;font-size:1.15em;color:#172554;line-height:1.35}
+.q-box{background:#f8fafc;border:1px solid #dbe4f0;border-radius:10px;padding:12px 14px;margin:8px 0 12px;font-weight:500;color:#0f172a;white-space:pre-line}
+textarea{width:100%;min-height:84px;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #b4c4d8;border-radius:9px;background:#fff;resize:vertical}
+details{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fcfdff}
+summary{cursor:pointer;font-weight:650;color:#1d4ed8;user-select:none}
+.step-list{list-style:none;margin:10px 0 8px;padding:0;display:grid;gap:8px}
+.step-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.mark-badge{flex:0 0 auto;background:#1d4ed8;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:6px;margin-top:2px}
+.mark-badge.m2{background:#172554}
+.step-text{flex:1;white-space:pre-line;font-size:15.2px;color:#0f172a;overflow-wrap:anywhere}
+.ans-box{background:#f0fdf4;border:1px solid #86efac;border-radius:9px;padding:10px 14px;margin-top:10px;color:#14532d;font-weight:700;font-size:15.2px}
+.advice-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:10px 14px;margin-top:10px;color:#1e3a8a;font-size:14.8px}
+.hint-text{margin:8px 0 2px;font-size:15px;color:#334155;white-space:pre-line}
+button.btn{font:inherit;font-size:14.5px;font-weight:600;padding:8px 15px;border:1px solid #1d4ed8;border-radius:8px;background:#1d4ed8;color:#fff;cursor:pointer;margin-top:6px}
+button.btn:hover{background:#1e40af}
+button.btn.reviewed{background:#15803d;border-color:#15803d}
+button.btn.reviewed:hover{background:#166534}
+p{overflow-wrap:anywhere}
+@media (max-width:600px){main{padding:12px}header{padding:18px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="Mathematics_Graph_Center.html">Graph &amp; Asymptote Studio</a>
+</div>
+<main>
+  <header>
+    <h1>Worked Example Center</h1>
+    <p>Calculate → Check → Understand · 38 Core Examples + 32 Official-Style Section C (3m) &amp; Section D (5m) Model Solutions</p>
+    <p lang="my">ကိုယ်တိုင်အရင်တွက်ကြည့်ပြီး [1m], [2m] အမှတ်ပေးစည်းမျဉ်းအတိုင်း အဆင့်ဆင့် စစ်ဆေးလေ့လာပါ။</p>
+    <div class="stats-bar">
+      <span class="stat-badge" id="stat-total">70 Worked Examples</span>
+      <span class="stat-badge">Section C (3m) · 16</span>
+      <span class="stat-badge">Section D (5m) · 16</span>
+      <span class="stat-badge" id="stat-done">0 Reviewed</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="pills" role="group" aria-label="Example tier filter">
+      <button type="button" class="pill active" data-tier="all">All (<span id="cnt-all">70</span>)</button>
+      <button type="button" class="pill" data-tier="std">Standard (38)</button>
+      <button type="button" class="pill" data-tier="secC">Section C · 3m (<span id="cnt-c">16</span>)</button>
+      <button type="button" class="pill" data-tier="secD">Section D · 5m (<span id="cnt-d">16</span>)</button>
+    </div>
+    <div class="filter-row">
+      <select id="chapter" aria-label="Filter by chapter"><option value="all">All 11 chapters</option></select>
+      <input type="search" id="search" aria-label="Search worked examples" placeholder="Search topic, method, equation (e.g. rotation, cot, washer, PMI, LIATE)…">
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="unfinished"> Show unreviewed only</label>
+      <output id="count" aria-live="polite"></output>
+    </div>
+  </section>
+
+  <div id="cards"></div>
+</main>
+<script>
+const rows = [
+  // === ORIGINAL 38 STANDARD EXAMPLES (INDICES 0..37 PRESERVED FOR localStorage 'mathWorkedReviewed') ===
+  {"ch": 3, "topic": "3.1 Coordinates of a Point in Space", "q": "Find the distance between A(1,2,3) and B(3,5,9).", "solution": "d=√(2²+3²+6²)=√49=7.", "hint": "A point is represented by (x,y,z). Coordinate planes: xy: z=0; yz: x=0; zx: y=0. Distance d=√[(x₂−x₁)²+(y₂−y₁)²+(z₂−z₁)²]. Point တစ်ခုရဲ့ နေရာကို x, y, z နဲ့ ဖော်ပြပါတယ်။ Distance ရှာရင် coordinate တစ်ခုချင်းစီရဲ့ ကွာခြားချက်ကို square တင်ပြီး ပေါင်းပါ။"},
+  {"ch": 3, "topic": "3.2 Lines", "q": "Find the point at t=2 on (1+2t, 3−t, 4+t).", "solution": "x=1+4=5; y=3−2=1; z=4+2=6. Point (5,1,6).", "hint": "For P(a,b,c) and nonzero direction (l,m,n), a line has coordinates (a+lt,b+mt,c+nt). When all direction components are nonzero, (x−a)/l=(y−b)/m=(z−c)/n. Line ပေါ်က point တွေကို parameter t ပြောင်းပြီး ရှာနိုင်ပါတယ်။ Direction component သုညဖြစ်ရင် အဲဒီ coordinate ကို constant အဖြစ်ထားပါ။"},
+  {"ch": 3, "topic": "3.3 Parallel, Skew and Perpendicular Lines", "q": "Lines through the origin have directions (1,2,0) and (2,−1,3). Are they perpendicular?", "solution": "1×2+2×(−1)+0×3=0. Both pass through the origin, so yes.", "hint": "Distinct parallel lines have proportional nonzero direction vectors and do not intersect. Coincident lines also have proportional directions. Skew lines do not intersect and are not parallel. Perpendicular lines intersect at right angles; their direction components satisfy l₁l₂+m₁m₂+n₁n₂=0. Direction တွေ အချိုးတူလား စစ်ပါ။ မတူရင် intersection ရှိမရှိ စစ်ပါ။ Perpendicular ဖြစ်ဖို့ intersection ရှိပြီး angle 90° ဖြစ်ရပါမယ်။"},
+  {"ch": 3, "topic": "3.4 Planes", "q": "Find the plane through (1,2,3) with normal (2,−1,3).", "solution": "d=2(1)−2+3(3)=9. Equation: 2x−y+3z=9.", "hint": "A plane has equation ax+by+cz=d, with nonzero normal (a,b,c). A line perpendicular to the plane has direction proportional to its normal. Plane equation ရဲ့ x, y, z coefficients တွေက normal direction ကို ပြပါတယ်။ Point ကို equation ထဲ အစားထိုးပြီး d ရှာပါ။"},
+  {"ch": 3, "topic": "3.5 Spheres", "q": "Find the centre and radius of x²+y²+z²−4x+6y−2z=2.", "solution": "(x−2)²+(y+3)²+(z−1)²=16. Centre (2,−3,1), radius 4.", "hint": "A sphere with centre (a,b,c) and radius r has equation (x−a)²+(y−b)²+(z−c)²=r². A tangent plane is perpendicular to the radius at the point of contact. Centre နဲ့ radius သိရင် sphere equation ကို တိုက်ရိုက်ရေးနိုင်ပါတယ်။ Expanded equation ဖြစ်ရင် completing the square သုံးပါ။"},
+  {"ch": 4, "topic": "4.1 Vectors in Three Dimensions", "q": "Find AB and its magnitude for A(1,2,3), B(3,5,9).", "solution": "AB=(3−1,5−2,9−3)=(2,3,6). |AB|=√(4+9+36)=7. Unit vector=(2/7,3/7,6/7).", "hint": "A vector a=(a₁,a₂,a₃) has magnitude |a|=√(a₁²+a₂²+a₃²). AB=B−A; unit vector=a/|a| for a≠0. Vector တစ်ခုမှာ magnitude နဲ့ direction ရှိပါတယ်။ AB ရှာရင် B ရဲ့ coordinates ထဲက A ရဲ့ coordinates ကို နုတ်ပါ။"},
+  {"ch": 4, "topic": "4.2 Angle between Two Vectors and Scalar Product", "q": "Find the angle between (1,1,0) and (1,0,1).", "solution": "a·b=1. |a|=|b|=√2. cos θ=1/2. θ=60°.", "hint": "a·b=a₁b₁+a₂b₂+a₃b₃=|a||b|cos θ. For nonzero vectors, cos θ=(a·b)/(|a||b|). Scalar Product ရှာရင် တူညီတဲ့ component တွေကို မြှောက်ပြီး ပေါင်းပါ။ Angle ရှာဖို့ magnitude နှစ်ခုနဲ့ စားပါ။"},
+  {"ch": 4, "topic": "4.3 Area of a Parallelogram and Vector Product", "q": "Find the area of a parallelogram with sides (2,0,0) and (1,3,0).", "solution": "a×b=(0,0,2×3−0×1)=(0,0,6). Area=6 square units. Triangle area=3.", "hint": "a×b=(a₂b₃−a₃b₂, a₃b₁−a₁b₃, a₁b₂−a₂b₁). Parallelogram area=|a×b|; triangle area=½|a×b|. Vector Product က vector တစ်ခု ထွက်ပါတယ်။ Area ရှာဖို့ အဲဒီ vector ရဲ့ magnitude ကို ယူပါ။ Triangle ဆိုရင် ၂ နဲ့စားပါ။"},
+  {"ch": 4, "topic": "4.4 Lines and Planes in Space", "q": "Find the plane through (1,2,3) with normal (2,−1,3).", "solution": "2(x−1)−(y−2)+3(z−3)=0. Expand: 2x−y+3z=9.", "hint": "Line: r=a+td, d≠0. Plane: (r−a)·n=0, n≠0. Two nonparallel vectors in a plane give a normal via their vector product. Line အတွက် point နဲ့ direction vector လိုပါတယ်။ Plane အတွက် point နဲ့ normal vector သိရင် equation ရေးနိုင်ပါတယ်။"},
+  {"ch": 5, "topic": "5.1 Counting Principles", "q": "There are 4 shirts and 3 trousers. How many outfits?", "solution": "Choose one shirt in 4 ways, then one pair of trousers in 3 ways. 4 × 3 = 12.", "hint": "For disjoint alternatives, add the counts. For successive choices with fixed numbers of options, multiply the counts. တစ်မျိုး သို့မဟုတ် တစ်မျိုး ရွေးရင် ထပ်နေမှုမရှိတဲ့ အရေအတွက်တွေကို ပေါင်းပါ။ အဆင့်ဆင့် ရွေးရင် မြှောက်ပါ။"},
+  {"ch": 5, "topic": "5.2 Permutations", "q": "Choose a president and secretary from 6 students.", "solution": "6 choices for president, 5 remaining for secretary. 6P2 = 6 × 5 = 30.", "hint": "n! = n(n−1)…1; 0! = 1. nPr = n!/(n−r)! for 0 ≤ r ≤ n. အစီအစဉ် ပြောင်းရင် ရလဒ်ပြောင်းတဲ့အခါ Permutation သုံးပါ။"},
+  {"ch": 5, "topic": "5.3 Combinations", "q": "Choose 3 students from 8.", "solution": "8C3 = (8×7×6)/(3×2×1) = 56.", "hint": "nCr = n!/[r!(n−r)!]. Order does not matter. အဖွဲ့ဝင် ရွေးတာမျိုးမှာ အစီအစဉ် မလိုတဲ့အတွက် Combination သုံးပါ။"},
+  {"ch": 5, "topic": "5.4 Techniques for Some Counting Problems", "q": "Arrange 5 distinct books if two specified books must be together.", "solution": "Treat the pair as one block: 4! arrangements. Inside the block: 2! arrangements. Total 4!×2! = 48.", "hint": "Supplementary techniques: group adjacent objects as one block; subtract unwanted cases; divide by factorials of repeated identical objects. အတူတူရှိရမယ့် အရာတွေကို block တစ်ခုအဖြစ် ယူပါ။ မလိုတဲ့ case တွေကို စုစုပေါင်းထဲက နုတ်နိုင်ပါတယ်။"},
+  {"ch": 6, "topic": "6.1 Introduction", "q": "Identify x²+y²=16.", "solution": "Both squared terms have equal coefficients and the radius is 4: a circle.", "hint": "A conic section is formed by intersecting a plane with a double cone. Plane နဲ့ Cone ကို ဖြတ်တဲ့ပုံစံပေါ် မူတည်ပြီး Curve ပုံစံ ပြောင်းပါတယ်။"},
+  {"ch": 6, "topic": "6.2 Circles", "q": "Find the centre and radius of x²+y²−6x+4y−12=0.", "solution": "x²−6x+y²+4y=12. Add 9 and 4: (x−3)²+(y+2)²=25. Centre (3,−2), radius 5.", "hint": "(x−h)²+(y−k)²=r²; centre (h,k), radius r. Complete the square to convert general form. Centre ရဲ့ Coordinate နဲ့ Radius ကို သိရင် Equation ရေးနိုင်ပါတယ်။ General Form ဖြစ်ရင် Complete the Square လုပ်ပါ။"},
+  {"ch": 6, "topic": "6.3 The Parabola", "q": "Find focus and directrix of (x−2)²=8(y+1).", "solution": "h=2, k=−1, 4p=8 so p=2. Focus (2,1); directrix y=−3.", "hint": "A parabola consists of points equidistant from a fixed focus and directrix. (x−h)²=4p(y−k), focus (h,k+p), directrix y=k−p. Horizontal form: (y−k)²=4p(x−h), focus (h+p,k), directrix x=h−p. In both forms p≠0. Vertex ကနေ Focus အထိ အကွာအဝေးက |p| ဖြစ်ပါတယ်။ p ရဲ့ sign နဲ့ Equation ပေါ်မူတည်ပြီး အပေါ်၊ အောက်၊ ဘယ်၊ ညာ ဖွင့်ပါတယ်။"},
+  {"ch": 6, "topic": "6.4 Rotation of Axes", "q": "Rotate xy=2 by θ=45° and find the new equation.", "solution": "x=(X−Y)/√2, y=(X+Y)/√2. xy=(X²−Y²)/2=2, so X²−Y²=4.", "hint": "For axes rotated counterclockwise by θ, x=X cosθ−Y sinθ, y=X sinθ+Y cosθ. For Ax²+Bxy+Cy², choose θ so (C−A)sin(2θ)+B cos(2θ)=0. Axes ကို လှည့်လိုက်ရင် Point မပြောင်းဘဲ Coordinate အသစ်ရပါတယ်။ xy term ပျောက်အောင် Angle ရွေးနိုင်ပါတယ်။"},
+  {"ch": 7, "topic": "7.1 Graphs of Sine Functions", "q": "Find amplitude and period of y=3 sin 2x.", "solution": "a=3, b=2. Amplitude=3; period=2π/2=π.", "hint": "y=a sin(b(x−c))+d. For nonzero a,b: amplitude |a|, period 2π/|b|, phase shift c, midline y=d. a က Graph ရဲ့ အမြင့်ကို ပြောင်းပေးပြီး b က တစ်ပတ်ပြည့်ဖို့ လိုတဲ့ အကွာအဝေးကို ပြောင်းပေးပါတယ်။"},
+  {"ch": 7, "topic": "7.2 Graphs of Cosine Functions", "q": "Find the range of y=2 cos x−3.", "solution": "−1≤cos x≤1, so −5≤y≤−1.", "hint": "Cosine has period 2π and range [−1,1]. cos 0=1. Sine နဲ့ Cosine ရဲ့ Graph ပုံစံတူပေမဲ့ စတင်တဲ့ တန်ဖိုး မတူပါဘူး။"},
+  {"ch": 7, "topic": "7.3 Graphs of Other Trigonometric Functions", "q": "Find the period of tan 3x.", "solution": "Period=π/3.", "hint": "tan x=sin x/cos x, period π; undefined at π/2+kπ. cot x=cos x/sin x; sec x=1/cos x; csc x=1/sin x. Denominator သုညဖြစ်တဲ့ နေရာမှာ Function ကို သတ်မှတ်လို့ မရပါဘူး။"},
+  {"ch": 7, "topic": "7.4 Inverse Trigonometric Functions", "q": "Find arcsin(1/2).", "solution": "sin(π/6)=1/2 and π/6 is in the principal range, so π/6.", "hint": "arcsin x: domain [−1,1], range [−π/2,π/2]; arccos x: domain [−1,1], range [0,π]; arctan x: domain R, range (−π/2,π/2). Inverse Function မှာ သတ်မှတ်ထားတဲ့ Range ထဲက Angle ကို ရွေးရပါမယ်။"},
+  {"ch": 7, "topic": "7.5 Differentiation of Trigonometric Functions", "q": "Differentiate y=sin(3x²).", "solution": "Let u=3x². dy/du=cos u, du/dx=6x. Thus dy/dx=6x cos(3x²).", "hint": "(sin x)′=cos x; (cos x)′=−sin x; (tan x)′=sec²x; (cot x)′=−csc²x; (sec x)′=sec x tan x; (csc x)′=−csc x cot x. Angles in radians. Apply the chain rule for composite functions. Function အတွင်းမှာ 2x လို expression ပါရင် Chain Rule သုံးပြီး အတွင်းက Derivative နဲ့ ထပ်မြှောက်ပါ။"},
+  {"ch": 8, "topic": "8.1 Logarithmic Functions", "q": "Solve log₂(x−1)=3.", "solution": "Convert to exponential form: x−1=2³=8. Therefore x=9; x−1>0.", "hint": "logₐ x = y if and only if aʸ=x, where a>0, a≠1, x>0. Domain: (0,∞); range: all real numbers. logₐ(uv)=logₐu+logₐv; logₐ(u/v)=logₐu−logₐv; logₐ(uʳ)=r logₐu for positive u,v. Logarithm ဆိုတာ Base ကို ဘယ် Power တင်ရင် ပေးထားတဲ့ တန်ဖိုးရမလဲ ဆိုတာ ရှာတာပါ။"},
+  {"ch": 8, "topic": "8.2 Differentiation of Logarithmic Functions", "q": "Differentiate y=ln(3x²+1).", "solution": "Let u=3x²+1. u′=6x. Hence y′=6x/(3x²+1).", "hint": "(ln u)′=u′/u; (logₐ u)′=u′/(u ln a), for u>0. အတွင်းက Function ကို အရင် differentiate လုပ်ပြီး မူလ Function နဲ့ စားပါ။ Base e မဟုတ်ရင် ln a နဲ့ပါ စားပါ။"},
+  {"ch": 8, "topic": "8.3 Exponential Functions", "q": "Solve 3^(2x−1)=27.", "solution": "27=3³. Equate powers: 2x−1=3, so x=2.", "hint": "y=aˣ, a>0, a≠1. Domain: all real numbers; range: (0,∞). Increasing if a>1, decreasing if 0<a<1. Inverse: y=logₐx. Base က 1 ထက်ကြီးရင် Graph တက်သွားပြီး 0 နဲ့ 1 ကြားဆိုရင် Graph ကျသွားပါတယ်။"},
+  {"ch": 8, "topic": "8.4 Differentiation of Exponential Functions", "q": "Differentiate y=2^(x²).", "solution": "Let u=x², u′=2x. Thus y′=2x·2^(x²)·ln 2.", "hint": "(eᵘ)′=eᵘu′; (aᵘ)′=aᵘ ln(a) u′. Exponential Function ကို differentiate လုပ်ရင် Chain Rule သုံးပါ။ Base e မဟုတ်ရင် ln a နဲ့ ထပ်မြှောက်ပါ။"},
+  {"ch": 9, "topic": "9.1 Tangent Line and Normal Line", "q": "Find tangent and normal to y=x² at x=2.", "solution": "f(2)=4; f′(x)=2x; f′(2)=4. Tangent: y−4=4(x−2), so y=4x−4. Normal: y−4=−(x−2)/4.", "hint": "At x=a, tangent: y−f(a)=f′(a)(x−a). Normal: y−f(a)=−(x−a)/f′(a) if f′(a)≠0; otherwise x=a. Point တစ်ခုမှာ Tangent ရဲ့ slope က derivative တန်ဖိုး ဖြစ်ပါတယ်။ Normal က Tangent နဲ့ ထောင့်မှန်ကျပါတယ်။"},
+  {"ch": 9, "topic": "9.2 Maximum and Minimum", "q": "A rectangle has perimeter 20. Find its maximum area.", "solution": "Let width x, length 10−x. A=10x−x², 0≤x≤10. A′=10−2x=0 gives x=5. A″=−2. Endpoints give zero; maximum area=25.", "hint": "Find critical points where f′=0 or undefined. Check sign changes of f′; if f′=0 and f″>0, local minimum; if f″<0, local maximum. Compare endpoints for absolute extrema on a closed interval. Derivative က positive ကနေ negative ပြောင်းရင် local maximum ဖြစ်ပါတယ်။ negative ကနေ positive ပြောင်းရင် local minimum ဖြစ်ပါတယ်။"},
+  {"ch": 9, "topic": "9.3 Linearization", "q": "Approximate √4.1 using a=4.", "solution": "f(x)=√x, f(4)=2, f′(4)=1/4. L(4.1)=2+(0.1)/4=2.025.", "hint": "L(x)=f(a)+f′(a)(x−a). Near a, f(x)≈L(x). တွက်ရခက်တဲ့ တန်ဖိုးကို နီးစပ်ပြီး တွက်ရလွယ်တဲ့ a တန်ဖိုးနဲ့ ခန့်မှန်းနိုင်ပါတယ်။"},
+  {"ch": 10, "topic": "10.1 Antiderivatives", "q": "Find ∫(6x²−4x+3) dx.", "solution": "Integrate each term: 6x³/3−4x²/2+3x+C = 2x³−2x²+3x+C.", "hint": "If F′(x)=f(x), then ∫f(x) dx=F(x)+C. For n≠−1, ∫xⁿ dx=xⁿ⁺¹/(n+1)+C. For x≠0, ∫1/x dx=ln|x|+C. Differentiation ကို ပြန်လုပ်တာလို့ နားလည်နိုင်ပါတယ်။ Indefinite Integral မှာ Constant C ထည့်ဖို့ မမေ့ပါနဲ့။"},
+  {"ch": 10, "topic": "10.2 Substitution Method", "q": "Find ∫2x(x²+1)³ dx.", "solution": "Let u=x²+1, du=2x dx. ∫u³ du=u⁴/4+C. Substitute back: (x²+1)⁴/4+C.", "hint": "If u=g(x), du=g′(x) dx. Rewrite the integral entirely in u before integrating. အတွင်း Function နဲ့ သူ့ Derivative ပါလာရင် Substitution သုံးကြည့်ပါ။"},
+  {"ch": 10, "topic": "10.3 Integration by Parts", "q": "Find ∫x eˣ dx.", "solution": "Let u=x, dv=eˣ dx. Then du=dx, v=eˣ. ∫xeˣ dx=xeˣ−∫eˣ dx=xeˣ−eˣ+C.", "hint": "∫u dv=uv−∫v du. Function နှစ်ခု မြှောက်ထားတဲ့အခါ u ကို differentiate လုပ်ပြီး dv ကို integrate လုပ်ပါ။"},
+  {"ch": 10, "topic": "10.4 Partial Fraction Method", "q": "Find ∫1/[(x+1)(x+2)] dx.", "solution": "1=A(x+2)+B(x+1). At x=−1, A=1; at x=−2, B=−1. Integrate 1/(x+1)−1/(x+2): ln|x+1|−ln|x+2|+C.", "hint": "For a proper rational function with distinct linear factors, decompose into simpler fractions. If numerator degree ≥ denominator degree, divide first. Denominator ကို factor ခွဲပြီး Fraction အသေးတွေ ခွဲရေးပါ။"},
+  {"ch": 11, "topic": "11.1 Introduction", "q": "A rectangle has width 3 and height 2. Find its area.", "solution": "Area = 3 × 2 = 6 square units.", "hint": "Integration can calculate accumulated quantities, areas and volumes. Area နဲ့ Volume ရှာဖို့ အပိုင်းငယ်တွေကို စုပေါင်းတဲ့ သဘောတရားကို သုံးပါတယ်။"},
+  {"ch": 11, "topic": "11.2 Definite Integral", "q": "Evaluate ∫₀² 3x² dx.", "solution": "F(x)=x³. F(2)−F(0)=8−0=8.", "hint": "If F′=f and f is continuous on [a,b], ∫ₐᵇ f(x) dx = F(b)−F(a). Upper Limit ကို အစားထိုးပြီး Lower Limit အတွက် ရလာတဲ့တန်ဖိုးကို နုတ်ပါ။"},
+  {"ch": 11, "topic": "11.3 Area between the curve and x-axis", "q": "Find the area between y=x−1 and the x-axis from x=0 to x=2.", "solution": "Split at x=1. ∫₀¹(1−x) dx + ∫₁²(x−1) dx = 1/2+1/2=1.", "hint": "Area = ∫ₐᵇ |f(x)| dx. Split at sign changes. Graph က x-axis အောက်မှာရှိရင် Integral တန်ဖိုး negative ဖြစ်နိုင်ပါတယ်။ Area အတွက် positive တန်ဖိုးယူပါ။"},
+  {"ch": 11, "topic": "11.4 Area between Two Curves", "q": "Find the area enclosed by y=x and y=x².", "solution": "x=x² gives x=0,1. On [0,1], x≥x². ∫₀¹(x−x²) dx = 1/2−1/3=1/6.", "hint": "Area = ∫ₐᵇ (upper function − lower function) dx. Split where ordering changes. Intersection Points တွေရှာပြီး အပေါ် Graph ထဲက အောက် Graph ကို နုတ်ပါ။"},
+  {"ch": 11, "topic": "11.5 Volumes Using Cross-Sections", "q": "Square cross-sections have side x, for 0≤x≤3. Find volume.", "solution": "A(x)=x². V=∫₀³ x² dx = 27/3=9 cubic units.", "hint": "For cross-sectional area A(x), V=∫ₐᵇ A(x) dx. Cross-section တစ်ခုရဲ့ Area Formula ကို အရင်ရှာပြီး Integration လုပ်ပါ။"},
+
+  // === 32 OFFICIAL-STYLE NATIONAL EXAM MODEL SOLUTIONS (16 SECTION C · 3m + 16 SECTION D · 5m) ===
+
+  // --- CHAPTER 1 (2 x 3m, 1 x 5m) ---
+  {"ch": 1, "tier": "secC", "marks": 3,
+   "topic": "Ch 1 · Complex Linear Equation with Conjugate",
+   "q": "Find the complex number z satisfying  3iz + 2z̄ = 3 − 3i.",
+   "hint": "Let z = x + yi and z̄ = x − yi (where x, y ∈ ℝ). Substitute into the equation, simplify using i² = −1, then equate real parts and imaginary parts to solve the linear system.",
+   "steps": [
+     {"mark": "[1m]", "text": "Let z = x + yi, so z̄ = x − yi (x, y ∈ ℝ).\nSubstitute into LHS:\n3i(x + yi) + 2(x − yi) = 3xi + 3yi² + 2x − 2yi = (2x − 3y) + (3x − 2y)i."},
+     {"mark": "[1m]", "text": "Equate real and imaginary parts with 3 − 3i:\n(1) 2x − 3y = 3\n(2) 3x − 2y = −3"},
+     {"mark": "[1m]", "text": "Multiply (1) by 3 and (2) by 2:\n6x − 9y = 9  and  6x − 4y = −6.\nSubtract: −5y = 15 ⇒ y = −3.\nFrom (1): 2x − 3(−3) = 3 ⇒ 2x = −6 ⇒ x = −3.\nCheck: 3i(−3−3i) + 2(−3+3i) = (9−9i) + (−6+6i) = 3 − 3i ✓."}
+   ],
+   "answer": "z = −3 − 3i",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: z နှင့် z̄ နှစ်ခုလုံး ပါဝင်သော ညီမျှခြင်းတွင် z = x + yi, z̄ = x − yi အစားထိုးခြင်းသည် အသေချာဆုံးဖြစ်ပြီး 3i·(yi) = −3y လက္ခဏာကို မမှားပါစေနှင့်။"},
+
+  {"ch": 1, "tier": "secD", "marks": 5,
+   "topic": "Ch 1 · Fourth Roots of −1 & Argand Plane Geometry",
+   "q": "Solve z⁴ + 1 = 0 completely in rectangular form a + bi, and describe the positions of all four roots on the Argand plane.",
+   "hint": "Rewrite z⁴ = −1 in polar form r(cos θ + i sin θ) with r = 1 and θ = π, then apply the n-th roots formula for n = 4, k = 0, 1, 2, 3.",
+   "steps": [
+     {"mark": "[1m]", "text": "Rewrite as z⁴ = −1 = −1 + 0i.\nModulus r = √((−1)² + 0²) = 1; since (−1, 0) lies on the negative real axis, θ = π.\nThus z⁴ = 1(cos π + i sin π)."},
+     {"mark": "[1m]", "text": "By the n-th roots formula (n = 4):\nz_k = 1^(1/4) [cos((π + 2kπ)/4) + i sin((π + 2kπ)/4)],  for k = 0, 1, 2, 3."},
+     {"mark": "[2m]", "text": "Evaluate each root explicitly:\n• k = 0: z₀ = cos(π/4) + i sin(π/4) = (√2/2) + (√2/2)i\n• k = 1: z₁ = cos(3π/4) + i sin(3π/4) = −(√2/2) + (√2/2)i\n• k = 2: z₂ = cos(5π/4) + i sin(5π/4) = −(√2/2) − (√2/2)i\n• k = 3: z₃ = cos(7π/4) + i sin(7π/4) = (√2/2) − (√2/2)i"},
+     {"mark": "[1m]", "text": "Argand plane positions:\nAll four roots lie on the unit circle |z| = 1 centered at the origin, equally spaced by π/2 (90°), at angles 45°, 135°, 225°, 315°, forming the vertices of a square inscribed in the unit circle."}
+   ],
+   "answer": "z = (√2/2)(1+i), (√2/2)(−1+i), (√2/2)(−1−i), (√2/2)(1−i); vertices of a square on |z| = 1.",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: 5-mark မေးခွန်းတွင် k = 0, 1, 2, 3 လေးခုလုံးကို Rectangular Form (a + bi) အတိအကျ တွက်ပြပြီး Argand Plane ပေါ်က စက်ဝိုင်းအချင်းဝက် r=1 နှင့် Square ပုံစံကိုပါ ဖော်ပြမှ အမှတ်ပြည့်ရပါမယ်။"},
+
+  {"ch": 1, "tier": "secC", "marks": 3,
+   "topic": "Ch 1 · De Moivre's Theorem via Polar Form",
+   "q": "Use De Moivre's Theorem to evaluate (−2 + 2i)⁸ in simplest form.",
+   "hint": "Find r = √(x² + y²) and determine the exact quadrant of (−2, 2) (Quadrant II!) before applying zⁿ = rⁿ(cos nθ + i sin nθ).",
+   "steps": [
+     {"mark": "[1m]", "text": "Let z = −2 + 2i. Then x = −2 < 0, y = 2 > 0 (Quadrant II).\nModulus: r = √((−2)² + 2²) = √8 = 2√2.\nReference angle α = tan⁻¹(|2/(−2)|) = π/4 ⇒ θ = π − π/4 = 3π/4."},
+     {"mark": "[1m]", "text": "Write polar form and apply De Moivre's Theorem:\nz = 2√2 [cos(3π/4) + i sin(3π/4)]\nz⁸ = (2√2)⁸ [cos(8 · 3π/4) + i sin(8 · 3π/4)] = (√8)⁸ (cos 6π + i sin 6π)."},
+     {"mark": "[1m]", "text": "Compute (√8)⁸ = 8⁴ = 4096, and cos 6π = 1, sin 6π = 0.\nTherefore (−2 + 2i)⁸ = 4096(1 + 0i) = 4096."}
+   ],
+   "answer": "4096",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: (−2, 2) သည် ဒုတိယ Quadrant ဖြစ်၍ θ = 3π/4 ဖြစ်ပါတယ်။ −π/4 ဟု မှားမရေးမိပါစေနှင့်။ (√8)⁸ = 8⁴ = 4096 ဟု တွက်ခြင်းက 2⁸·(√2)⁸ ထက် အမှားနည်းပါတယ်။"},
+
+  // --- CHAPTER 2 (1 x 3m, 2 x 5m) ---
+  {"ch": 2, "tier": "secC", "marks": 3,
+   "topic": "Ch 2 · PMI Divisibility Proof",
+   "q": "Prove by Mathematical Induction that 7^(2n−1) + 1 is divisible by 8 for every positive integer n.",
+   "hint": "Check n = 1 (gives 8). Assume 7^(2k−1) + 1 = 8m, isolate 7^(2k−1) = 8m − 1, and substitute into 7^(2k+1) + 1 = 49·7^(2k−1) + 1.",
+   "steps": [
+     {"mark": "[1m]", "text": "Let P(n) be the statement that 7^(2n−1) + 1 is divisible by 8 (n ∈ ℕ).\nBase case n = 1: 7^(2(1)−1) + 1 = 7¹ + 1 = 8 = 8(1), which is divisible by 8.\nHence P(1) is true."},
+     {"mark": "[1m]", "text": "Inductive hypothesis: Assume P(k) is true for some integer k ≥ 1.\nThat is, 7^(2k−1) + 1 = 8m for some integer m, so 7^(2k−1) = 8m − 1.\nFor n = k + 1: 7^(2(k+1)−1) + 1 = 7^(2k+1) + 1 = 7² · 7^(2k−1) + 1."},
+     {"mark": "[1m]", "text": "Substitute 7^(2k−1) = 8m − 1:\n49(8m − 1) + 1 = 49(8m) − 49 + 1 = 49(8m) − 48 = 8(49m − 6).\nSince 49m − 6 ∈ ℤ, P(k+1) is true.\nBy the Principle of Mathematical Induction, P(n) is true for all positive integers n."}
+   ],
+   "answer": "Proved: 7^(2k+1) + 1 = 8(49m − 6), divisible by 8 for all n ≥ 1.",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: 7^(2k+1) = 7²·7^(2k−1) = 49·7^(2k−1) ဟု ခွဲထုတ်ပြီး 8m − 1 အစားထိုးလိုက်လျှင် 8 ဘုံဆခွဲကိန်း ချက်ချင်းထွက်ပါတယ်။ နိဂုံးချုပ်စာကြောင်း မဖြစ်မနေ ရေးပါ။"},
+
+  {"ch": 2, "tier": "secD", "marks": 5,
+   "topic": "Ch 2 · PMI Factorial Inequality (n ≥ 7)",
+   "q": "Prove by Mathematical Induction that  n! > 3ⁿ  for all integers n ≥ 7.",
+   "hint": "Notice the base case is n = 7 (not n = 1!). Compute 7! = 5040 and 3⁷ = 2187. For the inductive step, multiply k! > 3ᵏ by (k + 1) and use k + 1 ≥ 8 > 3.",
+   "steps": [
+     {"mark": "[1m]", "text": "Let P(n) be the statement: n! > 3ⁿ for all integers n ≥ 7.\nBase case n = 7:\nLHS = 7! = 7×6×5×4×3×2×1 = 5040.\nRHS = 3⁷ = 2187.\nSince 5040 > 2187, P(7) is true."},
+     {"mark": "[1m]", "text": "Inductive hypothesis:\nAssume P(k) is true for some integer k ≥ 7, i.e.,  k! > 3ᵏ."},
+     {"mark": "[2m]", "text": "Inductive step — prove P(k+1): (k+1)! > 3^(k+1).\nStart with LHS:\n(k + 1)! = (k + 1) · k!\n> (k + 1) · 3ᵏ     (by inductive hypothesis, since k + 1 > 0)\nSince k ≥ 7, we have k + 1 ≥ 8 > 3, and 3ᵏ > 0, so:\n(k + 1) · 3ᵏ > 3 · 3ᵏ = 3^(k+1)."},
+     {"mark": "[1m]", "text": "Therefore (k + 1)! > 3^(k+1), which shows P(k+1) is true.\nBy the Principle of Mathematical Induction, n! > 3ⁿ holds for all integers n ≥ 7."}
+   ],
+   "answer": "Proved for all integers n ≥ 7 (7! = 5040 > 2187 = 3⁷; (k+1)! > (k+1)3ᵏ > 3^(k+1)).",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: n = 6 တွင် 6! = 720 < 729 = 3⁶ ဖြစ်၍ Base Case ကို n = 7 မှ စစစ်ရပါမယ်။ k ≥ 7 ဖြစ်၍ k + 1 ≥ 8 > 3 ဟု အကြောင်းပြချက် ရှင်းလင်းစွာ ရေးပါ။"},
+
+  {"ch": 2, "tier": "secD", "marks": 5,
+   "topic": "Ch 2 · PMI Product-Sum Formula",
+   "q": "Prove by Mathematical Induction that for all positive integers n:\n1·2·3 + 2·3·4 + 3·4·5 + … + n(n+1)(n+2) = n(n+1)(n+2)(n+3) / 4.",
+   "hint": "Verify n = 1 (both sides = 6). Add the (k+1)-th term (k+1)(k+2)(k+3) to P(k) and factor out (k+1)(k+2)(k+3) immediately—do NOT expand!",
+   "steps": [
+     {"mark": "[1m]", "text": "Let P(n) be the given statement.\nBase case n = 1:\nLHS = 1·2·3 = 6.\nRHS = 1(2)(3)(4)/4 = 24/4 = 6.\nSince LHS = RHS, P(1) is true."},
+     {"mark": "[1m]", "text": "Inductive hypothesis:\nAssume P(k) is true for some positive integer k:\n1·2·3 + 2·3·4 + … + k(k+1)(k+2) = k(k+1)(k+2)(k+3) / 4."},
+     {"mark": "[2m]", "text": "Inductive step — prove P(k+1):\nAdd the (k+1)-th term (k+1)(k+2)(k+3) to both sides:\nLHS of P(k+1) = [k(k+1)(k+2)(k+3) / 4] + (k+1)(k+2)(k+3)\nFactor out the common block (k+1)(k+2)(k+3):\n= (k+1)(k+2)(k+3) [ k/4 + 1 ]\n= (k+1)(k+2)(k+3)(k+4) / 4\n= (k+1)[(k+1)+1][(k+1)+2][(k+1)+3] / 4 = RHS of P(k+1)."},
+     {"mark": "[1m]", "text": "Thus P(k+1) is true whenever P(k) is true.\nBy the Principle of Mathematical Induction, P(n) holds for all positive integers n."}
+   ],
+   "answer": "Proved: LHS of P(k+1) simplifies directly to (k+1)(k+2)(k+3)(k+4)/4.",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: ကွင်းများကို လုံးဝ မချဲ့ပါနှင့်! (k+1)(k+2)(k+3) ကို ဘုံဆခွဲကိန်းထုတ်လိုက်ပါက ၂ ကြောင်းတည်းနှင့် အမှားမရှိ အဖြေမှန်ထွက်ပါတယ်။"},
+
+  // --- CHAPTER 3 (1 x 3m, 1 x 5m) ---
+  {"ch": 3, "tier": "secD", "marks": 5,
+   "topic": "Ch 3 · Equation of a Plane Through 3 Points & Unit Normal",
+   "q": "Find the Cartesian equation of the plane passing through the three points P(1, −1, 0), Q(2, 1, −1), and R(−1, 1, 2). Also find a unit vector perpendicular to this plane.",
+   "hint": "Form two vectors in the plane: PQ = Q − P and PR = R − P. Take their cross product n = PQ × PR to get a normal vector, use (r − P)·n = 0, then normalize n.",
+   "steps": [
+     {"mark": "[1m]", "text": "Form two vectors lying in the plane:\nPQ = Q − P = (2 − 1, 1 − (−1), −1 − 0) = (1, 2, −1)\nPR = R − P = (−1 − 1, 1 − (−1), 2 − 0) = (−2, 2, 2)"},
+     {"mark": "[2m]", "text": "Find normal vector n = PQ × PR:\nn = | i   j   k |\n    | 1   2  −1 |\n    | −2  2   2 |\n  = (2·2 − (−1)·2)i − (1·2 − (−1)(−2))j + (1·2 − 2(−2))k\n  = (4 + 2)i − (2 − 2)j + (2 + 4)k = (6, 0, 6).\nSimplify by dividing by 6: n₀ = (1, 0, 1)."},
+     {"mark": "[1m]", "text": "Equation of plane through P(1, −1, 0) with normal (1, 0, 1):\n1(x − 1) + 0(y + 1) + 1(z − 0) = 0  ⇒  x + z = 1.\nCheck all 3 points: P: 1+0=1 ✓, Q: 2+(−1)=1 ✓, R: −1+2=1 ✓."},
+     {"mark": "[1m]", "text": "Unit normal vector:\n|n₀| = √(1² + 0² + 1²) = √2.\nUnit vector perpendicular to the plane: û = ±(1/√2)(i + k) = ±(1/√2, 0, 1/√2)."}
+   ],
+   "answer": "Plane: x + z = 1;  Unit normal: ±(1/√2, 0, 1/√2)",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: Plane ညီမျှခြင်း ရပြီးတိုင်း ပေးထားတဲ့ P, Q, R သုံးမှတ်လုံးကို ပြန်အစားထိုးစစ်ဆေးပါ။ သုံးမှတ်လုံး ညီမျှခြင်းကို ကိုက်ညီမှ ၁၀၀% မှန်ကန်ကြောင်း သေချာပါတယ်။"},
+
+  {"ch": 3, "tier": "secC", "marks": 3,
+   "topic": "Ch 3 · Point-to-Plane Distance & Angle Between Two Planes",
+   "q": "(a) Find the perpendicular distance from the point A(2, −1, 3) to the plane Π₁: 2x − y + 2z = 5.\n(b) Find the acute angle θ between Π₁: 2x − y + 2z = 5 and Π₂: x + 2y − 2z = 7.",
+   "hint": "Rewrite Π₁ as 2x − y + 2z − 5 = 0 for D = |ax₀+by₀+cz₀+d|/√(a²+b²+c²). For angle between planes, use cos θ = |n₁·n₂| / (|n₁||n₂|).",
+   "steps": [
+     {"mark": "[1m]", "text": "(a) Rewrite Π₁ as 2x − y + 2z − 5 = 0, so a = 2, b = −1, c = 2, d = −5.\nD = |2(2) − (−1) + 2(3) − 5| / √(2² + (−1)² + 2²) = |4 + 1 + 6 − 5| / √9 = 6/3 = 2 units."},
+     {"mark": "[1m]", "text": "(b) Normal vectors are n₁ = (2, −1, 2) and n₂ = (1, 2, −2).\n|n₁| = √(4 + 1 + 4) = 3;  |n₂| = √(1 + 4 + 4) = 3.\nn₁ · n₂ = 2(1) + (−1)(2) + 2(−2) = 2 − 2 − 4 = −4."},
+     {"mark": "[1m]", "text": "Acute angle between planes:\ncos θ = |n₁ · n₂| / (|n₁| |n₂|) = |−4| / (3 · 3) = 4/9.\nThus θ = cos⁻¹(4/9) ≈ 63.61°."}
+   ],
+   "answer": "(a) Distance = 2 units;  (b) θ = cos⁻¹(4/9) ≈ 63.61°",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: ညာဘက်က 5 ကို ဘယ်ဘက်ရွှေ့ (−5) ဖို့ မမေ့ပါနှင့်။ Acute Angle ရှာရာတွင် n₁·n₂ အနုတ်ထွက်သော်လည်း ပကတိတန်ဖိုး |−4| = 4 ယူရပါမယ်။"},
+
+  // --- CHAPTER 4 (2 x 3m, 1 x 5m) ---
+  {"ch": 4, "tier": "secC", "marks": 3,
+   "topic": "Ch 4 · Area of Triangle ABC via Vector Cross Product",
+   "q": "Find the area of triangle ABC with vertices A(1, 2, 3), B(2, 5, 1), and C(3, 1, 4).",
+   "hint": "Form two side vectors sharing vertex A: AB = B − A and AC = C − A. Compute AB × AC, find its magnitude, and divide by 2.",
+   "steps": [
+     {"mark": "[1m]", "text": "Form vectors from vertex A:\nAB = B − A = (2 − 1, 5 − 2, 1 − 3) = (1, 3, −2)\nAC = C − A = (3 − 1, 1 − 2, 4 − 3) = (2, −1, 1)"},
+     {"mark": "[1m]", "text": "Compute the cross product AB × AC:\nAB × AC = | i   j   k |\n          | 1   3  −2 |\n          | 2  −1   1 |\n        = (3·1 − (−2)(−1))i − (1·1 − (−2)·2)j + (1(−1) − 3·2)k\n        = (3 − 2)i − (1 + 4)j + (−1 − 6)k = (1, −5, −7)."},
+     {"mark": "[1m]", "text": "Magnitude: |AB × AC| = √(1² + (−5)² + (−7)²) = √(1 + 25 + 49) = √75 = 5√3.\nArea of △ABC = ½ |AB × AC| = (5√3)/2 square units."}
+   ],
+   "answer": "Area of △ABC = (5√3)/2 square units",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: j-component ရှေ့မှာ အမြဲ အနုတ် (−) လက္ခဏာ ပါကြောင်း မမေ့ပါနှင့်။ Triangle Area ဖြစ်၍ နောက်ဆုံးတွင် ၂ ဖြင့် စားဖို့ (½|AB×AC|) သတိပြုပါ။"},
+
+  {"ch": 4, "tier": "secC", "marks": 3,
+   "topic": "Ch 4 · Scalar Triple Product: Volume & Coplanarity",
+   "q": "(a) Find the volume of the parallelepiped determined by u = (2, 1, 0), v = (1, 3, 2), and w = (0, 1, 4).\n(b) Find the value of k so that a = (1, 2, 3), b = (2, k, 4), and c = (3, 5, 7) are coplanar.",
+   "hint": "Use V = |u · (v × w)| for part (a). For part (b), three vectors are coplanar if and only if their scalar triple product a · (b × c) = 0.",
+   "steps": [
+     {"mark": "[1m]", "text": "(a) Compute v × w:\nv × w = (3·4 − 2·1, 2·0 − 1·4, 1·1 − 3·0) = (10, −4, 1).\nDot with u: u · (v × w) = 2(10) + 1(−4) + 0(1) = 20 − 4 = 16.\nVolume V = |16| = 16 cubic units."},
+     {"mark": "[1m]", "text": "(b) Coplanar condition: a · (b × c) = 0.\nCompute b × c = (7k − 20, 12 − 14, 10 − 3k) = (7k − 20, −2, 10 − 3k)."},
+     {"mark": "[1m]", "text": "Dot with a = (1, 2, 3):\n1(7k − 20) + 2(−2) + 3(10 − 3k) = 0\n7k − 20 − 4 + 30 − 9k = 0  ⇒  6 − 2k = 0  ⇒  k = 3."}
+   ],
+   "answer": "(a) Volume = 16 cubic units;  (b) k = 3",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: Volume တွက်ရာတွင် အနုတ်ထွက်လာပါက ပကတိတန်ဖိုး (Absolute Value) ယူပေးရပြီး Coplanar အတွက်မူ [a b c] = 0 နှင့် တန်းညီမျှခြင်းတည်ပါ။"},
+
+  {"ch": 4, "tier": "secD", "marks": 5,
+   "topic": "Ch 4 · Vector Proofs in Geometry (Parallelogram & Midpoint Theorem)",
+   "q": "Using vector methods:\n(a) Prove that the diagonals of a parallelogram bisect each other.\n(b) Prove that the line segment joining the midpoints of two sides of a triangle is parallel to the third side and equal to half its length.",
+   "hint": "Choose one vertex as the origin O and assign position vectors a and b to the two adjacent edges. Express midpoints using the section formula m = (u + v)/2.",
+   "steps": [
+     {"mark": "[1m]", "text": "(a) Let OABC be a parallelogram with origin O, OA = a, and OC = b.\nSince OABC is a parallelogram, AB = OC = b, so the position vector of B is:\nOB = OA + AB = a + b."},
+     {"mark": "[2m]", "text": "Find the midpoints of both diagonals OB and AC:\n• Midpoint M₁ of diagonal OB:  OM₁ = (OO + OB)/2 = (0 + a + b)/2 = ½(a + b).\n• Midpoint M₂ of diagonal AC:  OM₂ = (OA + OC)/2 = ½(a + b).\nSince OM₁ = OM₂, points M₁ and M₂ coincide. Hence the diagonals bisect each other."},
+     {"mark": "[1m]", "text": "(b) Let △OAB have position vectors OA = a and OB = b, so AB = b − a.\nLet M be the midpoint of OA and N be the midpoint of OB.\nThen OM = ½a and ON = ½b."},
+     {"mark": "[1m]", "text": "Compute vector MN:\nMN = ON − OM = ½b − ½a = ½(b − a) = ½ AB.\nSince MN = ½ AB (positive scalar multiple ½), MN is parallel to AB and |MN| = ½|AB|."}
+   ],
+   "answer": "Proved: OM₁ = OM₂ = ½(a + b) for parallelogram diagonals; MN = ½ AB for triangle midpoints.",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: Vector Proof မေးခွန်းများတွင် ပုံကြမ်းတစ်ခုဆွဲပြီး အမှတ် O ကို Origin ထားကာ Position Vector a, b များကို အတိအကျ သတ်မှတ်ဖော်ပြပေးမှ အမှတ်ပြည့်ရပါမယ်။"},
+
+  // --- CHAPTER 5 (1 x 3m, 2 x 5m) ---
+  {"ch": 5, "tier": "secD", "marks": 5,
+   "topic": "Ch 5 · Permutations with Position & Non-Adjacent Restrictions",
+   "q": "The six distinct letters A, B, C, D, E, F are arranged in a row.\n(a) How many arrangements begin with a letter from {A, B, C} and end with a letter from {D, E, F}?\n(b) How many arrangements have the two vowels (A and E) NOT standing next to each other?",
+   "hint": "For (a), fill the restricted first and last positions first, then arrange the remaining 4 letters. For (b), use Complement Counting: Total − (A and E together).",
+   "steps": [
+     {"mark": "[1m]", "text": "(a) Handle restricted endpoints first:\n• 1st position (must be from {A, B, C}): 3 choices.\n• 6th position (must be from {D, E, F}, disjoint from {A, B, C}): 3 choices."},
+     {"mark": "[1m]", "text": "The remaining 4 middle positions can be filled by the 4 unused letters in 4! = 24 ways.\nBy the Multiplication Principle: 3 × 3 × 4! = 9 × 24 = 216 arrangements."},
+     {"mark": "[1m]", "text": "(b) Total unrestricted arrangements of 6 distinct letters = 6! = 720.\nCount unwanted cases where A and E ARE together: treat [AE] as 1 block."},
+     {"mark": "[2m]", "text": "With the block [AE] plus the other 4 letters (B, C, D, F), there are 5 units to arrange: 5! = 120 ways.\nInside the block, A and E can be ordered in 2! = 2 ways (AE or EA).\nTogether count = 5! × 2! = 120 × 2 = 240.\nTherefore, arrangements with A and E NOT together = 720 − 240 = 480."}
+   ],
+   "answer": "(a) 216 arrangements;  (b) 480 arrangements",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: အပိုင်း (a) မှာ ကန့်သတ်ချက်ရှိတဲ့ ရှေ့ဆုံးနဲ့ နောက်ဆုံးနေရာကို အရင်ဖြည့်ပါ။ အပိုင်း (b) မှာ A နဲ့ E အတွင်းပိုင်း နေရာလဲနိုင်တဲ့ 2! နဲ့ မြှောက်ဖို့ မမေ့ပါနှင့်။"},
+
+  {"ch": 5, "tier": "secD", "marks": 5,
+   "topic": "Ch 5 · Majority-Men Committee Selection (Casework)",
+   "q": "From a group of 6 men and 5 women, a committee of 5 members is to be formed. In how many ways can the committee be chosen so that men form a majority?",
+   "hint": "In a committee of 5, 'majority of men' means at least 3 men: strictly 3 disjoint cases — (3M, 2W), (4M, 1W), or (5M, 0W). Use Combinations and add the cases.",
+   "steps": [
+     {"mark": "[1m]", "text": "Since the committee has 5 members, a majority of men means at least 3 men (3, 4, or 5 men).\nOrder does not matter, so we use Combinations across 3 mutually exclusive cases:"},
+     {"mark": "[1m]", "text": "Case 1 (3 men and 2 women):\n6C3 × 5C2 = [6·5·4 / (3·2·1)] × [5·4 / (2·1)] = 20 × 10 = 200."},
+     {"mark": "[1m]", "text": "Case 2 (4 men and 1 woman):\n6C4 × 5C1 = 6C2 × 5 = 15 × 5 = 75."},
+     {"mark": "[1m]", "text": "Case 3 (5 men and 0 women):\n6C5 × 5C0 = 6 × 1 = 6."},
+     {"mark": "[1m]", "text": "By the Addition Principle (disjoint cases):\nTotal committees = 200 + 75 + 6 = 281 ways."}
+   ],
+   "answer": "281 ways",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: 'Majority' ဆိုတာ ထက်ဝက်ကျော် (5 ယောက်အဖွဲ့မှာ အနည်းဆုံး 3 ယောက်) ဖြစ်ပါတယ်။ 6C3 × 8C2 လိုမျိုး မှားမတွက်ပါနှင့်—ကျန်သူများထဲမှ မဟုတ်ဘဲ အမျိုးသား/အမျိုးသမီး Case ခွဲ၍ ပေါင်းမှ ထပ်မနေပါ။"},
+
+  {"ch": 5, "tier": "secC", "marks": 3,
+   "topic": "Ch 5 · Solving a Combination Equation",
+   "q": "Solve the equation  nC2 = n + 5  for the positive integer n, and hence find the value of  nC3.",
+   "hint": "Expand nC2 = n(n − 1)/2, clear the fraction to form a quadratic equation in n, reject any root with n < 2, and compute nC3.",
+   "steps": [
+     {"mark": "[1m]", "text": "Using nC2 = n(n − 1)/2 (valid for integer n ≥ 2):\nn(n − 1) / 2 = n + 5\nn² − n = 2n + 10  ⇒  n² − 3n − 10 = 0."},
+     {"mark": "[1m]", "text": "Factor the quadratic:\n(n − 5)(n + 2) = 0  ⇒  n = 5 or n = −2.\nSince n must be an integer ≥ 2, reject n = −2. Thus n = 5."},
+     {"mark": "[1m]", "text": "Evaluate nC3 at n = 5:\n5C3 = (5 × 4 × 3) / (3 × 2 × 1) = 10."}
+   ],
+   "answer": "n = 5,  and  5C3 = 10",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: n = −2 ကို ဘာကြောင့် ပယ်သလဲ (since n ≥ 2) ရေးပြပြီး မေးခွန်းက တောင်းထားတဲ့ nC3 ကို ဆက်တွက်ဖို့ မမေ့ပါနှင့်။"},
+
+  // --- CHAPTER 6 (1 x 3m, 2 x 5m) ---
+  {"ch": 6, "tier": "secD", "marks": 5,
+   "topic": "Ch 6 · Rotation of Axes: Parabola with xy-Term",
+   "q": "Rotate the coordinate axes to eliminate the xy-term from  x² + 2xy + y² + √2 x − √2 y = 0. Express the equation in the x'y'-system and identify the conic.",
+   "hint": "Here A = 1, B = 2, C = 1 ⇒ cot 2θ = (A − C)/B = 0 ⇒ θ = 45°. Notice x² + 2xy + y² = (x + y)² makes substitution super fast!",
+   "steps": [
+     {"mark": "[1m]", "text": "Compare with Ax² + Bxy + Cy² + Dx + Ey + F = 0: A = 1, B = 2, C = 1.\nDiscriminant check: Δ = B² − 4AC = 4 − 4 = 0 ⇒ Parabola.\nAngle: cot 2θ = (A − C)/B = (1 − 1)/2 = 0 ⇒ 2θ = 90° ⇒ θ = 45° (π/4)."},
+     {"mark": "[1m]", "text": "Rotation formulas with cos 45° = sin 45° = 1/√2:\nx = (x' − y') / √2,   y = (x' + y') / √2."},
+     {"mark": "[2m]", "text": "Compute key combinations cleanly:\n• x + y = (2x')/√2 = √2 x'  ⇒  x² + 2xy + y² = (x + y)² = 2x'².\n• x − y = (−2y')/√2 = −√2 y'  ⇒  √2 x − √2 y = √2(x − y) = √2(−√2 y') = −2y'.\nSubstitute into the equation:\n2x'² − 2y' = 0  ⇒  x'² = y'."},
+     {"mark": "[1m]", "text": "Identify the conic in the x'y'-system:\nx'² = 4(1/4)y' is a parabola with vertex at the origin (0, 0), opening along the positive y'-axis, p = 1/4, focus (0, 1/4) in x'y'-coordinates, and directrix y' = −1/4."}
+   ],
+   "answer": "θ = 45°,  x'² = y'  (Parabola opening along +y'-axis, p = 1/4)",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: x² + 2xy + y² = (x + y)² ဟု ပေါင်းရေးပြီးမှ အစားထိုးခြင်းသည် တစ်ပုဒ်ချင်း ချဲ့တွက်ခြင်းထက် အချိန် ၃ ဆ သက်သာပြီး လက္ခဏာအမှား လုံးဝကင်းပါတယ်။"},
+
+  {"ch": 6, "tier": "secD", "marks": 5,
+   "topic": "Ch 6 · Rotation of Axes: Rotated Ellipse",
+   "q": "By rotating the coordinate axes through a suitable angle θ ∈ (0, π/2), transform  5x² + 6xy + 5y² = 8  into standard form in the x'y'-system. Identify the conic and state its vertices and foci in x'y'-coordinates.",
+   "hint": "A = 5, B = 6, C = 5 ⇒ cot 2θ = 0 ⇒ θ = 45°. Use x² + y² = x'² + y'² and xy = (x'² − y'²)/2 to eliminate xy immediately.",
+   "steps": [
+     {"mark": "[1m]", "text": "Here A = 5, B = 6, C = 5.\nDiscriminant Δ = 6² − 4(5)(5) = 36 − 100 = −64 < 0 ⇒ Ellipse.\ncot 2θ = (A − C)/B = (5 − 5)/6 = 0 ⇒ 2θ = 90° ⇒ θ = 45°."},
+     {"mark": "[1m]", "text": "With θ = 45°, x = (x' − y')/√2 and y = (x' + y')/√2.\nNotice:\n• x² + y² = [(x' − y')² + (x' + y')²]/2 = x'² + y'²\n• xy = (x'² − y'²)/2."},
+     {"mark": "[2m]", "text": "Substitute into 5(x² + y²) + 6xy = 8:\n5(x'² + y'²) + 6[(x'² − y'²)/2] = 8\n5x'² + 5y'² + 3x'² − 3y'² = 8\n8x'² + 2y'² = 8.\nDivide by 8:  x'² / 1 + y'² / 4 = 1."},
+     {"mark": "[1m]", "text": "Identify the ellipse (major axis along y'-axis):\na² = 4 ⇒ a = 2;  b² = 1 ⇒ b = 1;  c = √(a² − b²) = √3.\nIn x'y'-coordinates: Centre (0, 0), vertices (0, ±2), co-vertices (±1, 0), foci (0, ±√3)."}
+   ],
+   "answer": "θ = 45°,  x'²/1 + y'²/4 = 1  (Ellipse; vertices (0, ±2), foci (0, ±√3) in x'y'-plane)",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: 45° လှည့်တိုင်း x²+y² = x'²+y'² နှင့် xy = (x'²−y'²)/2 ဖြစ်ကြောင်း သိထားပါက အလျင်အမြန် တွက်နိုင်ပါတယ်။ y'² အောက်က 4 က ပိုကြီး၍ Major Axis သည် y'-axis ပေါ်တွင် ရှိပါတယ်။"},
+
+  {"ch": 6, "tier": "secC", "marks": 3,
+   "topic": "Ch 6 · Parabola Standard Form, Focus, Directrix & Latus Rectum",
+   "q": "Find the vertex, focus, directrix, and length of the latus rectum of the parabola  x² + 4x + 4y + 32 = 0.",
+   "hint": "Group x-terms on LHS, move y and constant to RHS, complete the square in x, and match with (x − h)² = 4p(y − k).",
+   "steps": [
+     {"mark": "[1m]", "text": "Move y and constant to RHS and complete the square in x:\nx² + 4x = −4y − 32\nx² + 4x + 4 = −4y − 32 + 4\n(x + 2)² = −4y − 28 = −4(y + 7)."},
+     {"mark": "[1m]", "text": "Compare with (x − h)² = 4p(y − k):\nh = −2,  k = −7,  and  4p = −4 ⇒ p = −1 (opens downward).\nVertex: (h, k) = (−2, −7)."},
+     {"mark": "[1m]", "text": "• Focus: (h, k + p) = (−2, −7 + (−1)) = (−2, −8).\n• Directrix: y = k − p = −7 − (−1) = −6.\n• Length of latus rectum: |4p| = |−4| = 4 units."}
+   ],
+   "answer": "Vertex (−2, −7), Focus (−2, −8), Directrix y = −6, Latus Rectum = 4",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: 4p = −4 ဖြစ်၍ p = −1 (အောက်ဘက်သို့ ပွင့်သော Parabola) ဖြစ်ပါတယ်။ Focus သည် Vertex အောက် ၁ ယူနစ် (−2, −8) တွင်ရှိပြီး Directrix သည် Vertex အပေါ် ၁ ယူနစ် (y = −6) တွင် ရှိပါတယ်။"},
+
+  // --- CHAPTER 7 (2 x 3m, 1 x 5m) ---
+  {"ch": 7, "tier": "secD", "marks": 5,
+   "topic": "Ch 7 · Complete Graph Analysis of y = 3 cot(2x)",
+   "q": "For the function  y = 3 cot(2x), determine its period, vertical asymptotes, domain, range, and key points over one full period (0, π/2) needed to sketch the graph.",
+   "hint": "Recall cot u = cos u / sin u has period π and asymptotes where sin u = 0 (u = kπ). Here u = 2x, so divide period and asymptote locations by 2.",
+   "steps": [
+     {"mark": "[1m]", "text": "Period:\nFor y = a cot(bx), period = π / |b| = π / 2.\n(Note: cotangent has NO amplitude; the factor 3 stretches the curve vertically by 3.)"},
+     {"mark": "[1m]", "text": "Vertical asymptotes:\ncot(2x) = cos(2x) / sin(2x) is undefined when sin(2x) = 0:\n2x = kπ  ⇒  x = kπ / 2,   for all integers k ∈ ℤ.\nConsecutive asymptotes for one principal branch: x = 0 and x = π/2."},
+     {"mark": "[1m]", "text": "Domain and Range:\n• Domain = { x ∈ ℝ : x ≠ kπ/2, k ∈ ℤ }\n• Range = ℝ = (−∞, ∞)."},
+     {"mark": "[2m]", "text": "Key points on one period (0, π/2) — divide into 4 quarters (π/8, π/4, 3π/8):\n• x = π/8:  y = 3 cot(π/4) = 3(1) = 3   ⇒ (π/8, 3)\n• x = π/4:  y = 3 cot(π/2) = 3(0) = 0   ⇒ (π/4, 0)  (x-intercept)\n• x = 3π/8: y = 3 cot(3π/4) = 3(−1) = −3 ⇒ (3π/8, −3)\nAs x → 0⁺, y → +∞; as x → (π/2)⁻, y → −∞ (strictly decreasing on each branch). Repeat every π/2."}
+   ],
+   "answer": "Period π/2; VA: x = kπ/2; Domain: x ≠ kπ/2; Range: ℝ; Key points: (π/8, 3), (π/4, 0), (3π/8, −3).",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: cot(2x) သည် ဘယ်မှညာသို့ အောက်ဆင်း (Decreasing) သွားသော Graph ဖြစ်ပြီး tan နှင့် ပြောင်းပြန်ဖြစ်ပါတယ်။ Asymptote မျဉ်းပြတ်များ (x = 0, ±π/2, ±π) ကို သေချာဆွဲပြပါ။"},
+
+  {"ch": 7, "tier": "secC", "marks": 3,
+   "topic": "Ch 7 · Solving a Quadratic Trigonometric Equation",
+   "q": "Solve  2 cos²x − sin x − 1 = 0  for  0 ≤ x ≤ 2π.",
+   "hint": "Use cos²x = 1 − sin²x to convert the entire equation into a quadratic in sin x, factor it, and list ALL solutions in [0, 2π].",
+   "steps": [
+     {"mark": "[1m]", "text": "Substitute cos²x = 1 − sin²x:\n2(1 − sin²x) − sin x − 1 = 0\n2 − 2 sin²x − sin x − 1 = 0\n2 sin²x + sin x − 1 = 0."},
+     {"mark": "[1m]", "text": "Factor the quadratic in sin x:\n(2 sin x − 1)(sin x + 1) = 0\n⇒ sin x = 1/2   or   sin x = −1."},
+     {"mark": "[1m]", "text": "Solve on [0, 2π]:\n• sin x = 1/2 (Quadrants I & II):  x = π/6,  5π/6.\n• sin x = −1 (negative y-axis):    x = 3π/2.\nAll three solutions check cleanly in the original equation."}
+   ],
+   "answer": "x = π/6,  5π/6,  3π/2",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: sin x = 1/2 အတွက် [0, 2π] အတွင်း Quadrant I (π/6) ရော Quadrant II (5π/6) ပါ နှစ်ခုလုံး ရေးရပါမယ်။ တစ်ခုကျန်ခဲ့လျှင် အမှတ်လျော့ပါမယ်။"},
+
+  {"ch": 7, "tier": "secC", "marks": 3,
+   "topic": "Ch 7 · Exact Value of Composite Inverse Trig Expression",
+   "q": "Find the exact value of  sin( cos⁻¹(3/5) + tan⁻¹(5/12) ).",
+   "hint": "Set A = cos⁻¹(3/5) and B = tan⁻¹(5/12). Both A and B lie in Quadrant I! Use 3-4-5 and 5-12-13 right triangles with sin(A + B) = sin A cos B + cos A sin B.",
+   "steps": [
+     {"mark": "[1m]", "text": "Let A = cos⁻¹(3/5) ∈ [0, π/2] ⇒ cos A = 3/5.\nBy Pythagoras (3-4-5 triangle): sin A = √(1 − 9/25) = 4/5."},
+     {"mark": "[1m]", "text": "Let B = tan⁻¹(5/12) ∈ (0, π/2) ⇒ tan B = 5/12.\nHypotenuse = √(5² + 12²) = 13 (5-12-13 triangle), so sin B = 5/13 and cos B = 12/13."},
+     {"mark": "[1m]", "text": "Apply the angle-sum identity:\nsin(A + B) = sin A cos B + cos A sin B\n           = (4/5)(12/13) + (3/5)(5/13)\n           = 48/65 + 15/65 = 63/65."}
+   ],
+   "answer": "63/65",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: Inverse Trig ပေါင်းလဒ်တွေကို Calculator မလိုဘဲ ထောင့်မှန်တြိဂံ (Right Triangle) ဆွဲပြီး sin(A+B) Formula နဲ့ တွက်ရပါတယ်။"},
+
+  // --- CHAPTER 8 (2 x 3m, 1 x 5m) ---
+  {"ch": 8, "tier": "secC", "marks": 3,
+   "topic": "Ch 8 · Exponential Quadratic & Logarithmic Equation with Domain Check",
+   "q": "Solve each equation for real x:\n(a) 2^(2x) − 5·2ˣ + 4 = 0\n(b) log₂(x − 1) + log₂(x − 3) = 3",
+   "hint": "In (a), substitute u = 2ˣ > 0. In (b), state domain x > 3 first, combine logs via product rule, solve the quadratic, and reject extraneous roots!",
+   "steps": [
+     {"mark": "[1m]", "text": "(a) Let u = 2ˣ (u > 0). Then 2^(2x) = (2ˣ)² = u²:\nu² − 5u + 4 = 0  ⇒  (u − 1)(u − 4) = 0  ⇒  u = 1 or u = 4.\n• 2ˣ = 1 = 2⁰ ⇒ x = 0.\n• 2ˣ = 4 = 2² ⇒ x = 2."},
+     {"mark": "[1m]", "text": "(b) Domain requirement: x − 1 > 0 AND x − 3 > 0  ⇒  x > 3.\nCombine logarithms: log₂[(x − 1)(x − 3)] = 3.\nConvert to exponential form: (x − 1)(x − 3) = 2³ = 8."},
+     {"mark": "[1m]", "text": "Expand and solve:\nx² − 4x + 3 = 8  ⇒  x² − 4x − 5 = 0  ⇒  (x − 5)(x + 1) = 0.\nThus x = 5 or x = −1.\nCheck domain (x > 3): reject x = −1 (makes log₂(−2) undefined). Only x = 5 is valid."}
+   ],
+   "answer": "(a) x = 0, 2;  (b) x = 5 (x = −1 rejected)",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: Logarithm ညီမျှခြင်းဖြေရှင်းတိုင်း အဖြေရပြီးနောက် မူလ Log အတွင်း အပေါင်းကိန်းဖြစ်မဖြစ် (Domain Check) မဖြစ်မနေ စစ်ဆေးပြီး ပယ်ရမည့်အဖြေကို ပယ်ပြပါ။"},
+
+  {"ch": 8, "tier": "secC", "marks": 3,
+   "topic": "Ch 8 · Implicit & Logarithmic Differentiation",
+   "q": "(a) Find dy/dx implicitly if  x ln y + e^(xy) = 3xy³.\n(b) Use logarithmic differentiation to find dy/dx for  y = x^(sin x)  (x > 0).",
+   "hint": "In (a), apply the product rule carefully to all three terms (x ln y, e^(xy), 3xy³) and attach y' to every y-derivative. In (b), take ln both sides first.",
+   "steps": [
+     {"mark": "[1m]", "text": "(a) Differentiate both sides of x ln y + e^(xy) = 3xy³ w.r.t. x:\n• d/dx(x ln y) = 1·ln y + x·(1/y)y'\n• d/dx(e^(xy)) = e^(xy)·(y + xy')\n• d/dx(3xy³) = 3y³ + 9xy²y'\nSo: ln y + (x/y)y' + y e^(xy) + x e^(xy) y' = 3y³ + 9xy² y'."},
+     {"mark": "[1m]", "text": "Group all y' terms on LHS:\ny' [ x/y + x e^(xy) − 9xy² ] = 3y³ − ln y − y e^(xy)\n⇒ dy/dx = (3y³ − ln y − y e^(xy)) / (x/y + x e^(xy) − 9xy²)."},
+     {"mark": "[1m]", "text": "(b) Take ln of both sides of y = x^(sin x):\nln y = sin x · ln x.\nDifferentiate w.r.t. x: (1/y)(dy/dx) = cos x · ln x + sin x · (1/x).\nMultiply by y = x^(sin x):\ndy/dx = x^(sin x) [ cos x · ln x + (sin x)/x ]."}
+   ],
+   "answer": "(a) dy/dx = (3y³ − ln y − y e^(xy)) / (x/y + x e^(xy) − 9xy²);  (b) x^(sin x)[cos x ln x + (sin x)/x]",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: e^(xy) ကို Differentiate လုပ်လျှင် e^(xy)(y + xy') ဟု Product Rule သုံးဖို့ မမေ့ပါနှင့်။ y = x^(sin x) ကို Power Rule ဖြင့် တွက်ပါက လုံးဝမှားပါမယ်။"},
+
+  {"ch": 8, "tier": "secD", "marks": 5,
+   "topic": "Ch 8 · Graphing Exponential & Logarithmic Functions with Asymptotes",
+   "q": "Analyze the asymptotes, domain, range, intercepts, and 3 key points needed to sketch:\n(a) y = 3 · 2^(x+1) − 2\n(b) y = log₂(x − 2) + 3",
+   "hint": "Match (a) with a·b^(x−h)+k (HA: y = k) and (b) with a·log_b(x−h)+k (VA: x = h, Domain: x > h). Choose x values that make exponents/logs clean integers!",
+   "steps": [
+     {"mark": "[1m]", "text": "(a) Exponential y = 3 · 2^(x+1) − 2  (a = 3 > 0, b = 2 > 1, h = −1, k = −2):\n• Domain = ℝ = (−∞, ∞)\n• Horizontal Asymptote: y = −2\n• Range = (−2, ∞)  (increasing everywhere since a > 0, b > 1)."},
+     {"mark": "[1m]", "text": "Intercepts & key points for y = 3 · 2^(x+1) − 2:\n• y-intercept (x = 0): y = 3(2¹) − 2 = 4 ⇒ (0, 4)\n• x-intercept (y = 0): 3·2^(x+1) = 2 ⇒ 2^(x+1) = 2/3 ⇒ x = log₂(2/3) − 1 = log₂(1/3) ≈ −1.585\n• Clean table points: x = −1 ⇒ (−1, 1);  x = 0 ⇒ (0, 4);  x = 1 ⇒ (1, 10)."},
+     {"mark": "[1m]", "text": "(b) Logarithmic y = log₂(x − 2) + 3  (b = 2 > 1, h = 2, k = 3):\n• Domain: x − 2 > 0 ⇒ (2, ∞)\n• Vertical Asymptote: x = 2\n• Range = ℝ = (−∞, ∞)  (increasing on (2, ∞))."},
+     {"mark": "[2m]", "text": "Intercepts & key points for y = log₂(x − 2) + 3:\n• y-intercept: NONE (since x = 0 is outside domain (2, ∞))\n• x-intercept (y = 0): log₂(x − 2) = −3 ⇒ x − 2 = 2⁻³ = 1/8 ⇒ x = 17/8 = 2.125 ⇒ (17/8, 0)\n• Clean integer points (set x − 2 = 1, 2, 4):\n  x = 3 ⇒ (3, 3);   x = 4 ⇒ (4, 4);   x = 6 ⇒ (6, 5).\nDraw dashed line y = −2 for (a) and dashed line x = 2 for (b)."}
+   ],
+   "answer": "(a) HA y=−2, D=ℝ, R=(−2,∞), pts (−1,1),(0,4),(1,10);  (b) VA x=2, D=(2,∞), R=ℝ, pts (3,3),(4,4),(6,5).",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: Log Graph အတွက် အမှတ်ရွေးလျှင် x − 2 ကို Base 2 ၏ Power များ (1, 2, 4) ဖြစ်အောင် x = 3, 4, 6 ရွေးပါက ဂဏန်းပြည့်လှလှလေးများ ရရှိပါတယ်။"},
+
+  // --- CHAPTER 9 (1 x 3m, 2 x 5m) ---
+  {"ch": 9, "tier": "secC", "marks": 3,
+   "topic": "Ch 9 · Linearization Approximation of √120",
+   "q": "Use the linearization of f(x) = √x at a suitable value x = a to approximate √120.",
+   "hint": "Choose the closest perfect square a = 121 (since √121 = 11), compute f'(x) = 1/(2√x), form L(x) = f(a) + f'(a)(x − a), and evaluate L(120).",
+   "steps": [
+     {"mark": "[1m]", "text": "Let f(x) = √x = x^(1/2), and pick a = 121 (closest perfect square to 120).\nThen f(121) = √121 = 11.\nDerivative: f'(x) = 1 / (2√x)  ⇒  f'(121) = 1 / (2·11) = 1/22."},
+     {"mark": "[1m]", "text": "Write the linearization formula at a = 121:\nL(x) = f(121) + f'(121)(x − 121) = 11 + (1/22)(x − 121)."},
+     {"mark": "[1m]", "text": "Substitute x = 120 (note x − 121 = −1):\n√120 ≈ L(120) = 11 + (1/22)(−1) = 11 − 1/22 = 241/22 ≈ 10.9545."}
+   ],
+   "answer": "√120 ≈ 241/22 ≈ 10.9545  (exact value ≈ 10.95445)",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: (x − a) = 120 − 121 = −1 (အနုတ်) ဖြစ်ကြောင်း သတိပြုပါ။ 11 + 1/22 ဟု မှားပေါင်းမိလျှင် အဖြေမှားသွားပါမယ်။"},
+
+  {"ch": 9, "tier": "secD", "marks": 5,
+   "topic": "Ch 9 · Complete Curve Analysis of f(x) = x⁴ − 4x³",
+   "q": "For  f(x) = x⁴ − 4x³, find all critical points, intervals of increase and decrease, local extrema, concavity intervals, and inflection points.",
+   "hint": "Factor f'(x) = 4x²(x − 3) and build a sign chart! Watch out at x = 0: x² does NOT change sign, so x = 0 is NOT an extremum—check f''(x) = 12x(x − 2)!",
+   "steps": [
+     {"mark": "[1m]", "text": "First derivative & critical points:\nf'(x) = 4x³ − 12x² = 4x²(x − 3).\nSet f'(x) = 0 ⇒ critical numbers x = 0 and x = 3.\nCorresponding points: (0, 0) and (3, 3⁴ − 4·3³) = (3, −27)."},
+     {"mark": "[1m]", "text": "Sign chart of f'(x) = 4x²(x − 3) (note 4x² ≥ 0 everywhere):\n• On (−∞, 0): f'(x) < 0  (decreasing)\n• On (0, 3):  f'(x) < 0  (decreasing)\n• On (3, ∞):  f'(x) > 0  (increasing)\nSo f is decreasing on (−∞, 3] and increasing on [3, ∞)."},
+     {"mark": "[1m]", "text": "Local extrema (First Derivative Test):\n• At x = 0: f' does NOT change sign (− to −) ⇒ neither local max nor local min.\n• At x = 3: f' changes from − to + ⇒ local (and global) minimum at (3, −27)."},
+     {"mark": "[2m]", "text": "Second derivative, concavity & inflection points:\nf''(x) = 12x² − 24x = 12x(x − 2) = 0  ⇒  x = 0,  x = 2.\nSign of f''(x):\n• (−∞, 0): f'' > 0 (concave UP ∪)\n• (0, 2):  f'' < 0 (concave DOWN ∩)\n• (2, ∞):  f'' > 0 (concave UP ∪)\nSince f'' changes sign at both x = 0 and x = 2, the inflection points are (0, 0) and (2, 16 − 32) = (2, −16)."}
+   ],
+   "answer": "Decreasing (−∞, 3], Increasing [3, ∞); Local min (3, −27); Inflection points (0, 0) & (2, −16).",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: f'(0) = 0 ဖြစ်တိုင်း Max/Min ဖြစ်မသွားပါ! x = 0 မှာ လက္ခဏာမပြောင်း၍ Extrema မဟုတ်ဘဲ Inflection Point သာ ဖြစ်ကြောင်း သေချာရှင်းပြမှ 5-mark အပြည့်ရပါမယ်။"},
+
+  {"ch": 9, "tier": "secD", "marks": 5,
+   "topic": "Ch 9 · Optimization: Max Area Rectangle Inscribed Under a Parabola",
+   "q": "A rectangle has its base on the x-axis and its upper two vertices on the parabola  y = 27 − x². Find the dimensions and the maximum possible area of the rectangle.",
+   "hint": "By symmetry, place the bottom vertices at (−x, 0) and (x, 0), so width = 2x and height = 27 − x² for 0 < x < 3√3. Maximize A(x) = 2x(27 − x²).",
+   "steps": [
+     {"mark": "[1m]", "text": "By symmetry about the y-axis, let the upper-right vertex be (x, y) with x > 0 and y = 27 − x² > 0.\nDomain: 0 < x < √27 = 3√3.\nRectangle width = 2x,  height = y = 27 − x²."},
+     {"mark": "[1m]", "text": "Area function:\nA(x) = width × height = 2x(27 − x²) = 54x − 2x³."},
+     {"mark": "[1m]", "text": "Differentiate and find critical point:\nA'(x) = 54 − 6x² = 0  ⇒  6x² = 54  ⇒  x² = 9  ⇒  x = 3  (since x > 0)."},
+     {"mark": "[1m]", "text": "Verify maximum using the Second Derivative Test:\nA''(x) = −12x.\nAt x = 3: A''(3) = −36 < 0 ⇒ A(x) attains its absolute maximum at x = 3."},
+     {"mark": "[1m]", "text": "Compute dimensions and maximum area:\n• Width = 2x = 2(3) = 6 units\n• Height = 27 − 3² = 18 units\n• Maximum Area = 6 × 18 = 108 square units."}
+   ],
+   "answer": "Dimensions: width = 6, height = 18;  Maximum Area = 108 square units",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: အကျယ် (Width) သည် x မဟုတ်ဘဲ 2x ဖြစ်ကြောင်း သတိပြုပါ။ Second Derivative Test (A''(3) = −36 < 0) ဖြင့် Maximum ဖြစ်ကြောင်း သက်သေပြမှ နောက်ဆုံး 1-mark အပြည့်ရပါမယ်။"},
+
+  // --- CHAPTER 10 (2 x 3m, 1 x 5m) ---
+  {"ch": 10, "tier": "secD", "marks": 5,
+   "topic": "Ch 10 · Repeated Integration by Parts",
+   "q": "Evaluate the indefinite integral  ∫ x² e^(2x) dx.",
+   "hint": "Use LIATE: pick u = x² (Algebraic) and dv = e^(2x) dx (Exponential). Apply Integration by Parts twice carefully, remembering ∫ e^(2x) dx = ½ e^(2x).",
+   "steps": [
+     {"mark": "[1m]", "text": "First Integration by Parts (LIATE: A before E):\nLet u = x²  ⇒  du = 2x dx\nLet dv = e^(2x) dx  ⇒  v = (1/2) e^(2x)."},
+     {"mark": "[1m]", "text": "Apply ∫ u dv = uv − ∫ v du:\n∫ x² e^(2x) dx = (1/2) x² e^(2x) − ∫ (1/2) e^(2x) · 2x dx\n               = (1/2) x² e^(2x) − ∫ x e^(2x) dx."},
+     {"mark": "[2m]", "text": "Second Integration by Parts on I₁ = ∫ x e^(2x) dx:\nLet u₁ = x  ⇒  du₁ = dx;   dv₁ = e^(2x) dx  ⇒  v₁ = (1/2) e^(2x).\nI₁ = (1/2) x e^(2x) − ∫ (1/2) e^(2x) dx\n   = (1/2) x e^(2x) − (1/4) e^(2x)."},
+     {"mark": "[1m]", "text": "Substitute I₁ back (watch the minus sign!):\n∫ x² e^(2x) dx = (1/2) x² e^(2x) − [ (1/2) x e^(2x) − (1/4) e^(2x) ] + C\n               = (1/2) x² e^(2x) − (1/2) x e^(2x) + (1/4) e^(2x) + C\n               = (1/4) e^(2x) (2x² − 2x + 1) + C."}
+   ],
+   "answer": "(1/4) e^(2x) (2x² − 2x + 1) + C",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: ဒုတိယအကြိမ် Integration by Parts လုပ်ပြီး ပြန်အစားထိုးရာတွင် အနုတ်လက္ခဏာရှေ့မှာ ကွင်း [ ... ] ထည့်ရေးခြင်းဖြင့် +(1/4)e^(2x) လက္ခဏာ မမှားအောင် ကာကွယ်ပါ။"},
+
+  {"ch": 10, "tier": "secC", "marks": 3,
+   "topic": "Ch 10 · Integration by Partial Fractions",
+   "q": "Evaluate  ∫ (5x + 1) / [(x − 1)(x + 2)] dx.",
+   "hint": "The degree of numerator (1) < degree of denominator (2). Write as A/(x − 1) + B/(x + 2), clear denominators, plug in x = 1 and x = −2, and integrate.",
+   "steps": [
+     {"mark": "[1m]", "text": "Decompose into partial fractions:\n(5x + 1) / [(x − 1)(x + 2)] = A / (x − 1) + B / (x + 2)\nMultiply both sides by (x − 1)(x + 2):\n5x + 1 = A(x + 2) + B(x − 1)."},
+     {"mark": "[1m]", "text": "Solve for A and B by substitution:\n• Set x = 1:  5(1) + 1 = A(3) + 0  ⇒  6 = 3A  ⇒  A = 2.\n• Set x = −2: 5(−2) + 1 = 0 + B(−3)  ⇒  −9 = −3B  ⇒  B = 3."},
+     {"mark": "[1m]", "text": "Integrate term by term:\n∫ [ 2/(x − 1) + 3/(x + 2) ] dx = 2 ln|x − 1| + 3 ln|x + 2| + C."}
+   ],
+   "answer": "2 ln|x − 1| + 3 ln|x + 2| + C",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: ln အတွင်း ပကတိတန်ဖိုး |x − 1|, |x + 2| နှင့် Constant + C ထည့်ရေးဖို့ ဘယ်တော့မှ မမေ့ပါနှင့်။"},
+
+  {"ch": 10, "tier": "secC", "marks": 3,
+   "topic": "Ch 10 · Algebraic u-Substitution with Extra x-Factor",
+   "q": "Evaluate  ∫ 3x √(x + 1) dx.",
+   "hint": "Let u = x + 1, so dx = du AND x = u − 1. Rewrite the entire integrand in u, distribute u^(1/2), integrate power by power, and substitute back.",
+   "steps": [
+     {"mark": "[1m]", "text": "Let u = x + 1. Then du = dx and x = u − 1.\nRewrite the integral completely in terms of u:\n∫ 3(u − 1) u^(1/2) du = 3 ∫ (u^(3/2) − u^(1/2)) du."},
+     {"mark": "[1m]", "text": "Integrate using the power rule:\n= 3 [ (2/5) u^(5/2) − (2/3) u^(3/2) ] + C\n= (6/5) u^(5/2) − 2 u^(3/2) + C."},
+     {"mark": "[1m]", "text": "Substitute u = x + 1 back:\n= (6/5)(x + 1)^(5/2) − 2(x + 1)^(3/2) + C."}
+   ],
+   "answer": "(6/5)(x + 1)^(5/2) − 2(x + 1)^(3/2) + C",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: u = x + 1 ထားပြီးနောက် ရှေ့က x ကို x = u − 1 ဟု ပြောင်းထည့်ပေးရပါမယ်။ နောက်ဆုံးအဖြေကို x ဖြင့် ပြန်ပြောင်းရေးဖို့ မမေ့ပါနှင့်။"},
+
+  // --- CHAPTER 11 (1 x 3m, 2 x 5m) ---
+  {"ch": 11, "tier": "secC", "marks": 3,
+   "topic": "Ch 11 · Area Enclosed Between Two Curves",
+   "q": "Find the area of the region enclosed by the parabola  y = x²  and the line  y = 4x.",
+   "hint": "Find intersection points by solving x² = 4x. Check which curve is upper on [0, 4] (4x ≥ x²), then evaluate ∫₀⁴ (4x − x²) dx.",
+   "steps": [
+     {"mark": "[1m]", "text": "Find points of intersection:\nx² = 4x  ⇒  x² − 4x = 0  ⇒  x(x − 4) = 0  ⇒  x = 0 and x = 4.\nPoints of intersection: (0, 0) and (4, 16)."},
+     {"mark": "[1m]", "text": "Determine upper and lower curves on [0, 4] (test x = 1: line y = 4 > parabola y = 1):\nArea = ∫₀⁴ (upper − lower) dx = ∫₀⁴ (4x − x²) dx."},
+     {"mark": "[1m]", "text": "Evaluate the definite integral:\nArea = [ 2x² − x³/3 ]₀⁴ = (2·16 − 64/3) − 0 = 32 − 64/3 = (96 − 64)/3 = 32/3 square units."}
+   ],
+   "answer": "32/3 square units",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: ကြားထဲက x = 1 ကို အစားထိုးစစ်ဆေးပြီး အပေါ်မျဉ်း 4x ထဲက အောက်မျဉ်း x² ကို နုတ်ပါ။ ယူနစ် (square units) ထည့်ရေးပါ။"},
+
+  {"ch": 11, "tier": "secD", "marks": 5,
+   "topic": "Ch 11 · Washer Method Volume of Revolution",
+   "q": "Find the volume of the solid generated by revolving the region bounded by  y = √(25 − x²)  and  y = 3  about the x-axis.",
+   "hint": "Find intersections √(25 − x²) = 3 ⇒ x = ±4. Identify outer radius R(x) = √(25 − x²) and inner radius r(x) = 3, then use V = π ∫ (R² − r²) dx.",
+   "steps": [
+     {"mark": "[1m]", "text": "Find intersection limits:\n√(25 − x²) = 3  ⇒  25 − x² = 9  ⇒  x² = 16  ⇒  x = −4 and x = 4.\nNote y = √(25 − x²) is the upper semicircle of radius 5, lying above y = 3 on [−4, 4]."},
+     {"mark": "[1m]", "text": "Set up Washer Method radii about the x-axis:\n• Outer radius: R(x) = √(25 − x²)  ⇒  [R(x)]² = 25 − x²\n• Inner radius: r(x) = 3           ⇒  [r(x)]² = 9."},
+     {"mark": "[1m]", "text": "Write the volume integral:\nV = π ∫₋₄⁴ ( [R(x)]² − [r(x)]² ) dx = π ∫₋₄⁴ [ (25 − x²) − 9 ] dx = π ∫₋₄⁴ (16 − x²) dx."},
+     {"mark": "[2m]", "text": "Use even symmetry (16 − x² is even on [−4, 4]):\nV = 2π ∫₀⁴ (16 − x²) dx = 2π [ 16x − x³/3 ]₀⁴\n  = 2π ( 64 − 64/3 ) = 2π ( 128/3 ) = 256π / 3 cubic units."}
+   ],
+   "answer": "V = 256π / 3 cubic units",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: Washer Method မှာ (R − r)² မဟုတ်ဘဲ R² − r² ဖြစ်ကြောင်း အမြဲသတိရပါ။ −4 မှ 4 အထိ Even Function ဖြစ်၍ 2∫₀⁴ ဟု တွက်ခြင်းက အနုတ်လက္ခဏာအမှားကို ကာကွယ်ပေးပါတယ်။"},
+
+  {"ch": 11, "tier": "secD", "marks": 5,
+   "topic": "Ch 11 · Cross-Section Solid Volume (Semicircular Slices)",
+   "q": "The base of a solid is the triangular region bounded by the line  2x + 3y = 6  and the coordinate axes  x = 0  and  y = 0. Every cross-section perpendicular to the x-axis is a semicircle whose diameter lies in the base. Find the volume of the solid.",
+   "hint": "Solve for y = (6 − 2x)/3 over x ∈ [0, 3]. The diameter is d(x) = y, so radius r(x) = d/2 = (3 − x)/3 and semicircle area A(x) = ½πr² = (π/8)d².",
+   "steps": [
+     {"mark": "[1m]", "text": "Describe the triangular base:\n2x + 3y = 6  ⇒  y = (6 − 2x)/3 = 2 − (2/3)x.\nx-intercept (y = 0): x = 3;  y-intercept (x = 0): y = 2.\nSo the base extends over 0 ≤ x ≤ 3, with vertical span y from 0 to (6 − 2x)/3."},
+     {"mark": "[1m]", "text": "Express diameter and radius of each semicircular cross-section:\nDiameter d(x) = (6 − 2x)/3 = (2/3)(3 − x).\nRadius r(x) = d(x) / 2 = (3 − x) / 3."},
+     {"mark": "[1m]", "text": "Cross-sectional area of a semicircle:\nA(x) = (1/2) π [r(x)]² = (π/2) · [(3 − x)² / 9] = (π / 18)(3 − x)².\n(Equivalently, A(x) = (π/8) d² = (π/8)·(4/9)(3 − x)² = (π/18)(3 − x)².)"},
+     {"mark": "[2m]", "text": "Integrate A(x) from x = 0 to x = 3:\nV = ∫₀³ (π / 18)(3 − x)² dx\nLet u = 3 − x (du = −dx), or integrate directly:\nV = (π / 18) [ −(3 − x)³ / 3 ]₀³\n  = (π / 18) [ 0 − (−27 / 3) ] = (π / 18)(9) = π / 2 cubic units."}
+   ],
+   "answer": "V = π / 2 cubic units",
+   "advice": "🇲🇲 စာမေးပွဲအကြံပြုချက်: Semicircle တွင် အခြေအလျား y သည် Diameter ဖြစ်၍ Radius r = y/2 ဖြစ်ပြီး Area သည် ½πr² = (π/8)y² ဖြစ်ပါတယ်။ πr² (စက်ဝိုင်းအပြည့်) နှင့် မမှားပါစေနှင့်။"}
+];
+
+const $ = id => document.getElementById(id);
+const chNames = [
+  "Complex Numbers", "Mathematical Induction", "Analytical Solid Geometry",
+  "Vector Algebra", "Permutations and Combinations", "Conic Sections",
+  "Trigonometric Functions", "Logarithmic and Exponential Functions",
+  "Application of Differentiation", "Method of Integration", "Application of Integration"
+];
+
+let reviewed = {};
+try {
+  reviewed = JSON.parse(localStorage.getItem('mathWorkedReviewed') || '{}') || {};
+} catch (e) { reviewed = {}; }
+
+let activeTier = 'all';
+
+for (let i = 1; i <= 11; i++) {
+  const o = document.createElement('option');
+  o.value = i;
+  o.textContent = 'Chapter ' + i + ' · ' + chNames[i - 1];
+  $('chapter').append(o);
+}
+
+const cntC = rows.filter(r => r.tier === 'secC').length;
+const cntD = rows.filter(r => r.tier === 'secD').length;
+$('cnt-all').textContent = rows.length;
+$('cnt-c').textContent = cntC;
+$('cnt-d').textContent = cntD;
+$('stat-total').textContent = rows.length + ' Worked Examples';
+
+function el(tag, t, cls) {
+  const n = document.createElement(tag);
+  if (t !== undefined && t !== null) n.textContent = t;
+  if (cls) n.className = cls;
+  return n;
+}
+
+function update(shown) {
+  const doneCount = rows.filter((r, i) => reviewed[i]).length;
+  $('count').textContent = shown + ' examples shown • ' + doneCount + '/' + rows.length + ' reviewed';
+  $('stat-done').textContent = doneCount + '/' + rows.length + ' Reviewed';
+}
+
+function render() {
+  const target = $('cards');
+  target.replaceChildren();
+  const chVal = $('chapter').value;
+  const q = $('search').value.trim().toLowerCase();
+  const onlyUnfinished = $('unfinished').checked;
+  let count = 0;
+
+  rows.forEach((r, i) => {
+    const tier = r.tier || 'std';
+    if (activeTier !== 'all' && tier !== activeTier) return;
+    if (chVal !== 'all' && Number(chVal) !== r.ch) return;
+    if (onlyUnfinished && reviewed[i]) return;
+
+    const hay = [
+      r.topic, r.q, r.hint || '', r.solution || '', r.answer || '', r.advice || '',
+      (r.steps || []).map(s => s.text).join(' '),
+      'chapter ' + r.ch, chNames[r.ch - 1]
+    ].join(' ').toLowerCase();
+    if (q && !hay.includes(q)) return;
+
+    count++;
+    const cardCls = 'card' + (tier === 'secC' ? ' sec-c' : tier === 'secD' ? ' sec-d' : '') + (reviewed[i] ? ' done' : '');
+    const a = el('article', '', cardCls);
+
+    const top = el('div', '', 'card-top');
+    const badges = el('div', '', 'badges');
+    badges.append(el('span', 'Chapter ' + r.ch, 'ch-pill'));
+    if (tier === 'secC') badges.append(el('span', 'Section C · 3 Marks', 'tag-3m'));
+    else if (tier === 'secD') badges.append(el('span', 'Section D · 5 Marks', 'tag-5m'));
+    else badges.append(el('span', 'Standard Practice', 'tag-std'));
+    if (reviewed[i]) badges.append(el('span', '✓ Reviewed', 'tag-done'));
+    top.append(badges);
+    a.append(top);
+
+    a.append(el('h2', r.topic));
+    a.append(el('div', r.q, 'q-box'));
+
+    const t = el('textarea', '');
+    t.placeholder = 'အရင် ကိုယ်တိုင်တွက်ကြည့်ပါ။ (Try solving step-by-step here before opening the model solution…)';
+    t.setAttribute('aria-label', 'Your working for ' + r.topic);
+    a.append(t);
+
+    // Method / Hint details
+    const dHint = el('details', '');
+    dHint.append(el('summary', 'Show method / hint'));
+    dHint.append(el('p', r.hint, 'hint-text'));
+    a.append(dHint);
+
+    // Worked solution details
+    const dSol = el('details', '');
+    dSol.append(el('summary', r.steps ? 'Show full mark-scheme model solution (' + r.marks + ' marks)' : 'Show worked solution'));
+    if (r.steps) {
+      const ul = el('ul', '', 'step-list');
+      r.steps.forEach(s => {
+        const li = el('li', '', 'step-item');
+        li.append(el('span', s.mark, 'mark-badge' + (s.mark === '[2m]' ? ' m2' : '')));
+        li.append(el('div', s.text, 'step-text'));
+        ul.append(li);
+      });
+      dSol.append(ul);
+      if (r.answer) dSol.append(el('div', 'Final Answer: ' + r.answer, 'ans-box'));
+      if (r.advice) {
+        const adv = el('div', r.advice, 'advice-box');
+        adv.setAttribute('lang', 'my');
+        dSol.append(adv);
+      }
+    } else {
+      dSol.append(el('p', r.solution, 'hint-text'));
+    }
+    a.append(dSol);
+
+    const b = el('button', reviewed[i] ? 'Reviewed ✓ (undo)' : 'Mark as reviewed', 'btn' + (reviewed[i] ? ' reviewed' : ''));
+    b.type = 'button';
+    b.onclick = () => {
+      reviewed[i] = !reviewed[i];
+      try { localStorage.setItem('mathWorkedReviewed', JSON.stringify(reviewed)); } catch (e) {}
+      render();
+    };
+    a.append(b);
+    target.append(a);
+  });
+
+  if (!count) {
+    const empty = el('article', '', 'card');
+    empty.append(el('p', 'No matching worked examples. Try switching filter pills or clearing the search box.'));
+    target.append(empty);
+  }
+  update(count);
+}
+
+document.querySelectorAll('.pill[data-tier]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pill[data-tier]').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    activeTier = btn.dataset.tier;
+    render();
+  });
+});
+
+for (const id of ['chapter', 'search', 'unfinished']) $(id).addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
