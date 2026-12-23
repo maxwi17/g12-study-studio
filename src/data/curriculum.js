@@ -190,6 +190,8 @@ export const SUBJECTS = [
       { id: "eng-m3", code: "MOCK 003", title: "English Mock Examination 003", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Mastery", url: "/ENGLISH/EXAM/Mock_003/index.html" },
       { id: "eng-m4", code: "MOCK 004", title: "English Mock Examination 004", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Mastery–Distinction", url: "/ENGLISH/EXAM/Mock_004/index.html" },
       { id: "eng-m5", code: "MOCK 005", title: "English Mock Examination 005", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Distinction", url: "/ENGLISH/EXAM/Mock_005/index.html" },
+      { id: "eng-m6", code: "MOCK 006", title: "English Mock Examination 006 — National Prediction A", subtitle: "100 Marks · 3 Hours · 2025/2026 Exam Format", level: "Mastery–Distinction", url: "/ENGLISH/EXAM/Mock_006/index.html" },
+      { id: "eng-m7", code: "MOCK 007", title: "English Mock Examination 007 — National Prediction B", subtitle: "100 Marks · 3 Hours · 2025/2026 Exam Format", level: "Distinction", url: "/ENGLISH/EXAM/Mock_007/index.html" },
     ],
   },
   {
