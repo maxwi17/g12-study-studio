@@ -1,0 +1,3002 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Myanmar G12 Physics — Section A Speed Arena (150 Qs + 40-Mark Simulator)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f2942;
+      --blue: #1d5b8c;
+      --blue-hover: #164870;
+      --sky: #e7f1fa;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #d7e2ee;
+      --text: #162638;
+      --muted: #53687e;
+      --ok: #137a4b;
+      --ok-bg: #e7f8ef;
+      --ok-border: #a7e3c5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fecaca;
+      --shadow: 0 2px 10px rgba(15, 41, 66, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15.5px/1.65 'Inter', system-ui, -apple-system, 'Noto Sans Myanmar', sans-serif;
+    }
+    .topbar {
+      background: #0a1e31;
+      color: #d7e6f5;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 16px;
+      font-size: 13.5px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .nav-link {
+      color: #e3f0fc;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.08);
+      transition: background .15s;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.18); }
+    .nav-link.accent { background: #1d5b8c; color: #fff; }
+    .nav-link.accent:hover { background: #266fa8; }
+
+    header {
+      background: linear-gradient(115deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 28px 16px 34px;
+    }
+    .wrap { max-width: 1120px; margin: auto; }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    header h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    header p { margin: 4px 0; opacity: 0.92; }
+    .mm-sub { font-family: 'Noto Sans Myanmar', system-ui, sans-serif; font-size: 14.5px; opacity: 0.88; }
+
+    main { max-width: 1120px; margin: -20px auto 60px; padding: 0 16px; }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: #f4f8fc;
+      color: var(--navy);
+      padding: 12px 10px;
+      border-radius: 11px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--sky); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15,41,66,0.2);
+    }
+    .tab-btn.sim-tab { border-color: #c2dcf2; }
+    .tab-btn.sim-tab.active { background: linear-gradient(110deg, #0f2942, #1d5b8c); }
+    .tab-sub { display: block; font-size: 11.5px; font-weight: 600; opacity: 0.8; margin-top: 2px; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .score-big { font-size: 20px; font-weight: 800; color: var(--navy); }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #f7fafd;
+      color: var(--navy);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill:hover { border-color: var(--blue); background: var(--sky); }
+    .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .q-list { display: grid; gap: 14px; }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 13px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .q-card.correct { border-left-color: var(--ok); background: linear-gradient(180deg,#fff,#f9fefb); }
+    .q-card.wrong { border-left-color: var(--err); background: linear-gradient(180deg,#fff,#fffafa); }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .tag-id { background: var(--navy); color: #fff; }
+    .tag-ch { background: var(--sky); color: var(--blue); border-radius: 999px; }
+    .tag-res { margin-left: auto; border-radius: 999px; }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .tag-err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+
+    .q-text { margin: 0 0 12px; font-size: 15.5px; font-weight: 600; color: var(--navy); }
+
+    .tf-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .choice-btn {
+      border: 1.5px solid #c3d4e6;
+      background: #f8fbff;
+      color: var(--navy);
+      padding: 9px 20px;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .choice-btn:hover { border-color: var(--blue); background: var(--sky); }
+    .choice-btn.selected { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .choice-btn.is-correct { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .choice-btn.is-wrong { background: var(--err); color: #fff; border-color: var(--err); }
+
+    .mcq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+    .mcq-btn {
+      text-align: left;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      border: 1.5px solid #c9d8e8;
+      background: #fafdff;
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .mcq-btn:hover { border-color: var(--blue); background: var(--sky); }
+    .mcq-btn.selected { border-color: var(--blue); background: #dcebfa; color: var(--navy); }
+    .mcq-btn.is-correct { border-color: var(--ok); background: var(--ok-bg); color: #0e5a36; }
+    .mcq-btn.is-wrong { border-color: var(--err); background: var(--err-bg); color: #991b1b; }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e4eef8;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .mcq-btn.selected .opt-letter { background: var(--blue); color: #fff; }
+    .mcq-btn.is-correct .opt-letter { background: var(--ok); color: #fff; }
+    .mcq-btn.is-wrong .opt-letter { background: var(--err); color: #fff; }
+
+    .fill-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .fill-input {
+      flex: 1;
+      min-width: 210px;
+      max-width: 380px;
+      padding: 9px 13px;
+      border: 1.5px solid #b9cde2;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .fill-input:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,91,140,0.14); }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: #173a5e; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-ok:hover { background: #0f623c; }
+    .btn-ghost {
+      background: #f1f6fb;
+      color: var(--navy);
+      border: 1px solid #c9d8e8;
+    }
+    .btn-ghost:hover { background: #e3eef9; }
+
+    .exp-box {
+      margin-top: 11px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #f5f9fe;
+      border: 1px solid #cfe0f2;
+      font-size: 14px;
+    }
+    .exp-box .mm {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #c8dbf0;
+      font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+      color: #1f3c5a;
+      font-size: 13.8px;
+    }
+
+    /* Simulator Styles */
+    .sim-sticky {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(15,41,66,0.22);
+      margin-bottom: 18px;
+    }
+    .timer-box {
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      background: rgba(255,255,255,0.12);
+      padding: 5px 14px;
+      border-radius: 10px;
+    }
+    .timer-box.low { background: #b91c1c; animation: pulse 1s infinite alternate; }
+    @keyframes pulse { from { opacity: 1; } to { opacity: 0.78; } }
+
+    .sim-section-hdr {
+      background: linear-gradient(95deg, #e7f1fa, #f5f9fe);
+      border: 1px solid #c7dcf0;
+      border-left: 5px solid var(--navy);
+      border-radius: 11px;
+      padding: 12px 16px;
+      margin: 22px 0 12px;
+    }
+    .sim-section-hdr h3 { margin: 0; color: var(--navy); font-size: 17px; }
+    .sim-section-hdr p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+
+    .score-banner {
+      background: linear-gradient(120deg, #0f2942, #1d5b8c);
+      color: #fff;
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 11px;
+      margin-top: 14px;
+    }
+    .score-tile {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .score-tile span { display: block; font-size: 12px; opacity: 0.85; }
+    .score-tile strong { font-size: 22px; font-weight: 800; }
+
+    .hist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+    .hist-table th, .hist-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e4edf6;
+      text-align: left;
+    }
+    .hist-table th { background: #f3f8fd; color: var(--navy); font-weight: 700; }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 780px) {
+      .tabs-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .tabs-bar { grid-template-columns: 1fr; }
+      .mcq-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary Navigation">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a class="nav-link" href="../EXAM/index.html">← Physics Exam Dashboard</a>
+        <a class="nav-link accent" href="Physics_Numerical_Center.html">Numerical Drills Center (65 Problems) →</a>
+      </div>
+      <span>Myanmar Grade 12 Physics • Section A Mastery</span>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">150 Official-Style Section A Questions • Chapters 1–13</span>
+      <h1>Physics Section A Speed Arena</h1>
+      <p>50 True/False • 50 Fill-in-the-Blanks • 50 Multiple-Choice + Timed 40-Mark National Section A Simulator (45:00)</p>
+      <p class="mm-sub">မြန်မာနိုင်ငံ တက္ကသိုလ်ဝင်စာမေးပွဲ ရူပဗေဒ အပိုင်း (A) အမှတ် (၄၀) အမြန်လေ့ကျင့်ရေးကွင်း — မေးခွန်း ၁၅၀ နှင့် ၄၅ မိနစ် စာမေးပွဲပုံစံတူ</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs-bar" role="tablist" aria-label="Arena Modes">
+      <button type="button" class="tab-btn active" data-tab="tf" role="tab" aria-selected="true">
+        True / False (50)
+        <span class="tab-sub" id="tabStatTF">0 / 50 mastered</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="fill" role="tab" aria-selected="false">
+        Fill in the Blanks (50)
+        <span class="tab-sub" id="tabStatFill">0 / 50 mastered</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="mcq" role="tab" aria-selected="false">
+        Multiple-Choice (50)
+        <span class="tab-sub" id="tabStatMCQ">0 / 50 mastered</span>
+      </button>
+      <button type="button" class="tab-btn sim-tab" data-tab="sim" role="tab" aria-selected="false">
+        Timed 40-Mark Simulator
+        <span class="tab-sub" id="tabStatSim">10 T/F + 15 Fill + 15 MCQ</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: TRUE / FALSE -->
+    <section class="panel active" id="panel-tf">
+      <div class="card">
+        <div class="summary-bar">
+          <div>
+            <div class="score-big" id="tfScoreText">0 / 50 Correct</div>
+            <div class="muted">Official DME Question 1 style — watch out for classic physics traps!</div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="resetTfBtn">Reset T/F Answers</button>
+        </div>
+        <div class="pill-row" id="tfChapterPills"></div>
+      </div>
+      <div class="q-list" id="tfList"></div>
+    </section>
+
+    <!-- TAB 2: FILL IN THE BLANKS -->
+    <section class="panel" id="panel-fill">
+      <div class="card">
+        <div class="summary-bar">
+          <div>
+            <div class="score-big" id="fillScoreText">0 / 50 Correct</div>
+            <div class="muted">Official DME Question 2 style — smart case-insensitive grader accepts unit/term aliases (e.g. <code>tesla</code> or <code>T</code>, <code>4.2</code>).</div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="resetFillBtn">Reset Fill Answers</button>
+        </div>
+        <div class="pill-row" id="fillChapterPills"></div>
+      </div>
+      <div class="q-list" id="fillList"></div>
+    </section>
+
+    <!-- TAB 3: MULTIPLE CHOICE -->
+    <section class="panel" id="panel-mcq">
+      <div class="card">
+        <div class="summary-bar">
+          <div>
+            <div class="score-big" id="mcqScoreText">0 / 50 Correct</div>
+            <div class="muted">Official DME Question 3 style — 4 options (A–D) across all 13 textbook chapters.</div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="resetMcqBtn">Reset MCQ Answers</button>
+        </div>
+        <div class="pill-row" id="mcqChapterPills"></div>
+      </div>
+      <div class="q-list" id="mcqList"></div>
+    </section>
+
+    <!-- TAB 4: TIMED 40-MARK SIMULATOR -->
+    <section class="panel" id="panel-sim">
+      <div class="card" id="simIntroCard">
+        <div class="summary-bar">
+          <div>
+            <h2 style="margin:0 0 4px;color:var(--navy)">Timed 40-Mark National Section A Simulator</h2>
+            <p style="margin:0" class="muted">Draws a fresh 40-mark paper (<strong>10 True/False + 15 Fill-in-the-Blank + 15 Multiple-Choice</strong>) guaranteed to cover <strong>all 13 chapters</strong> under a <strong>45:00</strong> countdown timer.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-navy" id="startSimBtn">Start Fresh 40-Mark Paper</button>
+            <button type="button" class="btn btn-ghost" id="clearHistBtn">Clear History</button>
+          </div>
+        </div>
+        <div id="simHistoryHost"></div>
+      </div>
+
+      <div id="simActiveHost" style="display:none">
+        <div class="sim-sticky">
+          <div>
+            <div style="font-weight:800;font-size:16px">Section A Speed Paper — 40 Marks</div>
+            <div style="font-size:13px;opacity:0.86" id="simAnsweredCount">0 / 40 answered • Covers all 13 chapters</div>
+          </div>
+          <div class="timer-box" id="simTimer">45:00</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost" id="pauseSimBtn">Pause</button>
+            <button type="button" class="btn btn-ok" id="submitSimBtn">Submit &amp; Grade</button>
+            <button type="button" class="btn btn-primary" id="newSimBtn">New Paper</button>
+          </div>
+        </div>
+        <div id="simResultHost"></div>
+        <div id="simPaperHost"></div>
+      </div>
+    </section>
+
+    <footer>
+      Myanmar Grade 12 Physics Section A Speed Arena • 150 Curated Objective Items • Best-score history saved under <code>phy_seca_sim_v1</code>
+    </footer>
+  </main>
+
+  <script>
+    const CHAPTER_NAMES = {"1": "Rotational Motion", "2": "Forces in Circular Motion", "3": "Fluid Dynamics", "4": "Energy Sources & Environmental Impacts", "5": "Heat Transfer & Thermodynamics", "6": "Sound", "7": "Optical Instruments", "8": "Interference & Diffraction of Light", "9": "Capacitor & Capacitance", "10": "Electrical Energy, Power & Heating", "11": "Electromagnetic Induction & Distribution", "12": "Digital Electronics & Communication", "13": "Modern Physics"};
+    const TF_BANK = [
+  {
+    "id": "TF01",
+    "ch": 1,
+    "q": "The angular acceleration of a rotating object is always zero.",
+    "ans": false,
+    "exp": "Angular acceleration is zero only for uniform circular motion (constant ω). Whenever angular velocity changes, α ≠ 0.",
+    "mm": "ω ကိန်းသေဖြစ်မှသာ α = 0 ဖြစ်သည်။ အမြန်နှုန်းပြောင်းလဲလျှင် α ≠ 0 ဖြစ်သောကြောင့် False ဖြစ်သည်။"
+  },
+  {
+    "id": "TF02",
+    "ch": 1,
+    "q": "In uniform circular motion, the tangential acceleration of a particle is zero.",
+    "ans": true,
+    "exp": "Since speed v and angular speed ω are constant, α = 0 and therefore tangential acceleration a_t = rα = 0.",
+    "mm": "Uniform circular motion တွင် အမြန်နှုန်းမပြောင်း၍ a_t = 0 ဖြစ်ပြီး centripetal acceleration a_c သာ ရှိသည်။"
+  },
+  {
+    "id": "TF03",
+    "ch": 1,
+    "q": "Angular velocity is a scalar quantity with SI unit rad s⁻¹.",
+    "ans": false,
+    "exp": "Angular velocity is a vector quantity whose direction is given by the right-hand rule along the axis of rotation.",
+    "mm": "Angular velocity သည် ဦးတည်ချက်ပါရှိသော vector quantity ဖြစ်သည် (right-hand rule ဖြင့် ရှာသည်)။"
+  },
+  {
+    "id": "TF04",
+    "ch": 1,
+    "q": "One complete revolution corresponds to an angular displacement of 2π radians.",
+    "ans": true,
+    "exp": "A full circle of 360° equals 2π radians (≈ 6.283 rad).",
+    "mm": "တစ်ပတ်ပြည့် (360°) သည် 2π radians နှင့် ညီမျှသည်။"
+  },
+  {
+    "id": "TF05",
+    "ch": 2,
+    "q": "Centripetal force is always directed radially inward toward the centre of the circular path.",
+    "ans": true,
+    "exp": "Centripetal means 'centre-seeking'; it acts perpendicular to velocity and points toward the centre of curvature.",
+    "mm": "ဗဟိုဆွဲအား (Centripetal force) သည် စက်ဝိုင်းဗဟိုဘက်သို့ အမြဲဦးတည်သည်။"
+  },
+  {
+    "id": "TF06",
+    "ch": 2,
+    "q": "The maximum safe speed of a car on a flat unbanked circular curve depends on the mass of the car.",
+    "ans": false,
+    "exp": "Since mv²/r = μ_s mg, the mass m cancels out, giving v_max = √(μ_s g r), which is independent of mass.",
+    "mm": "v_max = √(μ_s g r) တွင် ကား၏ဒြပ်ထု m မပါဝင်သောကြောင့် ဒြပ်ထုပေါ် မမူတည်ပါ။"
+  },
+  {
+    "id": "TF07",
+    "ch": 2,
+    "q": "Centrifugal force is a real physical interaction force acting outward in an inertial reference frame.",
+    "ans": false,
+    "exp": "Centrifugal force is a fictitious (pseudo) force perceived only in a rotating (non-inertial) reference frame.",
+    "mm": "Centrifugal force သည် လည်ပတ်နေသော ညွှန်းဘောင်တွင်သာ ခံစားရသည့် အတုအယောင်အား (fictitious force) ဖြစ်သည်။"
+  },
+  {
+    "id": "TF08",
+    "ch": 2,
+    "q": "When a bucket of water is whirled in a vertical circle, the string tension is greatest at the bottom of the circle.",
+    "ans": true,
+    "exp": "At the bottom, T_bottom = mv²/r + mg, whereas at the top T_top = mv²/r − mg.",
+    "mm": "အနိမ့်ဆုံးအမှတ် (bottom) တွင် အလေးချိန် mg ကိုပါ ထမ်းရ၍ ကြိုးတင်းအား အများဆုံးဖြစ်သည်။"
+  },
+  {
+    "id": "TF09",
+    "ch": 3,
+    "q": "In steady incompressible fluid flow through a narrowing pipe, the fluid speed increases where the cross-sectional area decreases.",
+    "ans": true,
+    "exp": "By the equation of continuity A₁v₁ = A₂v₂, smaller area A₂ requires higher flow speed v₂.",
+    "mm": "A₁v₁ = A₂v₂ အရ ပိုက်ကျဉ်းသွားသောနေရာတွင် ရေစီးအလျင် ပိုမြန်လာသည်။"
+  },
+  {
+    "id": "TF10",
+    "ch": 3,
+    "q": "According to Bernoulli's principle, where the speed of a horizontally flowing fluid is higher, its static pressure is also higher.",
+    "ans": false,
+    "exp": "Bernoulli's equation P + ½ρv² = constant shows that higher fluid speed corresponds to lower static pressure.",
+    "mm": "Bernoulli နိယာမအရ အလျင်မြန်သောနေရာတွင် ဖိအားနည်းသွားသည် (ပြောင်းပြန်အချိုးကျ)။"
+  },
+  {
+    "id": "TF11",
+    "ch": 3,
+    "q": "The viscosity of most liquids decreases as temperature increases.",
+    "ans": true,
+    "exp": "Higher temperature weakens cohesive intermolecular forces in liquids, reducing viscosity (while gas viscosity increases with temperature).",
+    "mm": "အရည်များကို အပူပေးလျှင် စေးပျစ်မှု (viscosity) လျော့နည်းသွားသည်။ (ဓာတ်ငွေ့တွင်မူ တိုးလာသည်။)"
+  },
+  {
+    "id": "TF12",
+    "ch": 3,
+    "q": "Mercury rises inside a clean narrow glass capillary tube just like water.",
+    "ans": false,
+    "exp": "Mercury has stronger cohesive forces than adhesive forces to glass (obtuse contact angle > 90°), so it is depressed below the outside level.",
+    "mm": "ပြဒါး (Mercury) သည် ဖန်ပြွန်ငယ်ထဲတွင် တက်မသွားဘဲ အောက်သို့ နိမ့်ကျသွားသည် (capillary depression)။"
+  },
+  {
+    "id": "TF13",
+    "ch": 4,
+    "q": "Solar, wind, hydro, and geothermal energy are classified as renewable energy sources.",
+    "ans": true,
+    "exp": "Renewable energy sources are naturally replenished on human timescales unlike finite fossil fuels.",
+    "mm": "နေ၊ လေ၊ ရေအားနှင့် ဘူမိအပူစွမ်းအင်တို့သည် ပြန်လည်ပြည့်ဖြိုးမြဲစွမ်းအင်များ ဖြစ်သည်။"
+  },
+  {
+    "id": "TF14",
+    "ch": 4,
+    "q": "The wind power available to a wind turbine is directly proportional to the square of the wind speed.",
+    "ans": false,
+    "exp": "Available wind power is P = ½ρAv³, which is proportional to the CUBE (v³) of the wind speed, not the square.",
+    "mm": "P = ½ρAv³ ဖြစ်သဖြင့် လေတိုက်နှုန်း၏ သုံးထပ် (cube) နှင့် တိုက်ရိုက်အချိုးကျသည်။"
+  },
+  {
+    "id": "TF15",
+    "ch": 4,
+    "q": "Photovoltaic (solar) cells convert sunlight directly into electrical energy.",
+    "ans": true,
+    "exp": "A photovoltaic p-n junction semiconductor directly converts incident photons into DC electricity without moving turbines.",
+    "mm": "Solar cell သည် နေရောင်ခြည်စွမ်းအင်ကို လျှပ်စစ်စွမ်းအင် (DC) သို့ တိုက်ရိုက်ပြောင်းလဲပေးသည်။"
+  },
+  {
+    "id": "TF16",
+    "ch": 4,
+    "q": "Coal and natural gas are non-renewable fossil fuels that release carbon dioxide when burned.",
+    "ans": true,
+    "exp": "Fossil fuels take millions of years to form and produce greenhouse gas CO₂ upon combustion.",
+    "mm": "ကျောက်မီးသွေးနှင့် သဘာဝဓာတ်ငွေ့တို့သည် ပြန်လည်မပြည့်ဖြိုးနိုင်သော ရုပ်ကြွင်းလောင်စာများဖြစ်သည်။"
+  },
+  {
+    "id": "TF17",
+    "ch": 5,
+    "q": "Heat transfer by thermal radiation requires a material medium such as air or water.",
+    "ans": false,
+    "exp": "Thermal radiation travels as electromagnetic (infrared) waves and can propagate through vacuum, as sunlight reaches Earth.",
+    "mm": "Radiation သည် လေဟာနယ် (vacuum) ထဲတွင်ပင် ဖြတ်သန်းနိုင်၍ ကြားခံနယ်မလိုပါ။"
+  },
+  {
+    "id": "TF18",
+    "ch": 5,
+    "q": "In an isothermal process of an ideal gas, the change in internal energy ΔU is zero.",
+    "ans": true,
+    "exp": "Internal energy of an ideal gas depends only on temperature T; at constant T, ΔU = 0 and Q = W.",
+    "mm": "Isothermal (T ကိန်းသေ) ဖြစ်စဉ်တွင် ΔU = 0 ဖြစ်သောကြောင့် Q = W ဖြစ်သည်။"
+  },
+  {
+    "id": "TF19",
+    "ch": 5,
+    "q": "A Carnot engine operating between two finite positive temperatures can achieve 100% thermal efficiency.",
+    "ans": false,
+    "exp": "η = 1 − T_C/T_H can reach 100% only if T_C = 0 K, which is unattainable (Second/Third Law of Thermodynamics).",
+    "mm": "T_C = 0 K မဖြစ်နိုင်သဖြင့် မည်သည့်အပူအင်ဂျင်မှ 100% efficiency မရနိုင်ပါ။"
+  },
+  {
+    "id": "TF20",
+    "ch": 5,
+    "q": "According to the Stefan–Boltzmann law, the radiant power emitted by a blackbody is proportional to the fourth power of its absolute temperature T⁴.",
+    "ans": true,
+    "exp": "H = eσAT⁴ where T must be measured in Kelvin (K).",
+    "mm": "H = eσAT⁴ ဖြစ်ပြီး အပူချိန် T ကို Kelvin ဖြင့် ၄ ထပ်တင်ရသည်။"
+  },
+  {
+    "id": "TF21",
+    "ch": 6,
+    "q": "Decibel (dB) measures sound intensity level, not sound intensity.",
+    "ans": true,
+    "exp": "Sound intensity I is measured in W m⁻², whereas sound intensity level β = 10 log₁₀(I/I₀) is measured in decibels (dB).",
+    "mm": "အရေးကြီးထောင်ချောက် — Intensity ၏ယူနစ်သည် W m⁻² ဖြစ်ပြီး Intensity level ၏ယူနစ်သည် decibel (dB) ဖြစ်သည်။"
+  },
+  {
+    "id": "TF22",
+    "ch": 6,
+    "q": "Sound waves in air are transverse waves that can travel through a vacuum.",
+    "ans": false,
+    "exp": "Sound waves in air are mechanical longitudinal waves requiring a material medium; they cannot travel through a vacuum.",
+    "mm": "အသံလှိုင်းသည် longitudinal mechanical wave ဖြစ်၍ လေဟာနယ်ထဲ မသွားနိုင်ပါ။"
+  },
+  {
+    "id": "TF23",
+    "ch": 6,
+    "q": "Ultrasound waves have frequencies higher than 20,000 Hz (20 kHz), above the human hearing limit.",
+    "ans": true,
+    "exp": "Human audible range is 20 Hz to 20 kHz; frequencies above 20 kHz are ultrasonic.",
+    "mm": "လူနားကြားနိုင်သော ကြိမ်နှုန်း (20 Hz – 20 kHz) ထက်မြင့်လျှင် Ultrasound ဟုခေါ်သည်။"
+  },
+  {
+    "id": "TF24",
+    "ch": 6,
+    "q": "In the Doppler effect, when a sounding ambulance approaches a stationary listener, the heard pitch is lower than the emitted frequency.",
+    "ans": false,
+    "exp": "When the source approaches, wavefronts are compressed so the observed frequency f' = f·v/(v − v_s) is HIGHER than f.",
+    "mm": "အသံရင်းမြစ် နီးကပ်လာလျှင် ကြားရသောကြိမ်နှုန်း ပိုမြင့် (higher) လာပြီး ဝေးသွားမှ နိမ့်သွားသည်။"
+  },
+  {
+    "id": "TF25",
+    "ch": 7,
+    "q": "Total internal reflection occurs when light travels from an optically denser medium to a less dense medium at an angle greater than the critical angle.",
+    "ans": true,
+    "exp": "Both conditions are required: n₁ > n₂ and angle of incidence i > i_c.",
+    "mm": "သိပ်သည်းသောကြားခံနယ်မှ ကျဲသောကြားခံနယ်သို့ i > i_c ဖြင့်ကျရောက်မှ Total Internal Reflection ဖြစ်သည်။"
+  },
+  {
+    "id": "TF26",
+    "ch": 7,
+    "q": "In an optical fibre, the refractive index of the cladding must be greater than the refractive index of the core.",
+    "ans": false,
+    "exp": "For total internal reflection to keep light trapped inside the core, n_core must be GREATER than n_cladding.",
+    "mm": "အလင်းကို core ထဲတွင် ပိတ်လှောင်ထားရန် n_core > n_cladding အမြဲဖြစ်ရမည်။"
+  },
+  {
+    "id": "TF27",
+    "ch": 7,
+    "q": "The objective lens of an astronomical telescope has a much longer focal length than its eyepiece.",
+    "ans": true,
+    "exp": "Magnification M = f_o / f_e is large when f_o >> f_e.",
+    "mm": "Astronomical telescope တွင် M = f_o/f_e ကြီးစေရန် f_o သည် f_e ထက် များစွာရှည်ရသည်။"
+  },
+  {
+    "id": "TF28",
+    "ch": 7,
+    "q": "The final image formed by a standard compound microscope is upright and real.",
+    "ans": false,
+    "exp": "A compound microscope forms a magnified, INVERTED, and VIRTUAL final image.",
+    "mm": "Compound microscope ၏ နောက်ဆုံးပုံရိပ်သည် ဇောက်ထိုး (inverted) နှင့် ပုံရိပ်ယောင် (virtual) ဖြစ်သည်။"
+  },
+  {
+    "id": "TF29",
+    "ch": 8,
+    "q": "To observe a steady interference pattern, the two light sources must be coherent (same frequency and constant phase difference).",
+    "ans": true,
+    "exp": "Coherence ensures stationary constructive and destructive interference fringes on the screen.",
+    "mm": "တည်ငြိမ်သော interference pattern ရရန် ရင်းမြစ်နှစ်ခုသည် coherent ဖြစ်ရမည်။"
+  },
+  {
+    "id": "TF30",
+    "ch": 8,
+    "q": "In Young's double-slit experiment, increasing the slit separation d increases the fringe spacing Δy.",
+    "ans": false,
+    "exp": "Since Δy = λD / d, fringe spacing is INVERSELY proportional to d; increasing d decreases Δy.",
+    "mm": "Δy = λD/d ဖြစ်သောကြောင့် slit အကွာအဝေး d ကြီးလျှင် fringe spacing Δy ကျဉ်းသွားသည်။"
+  },
+  {
+    "id": "TF31",
+    "ch": 8,
+    "q": "Diffraction is the bending and spreading of waves around obstacles or through narrow apertures.",
+    "ans": true,
+    "exp": "Diffraction is most pronounced when aperture width is comparable to the wavelength λ.",
+    "mm": "အပေါက်ငယ် သို့မဟုတ် အတားအဆီးအနားတွင် လှိုင်းကွေးညွတ်ပြန့်ကားခြင်းကို Diffraction ဟုခေါ်သည်။"
+  },
+  {
+    "id": "TF32",
+    "ch": 8,
+    "q": "In a single-slit diffraction pattern, the central bright maximum is twice as wide as each secondary bright fringe.",
+    "ans": true,
+    "exp": "The first dark fringes occur at ±λD/a, making the central maximum width 2λD/a, twice the λD/a spacing of side fringes.",
+    "mm": "Single-slit တွင် အလယ်ပိုင်းအလင်းတန်းသည် ဘေးအလင်းတန်းများထက် ၂ ဆ ပိုကျယ်သည်။"
+  },
+  {
+    "id": "TF33",
+    "ch": 9,
+    "q": "Inserting a dielectric slab completely between the plates of a parallel-plate capacitor increases its capacitance.",
+    "ans": true,
+    "exp": "With dielectric constant κ > 1, capacitance increases to C = κC₀ = κε₀A/d.",
+    "mm": "Dielectric ထည့်လိုက်လျှင် capacitance သည် κ ဆ တိုးလာသည်။"
+  },
+  {
+    "id": "TF34",
+    "ch": 9,
+    "q": "When capacitors are connected in series, the equivalent capacitance is always larger than the largest individual capacitance.",
+    "ans": false,
+    "exp": "In series, 1/C_eq = 1/C₁ + 1/C₂ + ..., so C_eq is always SMALLER than the smallest individual capacitor.",
+    "mm": "Capacitor များကို series တွဲလျှင် စုစုပေါင်း C_eq သည် အငယ်ဆုံး capacitor ထက်ပင် ပိုငယ်သွားသည်။"
+  },
+  {
+    "id": "TF35",
+    "ch": 9,
+    "q": "Capacitors connected in parallel have the same potential difference (voltage) across each capacitor.",
+    "ans": true,
+    "exp": "Parallel branches share the same two nodes, so V₁ = V₂ = V while total charge splits Q = Q₁ + Q₂.",
+    "mm": "Parallel တွဲဆက်မှုတွင် capacitor တိုင်းပေါ်ရှိ ဗို့အား V တူညီသည်။"
+  },
+  {
+    "id": "TF36",
+    "ch": 9,
+    "q": "The SI unit of capacitance is the coulomb (C).",
+    "ans": false,
+    "exp": "The SI unit of capacitance is the farad (F = C V⁻¹); the coulomb (C) is the unit of electric charge.",
+    "mm": "Capacitance ၏ SI ယူနစ်သည် Farad (F) ဖြစ်ပြီး Coulomb (C) သည် လျှပ်စစ်ဓာတ်အား (charge) ၏ ယူနစ်ဖြစ်သည်။"
+  },
+  {
+    "id": "TF37",
+    "ch": 10,
+    "q": "A resistor stores electrical energy.",
+    "ans": false,
+    "exp": "A resistor dissipates electrical energy as heat (Joule heating, P = I²R); a capacitor stores electrical energy in an electric field.",
+    "mm": "အလွန်မေးလေ့ရှိသောထောင်ချောက် — Resistor သည် အပူအဖြစ် ဖြုန်းတီး (dissipate) ပြီး Capacitor ကသာ စွမ်းအင်သိုလှောင် (store) သည်။"
+  },
+  {
+    "id": "TF38",
+    "ch": 10,
+    "q": "One kilowatt-hour (1 kWh) is a commercial unit of electrical energy equal to 3.6 × 10⁶ J.",
+    "ans": true,
+    "exp": "1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J.",
+    "mm": "1 kWh (လျှပ်စစ် ၁ ယူနစ်) သည် စွမ်းအင်ယူနစ်ဖြစ်ပြီး 3.6 × 10⁶ J နှင့်ညီသည်။"
+  },
+  {
+    "id": "TF39",
+    "ch": 10,
+    "q": "In domestic household wiring, appliances are connected in series so that all receive the same voltage.",
+    "ans": false,
+    "exp": "Household appliances are connected in PARALLEL so every appliance receives full mains voltage (220 V) and operates independently.",
+    "mm": "အိမ်သုံးလျှပ်စစ်ပစ္စည်းများကို Parallel တွဲထားမှ တစ်ခုပိတ်လျှင် ကျန်ပစ္စည်းများ ဆက်လက်အလုပ်လုပ်နိုင်မည်။"
+  },
+  {
+    "id": "TF40",
+    "ch": 10,
+    "q": "A fuse wire is always connected in series with the live (phase) wire to protect the circuit from excess current.",
+    "ans": true,
+    "exp": "Placing the fuse in the live wire disconnects the high-potential supply immediately when current exceeds the safe rating.",
+    "mm": "Fuse ကို live wire တွင် series ဆက်ထားမှသာ လျှပ်စီးလွန်ကဲလျှင် လျှပ်စစ်ဖြတ်တောက်ပေးနိုင်သည်။"
+  },
+  {
+    "id": "TF41",
+    "ch": 11,
+    "q": "A transformer can step up or step down a steady direct current (DC) voltage.",
+    "ans": false,
+    "exp": "Transformers rely on changing magnetic flux (Faraday's law), so they operate ONLY on alternating current (AC), not steady DC.",
+    "mm": "Transformer သည် သံလိုက်စီးကြောင်းပြောင်းလဲမှုလိုအပ်သဖြင့် AC တွင်သာ အလုပ်လုပ်ပြီး DC တွင် အလုပ်မလုပ်ပါ။"
+  },
+  {
+    "id": "TF42",
+    "ch": 11,
+    "q": "Lenz's law states that the direction of an induced current opposes the change in magnetic flux that produces it, consistent with conservation of energy.",
+    "ans": true,
+    "exp": "The minus sign in E = −N dΦ_B/dt expresses Lenz's law and guarantees energy conservation.",
+    "mm": "Lenz's law သည် စွမ်းအင်တည်မြဲမှုနိယာမ (conservation of energy) ကို လိုက်နာသည်။"
+  },
+  {
+    "id": "TF43",
+    "ch": 11,
+    "q": "Transmitting electrical power at high voltage reduces I²R heat loss in transmission cables.",
+    "ans": true,
+    "exp": "For fixed power P = VI, raising V lowers current I = P/V, drastically cutting resistive loss P_loss = I²R.",
+    "mm": "ဗို့အားမြှင့်တင်ပို့လွှတ်ခြင်းဖြင့် လျှပ်စီး I နည်းသွားပြီး ဝါယာကြိုးအပူဆုံးရှုံးမှု I²R ကို လျှော့ချနိုင်သည်။"
+  },
+  {
+    "id": "TF44",
+    "ch": 11,
+    "q": "Magnetic flux through a flat coil is maximum when the plane of the coil is parallel to the magnetic field.",
+    "ans": false,
+    "exp": "When the plane is parallel to B, the normal angle θ = 90°, so Φ_B = BA cos 90° = 0. Flux is maximum when the plane is perpendicular to B (θ = 0°).",
+    "mm": "မျက်နှာပြင်သည် B နှင့် ထောင့်မှန် (θ = 0°) ကျမှသာ Magnetic flux အများဆုံးဖြစ်သည်။ အပြိုင်ဖြစ်လျှင် 0 ဖြစ်သည်။"
+  },
+  {
+    "id": "TF45",
+    "ch": 12,
+    "q": "A light-emitting diode (LED) emits light when it is forward biased.",
+    "ans": true,
+    "exp": "Under forward bias, electrons and holes recombine across the p-n junction, releasing photons of visible or IR light.",
+    "mm": "LED သည် forward bias ဆက်မှသာ အလင်းထုတ်လွှတ်သည်။ (Zener diode သည် reverse bias တွင် ဗို့အားထိန်းသည်။)"
+  },
+  {
+    "id": "TF46",
+    "ch": 12,
+    "q": "An AND gate outputs 1 whenever at least one of its inputs is 1.",
+    "ans": false,
+    "exp": "An AND gate outputs 1 ONLY when ALL inputs are 1. Outputting 1 when at least one input is 1 describes an OR gate.",
+    "mm": "AND gate သည် input အားလုံး 1 ဖြစ်မှသာ 1 ထွက်သည်။ တစ်ခု 1 ဖြစ်ရုံနှင့် 1 ထွက်သည်မှာ OR gate ဖြစ်သည်။"
+  },
+  {
+    "id": "TF47",
+    "ch": 12,
+    "q": "A Zener diode is normally operated in the reverse-breakdown region to act as a voltage regulator.",
+    "ans": true,
+    "exp": "In reverse breakdown, a Zener diode maintains a nearly constant voltage V_Z across the load despite supply variations.",
+    "mm": "Zener diode ကို ဗို့အားတည်ငြိမ်စေရန် (voltage regulator) reverse bias ဖြင့် ဆက်သွယ်အသုံးပြုသည်။"
+  },
+  {
+    "id": "TF48",
+    "ch": 13,
+    "q": "In the photoelectric effect, increasing the intensity of light below the threshold frequency will eject photoelectrons.",
+    "ans": false,
+    "exp": "If frequency f < f₀ (threshold frequency), no individual photon has enough energy to overcome the work function φ, regardless of intensity.",
+    "mm": "ကြိမ်နှုန်းသည် threshold frequency f₀ ထက်နိမ့်လျှင် အလင်းဘယ်လောက်ပြင်းပြင်း အီလက်ထရွန်မထွက်ပါ။"
+  },
+  {
+    "id": "TF49",
+    "ch": 13,
+    "q": "Gamma (γ) rays are uncharged high-energy electromagnetic waves and are not deflected by electric or magnetic fields.",
+    "ans": true,
+    "exp": "Unlike positively charged α-particles and negatively charged β-particles, γ-photons have zero charge and zero rest mass.",
+    "mm": "Gamma (γ) ရောင်ခြည်တွင် လျှပ်စစ်ဓာတ်မရှိသဖြင့် လျှပ်စစ်စက်ကွင်းနှင့် သံလိုက်စက်ကွင်းတွင် မကွေးညွတ်ပါ။"
+  },
+  {
+    "id": "TF50",
+    "ch": 13,
+    "q": "According to Einstein's special theory of relativity, the speed of light in vacuum is the same for all inertial observers.",
+    "ans": true,
+    "exp": "This is the second postulate of special relativity: c = 3.0 × 10⁸ m s⁻¹ in all inertial frames regardless of source or observer motion.",
+    "mm": "လေဟာနယ်ရှိ အလင်းအလျင် c သည် မည်သည့် inertial observer အတွက်မဆို အမြဲတူညီသည် (Special Relativity ဒုတိယအခြေခံချက်)။"
+  }
+];
+    const FILL_BANK = [
+  {
+    "id": "FB01",
+    "ch": 1,
+    "q": "The SI unit of angular velocity is _____.",
+    "display": "rad s⁻¹ (radian per second)",
+    "accept": [
+      "rad/s",
+      "rad s-1",
+      "rad s^-1",
+      "radian per second",
+      "radians per second",
+      "rad s⁻¹"
+    ],
+    "exp": "Angular velocity ω = dθ/dt is measured in radians per second (rad s⁻¹).",
+    "mm": "Angular velocity ၏ SI ယူနစ်သည် rad s⁻¹ ဖြစ်သည်။"
+  },
+  {
+    "id": "FB02",
+    "ch": 1,
+    "q": "The relation between linear speed v, radius r, and angular speed ω is v = _____.",
+    "display": "rω",
+    "accept": [
+      "rw",
+      "rω",
+      "r*w",
+      "r*ω",
+      "wr",
+      "ωr",
+      "r w"
+    ],
+    "exp": "Arc length s = rθ differentiated with respect to time gives v = rω.",
+    "mm": "v = rω သည် linear speed နှင့် angular speed ကို ဆက်သွယ်ပေးသော အခြေခံညီမျှခြင်းဖြစ်သည်။"
+  },
+  {
+    "id": "FB03",
+    "ch": 1,
+    "q": "The SI unit of angular acceleration is _____.",
+    "display": "rad s⁻²",
+    "accept": [
+      "rad/s2",
+      "rad/s^2",
+      "rad s-2",
+      "rad s^-2",
+      "rad s⁻²",
+      "radian per second squared",
+      "radians per second squared"
+    ],
+    "exp": "Angular acceleration α = dω/dt has SI unit rad s⁻².",
+    "mm": "ထောင့်အရှိန် α ၏ SI ယူနစ်သည် rad s⁻² ဖြစ်သည်။"
+  },
+  {
+    "id": "FB04",
+    "ch": 1,
+    "q": "In non-uniform circular motion, the tangential acceleration a_t and centripetal acceleration a_c are _____ to each other.",
+    "display": "perpendicular",
+    "accept": [
+      "perpendicular",
+      "at right angles",
+      "90 degrees",
+      "orthogonal",
+      "normal"
+    ],
+    "exp": "a_t acts along the tangent while a_c acts radially inward, forming a 90° angle.",
+    "mm": "a_t နှင့် a_c သည် ထောင့်မှန်ကျ (perpendicular) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB05",
+    "ch": 2,
+    "q": "The inward force required to keep an object moving in a circular path is called _____ force.",
+    "display": "centripetal",
+    "accept": [
+      "centripetal",
+      "centripetal force"
+    ],
+    "exp": "Centripetal force F_c = mv²/r acts toward the centre of the circle.",
+    "mm": "စက်ဝိုင်းလမ်းကြောင်းအတိုင်း ရွေ့လျားစေသော ဗဟိုဆွဲအားကို centripetal force ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB06",
+    "ch": 2,
+    "q": "For a car rounding a flat unbanked road, the necessary centripetal force is provided by static _____ between the tyres and the road.",
+    "display": "friction",
+    "accept": [
+      "friction",
+      "frictional force",
+      "static friction"
+    ],
+    "exp": "Without banking, horizontal static friction prevents the tyres from skidding outward.",
+    "mm": "မစောင်းထားသောလမ်းကွေ့တွင် တာယာနှင့်လမ်းကြားရှိ ပွတ်တိုက်အား (friction) က ဗဟိုဆွဲအားပေးသည်။"
+  },
+  {
+    "id": "FB07",
+    "ch": 2,
+    "q": "The banking angle θ of a frictionless curved road of radius r for speed v satisfies tan θ = _____.",
+    "display": "v²/(rg)",
+    "accept": [
+      "v2/rg",
+      "v^2/rg",
+      "v^2/(rg)",
+      "v2/(rg)",
+      "v²/rg",
+      "v²/(rg)",
+      "v2/gr",
+      "v^2/gr"
+    ],
+    "exp": "Resolving normal reaction N gives N sin θ = mv²/r and N cos θ = mg, so tan θ = v²/(rg).",
+    "mm": "tan θ = v²/(rg) သည် လမ်းကွေ့စောင်းထောင့် ပုံသေနည်းဖြစ်သည်။"
+  },
+  {
+    "id": "FB08",
+    "ch": 2,
+    "q": "In a vertical circle of radius r, the minimum speed at the top so water does not spill out of a bucket is v_min = _____.",
+    "display": "√(rg)",
+    "accept": [
+      "sqrt(rg)",
+      "sqrt(gr)",
+      "√(rg)",
+      "√rg",
+      "√gr",
+      "√(gr)",
+      "(rg)^0.5",
+      "(gr)^0.5"
+    ],
+    "exp": "Setting T_top = 0 in mv²/r − mg = 0 gives v_min = √(rg).",
+    "mm": "အပေါ်ဆုံးတွင် T = 0 ထားလျှင် အနည်းဆုံးအလျင် v_min = √(rg) ရသည်။"
+  },
+  {
+    "id": "FB09",
+    "ch": 3,
+    "q": "The equation of continuity for an incompressible fluid is A₁v₁ = _____.",
+    "display": "A₂v₂",
+    "accept": [
+      "a2v2",
+      "a₂v₂",
+      "a2*v2",
+      "constant"
+    ],
+    "exp": "Volume flow rate Q = Av remains constant along a streamline: A₁v₁ = A₂v₂.",
+    "mm": "A₁v₁ = A₂v₂ (volume flow rate ကိန်းသေဖြစ်သည်)။"
+  },
+  {
+    "id": "FB10",
+    "ch": 3,
+    "q": "The SI unit of coefficient of viscosity η is _____.",
+    "display": "Pa·s (or N s m⁻²)",
+    "accept": [
+      "pa s",
+      "pa·s",
+      "pas",
+      "pa.s",
+      "n s m-2",
+      "ns/m2",
+      "n s/m2",
+      "kg m-1 s-1",
+      "kg/(m s)",
+      "n s m⁻²",
+      "pascal second",
+      "pascal-second"
+    ],
+    "exp": "From F = ηAv/l, η has SI unit N s m⁻² = Pa·s (and 1 poise = 0.1 Pa·s).",
+    "mm": "Viscosity ၏ SI ယူနစ်သည် Pa·s (သို့) N s m⁻² ဖြစ်သည်။"
+  },
+  {
+    "id": "FB11",
+    "ch": 3,
+    "q": "One poise is equal to _____ Pa·s.",
+    "display": "0.1",
+    "accept": [
+      "0.1",
+      "0.10",
+      "1/10",
+      "10^-1",
+      "1e-1"
+    ],
+    "exp": "1 poise = 1 dyne s cm⁻² = 0.1 N s m⁻² = 0.1 Pa·s.",
+    "mm": "1 poise = 0.1 Pa·s ဖြစ်၍ poise မှ SI ပြောင်းရန် 10 ဖြင့်စားရသည်။"
+  },
+  {
+    "id": "FB12",
+    "ch": 3,
+    "q": "The attractive force between molecules of the same substance is called _____ force.",
+    "display": "cohesive",
+    "accept": [
+      "cohesive",
+      "cohesion",
+      "cohesive force"
+    ],
+    "exp": "Cohesive forces act between like molecules; adhesive forces act between unlike molecules.",
+    "mm": "တူညီသောမော်လီကျူးချင်းဆွဲအားကို cohesive ဟုခေါ်ပြီး မတူညီသောမော်လီကျူးချင်းဆွဲအားကို adhesive ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB13",
+    "ch": 4,
+    "q": "The wind input power passing through swept area A at wind speed v is P = _____.",
+    "display": "½ρAv³",
+    "accept": [
+      "0.5pav3",
+      "0.5ρav³",
+      "1/2pav3",
+      "1/2ρav3",
+      "1/2ρav³",
+      "½ρav³",
+      "0.5*rho*a*v^3",
+      "1/2 rho a v^3",
+      "0.5 rho a v^3"
+    ],
+    "exp": "Kinetic energy per unit time of air column is ½(dm/dt)v² = ½(ρAv)v² = ½ρAv³.",
+    "mm": "လေစွမ်းအင်ပုံသေနည်း P = ½ρAv³ တွင် v ကို သုံးထပ်တင်ရသည်။"
+  },
+  {
+    "id": "FB14",
+    "ch": 4,
+    "q": "Organic matter from plants and animal waste used as fuel is known as _____ energy.",
+    "display": "biomass",
+    "accept": [
+      "biomass",
+      "bio-mass",
+      "bioenergy"
+    ],
+    "exp": "Biomass includes wood, agricultural residues, and biogas produced from organic waste.",
+    "mm": "အပင်နှင့်တိရစ္ဆာန်စွန့်ပစ်ပစ္စည်းများမှရသော စွမ်းအင်ကို biomass ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB15",
+    "ch": 4,
+    "q": "Heat energy extracted from hot rocks and steam beneath the Earth's crust is called _____ energy.",
+    "display": "geothermal",
+    "accept": [
+      "geothermal",
+      "geo-thermal",
+      "geothermal energy"
+    ],
+    "exp": "Geothermal power plants tap underground thermal reservoirs to drive steam turbines.",
+    "mm": "ကမ္ဘာ့မြေအောက်အပူမှ ထုတ်ယူသောစွမ်းအင်ကို geothermal energy ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB16",
+    "ch": 4,
+    "q": "In nuclear power stations, heavy uranium-235 nuclei split into lighter nuclei in a process called nuclear _____.",
+    "display": "fission",
+    "accept": [
+      "fission",
+      "nuclear fission"
+    ],
+    "exp": "Nuclear fission splits heavy nuclei (e.g. U-235), whereas fusion joins light nuclei (e.g. hydrogen isotopes).",
+    "mm": "လေးလံသောနျူကလိယ ကွဲထွက်ခြင်းကို fission ဟုခေါ်ပြီး ပေါ့ပါးသောနျူကလိယ ပေါင်းစည်းခြင်းကို fusion ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB17",
+    "ch": 5,
+    "q": "The First Law of Thermodynamics expresses the conservation of _____.",
+    "display": "energy",
+    "accept": [
+      "energy",
+      "total energy"
+    ],
+    "exp": "ΔU = Q − W states that heat supplied equals the increase in internal energy plus external work done.",
+    "mm": "Thermodynamics ပထမနိယာမသည် စွမ်းအင်တည်မြဲမှုနိယာမ (conservation of energy) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB18",
+    "ch": 5,
+    "q": "A thermodynamic process in which no heat enters or leaves the system (Q = 0) is called an _____ process.",
+    "display": "adiabatic",
+    "accept": [
+      "adiabatic",
+      "adiabatic process"
+    ],
+    "exp": "In an adiabatic process, Q = 0 so ΔU = −W.",
+    "mm": "အပူအဝင်အထွက် လုံးဝမရှိသော (Q = 0) ဖြစ်စဉ်ကို adiabatic process ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB19",
+    "ch": 5,
+    "q": "A thermodynamic process occurring at constant pressure is called an _____ process.",
+    "display": "isobaric",
+    "accept": [
+      "isobaric",
+      "isobaric process"
+    ],
+    "exp": "Isobaric = constant pressure (W = PΔV); isochoric = constant volume (W = 0); isothermal = constant temperature.",
+    "mm": "ဖိအားကိန်းသေ (constant P) ဖြစ်စဉ်ကို isobaric ဟုခေါ်ပြီး ထုထည်ကိန်းသေ (constant V) ကို isochoric ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB20",
+    "ch": 5,
+    "q": "A perfect absorber and emitter of thermal radiation having emissivity e = 1 is called a _____.",
+    "display": "blackbody",
+    "accept": [
+      "blackbody",
+      "black body",
+      "ideal blackbody",
+      "ideal black body"
+    ],
+    "exp": "A blackbody absorbs all incident radiation and has maximum emissivity e = 1.",
+    "mm": "Emissivity e = 1 ရှိသော စံပြအပူစုပ်/ထုတ်ပစ္စည်းကို blackbody ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB21",
+    "ch": 6,
+    "q": "The threshold of human hearing I₀ is taken as _____ W m⁻².",
+    "display": "10⁻¹² (1 × 10⁻¹²)",
+    "accept": [
+      "10^-12",
+      "1e-12",
+      "10⁻¹²",
+      "1x10^-12",
+      "1×10^-12",
+      "1 × 10⁻¹²",
+      "1.0e-12",
+      "10-12"
+    ],
+    "exp": "I₀ = 1.0 × 10⁻¹² W m⁻² corresponds to 0 dB at 1 kHz.",
+    "mm": "လူနားအနည်းဆုံးကြားနိုင်သော threshold intensity I₀ = 10⁻¹² W m⁻² (0 dB) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB22",
+    "ch": 6,
+    "q": "The apparent change in frequency of sound caused by relative motion between source and observer is called the _____ effect.",
+    "display": "Doppler",
+    "accept": [
+      "doppler",
+      "doppler effect"
+    ],
+    "exp": "Christian Doppler explained the frequency shift due to relative motion of wave source and observer.",
+    "mm": "အသံရင်းမြစ်နှင့် နားထောင်သူ နှိုင်းရရွေ့လျားမှုကြောင့် ကြိမ်နှုန်းပြောင်းလဲခြင်းကို Doppler effect ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB23",
+    "ch": 6,
+    "q": "Sound waves with frequencies below 20 Hz are called _____ waves.",
+    "display": "infrasonic (infrasound)",
+    "accept": [
+      "infrasonic",
+      "infrasound",
+      "infra-sonic"
+    ],
+    "exp": "Below 20 Hz = infrasonic; 20 Hz–20 kHz = audible; above 20 kHz = ultrasonic.",
+    "mm": "20 Hz အောက်ကို infrasonic ဟုခေါ်ပြီး 20 kHz အထက်ကို ultrasonic ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB24",
+    "ch": 6,
+    "q": "The SI unit of sound intensity I is _____.",
+    "display": "W m⁻²",
+    "accept": [
+      "w/m2",
+      "w/m^2",
+      "w m-2",
+      "w m^-2",
+      "w m⁻²",
+      "watt per square meter",
+      "watts per square meter",
+      "watt per square metre"
+    ],
+    "exp": "Intensity is power per unit area perpendicular to wave propagation: I = P/A (W m⁻²).",
+    "mm": "Sound intensity ၏ SI ယူနစ်သည် W m⁻² ဖြစ်သည်။ (dB သည် intensity level ယူနစ်ဖြစ်သည်။)"
+  },
+  {
+    "id": "FB25",
+    "ch": 7,
+    "q": "The distance from the eye at which an object can be seen clearly without strain (about 25 cm for a normal human eye) is called the _____ distance of distinct vision.",
+    "display": "least",
+    "accept": [
+      "least",
+      "minimum",
+      "shortest",
+      "near point"
+    ],
+    "exp": "The least distance of distinct vision D ≈ 25 cm is also called the near point of the normal eye.",
+    "mm": "ပုံမှန်မျက်စိအတွက် အနီးဆုံးကြည်လင်စွာမြင်နိုင်သောအကွာအဝေးကို least distance of distinct vision (25 cm) ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB26",
+    "ch": 7,
+    "q": "Optical fibres transmit light signals over long distances using the principle of _____ internal reflection.",
+    "display": "total",
+    "accept": [
+      "total",
+      "total internal reflection"
+    ],
+    "exp": "Light strikes the core–cladding boundary above the critical angle and reflects completely back into the core.",
+    "mm": "Optical fibre သည် Total Internal Reflection နိယာမဖြင့် အလင်းအချက်ပြများကို ပို့လွှတ်သည်။"
+  },
+  {
+    "id": "FB27",
+    "ch": 7,
+    "q": "The SI unit of optical power of a lens (P = 1/f with f in metres) is the _____.",
+    "display": "dioptre (D)",
+    "accept": [
+      "dioptre",
+      "diopter",
+      "d",
+      "dioptre (d)",
+      "diopter (d)",
+      "m-1",
+      "m^-1"
+    ],
+    "exp": "Lens power P = 1/f(m) is measured in dioptres (1 D = 1 m⁻¹).",
+    "mm": "မှန်ဘီလူးပါဝါ P = 1/f (f ကို m ဖြင့်) ၏ ယူနစ်သည် dioptre (D) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB28",
+    "ch": 7,
+    "q": "In normal adjustment, the tube length of an astronomical telescope is L = _____.",
+    "display": "f_o + f_e",
+    "accept": [
+      "fo+fe",
+      "f_o+f_e",
+      "fo + fe",
+      "f_o + f_e",
+      "fe+fo",
+      "f_e+f_o"
+    ],
+    "exp": "The focal points of the objective and eyepiece coincide, so separation L = f_o + f_e.",
+    "mm": "Normal adjustment တွင် telescope ပြွန်အလျားသည် f_o + f_e ဖြစ်သည်။"
+  },
+  {
+    "id": "FB29",
+    "ch": 8,
+    "q": "Constructive interference occurs when the path difference between two coherent waves is an integral multiple of _____.",
+    "display": "wavelength (λ)",
+    "accept": [
+      "wavelength",
+      "λ",
+      "lambda",
+      "one wavelength",
+      "wavelength (λ)"
+    ],
+    "exp": "Δx = mλ (m = 0, 1, 2, ...) gives waves arriving in phase (bright fringe).",
+    "mm": "Constructive interference အတွက် path difference သည် λ ၏ ကိန်းပြည့်မြှောက်လဒ် (mλ) ဖြစ်ရမည်။"
+  },
+  {
+    "id": "FB30",
+    "ch": 8,
+    "q": "The fringe spacing in Young's double-slit experiment is given by Δy = _____.",
+    "display": "λD/d",
+    "accept": [
+      "λd/d",
+      "lambdad/d",
+      "λD/d",
+      "(λd)/d",
+      "dλ/d"
+    ],
+    "exp": "Fringe width Δy = λD/d increases with wavelength λ and screen distance D, and decreases with slit separation d.",
+    "mm": "Young's double-slit တွင် Δy = λD/d ဖြစ်သည်။"
+  },
+  {
+    "id": "FB31",
+    "ch": 8,
+    "q": "The grating equation for principal maxima of a diffraction grating with slit spacing d is d sin θ = _____.",
+    "display": "mλ (or nλ)",
+    "accept": [
+      "mλ",
+      "m lambda",
+      "mlambda",
+      "nλ",
+      "n lambda",
+      "nlambda",
+      "m*λ"
+    ],
+    "exp": "Principal bright maxima satisfy d sin θ = mλ where m = 0, 1, 2, ... is the order.",
+    "mm": "Diffraction grating ၏ အလင်းတန်းညီမျှခြင်းမှာ d sin θ = mλ ဖြစ်သည်။"
+  },
+  {
+    "id": "FB32",
+    "ch": 8,
+    "q": "Two light waves are _____ if they have the same frequency and maintain a constant phase difference.",
+    "display": "coherent",
+    "accept": [
+      "coherent",
+      "coherent waves"
+    ],
+    "exp": "Coherence is essential to produce observable, stable interference fringes.",
+    "mm": "ကြိမ်နှုန်းတူပြီး phase difference ကိန်းသေဖြစ်သော လှိုင်းများကို coherent waves ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB33",
+    "ch": 9,
+    "q": "A device designed to store electric charge and electrical energy in an electric field is called a _____.",
+    "display": "capacitor",
+    "accept": [
+      "capacitor",
+      "condenser"
+    ],
+    "exp": "A capacitor consists of two conductors separated by an insulator (dielectric).",
+    "mm": "လျှပ်စစ်ဓာတ်နှင့် လျှပ်စစ်စွမ်းအင်ကို သိုလှောင်သောကိရိယာကို capacitor ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB34",
+    "ch": 9,
+    "q": "When capacitors are connected in _____, the equivalent capacitance equals the sum C₁ + C₂ + C₃.",
+    "display": "parallel",
+    "accept": [
+      "parallel",
+      "in parallel"
+    ],
+    "exp": "In parallel connection, plate areas effectively add together, so C_eq = C₁ + C₂ + C₃.",
+    "mm": "Capacitor များကို parallel တွဲမှသာ C_eq = C₁ + C₂ + C₃ ဟု တိုက်ရိုက်ပေါင်းရသည်။"
+  },
+  {
+    "id": "FB35",
+    "ch": 9,
+    "q": "The insulating material inserted between the plates of a capacitor to increase capacitance is called a _____.",
+    "display": "dielectric",
+    "accept": [
+      "dielectric",
+      "dielectric material",
+      "dielectric medium"
+    ],
+    "exp": "A dielectric becomes polarized in the electric field, reducing the net field and raising C by factor κ.",
+    "mm": "Capacitor ပြားနှစ်ခုကြားထည့်သော လျှပ်ကာပစ္စည်းကို dielectric ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB36",
+    "ch": 9,
+    "q": "The electrical energy stored in a capacitor of capacitance C charged to voltage V is W = _____.",
+    "display": "½CV²",
+    "accept": [
+      "1/2cv2",
+      "0.5cv2",
+      "½cv²",
+      "1/2cv^2",
+      "0.5cv^2",
+      "1/2 cv^2",
+      "0.5 cv^2",
+      "1/2 qv",
+      "½qv",
+      "q^2/(2c)"
+    ],
+    "exp": "Equivalent forms are W = ½CV² = ½QV = Q²/(2C).",
+    "mm": "သိုလှောင်စွမ်းအင် W = ½CV² = ½QV = Q²/(2C) သုံးမျိုးစလုံးကို မှတ်ထားပါ။"
+  },
+  {
+    "id": "FB37",
+    "ch": 10,
+    "q": "The mechanical equivalent of heat J used in Joule's law H = I²Rt/J is approximately _____ J cal⁻¹.",
+    "display": "4.2",
+    "accept": [
+      "4.2",
+      "4.18",
+      "4.186",
+      "4.2 j/cal",
+      "4.2 j cal-1",
+      "4.2 j cal⁻¹"
+    ],
+    "exp": "1 calorie = 4.186 J ≈ 4.2 J, so dividing Joules by 4.2 gives calories.",
+    "mm": "J = 4.2 J cal⁻¹ ဖြစ်၍ Joule မှ calorie ပြောင်းရန် 4.2 ဖြင့်စားရသည်။"
+  },
+  {
+    "id": "FB38",
+    "ch": 10,
+    "q": "The SI unit of electrical power is the _____.",
+    "display": "watt (W)",
+    "accept": [
+      "watt",
+      "w",
+      "watt (w)",
+      "watts",
+      "j/s",
+      "j s-1",
+      "joule per second"
+    ],
+    "exp": "1 watt = 1 joule per second (1 W = 1 J s⁻¹).",
+    "mm": "လျှပ်စစ်စွမ်းအား (Electrical power) ၏ SI ယူနစ်သည် Watt (W) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB39",
+    "ch": 10,
+    "q": "In a three-pin domestic plug, the third wire connected to the metal casing of an appliance for safety is the _____ wire.",
+    "display": "earth (ground)",
+    "accept": [
+      "earth",
+      "ground",
+      "earth wire",
+      "ground wire",
+      "earthing"
+    ],
+    "exp": "The earth wire conducts fault current safely to ground and blows the fuse, preventing electric shock.",
+    "mm": "သတ္တုကိုယ်ထည်မှ လျှပ်စစ်ယိုစိမ့်မှုကို မြေကြီးထဲပို့ပေးသော ဝါယာကြိုးမှာ earth wire ဖြစ်သည်။"
+  },
+  {
+    "id": "FB40",
+    "ch": 10,
+    "q": "Heating elements in electric stoves and irons are made of _____, an alloy with high resistivity and high melting point.",
+    "display": "nichrome",
+    "accept": [
+      "nichrome",
+      "nichrome wire",
+      "nichrome alloy"
+    ],
+    "exp": "Nichrome (nickel-chromium alloy) produces large I²R heat without oxidizing or melting easily.",
+    "mm": "လျှပ်စစ်မီးဖိုနှင့် မီးပူကွိုင်များတွင် ခုခံမှုမြင့်ပြီး အရည်ပျော်မှတ်မြင့်သော nichrome ဝါယာကို သုံးသည်။"
+  },
+  {
+    "id": "FB41",
+    "ch": 11,
+    "q": "The SI unit of magnetic field strength (magnetic flux density B) is the _____.",
+    "display": "tesla (T)",
+    "accept": [
+      "tesla",
+      "t",
+      "tesla (t)",
+      "wb/m2",
+      "wb m-2",
+      "wb m⁻²",
+      "weber per square meter"
+    ],
+    "exp": "1 tesla = 1 Wb m⁻² = 1 N A⁻¹ m⁻¹.",
+    "mm": "Magnetic field B ၏ SI ယူနစ်သည် tesla (T) ဖြစ်ပြီး Magnetic flux Φ_B ၏ ယူနစ်သည် weber (Wb) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB42",
+    "ch": 11,
+    "q": "The SI unit of magnetic flux Φ_B is the _____.",
+    "display": "weber (Wb)",
+    "accept": [
+      "weber",
+      "wb",
+      "weber (wb)",
+      "t m2",
+      "t m^2"
+    ],
+    "exp": "Magnetic flux Φ_B = BA cos θ is measured in webers (1 Wb = 1 T m²).",
+    "mm": "Magnetic flux ၏ SI ယူနစ်သည် weber (Wb) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB43",
+    "ch": 11,
+    "q": "An AC generator converts _____ energy into electrical energy using electromagnetic induction.",
+    "display": "mechanical",
+    "accept": [
+      "mechanical",
+      "kinetic",
+      "mechanical energy"
+    ],
+    "exp": "Rotating a coil in a magnetic field turns mechanical work into induced AC electrical energy.",
+    "mm": "Generator သည် စက်မှုစွမ်းအင် (mechanical energy) ကို လျှပ်စစ်စွမ်းအင်သို့ ပြောင်းပေးသည်။"
+  },
+  {
+    "id": "FB44",
+    "ch": 11,
+    "q": "A transformer whose secondary coil has more turns than its primary coil (N_s > N_p) is called a _____ transformer.",
+    "display": "step-up",
+    "accept": [
+      "step-up",
+      "step up",
+      "stepup"
+    ],
+    "exp": "Since V_s/V_p = N_s/N_p, N_s > N_p increases output voltage (step-up transformer).",
+    "mm": "N_s > N_p ဖြစ်လျှင် ဗို့အားမြှင့်ပေးသော step-up transformer ဖြစ်သည်။"
+  },
+  {
+    "id": "FB45",
+    "ch": 12,
+    "q": "A semiconductor device that allows electric current to flow easily in only one direction is called a _____.",
+    "display": "diode",
+    "accept": [
+      "diode",
+      "p-n junction diode",
+      "pn diode",
+      "semiconductor diode"
+    ],
+    "exp": "A p-n junction diode conducts in forward bias and blocks current in reverse bias (rectification).",
+    "mm": "လျှပ်စီးကို တစ်ဖက်တည်းသာ စီးခွင့်ပြုသော ကိရိယာကို diode ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB46",
+    "ch": 12,
+    "q": "The logic gate that inverts its input (outputting 0 when input is 1, and 1 when input is 0) is the _____ gate.",
+    "display": "NOT",
+    "accept": [
+      "not",
+      "not gate",
+      "inverter"
+    ],
+    "exp": "A NOT gate (inverter) performs Boolean negation: Y = Ā.",
+    "mm": "Input ကို ပြောင်းပြန်လှန်ပေးသော logic gate မှာ NOT gate (inverter) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB47",
+    "ch": 12,
+    "q": "The process of superimposing a low-frequency information signal onto a high-frequency carrier wave is called _____.",
+    "display": "modulation",
+    "accept": [
+      "modulation",
+      "signal modulation"
+    ],
+    "exp": "Modulation (AM or FM) enables long-distance wireless transmission with practical antenna sizes.",
+    "mm": "အချက်အလက်လှိုင်းကို ကြိမ်နှုန်းမြင့် carrier wave ပေါ်တင်ခြင်းကို modulation ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB48",
+    "ch": 13,
+    "q": "A discrete packet (quantum) of electromagnetic energy having energy E = hf is called a _____.",
+    "display": "photon",
+    "accept": [
+      "photon",
+      "light quantum"
+    ],
+    "exp": "Einstein proposed that light consists of energy quanta called photons, each with E = hf.",
+    "mm": "E = hf စွမ်းအင်ရှိသော အလင်းစွမ်းအင်ထုပ်ကို photon ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB49",
+    "ch": 13,
+    "q": "The time required for half of the radioactive nuclei in a sample to decay is called its _____.",
+    "display": "half-life",
+    "accept": [
+      "half-life",
+      "half life",
+      "halflife",
+      "t1/2",
+      "t_1/2"
+    ],
+    "exp": "Half-life T_½ is a constant characteristic of each radioactive isotope.",
+    "mm": "ရေဒီယိုသတ္တိကြွ နျူကလိယ တစ်ဝက်ပြိုကွဲရန် ကြာချိန်ကို half-life ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB50",
+    "ch": 13,
+    "q": "The wavelength λ = h / p associated with a moving material particle is called its _____ wavelength.",
+    "display": "de Broglie",
+    "accept": [
+      "de broglie",
+      "debroglie",
+      "matter wave",
+      "de-broglie"
+    ],
+    "exp": "Louis de Broglie proposed wave-particle duality for matter: λ = h / (mv).",
+    "mm": "ရွေ့လျားနေသော အမှုန်များ၏ လှိုင်းအလျား λ = h/p ကို de Broglie wavelength ဟုခေါ်သည်။"
+  }
+];
+    const MCQ_BANK = [
+  {
+    "id": "MC01",
+    "ch": 1,
+    "q": "A wheel turns at 120 rpm. What is its angular speed in rad s⁻¹?",
+    "opts": [
+      "4π rad s⁻¹",
+      "6π rad s⁻¹",
+      "12π rad s⁻¹",
+      "2π rad s⁻¹"
+    ],
+    "ans": 0,
+    "exp": "ω = 2πN/60 = 2π(120)/60 = 4π rad s⁻¹.",
+    "mm": "120 rpm = 2 rev/s → ω = 2 × 2π = 4π rad s⁻¹။"
+  },
+  {
+    "id": "MC02",
+    "ch": 1,
+    "q": "Which equation is correct for rotational motion with constant angular acceleration α?",
+    "opts": [
+      "ω = ω₀ + αt²",
+      "θ = ω₀t + ½αt²",
+      "ω² = ω₀² + αθ",
+      "θ = ½(ω − ω₀)t"
+    ],
+    "ans": 1,
+    "exp": "The rotational analogue of s = v₀t + ½at² is θ = ω₀t + ½αt².",
+    "mm": "s = v₀t + ½at² နှင့် အလားတူ θ = ω₀t + ½αt² ဖြစ်သည်။"
+  },
+  {
+    "id": "MC03",
+    "ch": 1,
+    "q": "A point lies 0.25 m from the axis of a disc rotating at ω = 8 rad s⁻¹. What is its linear speed v?",
+    "opts": [
+      "32 m s⁻¹",
+      "0.5 m s⁻¹",
+      "2.0 m s⁻¹",
+      "16 m s⁻¹"
+    ],
+    "ans": 2,
+    "exp": "v = rω = 0.25 × 8 = 2.0 m s⁻¹.",
+    "mm": "v = rω = 0.25 × 8 = 2.0 m s⁻¹ ဖြစ်သည်။"
+  },
+  {
+    "id": "MC04",
+    "ch": 1,
+    "q": "In non-uniform circular motion, the magnitude of the resultant linear acceleration a is given by:",
+    "opts": [
+      "a_t × a_c",
+      "a_t + a_c",
+      "a_t − a_c",
+      "√(a_t² + a_c²)"
+    ],
+    "ans": 3,
+    "exp": "Because a_t ⊥ a_c, the resultant magnitude is found by Pythagoras' theorem: a = √(a_t² + a_c²).",
+    "mm": "a_t နှင့် a_c ထောင့်မှန်ကျ၍ √(a_t² + a_c²) သုံးရသည်။"
+  },
+  {
+    "id": "MC05",
+    "ch": 2,
+    "q": "If the speed of a car on a circular track is doubled while the radius stays constant, the required centripetal force becomes:",
+    "opts": [
+      "Four times as large",
+      "Unchanged",
+      "Half as large",
+      "Twice as large"
+    ],
+    "ans": 0,
+    "exp": "Since F_c = mv²/r ∝ v², doubling v multiplies F_c by 2² = 4.",
+    "mm": "F_c သည် v² နှင့်အချိုးကျ၍ v ၂ ဆတိုးလျှင် F_c ၄ ဆတိုးသည်။"
+  },
+  {
+    "id": "MC06",
+    "ch": 2,
+    "q": "Why are highway curves banked (tilted inward)?",
+    "opts": [
+      "To increase tyre wear",
+      "To provide a horizontal component of normal force toward the centre",
+      "To decrease the radius of curvature",
+      "To eliminate gravity"
+    ],
+    "ans": 1,
+    "exp": "The horizontal component N sin θ supplies centripetal force without depending solely on friction.",
+    "mm": "လမ်းစောင်းထားခြင်းဖြင့် Normal force ၏ ရေပြင်ညီအစိတ်အပိုင်း N sin θ က ဗဟိုဆွဲအားပေးသည်။"
+  },
+  {
+    "id": "MC07",
+    "ch": 2,
+    "q": "A stone tied to a string is whirled in a horizontal circle. If the string suddenly breaks, the stone flies off:",
+    "opts": [
+      "Radially outward from the centre",
+      "Radially inward toward the centre",
+      "Along the tangent to the circle at that point",
+      "Vertically downward immediately"
+    ],
+    "ans": 2,
+    "exp": "By Newton's first law, with centripetal force removed, the stone continues in the direction of its instantaneous tangential velocity.",
+    "mm": "ကြိုးပြတ်သွားလျှင် ဗဟိုဆွဲအားပျောက်သွားပြီး စက်ဝိုင်း၏ tangent မျဉ်းအတိုင်း လွင့်ထွက်သွားသည်။"
+  },
+  {
+    "id": "MC08",
+    "ch": 2,
+    "q": "In a washing machine spin dryer, water leaves the wet clothes through small drum holes primarily because:",
+    "opts": [
+      "Gravity pulls the water horizontally",
+      "Air pressure sucks water inward",
+      "A real outward force pushes water away",
+      "The drum holes cannot provide enough centripetal force to hold the water in a circle"
+    ],
+    "ans": 3,
+    "exp": "Water droplets move tangentially through the holes due to inertia where the drum wall does not supply centripetal force.",
+    "mm": "အပေါက်နေရာတွင် ဗဟိုဆွဲအားမရှိသဖြင့် ရေစက်များ tangent အတိုင်း ထွက်သွားခြင်းဖြစ်သည်။"
+  },
+  {
+    "id": "MC09",
+    "ch": 3,
+    "q": "Bernoulli's equation is a direct statement of the conservation of _____ for an ideal flowing fluid.",
+    "opts": [
+      "Mechanical energy per unit volume",
+      "Electric charge",
+      "Momentum",
+      "Angular momentum"
+    ],
+    "ans": 0,
+    "exp": "P + ½ρv² + ρgh = constant represents pressure energy + kinetic energy + potential energy per unit volume.",
+    "mm": "Bernoulli ညီမျှခြင်းသည် စီးဆင်းနေသောအရည်အတွက် စွမ်းအင်တည်မြဲမှုနိယာမ ဖြစ်သည်။"
+  },
+  {
+    "id": "MC10",
+    "ch": 3,
+    "q": "Which of the following is NOT an assumption of an ideal fluid in Bernoulli's theorem?",
+    "opts": [
+      "Steady (laminar) flow",
+      "High turbulent viscosity",
+      "Incompressible",
+      "Non-viscous (zero viscosity)"
+    ],
+    "ans": 1,
+    "exp": "Ideal fluid flow assumes steady, incompressible, irrotational, and non-viscous flow.",
+    "mm": "Ideal fluid သည် စေးပျစ်မှုမရှိ (non-viscous)၊ ဖိသိပ်၍မရ (incompressible) နှင့် တည်ငြိမ်စီးဆင်းရမည်။"
+  },
+  {
+    "id": "MC11",
+    "ch": 3,
+    "q": "According to Stokes' law, the viscous drag force on a small sphere of radius r moving at speed v through a fluid of viscosity η is:",
+    "opts": [
+      "F = 2πηrv",
+      "F = 4πηrv",
+      "F = 6πηrv",
+      "F = 8πηrv"
+    ],
+    "ans": 2,
+    "exp": "Stokes' drag formula is F = 6πηrv.",
+    "mm": "Stokes' law ပုံသေနည်းမှာ F = 6πηrv ဖြစ်သည် (ကိန်းဂဏန်း 6 ကို မမေ့ပါနှင့်)။"
+  },
+  {
+    "id": "MC12",
+    "ch": 3,
+    "q": "Which physical property causes rain droplets to assume a nearly spherical shape?",
+    "opts": [
+      "Turbulence",
+      "Thermal expansion",
+      "Buoyancy",
+      "Surface tension"
+    ],
+    "ans": 3,
+    "exp": "Surface tension minimizes surface area for a given volume, and a sphere has the minimum surface area.",
+    "mm": "မျက်နှာပြင်တင်းအား (Surface tension) သည် မျက်နှာပြင်ဧရိယာ အနည်းဆုံးဖြစ်စေရန် စက်လုံးပုံ ဖန်တီးသည်။"
+  },
+  {
+    "id": "MC13",
+    "ch": 4,
+    "q": "If the wind speed blowing through a wind turbine doubles (2v), the available wind power increases by a factor of:",
+    "opts": [
+      "8",
+      "2",
+      "4",
+      "6"
+    ],
+    "ans": 0,
+    "exp": "Since P = ½ρAv³, doubling v increases P by 2³ = 8 times.",
+    "mm": "v ၂ ဆတိုးလျှင် v³ = 2³ = 8 ဆ တိုးလာသည်။"
+  },
+  {
+    "id": "MC14",
+    "ch": 4,
+    "q": "Which energy conversion sequence occurs in a hydroelectric power plant?",
+    "opts": [
+      "Chemical → Thermal → Electrical",
+      "Gravitational potential → Kinetic → Electrical",
+      "Nuclear → Kinetic → Electrical",
+      "Radiant → Chemical → Electrical"
+    ],
+    "ans": 1,
+    "exp": "Stored elevated water converts gravitational potential energy into kinetic energy of falling water, driving turbine generators.",
+    "mm": "ဆည်ရေ (PE) → စီးကျရေ (KE) → တာဘိုင်/ဂျင်နရေတာ (Electrical energy)။"
+  },
+  {
+    "id": "MC15",
+    "ch": 4,
+    "q": "Which of the following is a NON-renewable energy source?",
+    "opts": [
+      "Biomass",
+      "Geothermal",
+      "Natural gas",
+      "Tidal energy"
+    ],
+    "ans": 2,
+    "exp": "Natural gas is a fossil fuel with finite reserves, unlike biomass, geothermal, and tidal energy.",
+    "mm": "သဘာဝဓာတ်ငွေ့ (Natural gas) သည် ပြန်လည်မပြည့်ဖြိုးနိုင်သော ရုပ်ကြွင်းလောင်စာဖြစ်သည်။"
+  },
+  {
+    "id": "MC16",
+    "ch": 4,
+    "q": "According to Einstein's mass–energy equivalence E = Δmc², converting 1 kg of mass completely into energy would yield:",
+    "opts": [
+      "3 × 10¹⁶ J",
+      "9 × 10⁸ J",
+      "3 × 10⁸ J",
+      "9 × 10¹⁶ J"
+    ],
+    "ans": 3,
+    "exp": "E = 1 kg × (3 × 10⁸ m s⁻¹)² = 9 × 10¹⁶ J.",
+    "mm": "c² = (3 × 10⁸)² = 9 × 10¹⁶ ဖြစ်သည်။"
+  },
+  {
+    "id": "MC17",
+    "ch": 5,
+    "q": "By which heat-transfer mechanism does energy travel from the Sun to the Earth across empty space?",
+    "opts": [
+      "Radiation",
+      "Evaporation",
+      "Conduction",
+      "Convection"
+    ],
+    "ans": 0,
+    "exp": "Only radiation can transmit heat across the vacuum of space.",
+    "mm": "နေမှကမ္ဘာသို့ လေဟာနယ်ကိုဖြတ်၍ အပူရောက်ရှိခြင်းသည် Radiation ဖြစ်သည်။"
+  },
+  {
+    "id": "MC18",
+    "ch": 5,
+    "q": "In an isochoric (constant-volume) thermodynamic process, the work done by the gas is:",
+    "opts": [
+      "Equal to Q",
+      "Zero",
+      "Negative",
+      "Maximum"
+    ],
+    "ans": 1,
+    "exp": "Since W = PΔV and ΔV = 0, no mechanical work is done (W = 0, so ΔU = Q).",
+    "mm": "ထုထည်မပြောင်း (ΔV = 0) သဖြင့် W = PΔV = 0 ဖြစ်သည်။"
+  },
+  {
+    "id": "MC19",
+    "ch": 5,
+    "q": "If the absolute temperature T of a blackbody is doubled (2T), its rate of thermal radiation increases by a factor of:",
+    "opts": [
+      "4",
+      "8",
+      "16",
+      "2"
+    ],
+    "ans": 2,
+    "exp": "By Stefan–Boltzmann law H = eσAT⁴, doubling T multiplies H by 2⁴ = 16.",
+    "mm": "H ∝ T⁴ ဖြစ်၍ Kelvin အပူချိန် ၂ ဆတိုးလျှင် 2⁴ = 16 ဆ တိုးသည်။"
+  },
+  {
+    "id": "MC20",
+    "ch": 5,
+    "q": "A Carnot engine operates between 500 K and 300 K. Its efficiency is:",
+    "opts": [
+      "60%",
+      "66.7%",
+      "20%",
+      "40%"
+    ],
+    "ans": 3,
+    "exp": "η = (1 − 300/500) × 100% = (1 − 0.6) × 100% = 40%.",
+    "mm": "η = (1 − 300/500) × 100% = 40% (Kelvin ပြီးသားမို့ 273 မပေါင်းရ)။"
+  },
+  {
+    "id": "MC21",
+    "ch": 6,
+    "q": "In which medium does sound generally travel the FASTEST?",
+    "opts": [
+      "Steel",
+      "Vacuum",
+      "Air",
+      "Pure water"
+    ],
+    "ans": 0,
+    "exp": "Sound travels fastest in stiff solids (steel ≈ 5000 m s⁻¹), slower in liquids (≈ 1500 m s⁻¹), slowest in gases (≈ 340 m s⁻¹), and cannot travel in vacuum.",
+    "mm": "အသံအလျင်သည် အစိုင်အခဲ (Steel) > အရည် > ဓာတ်ငွေ့ ဖြစ်ပြီး လေဟာနယ်တွင် 0 ဖြစ်သည်။"
+  },
+  {
+    "id": "MC22",
+    "ch": 6,
+    "q": "If the sound intensity increases by a factor of 100, by how many decibels does the sound intensity level increase?",
+    "opts": [
+      "10 dB",
+      "20 dB",
+      "100 dB",
+      "2 dB"
+    ],
+    "ans": 1,
+    "exp": "Δβ = 10 log₁₀(100) = 10 × 2 = 20 dB.",
+    "mm": "Intensity 100 ဆ (10²) တိုးလျှင် 10 × 2 = 20 dB တိုးသည်။"
+  },
+  {
+    "id": "MC23",
+    "ch": 6,
+    "q": "Which of the following is a medical application of ultrasound?",
+    "opts": [
+      "Measuring optical refractive index",
+      "X-ray bone fracture imaging",
+      "Prenatal foetal imaging (sonography)",
+      "Sterilizing surgical tools with gamma rays"
+    ],
+    "ans": 2,
+    "exp": "Medical sonography uses safe, non-ionizing high-frequency ultrasound pulses to image internal organs and foetuses.",
+    "mm": "Ultrasound သည် အန္တရာယ်ကင်းသောကြောင့် ကိုယ်ဝန်ဆောင်စစ်ဆေးခြင်း (sonography) တွင် သုံးသည်။"
+  },
+  {
+    "id": "MC24",
+    "ch": 6,
+    "q": "The pitch of a musical note depends primarily on its:",
+    "opts": [
+      "Intensity",
+      "Speed",
+      "Amplitude",
+      "Frequency"
+    ],
+    "ans": 3,
+    "exp": "Pitch depends on frequency; loudness depends on intensity/amplitude; quality (timbre) depends on waveform/overtones.",
+    "mm": "Pitch = ကြိမ်နှုန်း (Frequency)၊ Loudness = ပြင်းအား (Intensity) ဖြစ်သည်။"
+  },
+  {
+    "id": "MC25",
+    "ch": 7,
+    "q": "Which defect of human vision is corrected by wearing a diverging (concave) lens?",
+    "opts": [
+      "Nearsightedness (myopia)",
+      "Presbyopia only",
+      "Colour blindness",
+      "Farsightedness (hypermetropia)"
+    ],
+    "ans": 0,
+    "exp": "In myopia (nearsightedness), distant rays focus in front of the retina; a diverging (concave) lens spreads them to focus on the retina.",
+    "mm": "အဝေးမှုန် (Myopia) ကို ခွက်မှန်ဘီလူး (concave lens) ဖြင့် ပြင်ပြီး အနီးမှုန်ကို ခုံးမှန်ဘီလူးဖြင့် ပြင်သည်။"
+  },
+  {
+    "id": "MC26",
+    "ch": 7,
+    "q": "For a thin lens of focal length f = +25 cm, what is its optical power in dioptres?",
+    "opts": [
+      "+0.25 D",
+      "+4.0 D",
+      "+25 D",
+      "+0.04 D"
+    ],
+    "ans": 1,
+    "exp": "Convert f = 25 cm = 0.25 m; P = 1 / 0.25 = +4.0 D.",
+    "mm": "f ကို မီတာ (0.25 m) ပြောင်းပြီးမှ P = 1/f = +4.0 D တွက်ပါ။"
+  },
+  {
+    "id": "MC27",
+    "ch": 7,
+    "q": "Which instrument uses a short focal-length objective lens and a short focal-length eyepiece to view tiny nearby specimens?",
+    "opts": [
+      "Simple camera",
+      "Astronomical telescope",
+      "Compound microscope",
+      "Periscope"
+    ],
+    "ans": 2,
+    "exp": "A compound microscope uses a very short f_o and short f_e; a telescope uses a long f_o.",
+    "mm": "Compound microscope တွင် f_o နှင့် f_e နှစ်ခုစလုံး တိုပြီး အရာဝတ္ထုသေးငယ်များကို ချဲ့ကြည့်သည်။"
+  },
+  {
+    "id": "MC28",
+    "ch": 7,
+    "q": "At the critical angle i_c, the angle of refraction in the less dense medium is exactly:",
+    "opts": [
+      "0°",
+      "45°",
+      "60°",
+      "90°"
+    ],
+    "ans": 3,
+    "exp": "By definition of critical angle, the refracted ray grazes the interface at r = 90° (sin 90° = 1).",
+    "mm": "Critical angle i_c တွင် ယိုင်ထောင့် r သည် တိတိကျကျ 90° ဖြစ်သည်။"
+  },
+  {
+    "id": "MC29",
+    "ch": 8,
+    "q": "Which phenomenon demonstrates the wave nature of light by producing alternating bright and dark bands from two coherent slits?",
+    "opts": [
+      "Young's double-slit interference",
+      "Compton scattering",
+      "Thermionic emission",
+      "Photoelectric effect"
+    ],
+    "ans": 0,
+    "exp": "Young's double-slit experiment confirmed the wave nature of light via superposition.",
+    "mm": "Young's double-slit စမ်းသပ်ချက်သည် အလင်း၏ လှိုင်းသဘာဝ (wave nature) ကို သက်သေပြသည်။"
+  },
+  {
+    "id": "MC30",
+    "ch": 8,
+    "q": "In Young's double-slit experiment, if red light (longer λ) is replaced by blue light (shorter λ), the fringe spacing Δy:",
+    "opts": [
+      "Increases",
+      "Decreases",
+      "Becomes zero",
+      "Remains unchanged"
+    ],
+    "ans": 1,
+    "exp": "Since Δy = λD/d ∝ λ, shorter wavelength blue light produces narrower fringe spacing.",
+    "mm": "အပြာရောင်သည် အနီရောင်ထက် λ တိုသောကြောင့် Δy ကျဉ်းသွားသည်။"
+  },
+  {
+    "id": "MC31",
+    "ch": 8,
+    "q": "Destructive interference (a dark fringe) occurs when the path difference Δx between two coherent waves equals:",
+    "opts": [
+      "λ",
+      "2λ",
+      "(m + ½)λ",
+      "0"
+    ],
+    "ans": 2,
+    "exp": "Half-odd-integer multiples of wavelength (½λ, 3λ/2, ...) cause waves to arrive 180° out of phase and cancel.",
+    "mm": "Dark fringe (destructive) အတွက် path difference သည် (m + ½)λ ဖြစ်ရမည်။"
+  },
+  {
+    "id": "MC32",
+    "ch": 8,
+    "q": "A diffraction grating with MORE lines per centimetre has:",
+    "opts": [
+      "Zero dispersion",
+      "Only a central maximum",
+      "A larger slit spacing d and smaller diffraction angles",
+      "A smaller slit spacing d and larger diffraction angles"
+    ],
+    "ans": 3,
+    "exp": "More lines/cm means smaller d = 1/N, and since sin θ = mλ/d, smaller d yields larger diffraction angles θ.",
+    "mm": "လိုင်းအရေအတွက် N များလေ d သေးလေဖြစ်ပြီး ဖြာထွက်ထောင့် θ ပိုကျယ်လေဖြစ်သည်။"
+  },
+  {
+    "id": "MC33",
+    "ch": 9,
+    "q": "Two identical 10 μF capacitors are connected in series. Their equivalent capacitance is:",
+    "opts": [
+      "5 μF",
+      "10 μF",
+      "20 μF",
+      "100 μF"
+    ],
+    "ans": 0,
+    "exp": "For two equal capacitors in series, C_eq = C/2 = 10/2 = 5 μF.",
+    "mm": "တူညီသော 10 μF နှစ်လုံး series တွဲလျှင် ထက်ဝက် (5 μF) ရသည်။"
+  },
+  {
+    "id": "MC34",
+    "ch": 9,
+    "q": "If the plate separation d of an isolated parallel-plate capacitor is halved while plate area A stays constant, its capacitance becomes:",
+    "opts": [
+      "Half",
+      "Twice as large",
+      "Four times as large",
+      "One-quarter"
+    ],
+    "ans": 1,
+    "exp": "C = ε₀A/d is inversely proportional to d; halving d doubles C.",
+    "mm": "C = ε₀A/d ဖြစ်၍ အကွာအဝေး d ထက်ဝက်ကျလျှင် C ၂ ဆတိုးသည်။"
+  },
+  {
+    "id": "MC35",
+    "ch": 9,
+    "q": "If the voltage across a capacitor of fixed capacitance C is doubled, the stored electrical energy W becomes:",
+    "opts": [
+      "Half",
+      "Twice",
+      "Four times",
+      "Eight times"
+    ],
+    "ans": 2,
+    "exp": "W = ½CV² ∝ V², so doubling V quadruples the stored energy.",
+    "mm": "W = ½CV² ဖြစ်၍ V ၂ ဆတိုးလျှင် သိုလှောင်စွမ်းအင် 2² = 4 ဆ တိုးသည်။"
+  },
+  {
+    "id": "MC36",
+    "ch": 9,
+    "q": "Which quantity is identical for every capacitor connected in a pure SERIES circuit?",
+    "opts": [
+      "Capacitance C",
+      "Stored energy W",
+      "Potential difference V",
+      "Electric charge Q"
+    ],
+    "ans": 3,
+    "exp": "In series, the same charge Q is displaced onto every capacitor plate.",
+    "mm": "Series တွဲဆက်မှုတွင် capacitor တိုင်းရှိ လျှပ်စစ်ဓာတ် Q တူညီသည်။"
+  },
+  {
+    "id": "MC37",
+    "ch": 10,
+    "q": "Which formula does NOT correctly represent electrical power dissipated in a resistor R?",
+    "opts": [
+      "P = IR²",
+      "P = VI",
+      "P = I²R",
+      "P = V²/R"
+    ],
+    "ans": 0,
+    "exp": "Valid power forms are P = VI = I²R = V²/R; IR² has incorrect dimensions.",
+    "mm": "မှန်ကန်သော Power ပုံသေနည်း ၃ ခုမှာ VI, I²R နှင့် V²/R ဖြစ်သည် — IR² မှားသည်။"
+  },
+  {
+    "id": "MC38",
+    "ch": 10,
+    "q": "An electric heater rated 1000 W, 200 V is operated at 100 V. Assuming constant resistance, its power output becomes:",
+    "opts": [
+      "500 W",
+      "250 W",
+      "125 W",
+      "1000 W"
+    ],
+    "ans": 1,
+    "exp": "P' = P(V'/V)² = 1000 × (100/200)² = 1000 × ¼ = 250 W.",
+    "mm": "ဗို့အားတစ်ဝက်ကျလျှင် Power သည် လေးပုံတစ်ပုံ (250 W) သာ ထွက်သည်။"
+  },
+  {
+    "id": "MC39",
+    "ch": 10,
+    "q": "Why should a 13 A fuse NOT be replaced with a thick copper wire?",
+    "opts": [
+      "Copper lowers the mains voltage",
+      "Copper has too much resistance",
+      "Copper will not melt at unsafe overload currents, risking fire",
+      "Copper cannot conduct AC"
+    ],
+    "ans": 2,
+    "exp": "A thick copper wire has very low resistance and high melting current, defeating overcurrent protection.",
+    "mm": "ကြေးနီကြိုးအထူသည် လျှပ်စီးလွန်ကဲသော်လည်း အရည်မပျော်သဖြင့် မီးလောင်အန္တရာယ်ရှိသည်။"
+  },
+  {
+    "id": "MC40",
+    "ch": 10,
+    "q": "Two appliances (200 W and 300 W) run together for 2 hours. How many commercial units (kWh) of electricity are consumed?",
+    "opts": [
+      "5.0 kWh",
+      "1000 kWh",
+      "0.5 kWh",
+      "1.0 kWh"
+    ],
+    "ans": 3,
+    "exp": "Total power = 500 W = 0.5 kW; Energy = 0.5 kW × 2 h = 1.0 kWh.",
+    "mm": "စုစုပေါင်း 500 W = 0.5 kW ကို 2 နာရီသုံးလျှင် 0.5 × 2 = 1.0 kWh (၁ ယူနစ်) ကျသည်။"
+  },
+  {
+    "id": "MC41",
+    "ch": 11,
+    "q": "According to Faraday's law, the magnitude of induced EMF in a coil is directly proportional to:",
+    "opts": [
+      "The rate of change of magnetic flux",
+      "The resistance of the coil",
+      "The steady DC current in a nearby wire",
+      "The magnetic flux itself"
+    ],
+    "ans": 0,
+    "exp": "|E| = N |dΦ_B/dt| depends on how rapidly the magnetic flux changes.",
+    "mm": "Induced EMF သည် magnetic flux ၏ ပြောင်းလဲနှုန်း (rate of change) နှင့် တိုက်ရိုက်အချိုးကျသည်။"
+  },
+  {
+    "id": "MC42",
+    "ch": 11,
+    "q": "Why is the iron core of a transformer made of thin insulated laminations?",
+    "opts": [
+      "To eliminate magnetic flux",
+      "To reduce eddy-current heat losses",
+      "To make it operate on DC",
+      "To increase coil resistance"
+    ],
+    "ans": 1,
+    "exp": "Thin insulated laminations break up circulating eddy-current paths, greatly cutting I²R core losses.",
+    "mm": "သံပြားပါးလေးများ ထပ်ထားခြင်း (laminated core) သည် eddy current အပူဆုံးရှုံးမှုကို လျှော့ချပေးသည်။"
+  },
+  {
+    "id": "MC43",
+    "ch": 11,
+    "q": "The RMS value of a sinusoidal AC current with peak value I_max is:",
+    "opts": [
+      "2 I_max",
+      "I_max / 2",
+      "I_max / √2",
+      "√2 I_max"
+    ],
+    "ans": 2,
+    "exp": "I_rms = I_max / √2 ≈ 0.707 I_max.",
+    "mm": "RMS တန်ဖိုးသည် Peak တန်ဖိုးကို √2 ဖြင့်စား၍ ရရှိသည်။"
+  },
+  {
+    "id": "MC44",
+    "ch": 11,
+    "q": "In an ideal step-up transformer, compared to the primary coil, the secondary coil has:",
+    "opts": [
+      "Lower voltage and higher current",
+      "Lower voltage and lower current",
+      "Higher voltage and higher current",
+      "Higher voltage and lower current"
+    ],
+    "ans": 3,
+    "exp": "Because power is conserved (V_p I_p = V_s I_s), stepping UP voltage steps DOWN current.",
+    "mm": "Step-up transformer တွင် ဗို့အားတက်ပြီး လျှပ်စီးကျသည် (Power တူညီသောကြောင့်)။"
+  },
+  {
+    "id": "MC45",
+    "ch": 12,
+    "q": "What is the output of a 2-input NAND gate when BOTH inputs are 1?",
+    "opts": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "ans": 0,
+    "exp": "AND(1, 1) = 1, so NAND(1, 1) = NOT(1) = 0.",
+    "mm": "NAND = NOT + AND ဖြစ်၍ input နှစ်ခုစလုံး 1 ဖြစ်မှသာ output 0 ထွက်သည်။"
+  },
+  {
+    "id": "MC46",
+    "ch": 12,
+    "q": "Which electronic component converts AC into pulsating DC (rectification)?",
+    "opts": [
+      "Capacitor",
+      "Semiconductor diode",
+      "Inductor",
+      "Resistor"
+    ],
+    "ans": 1,
+    "exp": "A p-n junction diode conducts in only one direction, rectifying AC into unidirectional pulsating DC.",
+    "mm": "AC မှ DC ပြောင်းခြင်း (Rectification) ကို Diode ဖြင့် ပြုလုပ်သည်။"
+  },
+  {
+    "id": "MC47",
+    "ch": 12,
+    "q": "Which communication medium offers the highest bandwidth and immunity to electromagnetic interference?",
+    "opts": [
+      "Twisted copper pair",
+      "Coaxial cable",
+      "Optical fibre",
+      "AM medium-wave radio"
+    ],
+    "ans": 2,
+    "exp": "Optical fibres transmit light pulses through glass, providing immense bandwidth, low attenuation, and EMI immunity.",
+    "mm": "Optical fibre သည် bandwidth အမြင့်ဆုံးဖြစ်ပြီး လျှပ်စစ်သံလိုက်နှောင့်ယှက်မှု (EMI) ဒဏ်ခံနိုင်သည်။"
+  },
+  {
+    "id": "MC48",
+    "ch": 13,
+    "q": "Which nuclear radiation has the HIGHEST penetrating power?",
+    "opts": [
+      "Protons",
+      "Alpha (α) particles",
+      "Beta (β) particles",
+      "Gamma (γ) rays"
+    ],
+    "ans": 3,
+    "exp": "Alpha is stopped by paper, beta by thin aluminium, while gamma rays require thick lead or concrete shielding.",
+    "mm": "ထိုးဖောက်နိုင်စွမ်းအများဆုံးမှာ Gamma (γ) ဖြစ်ပြီး အိုင်ယွန်ပြုနိုင်စွမ်းအများဆုံးမှာ Alpha (α) ဖြစ်သည်။"
+  },
+  {
+    "id": "MC49",
+    "ch": 13,
+    "q": "When a nucleus emits an alpha (α) particle (⁴₂He), its atomic number Z and mass number A change by:",
+    "opts": [
+      "Z − 2, A − 4",
+      "Z + 1, A unchanged",
+      "Z − 1, A − 1",
+      "Z unchanged, A unchanged"
+    ],
+    "ans": 0,
+    "exp": "Losing 2 protons and 2 neutrons reduces Z by 2 and A by 4.",
+    "mm": "Alpha decay တွင် Z ၂ လျော့ပြီး A ၄ လျော့သွားသည်။"
+  },
+  {
+    "id": "MC50",
+    "ch": 13,
+    "q": "According to special relativity, as an object moves at relativistic speed v close to c relative to an observer, its measured length along the direction of motion:",
+    "opts": [
+      "Increases",
+      "Contracts (becomes shorter)",
+      "Stays unchanged",
+      "Becomes infinite"
+    ],
+    "ans": 1,
+    "exp": "Length contraction gives L = L₀√(1 − v²/c²) < L₀.",
+    "mm": "Length contraction အရ အလင်းအလျင်နီးပါးရွေ့လျားနေသော အရာဝတ္ထု၏ အလျားသည် တိုသွား (contracts) သည်ဟု တိုင်းတာရသည်။"
+  }
+];
+
+    const SIM_STORAGE_KEY = 'phy_seca_sim_v1';
+    const PRACTICE_STORAGE_KEY = 'phy_seca_practice_v1';
+    const SIM_DURATION_SEC = 45 * 60;
+
+    let practice = { tf: {}, fill: {}, mcq: {} };
+    let filters = { tf: 'ALL', fill: 'ALL', mcq: 'ALL' };
+    let simState = {
+      paper: null,
+      answers: { tf: {}, fill: {}, mcq: {} },
+      submitted: false,
+      reviewFilter: 'ALL',
+      remainingSec: SIM_DURATION_SEC,
+      paused: false,
+      timerId: null
+    };
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[−–—]/g, '-')
+        .replace(/[·•]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/[.,;!?]+$/g, '');
+    }
+
+    function gradeFill(userInput, item) {
+      const norm = normalizeAnswer(userInput);
+      if (!norm) return false;
+      const compact = norm.replace(/\s+/g, '');
+      return item.accept.some(a => {
+        const na = normalizeAnswer(a);
+        return norm === na || compact === na.replace(/\s+/g, '');
+      });
+    }
+
+    function loadPractice() {
+      try {
+        const raw = localStorage.getItem(PRACTICE_STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && p.tf && p.fill && p.mcq) practice = p;
+        }
+      } catch (e) {}
+    }
+
+    function savePractice() {
+      try { localStorage.setItem(PRACTICE_STORAGE_KEY, JSON.stringify(practice)); } catch (e) {}
+    }
+
+    function loadSimHistory() {
+      try {
+        const raw = localStorage.getItem(SIM_STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (d && Array.isArray(d.attempts)) return d;
+        }
+      } catch (e) {}
+      return { bestScore: 0, attempts: [] };
+    }
+
+    function saveSimHistory(hist) {
+      try { localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(hist)); } catch (e) {}
+    }
+
+    function updateHeaderStats() {
+      const tfOk = TF_BANK.filter(q => practice.tf[q.id] === q.ans).length;
+      const fillOk = FILL_BANK.filter(q => practice.fill[q.id] && practice.fill[q.id].ok).length;
+      const mcqOk = MCQ_BANK.filter(q => practice.mcq[q.id] === q.ans).length;
+      document.getElementById('tabStatTF').textContent = `${tfOk} / ${TF_BANK.length} mastered`;
+      document.getElementById('tabStatFill').textContent = `${fillOk} / ${FILL_BANK.length} mastered`;
+      document.getElementById('tabStatMCQ').textContent = `${mcqOk} / ${MCQ_BANK.length} mastered`;
+      document.getElementById('tfScoreText').textContent = `${tfOk} / ${TF_BANK.length} Correct`;
+      document.getElementById('fillScoreText').textContent = `${fillOk} / ${FILL_BANK.length} Correct`;
+      document.getElementById('mcqScoreText').textContent = `${mcqOk} / ${MCQ_BANK.length} Correct`;
+
+      const hist = loadSimHistory();
+      document.getElementById('tabStatSim').textContent = hist.attempts.length
+        ? `Best: ${hist.bestScore}/40 (${hist.attempts.length} runs)`
+        : '10 T/F + 15 Fill + 15 MCQ';
+    }
+
+    function renderChapterPills(containerId, mode, bank) {
+      const host = document.getElementById(containerId);
+      let html = `<button type="button" class="pill ${filters[mode] === 'ALL' ? 'active' : ''}" data-ch="ALL">All (${bank.length})</button>`;
+      for (let c = 1; c <= 13; c++) {
+        const cnt = bank.filter(q => q.ch === c).length;
+        html += `<button type="button" class="pill ${filters[mode] === c ? 'active' : ''}" data-ch="${c}" title="Ch ${c}: ${escapeHtml(CHAPTER_NAMES[c])}">Ch ${c} (${cnt})</button>`;
+      }
+      host.innerHTML = html;
+      host.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          filters[mode] = b.dataset.ch === 'ALL' ? 'ALL' : Number(b.dataset.ch);
+          if (mode === 'tf') renderTF();
+          if (mode === 'fill') renderFill();
+          if (mode === 'mcq') renderMCQ();
+        });
+      });
+    }
+
+    // ==================== TAB 1: TRUE / FALSE ====================
+    function renderTF() {
+      renderChapterPills('tfChapterPills', 'tf', TF_BANK);
+      const items = filters.tf === 'ALL' ? TF_BANK : TF_BANK.filter(q => q.ch === filters.tf);
+      const list = document.getElementById('tfList');
+      list.innerHTML = items.map((q, idx) => {
+        const chosen = practice.tf[q.id];
+        const answered = chosen !== undefined;
+        const ok = answered && chosen === q.ans;
+        const cardCls = answered ? (ok ? 'correct' : 'wrong') : '';
+        return `
+          <article class="q-card ${cardCls}" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">${q.id}</span>
+              <span class="tag tag-ch">Ch ${q.ch} · ${escapeHtml(CHAPTER_NAMES[q.ch])}</span>
+              ${answered ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ Correct' : `✗ Answer: ${q.ans ? 'TRUE' : 'FALSE'}`}</span>` : ''}
+            </div>
+            <p class="q-text">${idx + 1}. ${escapeHtml(q.q)}</p>
+            <div class="tf-row">
+              <button type="button" class="choice-btn ${answered ? (q.ans === true ? 'is-correct' : (chosen === true ? 'is-wrong' : '')) : ''}" data-tf="true">TRUE</button>
+              <button type="button" class="choice-btn ${answered ? (q.ans === false ? 'is-correct' : (chosen === false ? 'is-wrong' : '')) : ''}" data-tf="false">FALSE</button>
+            </div>
+            ${answered ? `<div class="exp-box"><strong>Explanation:</strong> ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာအကြံပြုချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.q-card').forEach(card => {
+        const qid = card.dataset.qid;
+        card.querySelectorAll('button[data-tf]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            practice.tf[qid] = (btn.dataset.tf === 'true');
+            savePractice();
+            updateHeaderStats();
+            renderTF();
+          });
+        });
+      });
+    }
+
+    // ==================== TAB 2: FILL IN THE BLANKS ====================
+    function renderFill() {
+      renderChapterPills('fillChapterPills', 'fill', FILL_BANK);
+      const items = filters.fill === 'ALL' ? FILL_BANK : FILL_BANK.filter(q => q.ch === filters.fill);
+      const list = document.getElementById('fillList');
+      list.innerHTML = items.map((q, idx) => {
+        const rec = practice.fill[q.id];
+        const checked = !!rec;
+        const ok = checked && rec.ok;
+        const cardCls = checked ? (ok ? 'correct' : 'wrong') : '';
+        const val = rec ? rec.val : '';
+        return `
+          <article class="q-card ${cardCls}" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">${q.id}</span>
+              <span class="tag tag-ch">Ch ${q.ch} · ${escapeHtml(CHAPTER_NAMES[q.ch])}</span>
+              ${checked ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ Correct' : `✗ Expected: ${escapeHtml(q.display)}`}</span>` : ''}
+            </div>
+            <p class="q-text">${idx + 1}. ${escapeHtml(q.q)}</p>
+            <div class="fill-row">
+              <input type="text" class="fill-input" value="${escapeHtml(val)}" placeholder="Type your answer..." aria-label="Answer for ${q.id}">
+              <button type="button" class="btn btn-primary" data-act="check">Check</button>
+              <button type="button" class="btn btn-ghost" data-act="reveal">Show Answer</button>
+            </div>
+            ${checked ? `<div class="exp-box"><strong>Answer:</strong> <code>${escapeHtml(q.display)}</code> — ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာအကြံပြုချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.q-card').forEach(card => {
+        const qid = card.dataset.qid;
+        const item = FILL_BANK.find(x => x.id === qid);
+        const inp = card.querySelector('.fill-input');
+        const checkAction = () => {
+          const v = inp.value;
+          practice.fill[qid] = { val: v, ok: gradeFill(v, item) };
+          savePractice();
+          updateHeaderStats();
+          renderFill();
+        };
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkAction(); });
+        card.querySelector('[data-act="check"]').addEventListener('click', checkAction);
+        card.querySelector('[data-act="reveal"]').addEventListener('click', () => {
+          practice.fill[qid] = { val: inp.value || item.display, ok: gradeFill(inp.value, item) };
+          savePractice();
+          updateHeaderStats();
+          renderFill();
+        });
+      });
+    }
+
+    // ==================== TAB 3: MULTIPLE CHOICE ====================
+    function renderMCQ() {
+      renderChapterPills('mcqChapterPills', 'mcq', MCQ_BANK);
+      const items = filters.mcq === 'ALL' ? MCQ_BANK : MCQ_BANK.filter(q => q.ch === filters.mcq);
+      const list = document.getElementById('mcqList');
+      const letters = ['A', 'B', 'C', 'D'];
+      list.innerHTML = items.map((q, idx) => {
+        const chosen = practice.mcq[q.id];
+        const answered = chosen !== undefined;
+        const ok = answered && chosen === q.ans;
+        const cardCls = answered ? (ok ? 'correct' : 'wrong') : '';
+        return `
+          <article class="q-card ${cardCls}" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">${q.id}</span>
+              <span class="tag tag-ch">Ch ${q.ch} · ${escapeHtml(CHAPTER_NAMES[q.ch])}</span>
+              ${answered ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ Correct' : `✗ Answer: ${letters[q.ans]}`}</span>` : ''}
+            </div>
+            <p class="q-text">${idx + 1}. ${escapeHtml(q.q)}</p>
+            <div class="mcq-grid">
+              ${q.opts.map((opt, oi) => {
+                let cls = '';
+                if (answered) {
+                  if (oi === q.ans) cls = 'is-correct';
+                  else if (oi === chosen) cls = 'is-wrong';
+                }
+                return `<button type="button" class="mcq-btn ${cls}" data-opt="${oi}"><span class="opt-letter">${letters[oi]}</span><span>${escapeHtml(opt)}</span></button>`;
+              }).join('')}
+            </div>
+            ${answered ? `<div class="exp-box"><strong>Explanation:</strong> ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာအကြံပြုချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.q-card').forEach(card => {
+        const qid = card.dataset.qid;
+        card.querySelectorAll('button[data-opt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            practice.mcq[qid] = Number(btn.dataset.opt);
+            savePractice();
+            updateHeaderStats();
+            renderMCQ();
+          });
+        });
+      });
+    }
+
+    // ==================== TAB 4: TIMED 40-MARK SIMULATOR ====================
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Stratified 40-mark paper: 10 T/F + 15 Fill + 15 MCQ spanning ALL 13 chapters!
+    function generate40MarkPaper() {
+      // Pick 1 Fill from each of 13 chapters (13) + 2 more random Fill = 15 Fill
+      // Pick 1 MCQ from each of 13 chapters (13) + 2 more random MCQ = 15 MCQ
+      // Pick 10 T/F from 10 distinct chapters = 10 T/F
+      const pickStratified = (bank, count) => {
+        const chosen = [];
+        const usedIds = new Set();
+        const chOrder = shuffle([1,2,3,4,5,6,7,8,9,10,11,12,13]);
+        for (const c of chOrder) {
+          if (chosen.length >= count) break;
+          const pool = bank.filter(q => q.ch === c && !usedIds.has(q.id));
+          if (pool.length) {
+            const q = pool[Math.floor(Math.random() * pool.length)];
+            chosen.push(q);
+            usedIds.add(q.id);
+          }
+        }
+        const rem = shuffle(bank.filter(q => !usedIds.has(q.id)));
+        while (chosen.length < count && rem.length) {
+          chosen.push(rem.pop());
+        }
+        return shuffle(chosen);
+      };
+
+      return {
+        tf: pickStratified(TF_BANK, 10),
+        fill: pickStratified(FILL_BANK, 15),
+        mcq: pickStratified(MCQ_BANK, 15)
+      };
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function stopSimTimer() {
+      if (simState.timerId) {
+        clearInterval(simState.timerId);
+        simState.timerId = null;
+      }
+    }
+
+    function startSimTimer() {
+      stopSimTimer();
+      simState.timerId = setInterval(() => {
+        if (simState.paused || simState.submitted) return;
+        simState.remainingSec--;
+        updateTimerUI();
+        if (simState.remainingSec <= 0) {
+          stopSimTimer();
+          submitSimulator(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('simTimer');
+      el.textContent = formatTime(simState.remainingSec);
+      el.classList.toggle('low', simState.remainingSec <= 300 && !simState.submitted);
+    }
+
+    function updateSimAnsweredCount() {
+      if (!simState.paper) return;
+      const tfCnt = Object.keys(simState.answers.tf).length;
+      const fillCnt = Object.values(simState.answers.fill).filter(v => String(v || '').trim().length > 0).length;
+      const mcqCnt = Object.keys(simState.answers.mcq).length;
+      const total = tfCnt + fillCnt + mcqCnt;
+      const chaptersCovered = new Set([
+        ...simState.paper.tf.map(q => q.ch),
+        ...simState.paper.fill.map(q => q.ch),
+        ...simState.paper.mcq.map(q => q.ch)
+      ]).size;
+      document.getElementById('simAnsweredCount').textContent = `${total} / 40 answered • Covers ${chaptersCovered} / 13 chapters`;
+    }
+
+    function renderSimHistory() {
+      const hist = loadSimHistory();
+      const host = document.getElementById('simHistoryHost');
+      if (!hist.attempts.length) {
+        host.innerHTML = `<p class="muted" style="margin:10px 0 0">No timed simulator attempts recorded yet. Click <strong>Start Fresh 40-Mark Paper</strong> to test your exam speed!</p>`;
+        return;
+      }
+      const avg = (hist.attempts.reduce((a, b) => a + b.total, 0) / hist.attempts.length).toFixed(1);
+      const rows = hist.attempts.slice(0, 8).map((a, i) => `
+        <tr>
+          <td>#${hist.attempts.length - i}</td>
+          <td>${escapeHtml(a.date)}</td>
+          <td><strong>${a.total} / 40</strong> (${Math.round(a.total * 100 / 40)}%)</td>
+          <td>T/F ${a.tf}/10 • Fill ${a.fill}/15 • MCQ ${a.mcq}/15</td>
+          <td>${escapeHtml(a.timeUsed)}</td>
+        </tr>
+      `).join('');
+      host.innerHTML = `
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <span class="tag tag-ok">Best Score: ${hist.bestScore} / 40 (${Math.round(hist.bestScore * 100 / 40)}%)</span>
+          <span class="tag tag-ch">Attempts: ${hist.attempts.length}</span>
+          <span class="tag tag-ch">Average: ${avg} / 40</span>
+        </div>
+        <table class="hist-table">
+          <thead><tr><th>Run</th><th>Date</th><th>Score</th><th>Section Breakdown</th><th>Time Used</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function startNewSimulator() {
+      stopSimTimer();
+      simState = {
+        paper: generate40MarkPaper(),
+        answers: { tf: {}, fill: {}, mcq: {} },
+        submitted: false,
+        reviewFilter: 'ALL',
+        remainingSec: SIM_DURATION_SEC,
+        paused: false,
+        timerId: null
+      };
+      document.getElementById('simActiveHost').style.display = 'block';
+      document.getElementById('simResultHost').innerHTML = '';
+      document.getElementById('pauseSimBtn').textContent = 'Pause';
+      document.getElementById('pauseSimBtn').disabled = false;
+      document.getElementById('submitSimBtn').disabled = false;
+      updateTimerUI();
+      renderSimPaper();
+      updateSimAnsweredCount();
+      startSimTimer();
+    }
+
+    function renderSimPaper() {
+      const p = simState.paper;
+      const host = document.getElementById('simPaperHost');
+      const letters = ['A', 'B', 'C', 'D'];
+      const onlyMistakes = simState.submitted && simState.reviewFilter === 'WRONG';
+
+      let html = '';
+
+      // Section 1: 10 True / False
+      html += `<div class="sim-section-hdr"><h3>Question 1 — True or False (10 Marks)</h3><p>Select TRUE or FALSE for each of the 10 statements (1 mark each).</p></div><div class="q-list">`;
+      p.tf.forEach((q, idx) => {
+        const chosen = simState.answers.tf[q.id];
+        const ok = simState.submitted && chosen === q.ans;
+        if (onlyMistakes && ok) return;
+        const cardCls = simState.submitted ? (ok ? 'correct' : 'wrong') : '';
+        html += `
+          <article class="q-card ${cardCls}" data-stype="tf" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">Q1 (${idx + 1})</span>
+              <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${q.ans ? 'TRUE' : 'FALSE'})`}</span>` : ''}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            <div class="tf-row">
+              <button type="button" class="choice-btn ${!simState.submitted ? (chosen === true ? 'selected' : '') : (q.ans === true ? 'is-correct' : (chosen === true ? 'is-wrong' : ''))}" ${simState.submitted ? 'disabled' : ''} data-val="true">TRUE</button>
+              <button type="button" class="choice-btn ${!simState.submitted ? (chosen === false ? 'selected' : '') : (q.ans === false ? 'is-correct' : (chosen === false ? 'is-wrong' : ''))}" ${simState.submitted ? 'disabled' : ''} data-val="false">FALSE</button>
+            </div>
+            ${simState.submitted ? `<div class="exp-box"><strong>Explanation:</strong> ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာအကြံပြုချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>
+        `;
+      });
+      html += `</div>`;
+
+      // Section 2: 15 Fill in the Blanks
+      html += `<div class="sim-section-hdr"><h3>Question 2 — Fill in the Blanks (15 Marks)</h3><p>Write the correct physics term, unit, symbol, or formula for each blank (1 mark each).</p></div><div class="q-list">`;
+      p.fill.forEach((q, idx) => {
+        const val = simState.answers.fill[q.id] || '';
+        const ok = simState.submitted && gradeFill(val, q);
+        if (onlyMistakes && ok) return;
+        const cardCls = simState.submitted ? (ok ? 'correct' : 'wrong') : '';
+        html += `
+          <article class="q-card ${cardCls}" data-stype="fill" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">Q2 (${idx + 1})</span>
+              <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${escapeHtml(q.display)})`}</span>` : ''}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            <div class="fill-row">
+              <input type="text" class="fill-input" value="${escapeHtml(val)}" ${simState.submitted ? 'disabled' : ''} placeholder="Your answer..." aria-label="Simulator fill ${idx + 1}">
+            </div>
+            ${simState.submitted ? `<div class="exp-box"><strong>Correct Answer:</strong> <code>${escapeHtml(q.display)}</code> — ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာအကြံပြုချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>
+        `;
+      });
+      html += `</div>`;
+
+      // Section 3: 15 Multiple Choice
+      html += `<div class="sim-section-hdr"><h3>Question 3 — Multiple Choice (15 Marks)</h3><p>Choose the single best option A, B, C, or D for each question (1 mark each).</p></div><div class="q-list">`;
+      p.mcq.forEach((q, idx) => {
+        const chosen = simState.answers.mcq[q.id];
+        const ok = simState.submitted && chosen === q.ans;
+        if (onlyMistakes && ok) return;
+        const cardCls = simState.submitted ? (ok ? 'correct' : 'wrong') : '';
+        html += `
+          <article class="q-card ${cardCls}" data-stype="mcq" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">Q3 (${idx + 1})</span>
+              <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${letters[q.ans]})`}</span>` : ''}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            <div class="mcq-grid">
+              ${q.opts.map((opt, oi) => {
+                let cls = '';
+                if (!simState.submitted) {
+                  if (oi === chosen) cls = 'selected';
+                } else {
+                  if (oi === q.ans) cls = 'is-correct';
+                  else if (oi === chosen) cls = 'is-wrong';
+                }
+                return `<button type="button" class="mcq-btn ${cls}" ${simState.submitted ? 'disabled' : ''} data-opt="${oi}"><span class="opt-letter">${letters[oi]}</span><span>${escapeHtml(opt)}</span></button>`;
+              }).join('')}
+            </div>
+            ${simState.submitted ? `<div class="exp-box"><strong>Explanation:</strong> ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာအကြံပြုချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>
+        `;
+      });
+      html += `</div>`;
+
+      host.innerHTML = html;
+
+      if (!simState.submitted) {
+        host.querySelectorAll('article[data-stype="tf"]').forEach(card => {
+          const qid = card.dataset.qid;
+          card.querySelectorAll('button[data-val]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              simState.answers.tf[qid] = (btn.dataset.val === 'true');
+              card.querySelectorAll('button[data-val]').forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateSimAnsweredCount();
+            });
+          });
+        });
+
+        host.querySelectorAll('article[data-stype="fill"]').forEach(card => {
+          const qid = card.dataset.qid;
+          const inp = card.querySelector('.fill-input');
+          inp.addEventListener('input', () => {
+            simState.answers.fill[qid] = inp.value;
+            updateSimAnsweredCount();
+          });
+        });
+
+        host.querySelectorAll('article[data-stype="mcq"]').forEach(card => {
+          const qid = card.dataset.qid;
+          card.querySelectorAll('button[data-opt]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              simState.answers.mcq[qid] = Number(btn.dataset.opt);
+              card.querySelectorAll('button[data-opt]').forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateSimAnsweredCount();
+            });
+          });
+        });
+      }
+    }
+
+    function submitSimulator(autoTimeout) {
+      if (simState.submitted || !simState.paper) return;
+      stopSimTimer();
+      simState.submitted = true;
+      document.getElementById('pauseSimBtn').disabled = true;
+      document.getElementById('submitSimBtn').disabled = true;
+
+      const p = simState.paper;
+      const tfScore = p.tf.filter(q => simState.answers.tf[q.id] === q.ans).length;
+      const fillScore = p.fill.filter(q => gradeFill(simState.answers.fill[q.id] || '', q)).length;
+      const mcqScore = p.mcq.filter(q => simState.answers.mcq[q.id] === q.ans).length;
+      const total = tfScore + fillScore + mcqScore;
+      const pct = Math.round((total / 40) * 100);
+      const timeUsedSec = SIM_DURATION_SEC - simState.remainingSec;
+      const timeUsed = formatTime(timeUsedSec);
+
+      const hist = loadSimHistory();
+      if (total > hist.bestScore) hist.bestScore = total;
+      hist.attempts.unshift({
+        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
+        total, tf: tfScore, fill: fillScore, mcq: mcqScore, timeUsed
+      });
+      if (hist.attempts.length > 20) hist.attempts = hist.attempts.slice(0, 20);
+      saveSimHistory(hist);
+      renderSimHistory();
+      updateHeaderStats();
+
+      const badge = pct >= 80 ? 'Distinction Pace (ဂုဏ်ထူးအဆင့်!)' : pct >= 60 ? 'Credit Pace (ကောင်းမွန်သည်)' : 'Keep Drilling (ထပ်မံလေ့ကျင့်ပါ)';
+      document.getElementById('simResultHost').innerHTML = `
+        <div class="score-banner">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <div style="font-size:13px;opacity:0.85">${autoTimeout ? 'Time Up — Auto-Graded!' : 'Section A Paper Graded'} • ${badge}</div>
+              <div style="font-size:30px;font-weight:800;margin-top:2px">${total} / 40 Marks (${pct}%)</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" id="revAllBtn">Show All (40)</button>
+              <button type="button" class="btn btn-ghost" id="revWrongBtn">Mistakes Only (${40 - total})</button>
+            </div>
+          </div>
+          <div class="score-grid">
+            <div class="score-tile"><span>True / False</span><strong>${tfScore} / 10</strong></div>
+            <div class="score-tile"><span>Fill in Blanks</span><strong>${fillScore} / 15</strong></div>
+            <div class="score-tile"><span>Multiple Choice</span><strong>${mcqScore} / 15</strong></div>
+            <div class="score-tile"><span>Time Used</span><strong>${timeUsed}</strong></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('revAllBtn').addEventListener('click', () => {
+        simState.reviewFilter = 'ALL';
+        renderSimPaper();
+      });
+      document.getElementById('revWrongBtn').addEventListener('click', () => {
+        simState.reviewFilter = 'WRONG';
+        renderSimPaper();
+      });
+
+      renderSimPaper();
+      document.getElementById('simResultHost').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==================== TAB & BUTTON WIRING ====================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === t);
+          b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(p => {
+          p.classList.toggle('active', p.id === `panel-${t}`);
+        });
+      });
+    });
+
+    document.getElementById('resetTfBtn').addEventListener('click', () => {
+      if (confirm('Reset all 50 True/False answers?')) {
+        practice.tf = {}; savePractice(); updateHeaderStats(); renderTF();
+      }
+    });
+    document.getElementById('resetFillBtn').addEventListener('click', () => {
+      if (confirm('Reset all 50 Fill-in-the-Blank answers?')) {
+        practice.fill = {}; savePractice(); updateHeaderStats(); renderFill();
+      }
+    });
+    document.getElementById('resetMcqBtn').addEventListener('click', () => {
+      if (confirm('Reset all 50 Multiple-Choice answers?')) {
+        practice.mcq = {}; savePractice(); updateHeaderStats(); renderMCQ();
+      }
+    });
+
+    document.getElementById('startSimBtn').addEventListener('click', startNewSimulator);
+    document.getElementById('newSimBtn').addEventListener('click', () => {
+      if (simState.submitted || confirm('Generate a brand-new 40-mark paper and reset the 45:00 timer?')) {
+        startNewSimulator();
+      }
+    });
+    document.getElementById('pauseSimBtn').addEventListener('click', () => {
+      simState.paused = !simState.paused;
+      document.getElementById('pauseSimBtn').textContent = simState.paused ? 'Resume' : 'Pause';
+    });
+    document.getElementById('submitSimBtn').addEventListener('click', () => {
+      if (confirm('Submit your 40-mark Section A paper for instant grading?')) {
+        submitSimulator(false);
+      }
+    });
+    document.getElementById('clearHistBtn').addEventListener('click', () => {
+      if (confirm('Clear all saved Section A Simulator score history?')) {
+        saveSimHistory({ bestScore: 0, attempts: [] });
+        renderSimHistory();
+        updateHeaderStats();
+      }
+    });
+
+    loadPractice();
+    updateHeaderStats();
+    renderTF();
+    renderFill();
+    renderMCQ();
+    renderSimHistory();
+  </script>
+</body>
+</html>

@@ -17,6 +17,7 @@
     .small{font-size:13px}
     .badge{display:inline-block;background:#dceafb;color:#205789;border-radius:15px;padding:3px 10px;font-size:12px;font-weight:700}
     .badge.past{background:#fef3c7;color:#92400e}
+    .badge.pred{background:#ede9fe;color:#5b21b6}
     .badge.done{background:#dcfce7;color:#166534}
     .badge.prog{background:#e0efff;color:#1d4ed8}
     .card{background:#fff;border:1px solid #dce5ef;border-radius:15px;padding:21px;margin:17px 0;box-shadow:0 2px 9px #193a5b0a}
@@ -32,6 +33,12 @@
     .btn:hover{background:#1b5284}
     .btn.past{background:#173b62}
     .btn.past:hover{background:#0f2a47}
+    .btn.pred{background:#5b21b6}
+    .btn.pred:hover{background:#4c1d95}
+    .centers-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+    .center-link{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;background:#f4f8fd;border:1px solid #cfe0f2;border-radius:10px;color:#173b62;text-decoration:none;font-weight:700;font-size:14px;transition:background .15s,border-color .15s}
+    .center-link:hover{background:#e6f0fb;border-color:#4c86be}
+    .center-link span{font-size:12px;font-weight:600;color:#2365a0}
     .status-pill{font-size:12px;font-weight:600;color:#5e7087}
     .info{padding:14px;border:1px solid #c7ddf2;background:#f3f8fe;border-radius:10px;margin-top:12px}
     .mm{color:#354a63;font-size:14.5px}
@@ -41,23 +48,34 @@
 <body>
   <header>
     <div class="wrap">
-      <span class="badge">MYANMAR GRADE 12 MATRICULATION • 6 FULL PAPERS</span>
+      <span class="badge">MYANMAR GRADE 12 MATRICULATION • 8 FULL PAPERS</span>
       <h1>Physics Examination Dashboard</h1>
-      <p style="margin:4px 0 0;opacity:.92">2024 Official Past Paper + Mock Examinations 001–005 • 3 Hours • 100 Marks Each</p>
-      <p style="margin:4px 0 0;opacity:.85;font-size:14.5px">မြန်မာနိုင်ငံ တက္ကသိုလ်ဝင်စာမေးပွဲ ရူပဗေဒ စာမေးပွဲလေ့ကျင့်ခန်း (၆) စုံ</p>
+      <p style="margin:4px 0 0;opacity:.92">2024 Official Past Paper + Mock Examinations 001–007 (incl. National Predictions A &amp; B) • 3 Hours • 100 Marks Each</p>
+      <p style="margin:4px 0 0;opacity:.85;font-size:14.5px">မြန်မာနိုင်ငံ တက္ကသိုလ်ဝင်စာမေးပွဲ ရူပဗေဒ စာမေးပွဲလေ့ကျင့်ခန်း (၈) စုံ</p>
     </div>
   </header>
 
   <main>
     <section class="card">
+      <h2>Physics Practice Centers / လေ့ကျင့်ရေးစင်တာများ</h2>
+      <p class="small muted" style="margin:0">Sharpen your formulas, definitions, worked numericals, and Section A speed before attempting a full 3-hour timed examination.</p>
+      <div class="centers-bar">
+        <a class="center-link" href="../Centers/Physics_Formula_Units_Center.html">Formula &amp; SI Units Center <span>Open →</span></a>
+        <a class="center-link" href="../Centers/Physics_Definition_Laws_Center.html">Definitions &amp; Laws Center <span>Open →</span></a>
+        <a class="center-link" href="../Centers/Physics_Numerical_Center.html">Numerical Problem Center <span>Open →</span></a>
+        <a class="center-link" href="../Centers/Physics_SectionA_Arena.html">Section A Speed Arena <span>Open →</span></a>
+      </div>
+    </section>
+
+    <section class="card">
       <h2>Examination Format / စာမေးပွဲဖွဲ့စည်းပုံ</h2>
       <p>Every paper follows the official Myanmar Grade 12 Physics matriculation structure: <b>3 hours</b> total, <b>100 marks</b> across two sections covering all 13 textbook chapters.</p>
       <p class="mm">စာမေးပွဲတစ်စုံစီတွင် အချိန် (၃) နာရီ၊ စုစုပေါင်းအမှတ် (၁၀၀) ပါဝင်ပြီး အပိုင်း (A) တွင် မေးခွန်းအားလုံး (၄၀ မှတ်) နှင့် အပိုင်း (B) တွင် မေးခွန်း ၆ ပုဒ်အနက် ၄ ပုဒ်ရွေးချယ်ဖြေဆိုရန် (၆၀ မှတ်) ပါဝင်ပါသည်။</p>
       <div class="summary-grid">
-        <div class="stat">Total Papers<strong>6 Papers</strong><span class="small muted">1 Past + 5 Mocks</span></div>
+        <div class="stat">Total Papers<strong>8 Papers</strong><span class="small muted">1 Past + 7 Mocks</span></div>
         <div class="stat">Section A (Auto-marked)<strong>40 Marks</strong><span class="small muted">10 T/F + 15 Fill + 15 MCQ</span></div>
         <div class="stat">Section B (Self-marked)<strong>60 Marks</strong><span class="small muted">Choose 4 of 6 (4 × 15)</span></div>
-        <div class="stat">Your Attempts<strong id="attemptedCount">0 / 6</strong><span class="small muted" id="submittedCount">0 submitted locally</span></div>
+        <div class="stat">Your Attempts<strong id="attemptedCount">0 / 8</strong><span class="small muted" id="submittedCount">0 submitted locally</span></div>
       </div>
       <div class="info small">
         <b>Tip:</b> Section A is automatically graded upon submission. For Section B, write full derivations, diagrams, and numerical steps in a notebook, then compare with the model solution and enter your self-assessed marks out of 15 per selected question.
@@ -65,12 +83,12 @@
     </section>
 
     <section class="card">
-      <h2>All Six Examination Papers</h2>
+      <h2>All Eight Examination Papers</h2>
       <div class="paper-grid" id="paperGrid"></div>
     </section>
 
     <footer class="small muted">
-      Myanmar Grade 12 Physics Examination Practice Suite • Section A (40 marks) + Section B (60 marks) = 100 marks
+      Myanmar Grade 12 Physics Examination Practice Suite • 8 Full Papers • Section A (40 marks) + Section B (60 marks) = 100 marks
     </footer>
   </main>
 
@@ -141,6 +159,28 @@
         title: 'Physics Mock Examination 005',
         mm: 'ရူပဗေဒ အစမ်းစာမေးပွဲ (၀၀၅) — စံပုံစံ',
         desc: 'Full 100-mark original capstone practice paper designed for final pre-examination timed rehearsal under 2024 matriculation conditions.'
+      },
+      {
+        id: 'mock6',
+        key: 'mm_g12_physics_mock006',
+        href: 'Mock_006/index.html',
+        badge: 'NATIONAL PREDICTION A • MOCK 006',
+        badgeClass: 'pred',
+        btnClass: 'pred',
+        title: 'Physics Mock Examination 006 — National Prediction A',
+        mm: 'ရူပဗေဒ အစမ်းစာမေးပွဲ (၀၀၆) — နိုင်ငံလုံးဆိုင်ရာ ခန့်မှန်းမေးခွန်း (A) [Mastery–Distinction]',
+        desc: 'Mastery–Distinction 2024–2025 DME prediction paper spanning Ch 1–13: banked curve, vertical circle, Bernoulli, wind turbine, Carnot, Doppler, optical fibre, double-slit, capacitors, stove voltage drop, 30° flux, HV transmission, NOR gate, de Broglie, and half-life.'
+      },
+      {
+        id: 'mock7',
+        key: 'mm_g12_physics_mock007',
+        href: 'Mock_007/index.html',
+        badge: 'NATIONAL PREDICTION B • MOCK 007',
+        badgeClass: 'pred',
+        btnClass: 'pred',
+        title: 'Physics Mock Examination 007 — National Prediction B',
+        mm: 'ရူပဗေဒ အစမ်းစာမေးပွဲ (၀၀၇) — နိုင်ငံလုံးဆိုင်ရာ ခန့်မှန်းမေးခွန်း (B) [Distinction]',
+        desc: 'Distinction-level 100% fresh prediction paper across Ch 1–13: rotational kinematics, conical pendulum, capillary rise, solar PV, Fourier/Stefan–Boltzmann, sound intensity, telescope, grating max order, mixed capacitors, multi-cell efficiency, AC generator, logic, relativity, and fission energy.'
       }
     ];
 

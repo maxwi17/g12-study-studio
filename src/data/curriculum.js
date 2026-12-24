@@ -26,7 +26,12 @@ export const SUBJECTS = [
       { id: "phy-ch12", code: "CH 12", title: "Digital Electronics and Communication System", subtitle: "Foundation · Mastery · Distinction", url: "/PHYSICS/Chapters/Physics_Chapter12_Complete_Three_Level_Bilingual_Study_App.html" },
       { id: "phy-ch13", code: "CH 13", title: "Modern Physics", subtitle: "Foundation · Mastery · Distinction", url: "/PHYSICS/Chapters/Physics_Chapter13_Complete_Three_Level_Bilingual_Study_App.html" },
     ],
-    centers: [],
+    centers: [
+      { id: "phy-c1", code: "CENTER 01", title: "Formula & SI Units Center", subtitle: "82 formulas across Ch 1–13, 18 constants & 30-item SI unit quiz", url: "/PHYSICS/Centers/Physics_Formula_Units_Center.html" },
+      { id: "phy-c2", code: "CENTER 02", title: "Definitions, Laws & Comparisons Center", subtitle: "82 exact definitions/laws, 14 Section B comparison tables & 25-item quiz", url: "/PHYSICS/Centers/Physics_Definition_Laws_Center.html" },
+      { id: "phy-c3", code: "CENTER 03", title: "Numerical Problem Drill Center", subtitle: "65 step-by-step verified calculations (5 per chapter, Ch 1–13)", url: "/PHYSICS/Centers/Physics_Numerical_Center.html" },
+      { id: "phy-c4", code: "CENTER 04", title: "Section A 40-Mark Speed Arena", subtitle: "150 T/F, Fill & MCQ questions + 40-mark timed DME simulator", url: "/PHYSICS/Centers/Physics_SectionA_Arena.html" },
+    ],
     exams: [
       { id: "phy-2024", code: "2024 PAST PAPER", title: "2024 Official Matriculation Paper", subtitle: "100 Marks · 3 Hours · Section A & B", level: "Official Past Paper", url: "/PHYSICS/EXAM/2024_Official_Past_Paper/index.html" },
       { id: "phy-m1", code: "MOCK 001", title: "Physics Mock Examination 001", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Foundation", url: "/PHYSICS/EXAM/Mock_001/index.html" },
@@ -34,6 +39,8 @@ export const SUBJECTS = [
       { id: "phy-m3", code: "MOCK 003", title: "Physics Mock Examination 003", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Mastery", url: "/PHYSICS/EXAM/Mock_003/index.html" },
       { id: "phy-m4", code: "MOCK 004", title: "Physics Mock Examination 004", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Mastery–Distinction", url: "/PHYSICS/EXAM/Mock_004/index.html" },
       { id: "phy-m5", code: "MOCK 005", title: "Physics Mock Examination 005", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Distinction", url: "/PHYSICS/EXAM/Mock_005/index.html" },
+      { id: "phy-m6", code: "MOCK 006", title: "Physics Mock Examination 006 — National Prediction A", subtitle: "100 Marks · 3 Hours · 2024/2025 DME Format", level: "Mastery–Distinction", url: "/PHYSICS/EXAM/Mock_006/index.html" },
+      { id: "phy-m7", code: "MOCK 007", title: "Physics Mock Examination 007 — National Prediction B", subtitle: "100 Marks · 3 Hours · 2024/2025 DME Format", level: "Distinction", url: "/PHYSICS/EXAM/Mock_007/index.html" },
     ],
   },
   {

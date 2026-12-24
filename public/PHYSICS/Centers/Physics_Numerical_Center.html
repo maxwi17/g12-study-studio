@@ -1,0 +1,1898 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Myanmar G12 Physics — Numerical Drills Center (65 Problems)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f2942;
+      --blue: #1d5b8c;
+      --blue-hover: #164870;
+      --sky: #e7f1fa;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #d7e2ee;
+      --text: #162638;
+      --muted: #53687e;
+      --ok: #137a4b;
+      --ok-bg: #e7f8ef;
+      --ok-border: #a7e3c5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --dist: #5b21b6;
+      --dist-bg: #ede9fe;
+      --shadow: 0 2px 10px rgba(15, 41, 66, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15.5px/1.65 'Inter', system-ui, -apple-system, 'Noto Sans Myanmar', sans-serif;
+    }
+    .topbar {
+      background: #0a1e31;
+      color: #d7e6f5;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 16px;
+      font-size: 13.5px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .nav-link {
+      color: #e3f0fc;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.08);
+      transition: background .15s;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.18); }
+    .nav-link.accent { background: #1d5b8c; color: #fff; }
+    .nav-link.accent:hover { background: #266fa8; }
+
+    header {
+      background: linear-gradient(115deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 28px 16px 32px;
+    }
+    .wrap { max-width: 1120px; margin: auto; }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    header h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    header p { margin: 4px 0; opacity: 0.92; }
+    .mm-sub { font-family: 'Noto Sans Myanmar', system-ui, sans-serif; font-size: 14.5px; opacity: 0.88; }
+
+    main { max-width: 1120px; margin: -18px auto 56px; padding: 0 16px; }
+
+    .dashboard-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .progress-count {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .progress-sub { font-size: 13px; color: var(--muted); }
+    .bar-track {
+      height: 11px;
+      background: #e4edf6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d5b8c, #17a368);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat-chip {
+      background: #f1f6fb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #c6d5e6;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: #f0f5fa; color: var(--navy); }
+
+    .filter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .pill-row:last-child { margin-bottom: 0; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #f7fafd;
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--blue); background: var(--sky); }
+    .pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .pill .cnt {
+      opacity: 0.75;
+      font-size: 11.5px;
+      margin-left: 3px;
+    }
+    .filter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #e7eff7;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      max-width: 380px;
+      padding: 8px 12px;
+      border: 1px solid #c7d6e6;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 14px;
+      background: #fbfdff;
+    }
+    .search-input:focus { outline: 2px solid #8bb8e0; border-color: var(--blue); }
+
+    .problem-list { display: grid; gap: 16px; }
+    .problem-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--blue);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s;
+    }
+    .problem-card.solved {
+      border-left-color: var(--ok);
+      background: linear-gradient(180deg, #ffffff 0%, #f9fefb 100%);
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .num-tag {
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .ch-tag {
+      background: var(--sky);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .diff-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .diff-Foundation { background: #e0f2fe; color: #0369a1; }
+    .diff-Mastery { background: var(--warn-bg); color: var(--warn); }
+    .diff-Distinction { background: var(--dist-bg); color: var(--dist); }
+    .yield-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .solved-pill {
+      margin-left: auto;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .problem-card h3 {
+      margin: 4px 0 8px;
+      font-size: 17.5px;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .problem-q {
+      margin: 0 0 14px;
+      color: #1f3349;
+      font-size: 15.5px;
+    }
+
+    .answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #b9cde2;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+    }
+    .input-group:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29,91,140,0.14);
+    }
+    .input-group input {
+      border: 0;
+      outline: 0;
+      padding: 10px 12px;
+      font: inherit;
+      font-weight: 600;
+      width: 100%;
+      min-width: 0;
+      color: var(--navy);
+    }
+    .unit-box {
+      background: #edf4fb;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      border-left: 1px solid #d2e0ee;
+      white-space: nowrap;
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-hint { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .btn-hint:hover { background: #fde68a; }
+    .btn-sol { background: #eef4fa; color: var(--navy); border: 1px solid #cbd9e8; }
+    .btn-sol:hover { background: #e0ecf7; }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .feedback.err { background: var(--err-bg); color: var(--err); border: 1px solid #fecaca; }
+
+    .panel-box {
+      margin-top: 12px;
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: none;
+      font-size: 14.5px;
+    }
+    .panel-box.show { display: block; }
+    .hint-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+    }
+    .sol-box {
+      background: #f6faff;
+      border: 1px solid #c9ddf1;
+      color: var(--text);
+    }
+    .sol-grid {
+      display: grid;
+      gap: 8px;
+    }
+    .sol-step {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #d7e4f2;
+    }
+    .sol-step:last-of-type { border-bottom: 0; }
+    .sol-key {
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .final-ans-pill {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 7px;
+    }
+    .mm-tip {
+      margin-top: 10px;
+      background: #edf6ff;
+      border-left: 4px solid var(--blue);
+      padding: 9px 12px;
+      border-radius: 0 8px 8px 0;
+      font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+      font-size: 14px;
+      color: #1c3a57;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      .sol-step { grid-template-columns: 1fr; gap: 2px; }
+      .input-group { max-width: 100%; }
+      .answer-row .btn { flex: 1; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary Navigation">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a class="nav-link" href="../EXAM/index.html">← Physics Exam Dashboard</a>
+        <a class="nav-link accent" href="Physics_SectionA_Arena.html">Section A Speed Arena (150 Qs) →</a>
+      </div>
+      <span>Myanmar Grade 12 Physics • Practice Centers</span>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">65 Verified Matriculation Problems • Chapters 1–13</span>
+      <h1>Physics Numerical Drills Center</h1>
+      <p>5 Step-by-Step Calculation Problems per Chapter (2 Foundation • 2 Mastery • 1 Distinction) with ±2% Tolerance &amp; Scientific Notation Grader</p>
+      <p class="mm-sub">မြန်မာနိုင်ငံ တက္ကသိုလ်ဝင်စာမေးပွဲ ရူပဗေဒ တွက်ချက်မှု လေ့ကျင့်ရေးစင်တာ — အခန်း (၁) မှ (၁၃) အထိ အရေးကြီးပုစ္ဆာ ၆၅ ပုဒ်</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="dashboard-card" aria-label="Progress Summary">
+      <div class="progress-top">
+        <div>
+          <div class="progress-count" id="progressText">0 / 65 solved</div>
+          <div class="progress-sub">Supports standard decimals and scientific notation (e.g. <code>1.8e14</code>, <code>0.0168</code>, <code>4e-4</code>) with ±2% rounding tolerance.</div>
+        </div>
+        <button class="btn-ghost" id="resetBtn" type="button">Reset Progress</button>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="progressBar"></div></div>
+      <div class="stats-row">
+        <div class="stat-chips" id="diffStats"></div>
+        <div class="progress-sub" id="visibleCount">Showing 65 problems</div>
+      </div>
+    </section>
+
+    <section class="filter-card" aria-label="Filters">
+      <div class="filter-label">Filter by Chapter / အခန်းအလိုက် ရွေးချယ်ရန်</div>
+      <div class="pill-row" id="chapterPills"></div>
+
+      <div class="filter-label">Filter by Difficulty / အဆင့်အလိုက် ရွေးချယ်ရန်</div>
+      <div class="pill-row" id="diffPills"></div>
+
+      <div class="filter-footer">
+        <input class="search-input" id="searchInput" type="search" placeholder="Search topic, formula, or keyword (e.g. Doppler, Carnot, stove, Zener)..." aria-label="Search problems">
+        <div class="pill-row" id="statusPills" style="margin:0"></div>
+      </div>
+    </section>
+
+    <section class="problem-list" id="problemList" aria-live="polite"></section>
+
+    <footer>
+      Myanmar Grade 12 Physics Numerical Drills Center • All 13 Chapters • Local progress saved under <code>phy_numerical_solved_v1</code>
+    </footer>
+  </main>
+
+  <script>
+    const CHAPTER_NAMES = {"1": "Rotational Motion", "2": "Forces in Circular Motion", "3": "Fluid Dynamics", "4": "Energy Sources & Environmental Impacts", "5": "Heat Transfer & Thermodynamics", "6": "Sound", "7": "Optical Instruments", "8": "Interference & Diffraction of Light", "9": "Capacitor & Capacitance", "10": "Electrical Energy, Power & Heating", "11": "Electromagnetic Induction & Distribution", "12": "Digital Electronics & Communication", "13": "Modern Physics"};
+    const PROBLEMS = [
+  {
+    "id": 1,
+    "ch": 1,
+    "diff": "Foundation",
+    "tag": "High-Yield DME",
+    "title": "RPM to Angular Velocity (rad/s)",
+    "q": "A flywheel rotates uniformly at 600 rpm (revolutions per minute). Calculate its angular velocity ω in rad s⁻¹. (Use π = 3.1416)",
+    "unit": "rad s⁻¹",
+    "ans": 62.8319,
+    "displayAns": "62.83 rad s⁻¹",
+    "hintFormula": "ω = 2πN / 60",
+    "hintGiven": "N = 600 rpm (revolutions per minute)",
+    "given": "Frequency in rpm, N = 600 rev min⁻¹",
+    "formula": "ω = 2πf = 2πN / 60",
+    "calc": "ω = (2 × 3.1416 × 600) / 60 = 20π = 62.83 rad s⁻¹",
+    "tip": "rpm ကို rad s⁻¹ ပြောင်းရန် အမြဲတမ်း (2π / 60) ဖြင့်မြှောက်ပါ — 60 ဖြင့်စားရန် မမေ့ပါနှင့်။"
+  },
+  {
+    "id": 2,
+    "ch": 1,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "Uniform Angular Acceleration",
+    "q": "A ceiling fan increases its angular velocity uniformly from 10 rad s⁻¹ to 34 rad s⁻¹ in 6.0 s. Calculate its angular acceleration α in rad s⁻².",
+    "unit": "rad s⁻²",
+    "ans": 4.0,
+    "displayAns": "4.0 rad s⁻²",
+    "hintFormula": "α = (ω − ω₀) / t",
+    "hintGiven": "ω₀ = 10 rad s⁻¹, ω = 34 rad s⁻¹, t = 6.0 s",
+    "given": "ω₀ = 10 rad s⁻¹, ω = 34 rad s⁻¹, t = 6.0 s",
+    "formula": "α = (ω − ω₀) / t",
+    "calc": "α = (34 − 10) / 6.0 = 24 / 6.0 = 4.0 rad s⁻²",
+    "tip": "ထောင့်အရှိန် α သည် နောက်ဆုံး ω မှ ကနဦး ω₀ ကိုနုတ်ပြီး အချိန် t ဖြင့်စား၍ ရရှိသည်။"
+  },
+  {
+    "id": 3,
+    "ch": 1,
+    "diff": "Mastery",
+    "tag": "2024/2025 DME Type",
+    "title": "Angular Displacement & Number of Revolutions",
+    "q": "A grinding wheel starts from rest and accelerates uniformly at α = 4.0 rad s⁻² for t = 10 s. How many revolutions does it complete during this time? (Use π = 3.1416)",
+    "unit": "rev",
+    "ans": 31.831,
+    "displayAns": "31.83 rev",
+    "hintFormula": "θ = ω₀t + ½αt², then N = θ / (2π)",
+    "hintGiven": "ω₀ = 0, α = 4.0 rad s⁻², t = 10 s",
+    "given": "ω₀ = 0 rad s⁻¹, α = 4.0 rad s⁻², t = 10 s",
+    "formula": "θ = ω₀t + ½αt² ;  Number of revolutions N = θ / (2π)",
+    "calc": "θ = 0 + ½(4.0)(10)² = 200 rad → N = 200 / (2 × 3.1416) = 31.83 rev",
+    "tip": "θ ကို radian ဖြင့်ရပြီးနောက် အပတ်ရေ (revolutions) ရှာလိုလျှင် 2π ဖြင့် ထပ်စားရမည်။"
+  },
+  {
+    "id": 4,
+    "ch": 1,
+    "diff": "Mastery",
+    "tag": "High-Yield DME",
+    "title": "Centripetal Acceleration on a Rotating Rim",
+    "q": "A point on the rim of a wheel of radius r = 0.40 m rotates at a steady angular velocity of ω = 5.0 rad s⁻¹. Calculate its centripetal acceleration a_c in m s⁻².",
+    "unit": "m s⁻²",
+    "ans": 10.0,
+    "displayAns": "10.0 m s⁻²",
+    "hintFormula": "a_c = rω²",
+    "hintGiven": "r = 0.40 m, ω = 5.0 rad s⁻¹",
+    "given": "r = 0.40 m, ω = 5.0 rad s⁻¹",
+    "formula": "a_c = v²/r = rω²",
+    "calc": "a_c = 0.40 × (5.0)² = 0.40 × 25 = 10.0 m s⁻²",
+    "tip": "Centripetal acceleration (a_c = rω²) သည် စက်ဝိုင်းဗဟိုဘက်သို့ အမြဲဦးတည်ပြီး ω ကို နှစ်ထပ်တင်ရန် သတိပြုပါ။"
+  },
+  {
+    "id": 5,
+    "ch": 1,
+    "diff": "Distinction",
+    "tag": "Distinction Drill",
+    "title": "Resultant Linear Acceleration (a_t & a_c)",
+    "q": "A wheel of radius r = 0.50 m has an angular acceleration of α = 6.0 rad s⁻². At the instant when its angular velocity is ω = 4.0 rad s⁻¹, find the magnitude of the resultant linear acceleration a of a point on its rim in m s⁻².",
+    "unit": "m s⁻²",
+    "ans": 8.544,
+    "displayAns": "8.54 m s⁻²",
+    "hintFormula": "a_t = rα, a_c = rω², a = √(a_t² + a_c²)",
+    "hintGiven": "r = 0.50 m, α = 6.0 rad s⁻², ω = 4.0 rad s⁻¹",
+    "given": "r = 0.50 m, α = 6.0 rad s⁻², ω = 4.0 rad s⁻¹",
+    "formula": "a_t = rα ;  a_c = rω² ;  a = √(a_t² + a_c²)",
+    "calc": "a_t = 0.50 × 6.0 = 3.0 m s⁻² ; a_c = 0.50 × 4.0² = 8.0 m s⁻² ; a = √(3.0² + 8.0²) = √73 = 8.544 m s⁻²",
+    "tip": "a_t နှင့် a_c သည် ထောင့်မှန်ကျ (90°) ဖြစ်သောကြောင့် ရိုးရိုးမပေါင်းဘဲ ပိုက်သာဂိုရပ်စ် a = √(a_t² + a_c²) သုံးရမည်။"
+  },
+  {
+    "id": 6,
+    "ch": 2,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "Centripetal Force on a Turning Car",
+    "q": "A car of mass 1200 kg travels around a flat circular curve of radius 60 m at a constant speed of 15 m s⁻¹. Calculate the centripetal force F_c acting on the car in N.",
+    "unit": "N",
+    "ans": 4500.0,
+    "displayAns": "4500 N",
+    "hintFormula": "F_c = mv² / r",
+    "hintGiven": "m = 1200 kg, v = 15 m s⁻¹, r = 60 m",
+    "given": "m = 1200 kg, v = 15 m s⁻¹, r = 60 m",
+    "formula": "F_c = mv² / r",
+    "calc": "F_c = (1200 × 15²) / 60 = (1200 × 225) / 60 = 4500 N",
+    "tip": "ဗဟိုဆွဲအား F_c = mv²/r တွင် အလျင် v ကို နှစ်ထပ်တင်ပြီးမှ အချင်းဝက် r ဖြင့်စားပါ။"
+  },
+  {
+    "id": 7,
+    "ch": 2,
+    "diff": "Foundation",
+    "tag": "High-Yield DME",
+    "title": "Maximum Safe Speed on an Unbanked Curve",
+    "q": "A car rounds a flat unbanked circular road of radius r = 80 m. If the coefficient of static friction between the tyres and road is μ_s = 0.50 (g = 9.8 m s⁻²), find the maximum safe speed v_max in m s⁻¹.",
+    "unit": "m s⁻¹",
+    "ans": 19.799,
+    "displayAns": "19.80 m s⁻¹",
+    "hintFormula": "v_max = √(μ_s g r)",
+    "hintGiven": "r = 80 m, μ_s = 0.50, g = 9.8 m s⁻²",
+    "given": "r = 80 m, μ_s = 0.50, g = 9.8 m s⁻²",
+    "formula": "mv²/r = μ_s mg  ⇒  v_max = √(μ_s g r)",
+    "calc": "v_max = √(0.50 × 9.8 × 80) = √392 = 19.80 m s⁻¹",
+    "tip": "ကား၏ဒြပ်ထု m သည် ညီမျှခြင်းနှစ်ဖက်လုံးမှ ပျောက်သွားသောကြောင့် v_max သည် ကားဒြပ်ထုပေါ် မမူတည်ပါ။"
+  },
+  {
+    "id": 8,
+    "ch": 2,
+    "diff": "Mastery",
+    "tag": "2024/2025 DME Type",
+    "title": "Banking Angle of a Curved Highway",
+    "q": "A highway curve of radius r = 100 m is banked for an optimum speed of v = 20 m s⁻¹ with zero reliance on friction (g = 9.8 m s⁻²). Calculate the banking angle θ in degrees.",
+    "unit": "degrees",
+    "ans": 22.2035,
+    "displayAns": "22.20°",
+    "hintFormula": "tan θ = v² / (rg)",
+    "hintGiven": "r = 100 m, v = 20 m s⁻¹, g = 9.8 m s⁻²",
+    "given": "r = 100 m, v = 20 m s⁻¹, g = 9.8 m s⁻²",
+    "formula": "tan θ = v² / (rg)",
+    "calc": "tan θ = 20² / (100 × 9.8) = 400 / 980 = 0.40816 → θ = tan⁻¹(0.40816) = 22.20°",
+    "tip": "လမ်းကွေ့စောင်းထောင့် tan θ = v²/(rg) တွင် v ကို m s⁻¹ ဖြစ်အောင် အရင်ပြောင်းပြီးမှ တွက်ပါ။"
+  },
+  {
+    "id": 9,
+    "ch": 2,
+    "diff": "Mastery",
+    "tag": "Classic Bucket Problem",
+    "title": "Vertical Circle — Tension at the Top (Bucket of Water)",
+    "q": "A bucket of water of total mass 2.5 kg is whirled in a vertical circle of radius 0.80 m. At the highest point (top), its speed is 4.0 m s⁻¹. Taking g = 9.8 m s⁻², find the tension T_top in the rope in N.",
+    "unit": "N",
+    "ans": 25.5,
+    "displayAns": "25.5 N",
+    "hintFormula": "T_top + mg = mv²/r  ⇒  T_top = mv²/r − mg",
+    "hintGiven": "m = 2.5 kg, r = 0.80 m, v = 4.0 m s⁻¹, g = 9.8 m s⁻²",
+    "given": "m = 2.5 kg, r = 0.80 m, v = 4.0 m s⁻¹, g = 9.8 m s⁻²",
+    "formula": "T_top = (mv² / r) − mg",
+    "calc": "T_top = (2.5 × 4.0² / 0.80) − (2.5 × 9.8) = 50.0 − 24.5 = 25.5 N",
+    "tip": "ဒေါင်လိုက်စက်ဝိုင်း၏ အမြင့်ဆုံးအမှတ် (Top) တွင် အလေးချိန် mg သည် ဗဟိုဘက်သို့ ကူညီပေးသောကြောင့် T_top = mv²/r − mg ဖြစ်သည်။"
+  },
+  {
+    "id": 10,
+    "ch": 2,
+    "diff": "Distinction",
+    "tag": "Classic Bucket Problem",
+    "title": "Vertical Circle — Tension at the Bottom (Bucket of Water)",
+    "q": "A 2.0 kg bucket of water is swung in a vertical circle of radius 1.0 m. At the lowest point (bottom), its speed is 6.0 m s⁻¹. Taking g = 9.8 m s⁻², calculate the tension T_bottom in the rope in N.",
+    "unit": "N",
+    "ans": 91.6,
+    "displayAns": "91.6 N",
+    "hintFormula": "T_bottom − mg = mv²/r  ⇒  T_bottom = mv²/r + mg",
+    "hintGiven": "m = 2.0 kg, r = 1.0 m, v = 6.0 m s⁻¹, g = 9.8 m s⁻²",
+    "given": "m = 2.0 kg, r = 1.0 m, v = 6.0 m s⁻¹, g = 9.8 m s⁻²",
+    "formula": "T_bottom = (mv² / r) + mg",
+    "calc": "T_bottom = (2.0 × 6.0² / 1.0) + (2.0 × 9.8) = 72.0 + 19.6 = 91.6 N",
+    "tip": "အနိမ့်ဆုံးအမှတ် (Bottom) တွင် ကြိုးတင်းအားသည် အမြင့်ဆုံးဖြစ်ပြီး mg ကို ပေါင်းပေးရသည် (T_bottom = mv²/r + mg)။"
+  },
+  {
+    "id": 11,
+    "ch": 3,
+    "diff": "Foundation",
+    "tag": "High-Yield DME",
+    "title": "Equation of Continuity in a Narrowing Pipe",
+    "q": "Water flows steadily through a pipe of inner diameter 6.0 cm at a speed of 2.0 m s⁻¹. The pipe narrows to a diameter of 3.0 cm. Calculate the speed of water in the narrow section in m s⁻¹.",
+    "unit": "m s⁻¹",
+    "ans": 8.0,
+    "displayAns": "8.0 m s⁻¹",
+    "hintFormula": "A₁v₁ = A₂v₂  ⇒  v₂ = v₁ (d₁ / d₂)²",
+    "hintGiven": "d₁ = 6.0 cm, v₁ = 2.0 m s⁻¹, d₂ = 3.0 cm",
+    "given": "d₁ = 6.0 cm, v₁ = 2.0 m s⁻¹, d₂ = 3.0 cm",
+    "formula": "A₁v₁ = A₂v₂  ⇒  (πd₁²/4)v₁ = (πd₂²/4)v₂  ⇒  v₂ = v₁(d₁/d₂)²",
+    "calc": "v₂ = 2.0 × (6.0 / 3.0)² = 2.0 × 4 = 8.0 m s⁻¹",
+    "tip": "ပိုက်အချင်း d ထက်ဝက်ကျသွားလျှင် ဧရိယာ A သည် ၄ ဆသေးသွားပြီး ရေစီးအလျင် v သည် ၄ ဆမြန်လာသည်ကို သတိရပါ။"
+  },
+  {
+    "id": 12,
+    "ch": 3,
+    "diff": "Foundation",
+    "tag": "Unit Conversion Trap",
+    "title": "Viscous Force & Poise Conversion",
+    "q": "A flat plate of area 0.20 m² slides at 0.50 m s⁻¹ parallel to a fixed plate separated by a 2.0 mm oil layer of viscosity η = 1.5 poise (1 poise = 0.1 Pa·s). Find the tangential viscous force F in N.",
+    "unit": "N",
+    "ans": 7.5,
+    "displayAns": "7.5 N",
+    "hintFormula": "F = ηAv / l  (convert η from poise to Pa·s first!)",
+    "hintGiven": "A = 0.20 m², v = 0.50 m s⁻¹, l = 2.0 mm = 2.0×10⁻³ m, η = 1.5 poise = 0.15 Pa·s",
+    "given": "A = 0.20 m², v = 0.50 m s⁻¹, l = 2.0 × 10⁻³ m, η = 1.5 poise = 0.15 Pa·s",
+    "formula": "F = η A v / l",
+    "calc": "F = (0.15 × 0.20 × 0.50) / (2.0 × 10⁻³) = 0.015 / 0.002 = 7.5 N",
+    "tip": "CGS ယူနစ် poise ကို SI ယူနစ် Pa·s ပြောင်းရန် 10 ဖြင့်စားပါ (1 poise = 0.1 Pa·s)။ mm ကိုလည်း m ပြောင်းရန် မမေ့ပါနှင့်။"
+  },
+  {
+    "id": 13,
+    "ch": 3,
+    "diff": "Mastery",
+    "tag": "2024/2025 DME Type",
+    "title": "Bernoulli's Equation — Horizontal Pressure Drop",
+    "q": "Water (ρ = 1000 kg m⁻³) flows through a horizontal pipe whose speed increases from 2.0 m s⁻¹ in the wide section to 6.0 m s⁻¹ in the narrow section. Calculate the pressure difference (P₁ − P₂) in Pa.",
+    "unit": "Pa",
+    "ans": 16000.0,
+    "displayAns": "16000 Pa",
+    "hintFormula": "P₁ − P₂ = ½ρ(v₂² − v₁²)",
+    "hintGiven": "ρ = 1000 kg m⁻³, v₁ = 2.0 m s⁻¹, v₂ = 6.0 m s⁻¹",
+    "given": "ρ = 1000 kg m⁻³, v₁ = 2.0 m s⁻¹, v₂ = 6.0 m s⁻¹, h₁ = h₂",
+    "formula": "P₁ + ½ρv₁² = P₂ + ½ρv₂²  ⇒  P₁ − P₂ = ½ρ(v₂² − v₁²)",
+    "calc": "P₁ − P₂ = 0.5 × 1000 × (6.0² − 2.0²) = 500 × (36 − 4) = 500 × 32 = 16000 Pa",
+    "tip": "ရေပြင်ညီပိုက် (horizontal pipe) ဖြစ်၍ ρgh ချေဖျက်သွားသည်။ အလျင်မြန်သောအပိုင်းတွင် ဖိအား P₂ နည်းသွားသည်ကို စစ်ဆေးပါ။"
+  },
+  {
+    "id": 14,
+    "ch": 3,
+    "diff": "Mastery",
+    "tag": "High-Yield DME",
+    "title": "Capillary Tube Rise of Water",
+    "q": "A clean glass capillary tube of inner radius r = 0.50 mm is dipped vertically into pure water (surface tension γ = 0.0728 N m⁻¹, ρ = 1000 kg m⁻³, contact angle θ = 0°, g = 9.8 m s⁻²). Calculate the capillary rise h in cm.",
+    "unit": "cm",
+    "ans": 2.9714,
+    "displayAns": "2.97 cm",
+    "hintFormula": "h = 2γ cos θ / (ρgr), then convert m to cm",
+    "hintGiven": "r = 0.50×10⁻³ m, γ = 0.0728 N m⁻¹, ρ = 1000 kg m⁻³, θ = 0°, g = 9.8 m s⁻²",
+    "given": "r = 5.0 × 10⁻⁴ m, γ = 0.0728 N m⁻¹, ρ = 1000 kg m⁻³, θ = 0° (cos 0° = 1), g = 9.8 m s⁻²",
+    "formula": "h = (2γ cos θ) / (ρ g r)",
+    "calc": "h = (2 × 0.0728 × 1) / (1000 × 9.8 × 5.0 × 10⁻⁴) = 0.1456 / 4.9 = 0.02971 m = 2.97 cm",
+    "tip": "ပေးထားသည်မှာ radius r လား၊ diameter d လား သေချာဖတ်ပါ။ အဖြေကို cm တောင်းထားသဖြင့် m မှ 100 မြှောက်ပေးရမည်။"
+  },
+  {
+    "id": 15,
+    "ch": 3,
+    "diff": "Distinction",
+    "tag": "Distinction Drill",
+    "title": "Stokes' Law Terminal Velocity",
+    "q": "A steel sphere of radius r = 1.0 mm and density ρ_s = 7800 kg m⁻³ falls through glycerine of density ρ_f = 1260 kg m⁻³ and viscosity η = 0.85 Pa·s (g = 9.8 m s⁻²). Find its terminal velocity v_t in m s⁻¹.",
+    "unit": "m s⁻¹",
+    "ans": 0.016756,
+    "displayAns": "0.0168 m s⁻¹",
+    "hintFormula": "v_t = 2r²g(ρ_s − ρ_f) / (9η)",
+    "hintGiven": "r = 1.0×10⁻³ m, ρ_s = 7800 kg m⁻³, ρ_f = 1260 kg m⁻³, η = 0.85 Pa·s, g = 9.8 m s⁻²",
+    "given": "r = 1.0 × 10⁻³ m, ρ_s = 7800 kg m⁻³, ρ_f = 1260 kg m⁻³, η = 0.85 Pa·s, g = 9.8 m s⁻²",
+    "formula": "v_t = 2 r² g (ρ_s − ρ_f) / (9 η)",
+    "calc": "v_t = [2 × (1.0×10⁻³)² × 9.8 × (7800 − 1260)] / (9 × 0.85) = 0.128184 / 7.65 = 0.01676 m s⁻¹",
+    "tip": "Stokes' law တွင် တွန်းကန်အား (buoyancy) ပါဝင်သဖြင့် (ρ_s − ρ_f) ကိုသုံးရမည်။ r ကို m ပြောင်းပြီးမှ နှစ်ထပ်တင်ပါ။"
+  },
+  {
+    "id": 16,
+    "ch": 4,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "Solar Panel Electrical Output Power",
+    "q": "A photovoltaic solar array of total area 15 m² operates at 18% conversion efficiency under direct solar irradiance of 1000 W m⁻². Calculate the electrical output power P_out in W.",
+    "unit": "W",
+    "ans": 2700.0,
+    "displayAns": "2700 W",
+    "hintFormula": "P_out = η × I × A",
+    "hintGiven": "A = 15 m², I = 1000 W m⁻², η = 18% = 0.18",
+    "given": "A = 15 m², I = 1000 W m⁻², η = 0.18",
+    "formula": "P_in = I × A ;  P_out = η × P_in = η I A",
+    "calc": "P_out = 0.18 × 1000 × 15 = 2700 W",
+    "tip": "Efficiency (%) ကို ဒသမကိန်း (18% = 0.18) ပြောင်းပြီး Input power (I × A) နှင့်မြှောက်ပါ။"
+  },
+  {
+    "id": 17,
+    "ch": 4,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "Biomass Heat Energy Output",
+    "q": "A village biomass furnace burns 25 kg of dry wood pellets having a calorific value of 16 MJ kg⁻¹ at a thermal efficiency of 40%. Calculate the useful heat energy obtained in MJ.",
+    "unit": "MJ",
+    "ans": 160.0,
+    "displayAns": "160 MJ",
+    "hintFormula": "E_useful = η × m × (calorific value)",
+    "hintGiven": "m = 25 kg, calorific value = 16 MJ kg⁻¹, η = 40% = 0.40",
+    "given": "m = 25 kg, CV = 16 MJ kg⁻¹, η = 0.40",
+    "formula": "E_total = m × CV ;  E_useful = η × E_total",
+    "calc": "E_total = 25 × 16 = 400 MJ → E_useful = 0.40 × 400 = 160 MJ",
+    "tip": "စုစုပေါင်းဓာတုစွမ်းအင် (m × CV) ကို တွက်ပြီးမှ မီးဖို၏ efficiency 40% ဖြင့် မြှောက်ရမည်။"
+  },
+  {
+    "id": 18,
+    "ch": 4,
+    "diff": "Mastery",
+    "tag": "2024/2025 DME Type",
+    "title": "Wind Turbine Input Power",
+    "q": "A wind turbine has rotor blades of length R = 20 m. Air of density ρ = 1.25 kg m⁻³ blows perpendicularly at v = 10 m s⁻¹. Calculate the available wind power P = ½ρAv³ in kW. (Use π = 3.1416)",
+    "unit": "kW",
+    "ans": 785.3982,
+    "displayAns": "785.4 kW",
+    "hintFormula": "A = πR², P = ½ρAv³, convert W to kW by dividing by 1000",
+    "hintGiven": "R = 20 m, ρ = 1.25 kg m⁻³, v = 10 m s⁻¹",
+    "given": "R = 20 m, ρ = 1.25 kg m⁻³, v = 10 m s⁻¹",
+    "formula": "A = πR² ;  P = ½ ρ A v³",
+    "calc": "A = 3.1416 × 20² = 1256.64 m² → P = 0.5 × 1.25 × 1256.64 × 10³ = 785,400 W = 785.4 kW",
+    "tip": "လေစွမ်းအင်ပုံသေနည်း P = ½ρAv³ တွင် လေတိုက်နှုန်း v ကို သုံးထပ် (v³) တင်ရသည်ကို အထူးဂရုပြုပါ။"
+  },
+  {
+    "id": 19,
+    "ch": 4,
+    "diff": "Mastery",
+    "tag": "High-Yield DME",
+    "title": "Hydroelectric Power Plant Output",
+    "q": "Water drops from a dam through a vertical height of h = 50 m at a flow rate of Q = 12 m³ s⁻¹ into a hydroelectric turbine of 80% efficiency (ρ = 1000 kg m⁻³, g = 9.8 m s⁻²). Find the electrical output power in MW.",
+    "unit": "MW",
+    "ans": 4.704,
+    "displayAns": "4.704 MW",
+    "hintFormula": "P = η ρ g Q h, then divide by 10⁶ for MW",
+    "hintGiven": "h = 50 m, Q = 12 m³ s⁻¹, η = 0.80, ρ = 1000 kg m⁻³, g = 9.8 m s⁻²",
+    "given": "h = 50 m, Q = 12 m³ s⁻¹, η = 0.80, ρ = 1000 kg m⁻³, g = 9.8 m s⁻²",
+    "formula": "P_out = η (m/t) g h = η ρ Q g h",
+    "calc": "P_out = 0.80 × 1000 × 12 × 9.8 × 50 = 4,704,000 W = 4.704 MW",
+    "tip": "တစ်စက္ကန့်ရေထုထည် Q (m³ s⁻¹) ကို သိပ်သည်းဆ ρ နှင့်မြှောက်လျှင် တစ်စက္ကန့်ဒြပ်ထု m/t ရသည်။ 1 MW = 10⁶ W ဖြစ်သည်။"
+  },
+  {
+    "id": 20,
+    "ch": 4,
+    "diff": "Distinction",
+    "tag": "Einstein E = Δmc²",
+    "title": "Nuclear Mass–Energy Equivalence",
+    "q": "During a nuclear reaction, a total mass of Δm = 2.0 g (0.002 kg) is converted completely into energy (c = 3.0 × 10⁸ m s⁻¹). Calculate the energy released E in J (enter e.g. 1.8e14).",
+    "unit": "J",
+    "ans": 180000000000000.0,
+    "displayAns": "1.8 × 10¹⁴ J",
+    "hintFormula": "E = Δm c² (convert g to kg first!)",
+    "hintGiven": "Δm = 2.0 g = 2.0 × 10⁻³ kg, c = 3.0 × 10⁸ m s⁻¹",
+    "given": "Δm = 2.0 × 10⁻³ kg, c = 3.0 × 10⁸ m s⁻¹",
+    "formula": "E = Δm c²",
+    "calc": "E = (2.0 × 10⁻³) × (3.0 × 10⁸)² = (2.0 × 10⁻³) × (9.0 × 10¹⁶) = 1.8 × 10¹⁴ J",
+    "tip": "Δm ကို ဂရမ် (g) မှ ကီလိုဂရမ် (kg) ပြောင်းရန် မမေ့ပါနှင့်။ c² သည် 9 × 10¹⁶ ဖြစ်သည်။"
+  },
+  {
+    "id": 21,
+    "ch": 5,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "First Law of Thermodynamics",
+    "q": "A confined gas absorbs 850 J of heat from its surroundings and does 320 J of work on a piston as it expands. Calculate the change in internal energy ΔU in J.",
+    "unit": "J",
+    "ans": 530,
+    "displayAns": "530 J",
+    "hintFormula": "ΔU = Q − W",
+    "hintGiven": "Q = +850 J (heat absorbed), W = +320 J (work done by gas)",
+    "given": "Q = +850 J, W = +320 J",
+    "formula": "ΔU = Q − W",
+    "calc": "ΔU = 850 − 320 = +530 J",
+    "tip": "အပူစုပ်ယူလျှင် Q (+), ဓာတ်ငွေ့က အလုပ်လုပ်လျှင် W (+) ဖြစ်ပြီး ΔU = Q − W ဖြင့် တွက်ပါ။"
+  },
+  {
+    "id": 22,
+    "ch": 5,
+    "diff": "Foundation",
+    "tag": "High-Yield DME",
+    "title": "Rate of Thermal Conduction",
+    "q": "A glass window of area 2.0 m² and thickness 5.0 mm has an inner temperature of 25 °C and an outer temperature of 15 °C. Given thermal conductivity k = 0.80 W m⁻¹ K⁻¹, calculate the rate of heat conduction H in W.",
+    "unit": "W",
+    "ans": 3200.0,
+    "displayAns": "3200 W",
+    "hintFormula": "H = kA(T₂ − T₁) / l",
+    "hintGiven": "k = 0.80 W m⁻¹ K⁻¹, A = 2.0 m², ΔT = 10 K, l = 5.0×10⁻³ m",
+    "given": "k = 0.80 W m⁻¹ K⁻¹, A = 2.0 m², ΔT = 25 − 15 = 10 °C = 10 K, l = 5.0 × 10⁻³ m",
+    "formula": "H = k A ΔT / l",
+    "calc": "H = (0.80 × 2.0 × 10) / (5.0 × 10⁻³) = 16 / 0.005 = 3200 W",
+    "tip": "အပူချိန်ခြားနားချက် ΔT သည် °C နှင့် K တူညီသည်။ သို့သော် အထူ l ကို mm မှ m ပြောင်းရန် မမေ့ပါနှင့်။"
+  },
+  {
+    "id": 23,
+    "ch": 5,
+    "diff": "Mastery",
+    "tag": "2024/2025 DME Type",
+    "title": "Carnot Heat Engine Efficiency",
+    "q": "A reversible Carnot engine operates between a hot reservoir at 327 °C and a cold reservoir at 27 °C. Calculate its maximum efficiency η in %.",
+    "unit": "%",
+    "ans": 50.0,
+    "displayAns": "50%",
+    "hintFormula": "η = (1 − T_C / T_H) × 100%  (Temperatures MUST be in Kelvin!)",
+    "hintGiven": "T_H = 327 + 273 = 600 K, T_C = 27 + 273 = 300 K",
+    "given": "T_H = 327 °C = 600 K, T_C = 27 °C = 300 K",
+    "formula": "η = (1 − T_C / T_H) × 100%",
+    "calc": "η = (1 − 300 / 600) × 100% = (1 − 0.5) × 100% = 50%",
+    "tip": "အရေးကြီးဆုံးထောင်ချောက် — Carnot ပုံသေနည်းတွင် °C ကို တိုက်ရိုက်မထည့်ဘဲ 273 ပေါင်း၍ Kelvin (K) ပြောင်းရမည်။"
+  },
+  {
+    "id": 24,
+    "ch": 5,
+    "diff": "Mastery",
+    "tag": "High-Yield DME",
+    "title": "Heat Engine Work & Rejected Heat",
+    "q": "A heat engine with an efficiency of 35% absorbs 2400 J of heat from the hot reservoir in each cycle. Calculate the heat rejected Q_C to the cold reservoir per cycle in J.",
+    "unit": "J",
+    "ans": 1560.0,
+    "displayAns": "1560 J",
+    "hintFormula": "W = η Q_H, then Q_C = Q_H − W",
+    "hintGiven": "η = 0.35, Q_H = 2400 J",
+    "given": "η = 35% = 0.35, Q_H = 2400 J",
+    "formula": "W = η Q_H ;  Q_C = Q_H − W",
+    "calc": "W = 0.35 × 2400 = 840 J → Q_C = 2400 − 840 = 1560 J",
+    "tip": "မေးခွန်းက အလုပ် W လား၊ စွန့်ပစ်အပူ Q_C လား သေချာဖတ်ပါ။ Q_H = W + Q_C အမြဲမှန်သည်။"
+  },
+  {
+    "id": 25,
+    "ch": 5,
+    "diff": "Distinction",
+    "tag": "Stefan–Boltzmann Law",
+    "title": "Stefan–Boltzmann Thermal Radiation Rate",
+    "q": "A hot metal sphere of surface area A = 0.050 m² and emissivity e = 0.80 is maintained at 727 °C. Taking σ = 5.685 × 10⁻⁸ W m⁻² K⁻⁴, calculate its rate of thermal radiation H in W.",
+    "unit": "W",
+    "ans": 2274.0,
+    "displayAns": "2274 W",
+    "hintFormula": "H = e σ A T⁴  (Convert 727 °C to K first!)",
+    "hintGiven": "A = 0.050 m², e = 0.80, T = 727 + 273 = 1000 K, σ = 5.685 × 10⁻⁸ W m⁻² K⁻⁴",
+    "given": "A = 0.050 m², e = 0.80, T = 727 + 273 = 1000 K = 10³ K, σ = 5.685 × 10⁻⁸ W m⁻² K⁻⁴",
+    "formula": "H = e σ A T⁴",
+    "calc": "H = 0.80 × (5.685 × 10⁻⁸) × 0.050 × (10³)⁴ = 0.04 × 5.685 × 10⁴ = 2274 W",
+    "tip": "T ကို Kelvin ပြောင်းပြီး ၄ ထပ် (T⁴) တင်ရမည်။ (1000)⁴ = 10¹² ဖြစ်သောကြောင့် 10⁻⁸ နှင့်မြှောက်လျှင် 10⁴ ကျန်သည်။"
+  },
+  {
+    "id": 26,
+    "ch": 6,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "Speed of Sound in Water",
+    "q": "Pure water has a bulk modulus B = 2.2 × 10⁹ Pa and density ρ = 1000 kg m⁻³. Calculate the speed of sound v in water in m s⁻¹.",
+    "unit": "m s⁻¹",
+    "ans": 1483.2397,
+    "displayAns": "1483.2 m s⁻¹",
+    "hintFormula": "v = √(B / ρ)",
+    "hintGiven": "B = 2.2 × 10⁹ Pa, ρ = 1000 kg m⁻³",
+    "given": "B = 2.2 × 10⁹ N m⁻², ρ = 1000 kg m⁻³",
+    "formula": "v = √(B / ρ)",
+    "calc": "v = √(2.2 × 10⁹ / 1000) = √(2.2 × 10⁶) = 1483.24 m s⁻¹",
+    "tip": "အရည်ထဲတွင် အသံအလျင် v = √(B/ρ) ဖြစ်ပြီး လေထဲထက် (340 m s⁻¹) ၄ ဆကျော် ပိုမြန်သည်။"
+  },
+  {
+    "id": 27,
+    "ch": 6,
+    "diff": "Foundation",
+    "tag": "High-Yield DME",
+    "title": "Sonar Echo Depth Measurement",
+    "q": "A fishing boat sends an ultrasonic sonar pulse vertically downward and receives the reflected echo 1.6 s later. If the speed of sound in seawater is 1500 m s⁻¹, calculate the depth of the sea floor in m.",
+    "unit": "m",
+    "ans": 1200.0,
+    "displayAns": "1200 m",
+    "hintFormula": "2d = vt  ⇒  d = vt / 2",
+    "hintGiven": "v = 1500 m s⁻¹, total round-trip time t = 1.6 s",
+    "given": "v = 1500 m s⁻¹, round-trip time t = 1.6 s",
+    "formula": "d = v t / 2",
+    "calc": "d = (1500 × 1.6) / 2 = 2400 / 2 = 1200 m",
+    "tip": "ပဲ့တင်သံ (Echo) သည် အသွားအပြန် 2d ခရီးသွားသောကြောင့် 2 ဖြင့်စားရန် လုံးဝမမေ့ပါနှင့်။"
+  },
+  {
+    "id": 28,
+    "ch": 6,
+    "diff": "Mastery",
+    "tag": "Medical Ultrasound",
+    "title": "Ultrasound Wavelength in Human Tissue",
+    "q": "A diagnostic ultrasound probe emits waves of frequency 2.5 MHz into human soft tissue where the speed of sound is 1540 m s⁻¹. Calculate the wavelength λ in mm.",
+    "unit": "mm",
+    "ans": 0.616,
+    "displayAns": "0.616 mm",
+    "hintFormula": "λ = v / f, then multiply by 1000 to convert m to mm",
+    "hintGiven": "v = 1540 m s⁻¹, f = 2.5 MHz = 2.5 × 10⁶ Hz",
+    "given": "v = 1540 m s⁻¹, f = 2.5 × 10⁶ Hz",
+    "formula": "v = fλ  ⇒  λ = v / f",
+    "calc": "λ = 1540 / (2.5 × 10⁶) = 6.16 × 10⁻⁴ m = 0.616 mm",
+    "tip": "MHz ကို 10⁶ Hz ပြောင်းပြီး m မှ mm ပြောင်းရန် 1000 မြှောက်ပါ။ လှိုင်းအလျားတိုလေ ပုံရိပ်ကြည်လင်လေဖြစ်သည်။"
+  },
+  {
+    "id": 29,
+    "ch": 6,
+    "diff": "Mastery",
+    "tag": "2024/2025 DME Type",
+    "title": "Sound Intensity Level in Decibels",
+    "q": "A loudspeaker produces a sound intensity of I = 1.0 × 10⁻⁴ W m⁻² at a listener's ear. Given threshold of hearing I₀ = 1.0 × 10⁻¹² W m⁻², calculate the sound intensity level β in dB.",
+    "unit": "dB",
+    "ans": 80.0,
+    "displayAns": "80 dB",
+    "hintFormula": "β = 10 log₁₀(I / I₀)",
+    "hintGiven": "I = 1.0 × 10⁻⁴ W m⁻², I₀ = 1.0 × 10⁻¹² W m⁻²",
+    "given": "I = 1.0 × 10⁻⁴ W m⁻², I₀ = 1.0 × 10⁻¹² W m⁻²",
+    "formula": "β = 10 log₁₀(I / I₀)",
+    "calc": "I / I₀ = 10⁻⁴ / 10⁻¹² = 10⁸ → β = 10 log₁₀(10⁸) = 10 × 8 = 80 dB",
+    "tip": "Intensity 10 ဆတိုးတိုင်း decibel level 10 dB တိုးသည်။ log₁₀(10ⁿ) = n ဖြစ်သည်။"
+  },
+  {
+    "id": 30,
+    "ch": 6,
+    "diff": "Distinction",
+    "tag": "Doppler Approaching & Receding",
+    "title": "Doppler Shift (Approaching vs Receding Siren)",
+    "q": "An ambulance siren emits a frequency of 680 Hz while travelling at v_s = 20 m s⁻¹ past a stationary observer (speed of sound v = 340 m s⁻¹). Calculate the total frequency drop Δf = f_approach − f_recede heard as it passes, in Hz.",
+    "unit": "Hz",
+    "ans": 80.2778,
+    "displayAns": "80.28 Hz",
+    "hintFormula": "f_app = f·v/(v − v_s) ; f_rec = f·v/(v + v_s) ; Δf = f_app − f_rec",
+    "hintGiven": "f = 680 Hz, v = 340 m s⁻¹, v_s = 20 m s⁻¹, v_o = 0",
+    "given": "f = 680 Hz, v = 340 m s⁻¹, v_s = 20 m s⁻¹, v_o = 0",
+    "formula": "f_app = f [v / (v − v_s)] ;  f_rec = f [v / (v + v_s)] ;  Δf = f_app − f_rec",
+    "calc": "f_app = 680 × (340 / 320) = 722.50 Hz ; f_rec = 680 × (340 / 360) = 642.22 Hz → Δf = 722.50 − 642.22 = 80.28 Hz",
+    "tip": "အသံရင်းမြစ်က နီးကပ်လာလျှင် ပိုင်းခြေတွင် နုတ် (−) ၍ ကြိမ်နှုန်းမြင့်လာပြီး၊ ဝေးသွားလျှင် ပိုင်းခြေတွင် ပေါင်း (+) ၍ ကြိမ်နှုန်းနိမ့်သွားသည်။"
+  },
+  {
+    "id": 31,
+    "ch": 7,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "Snell's Law of Refraction",
+    "q": "A ray of light passes from air (n₁ = 1.00) into crown glass (n₂ = 1.50) at an angle of incidence i = 30°. Calculate the angle of refraction r in degrees.",
+    "unit": "degrees",
+    "ans": 19.4712,
+    "displayAns": "19.47°",
+    "hintFormula": "n₁ sin i = n₂ sin r",
+    "hintGiven": "n₁ = 1.00, n₂ = 1.50, i = 30°",
+    "given": "n₁ = 1.00, n₂ = 1.50, i = 30°",
+    "formula": "n₁ sin i = n₂ sin r  ⇒  sin r = (n₁ / n₂) sin i",
+    "calc": "sin r = (1.00 / 1.50) × 0.500 = 0.3333 → r = sin⁻¹(0.3333) = 19.47°",
+    "tip": "ကျဲသောကြားခံနယ်မှ သိပ်သည်းသောကြားခံနယ်သို့ ဝင်လျှင် အလင်းတန်းသည် normal ဘက်သို့ ယိုင်သဖြင့် r < i အမြဲဖြစ်ရမည်။"
+  },
+  {
+    "id": 32,
+    "ch": 7,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "Thin Convex Lens Image Distance",
+    "q": "An object is placed u = 30 cm in front of a thin converging (convex) lens of focal length f = +12 cm. Calculate the image distance v in cm.",
+    "unit": "cm",
+    "ans": 20.0,
+    "displayAns": "20 cm",
+    "hintFormula": "1/u + 1/v = 1/f",
+    "hintGiven": "u = +30 cm, f = +12 cm",
+    "given": "u = +30 cm, f = +12 cm",
+    "formula": "1/v = 1/f − 1/u",
+    "calc": "1/v = 1/12 − 1/30 = (5 − 2) / 60 = 3 / 60 = 1 / 20 → v = +20 cm (real image)",
+    "tip": "1/v ကိုရပြီးနောက် ပြောင်းပြန်လှန် (reciprocal) ၍ v ရှာရန် မမေ့ပါနှင့်။ v (+) ရလျှင် real image ဖြစ်သည်။"
+  },
+  {
+    "id": 33,
+    "ch": 7,
+    "diff": "Mastery",
+    "tag": "2024/2025 DME Type",
+    "title": "Critical Angle in an Optical Fibre",
+    "q": "An optical fibre consists of a glass core of refractive index n₁ = 1.52 surrounded by cladding of refractive index n₂ = 1.44. Calculate the critical angle i_c at the core–cladding boundary in degrees.",
+    "unit": "degrees",
+    "ans": 71.3283,
+    "displayAns": "71.33°",
+    "hintFormula": "sin i_c = n₂ / n₁  (cladding over core!)",
+    "hintGiven": "n₁ (core) = 1.52, n₂ (cladding) = 1.44",
+    "given": "n₁ = 1.52 (denser core), n₂ = 1.44 (less dense cladding)",
+    "formula": "sin i_c = n₂ / n₁",
+    "calc": "sin i_c = 1.44 / 1.52 = 0.94737 → i_c = sin⁻¹(0.94737) = 71.33°",
+    "tip": "Total internal reflection ဖြစ်ရန် n₁ > n₂ ဖြစ်ရမည်။ sin i_c သည် 1 ထက်ငယ်ရမည်ဖြစ်၍ သေးသော n₂ ကို ကြီးသော n₁ ဖြင့်စားပါ။"
+  },
+  {
+    "id": 34,
+    "ch": 7,
+    "diff": "Mastery",
+    "tag": "High-Yield DME",
+    "title": "Astronomical Telescope Magnification & Tube Length",
+    "q": "An astronomical telescope in normal adjustment has a tube length L = 105 cm and angular magnification M = 20. Calculate the focal length of the objective lens f_o in cm.",
+    "unit": "cm",
+    "ans": 100.0,
+    "displayAns": "100 cm",
+    "hintFormula": "L = f_o + f_e  and  M = f_o / f_e",
+    "hintGiven": "L = 105 cm, M = 20",
+    "given": "L = f_o + f_e = 105 cm, M = f_o / f_e = 20",
+    "formula": "f_o = M f_e ;  L = f_o + f_e = (M + 1) f_e",
+    "calc": "21 f_e = 105 → f_e = 5.0 cm → f_o = 20 × 5.0 = 100 cm",
+    "tip": "Astronomical telescope တွင် objective ၏ focal length (f_o) သည် eyepiece (f_e) ထက် များစွာကြီးသည်။"
+  },
+  {
+    "id": 35,
+    "ch": 7,
+    "diff": "Distinction",
+    "tag": "Compound Microscope",
+    "title": "Compound Microscope Total Magnification",
+    "q": "A compound microscope has an objective of focal length f_o = 1.0 cm and an eyepiece of focal length f_e = 5.0 cm. An object is placed u_o = 1.1 cm in front of the objective, and the final image is at infinity (least distance of distinct vision D = 25 cm). Calculate the total angular magnification M.",
+    "unit": "× (dimensionless)",
+    "ans": 50.0,
+    "displayAns": "50",
+    "hintFormula": "1/v_o = 1/f_o − 1/u_o ;  M = (v_o / u_o) × (D / f_e)",
+    "hintGiven": "f_o = 1.0 cm, u_o = 1.1 cm, f_e = 5.0 cm, D = 25 cm",
+    "given": "f_o = 1.0 cm, u_o = 1.1 cm, f_e = 5.0 cm, D = 25 cm",
+    "formula": "1/v_o = 1/f_o − 1/u_o ;  M = m_o × m_e = (v_o / u_o)(D / f_e)",
+    "calc": "1/v_o = 1/1.0 − 1/1.1 = 0.1/1.1 → v_o = 11.0 cm ; m_o = 11.0 / 1.1 = 10 ; m_e = 25 / 5.0 = 5 → M = 10 × 5 = 50",
+    "tip": "Compound microscope တွင် အဆင့်နှစ်ဆင့်တွက်ပါ — ပထမ objective မှ v_o နှင့် m_o ရှာပြီးမှ eyepiece magnification m_e နှင့်မြှောက်ပါ။"
+  },
+  {
+    "id": 36,
+    "ch": 8,
+    "diff": "Foundation",
+    "tag": "High-Yield DME",
+    "title": "Young's Double-Slit Fringe Spacing",
+    "q": "Monochromatic light of wavelength λ = 600 nm illuminates two slits separated by d = 0.30 mm. An observation screen is placed D = 1.5 m away. Calculate the fringe spacing Δy in mm.",
+    "unit": "mm",
+    "ans": 3.0,
+    "displayAns": "3.0 mm",
+    "hintFormula": "Δy = λD / d",
+    "hintGiven": "λ = 600×10⁻⁹ m, D = 1.5 m, d = 0.30×10⁻³ m",
+    "given": "λ = 6.0 × 10⁻⁷ m, D = 1.5 m, d = 3.0 × 10⁻⁴ m",
+    "formula": "Δy = λ D / d",
+    "calc": "Δy = (6.0 × 10⁻⁷ × 1.5) / (3.0 × 10⁻⁴) = 3.0 × 10⁻³ m = 3.0 mm",
+    "tip": "nm = 10⁻⁹ m နှင့် mm = 10⁻³ m ကို SI ယူနစ် (m) အားလုံးညှိပြီးမှ တွက်ပါ။"
+  },
+  {
+    "id": 37,
+    "ch": 8,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "Path Difference & Constructive Order",
+    "q": "Two coherent light waves of wavelength λ = 550 nm arrive at a point on a screen with a path difference of Δx = 2200 nm. Determine the bright-fringe order number m formed at that point.",
+    "unit": "order (integer)",
+    "ans": 4.0,
+    "displayAns": "4",
+    "hintFormula": "Δx = mλ  (for constructive interference / bright fringe)",
+    "hintGiven": "Δx = 2200 nm, λ = 550 nm",
+    "given": "Path difference Δx = 2200 nm, λ = 550 nm",
+    "formula": "Δx = m λ  ⇒  m = Δx / λ",
+    "calc": "m = 2200 / 550 = 4 (4th-order bright fringe)",
+    "tip": "Path difference သည် λ ၏ ကိန်းပြည့်မြှောက်လဒ် (mλ) ဖြစ်လျှင် bright fringe ဖြစ်ပြီး (m + ½)λ ဖြစ်လျှင် dark fringe ဖြစ်သည်။"
+  },
+  {
+    "id": 38,
+    "ch": 8,
+    "diff": "Mastery",
+    "tag": "2024/2025 DME Type",
+    "title": "Wavelength from Double-Slit Fringe Separation",
+    "q": "In a Young's double-slit experiment with slit separation d = 0.40 mm and screen distance D = 2.0 m, the distance from the central bright fringe (m = 0) to the 5th bright fringe (m = 5) is 12.5 mm. Calculate the wavelength λ in nm.",
+    "unit": "nm",
+    "ans": 500.0,
+    "displayAns": "500 nm",
+    "hintFormula": "y_m = mλD / d  ⇒  λ = (y_m · d) / (m · D)",
+    "hintGiven": "m = 5, y₅ = 12.5 mm, d = 0.40 mm, D = 2.0 m",
+    "given": "m = 5, y₅ = 12.5 × 10⁻³ m, d = 4.0 × 10⁻⁴ m, D = 2.0 m",
+    "formula": "Δy = y₅ / 5 ;  λ = Δy · d / D",
+    "calc": "Δy = 12.5 / 5 = 2.5 mm = 2.5 × 10⁻³ m → λ = (2.5 × 10⁻³ × 4.0 × 10⁻⁴) / 2.0 = 5.0 × 10⁻⁷ m = 500 nm",
+    "tip": "မြင်နိုင်သောအလင်း (visible light) ၏ λ သည် 400 nm မှ 700 nm ကြားတွင် ရှိရမည် — 500 nm သည် ကျိုးကြောင်းဆီလျော်သည်။"
+  },
+  {
+    "id": 39,
+    "ch": 8,
+    "diff": "Mastery",
+    "tag": "Single-Slit Diffraction",
+    "title": "Single-Slit First Dark Fringe Position",
+    "q": "Monochromatic light of wavelength λ = 580 nm passes through a single slit of width a = 0.20 mm onto a screen D = 1.0 m away. Calculate the distance y₁ of the first dark fringe from the central maximum in mm.",
+    "unit": "mm",
+    "ans": 2.9,
+    "displayAns": "2.90 mm",
+    "hintFormula": "a sin θ = mλ (m = 1) ; for small angles, y₁ = λD / a",
+    "hintGiven": "λ = 580 nm, a = 0.20 mm, D = 1.0 m, m = 1",
+    "given": "λ = 5.8 × 10⁻⁷ m, a = 2.0 × 10⁻⁴ m, D = 1.0 m, m = 1",
+    "formula": "a sin θ = λ ;  y₁ ≈ D tan θ ≈ λ D / a",
+    "calc": "y₁ = (5.8 × 10⁻⁷ × 1.0) / (2.0 × 10⁻⁴) = 2.9 × 10⁻³ m = 2.90 mm",
+    "tip": "Single-slit diffraction တွင် a sin θ = mλ သည် DARK fringe အတွက် ဖြစ်သည် (double-slit နှင့် မမှားပါနှင့်)။"
+  },
+  {
+    "id": 40,
+    "ch": 8,
+    "diff": "Distinction",
+    "tag": "Diffraction Grating",
+    "title": "Diffraction Grating Second-Order Angle",
+    "q": "A diffraction grating has 5000 lines per cm. Light of wavelength λ = 600 nm is incident normally on the grating. Calculate the diffraction angle θ for the 2nd-order (m = 2) maximum in degrees.",
+    "unit": "degrees",
+    "ans": 36.8699,
+    "displayAns": "36.87°",
+    "hintFormula": "d = 1 / N (convert lines/cm to lines/m!), then d sin θ = mλ",
+    "hintGiven": "N = 5000 lines/cm = 5×10⁵ lines/m, m = 2, λ = 600 nm",
+    "given": "Grating spacing d = 0.01 m / 5000 = 2.0 × 10⁻⁶ m, m = 2, λ = 6.0 × 10⁻⁷ m",
+    "formula": "d sin θ = m λ  ⇒  sin θ = m λ / d",
+    "calc": "sin θ = (2 × 6.0 × 10⁻⁷) / (2.0 × 10⁻⁶) = 0.600 → θ = sin⁻¹(0.600) = 36.87°",
+    "tip": "5000 lines/cm ကို 1/5000 = 0.0002 cm = 2×10⁻⁶ m ဟု cm မှ m သို့ သေချာပြောင်းပါ။"
+  },
+  {
+    "id": 41,
+    "ch": 9,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "Charge Stored on a Capacitor",
+    "q": "A 12 μF capacitor is charged across a 50 V DC battery. Calculate the magnitude of charge Q stored on each plate in μC.",
+    "unit": "μC",
+    "ans": 600,
+    "displayAns": "600 μC",
+    "hintFormula": "Q = CV",
+    "hintGiven": "C = 12 μF, V = 50 V",
+    "given": "C = 12 μF, V = 50 V",
+    "formula": "Q = C V",
+    "calc": "Q = 12 μF × 50 V = 600 μC",
+    "tip": "C သည် μF နှင့် V သည် volt ဖြစ်လျှင် Q သည် တိုက်ရိုက် μC ထွက်လာသည်။"
+  },
+  {
+    "id": 42,
+    "ch": 9,
+    "diff": "Foundation",
+    "tag": "High-Yield DME",
+    "title": "Parallel-Plate Capacitor in Vacuum",
+    "q": "A parallel-plate capacitor has plates of area A = 0.040 m² separated by d = 2.0 mm in vacuum (ε₀ = 8.85 × 10⁻¹² F m⁻¹). Calculate its capacitance C in pF (1 pF = 10⁻¹² F).",
+    "unit": "pF",
+    "ans": 177.0,
+    "displayAns": "177 pF",
+    "hintFormula": "C = ε₀A / d, then multiply by 10¹² to express in pF",
+    "hintGiven": "A = 0.040 m², d = 2.0×10⁻³ m, ε₀ = 8.85×10⁻¹² F m⁻¹",
+    "given": "A = 0.040 m², d = 2.0 × 10⁻³ m, ε₀ = 8.85 × 10⁻¹² F m⁻¹",
+    "formula": "C = ε₀ A / d",
+    "calc": "C = (8.85 × 10⁻¹² × 0.040) / (2.0 × 10⁻³) = 1.77 × 10⁻¹⁰ F = 177 pF",
+    "tip": "1 pF = 10⁻¹² F ဖြစ်သဖြင့် 1.77 × 10⁻¹⁰ F = 177 × 10⁻¹² F = 177 pF ဖြစ်သည်။"
+  },
+  {
+    "id": 43,
+    "ch": 9,
+    "diff": "Mastery",
+    "tag": "Dielectric Insertion",
+    "title": "Parallel-Plate Capacitor with Mica Dielectric",
+    "q": "A parallel-plate capacitor with plate area A = 0.050 m² and separation d = 1.0 mm is filled with mica of dielectric constant κ = 6.0 (ε₀ = 8.85 × 10⁻¹² F m⁻¹). Calculate its capacitance in nF (1 nF = 10⁻⁹ F).",
+    "unit": "nF",
+    "ans": 2.655,
+    "displayAns": "2.655 nF",
+    "hintFormula": "C = κ ε₀ A / d",
+    "hintGiven": "κ = 6.0, A = 0.050 m², d = 1.0×10⁻³ m, ε₀ = 8.85×10⁻¹² F m⁻¹",
+    "given": "κ = 6.0, A = 0.050 m², d = 1.0 × 10⁻³ m, ε₀ = 8.85 × 10⁻¹² F m⁻¹",
+    "formula": "C = κ ε₀ A / d",
+    "calc": "C = (6.0 × 8.85 × 10⁻¹² × 0.050) / (1.0 × 10⁻³) = 2.655 × 10⁻⁹ F = 2.655 nF",
+    "tip": "Dielectric ထည့်သွင်းလိုက်လျှင် capacitance သည် κ ဆ (C = κC₀) အမြဲတိုးလာသည်။"
+  },
+  {
+    "id": 44,
+    "ch": 9,
+    "diff": "Mastery",
+    "tag": "2024/2025 DME Type",
+    "title": "Series–Parallel Equivalent Capacitance",
+    "q": "Capacitors C₁ = 4.0 μF and C₂ = 8.0 μF are connected in parallel, and this combination is connected in series with C₃ = 6.0 μF. Find the equivalent capacitance C_eq of the network in μF.",
+    "unit": "μF",
+    "ans": 4.0,
+    "displayAns": "4.0 μF",
+    "hintFormula": "Parallel: C_p = C₁ + C₂ ; Series: 1/C_eq = 1/C_p + 1/C₃",
+    "hintGiven": "C₁ = 4.0 μF, C₂ = 8.0 μF (parallel); C₃ = 6.0 μF (series)",
+    "given": "C₁ = 4.0 μF, C₂ = 8.0 μF in parallel; combined in series with C₃ = 6.0 μF",
+    "formula": "C_p = C₁ + C₂ ;  1/C_eq = 1/C_p + 1/C₃",
+    "calc": "C_p = 4.0 + 8.0 = 12.0 μF → 1/C_eq = 1/12 + 1/6 = 3/12 = 1/4 → C_eq = 4.0 μF",
+    "tip": "Capacitor များသည် resistor နှင့် ပြောင်းပြန်ဖြစ်သည် — parallel တွင် တိုက်ရိုက်ပေါင်းပြီး series တွင် ပြောင်းပြန်ပေါင်းရသည်။"
+  },
+  {
+    "id": 45,
+    "ch": 9,
+    "diff": "Distinction",
+    "tag": "Stored Energy",
+    "title": "Stored Electrical Energy in a Series Combination",
+    "q": "A 6.0 μF capacitor and a 12.0 μF capacitor are connected in series across a 100 V DC supply. Calculate the total electrical energy W stored in the combination in mJ (1 mJ = 10⁻³ J).",
+    "unit": "mJ",
+    "ans": 20.0,
+    "displayAns": "20.0 mJ",
+    "hintFormula": "C_eq = (C₁C₂)/(C₁ + C₂) ;  W = ½ C_eq V²",
+    "hintGiven": "C₁ = 6.0 μF, C₂ = 12.0 μF (series), V = 100 V",
+    "given": "C₁ = 6.0 μF, C₂ = 12.0 μF in series, V = 100 V",
+    "formula": "C_eq = (C₁ C₂)/(C₁ + C₂) ;  W = ½ C_eq V²",
+    "calc": "C_eq = (6×12)/(6+12) = 4.0 μF = 4.0 × 10⁻⁶ F → W = ½(4.0 × 10⁻⁶)(100)² = 0.020 J = 20.0 mJ",
+    "tip": "W = ½CV² တွက်ရာတွင် C ကို Farad (×10⁻⁶) ပြောင်းရန် မမေ့ပါနှင့်။ ပြီးမှ J မှ mJ ပြောင်းရန် 1000 မြှောက်ပါ။"
+  },
+  {
+    "id": 46,
+    "ch": 10,
+    "diff": "Foundation",
+    "tag": "Fuse Rating Selection",
+    "title": "Appliance Operating Current & Fuse Selection",
+    "q": "An electric kettle rated 1760 W, 220 V is plugged into a 220 V mains socket. Calculate its normal operating current I in A (which guides choosing the next standard fuse above I).",
+    "unit": "A",
+    "ans": 8.0,
+    "displayAns": "8.0 A (use 10 A fuse)",
+    "hintFormula": "P = VI  ⇒  I = P / V",
+    "hintGiven": "P = 1760 W, V = 220 V",
+    "given": "P = 1760 W, V = 220 V",
+    "formula": "I = P / V",
+    "calc": "I = 1760 / 220 = 8.0 A → Select a 10 A fuse (slightly higher than 8.0 A).",
+    "tip": "Fuse ရွေးချယ်ရာတွင် ပုံမှန်စီးလျှပ်စီး I ထက် အနည်းငယ်သာကြီးသော စံတန်ဖိုး (ဥပမာ 8 A အတွက် 10 A fuse) ကို ရွေးရသည်။"
+  },
+  {
+    "id": 47,
+    "ch": 10,
+    "diff": "Foundation",
+    "tag": "Joule's Law",
+    "title": "Joule Heating in Calories",
+    "q": "A steady current of 3.0 A flows through a 14 Ω heating coil for 100 s. Taking J = 4.2 J cal⁻¹, calculate the heat energy H produced in calories (cal).",
+    "unit": "cal",
+    "ans": 3000.0,
+    "displayAns": "3000 cal",
+    "hintFormula": "H = I²Rt / J",
+    "hintGiven": "I = 3.0 A, R = 14 Ω, t = 100 s, J = 4.2 J cal⁻¹",
+    "given": "I = 3.0 A, R = 14 Ω, t = 100 s, J = 4.2 J cal⁻¹",
+    "formula": "H = I² R t / J",
+    "calc": "H = (3.0² × 14 × 100) / 4.2 = 12600 / 4.2 = 3000 cal",
+    "tip": "အပူပမာဏကို Joule (J) ဖြင့်မေးလျှင် I²Rt ဖြစ်ပြီး calorie (cal) ဖြင့်မေးလျှင် J = 4.2 ဖြင့် စားပေးရမည်။"
+  },
+  {
+    "id": 48,
+    "ch": 10,
+    "diff": "Mastery",
+    "tag": "High-Yield DME",
+    "title": "Monthly Electricity Bill (kWh & Kyats)",
+    "q": "A household uses a 1500 W air conditioner for 4 hours/day and two 50 W fans for 10 hours/day over a 30-day month. At 150 Kyats per unit (1 kWh), calculate the total monthly electricity cost in Kyats.",
+    "unit": "Kyats",
+    "ans": 31500.0,
+    "displayAns": "31500 Kyats",
+    "hintFormula": "Units (kWh) = Power(kW) × Time(h) ; Cost = Total kWh × rate",
+    "hintGiven": "AC: 1.5 kW × 4 h/day; 2 Fans: 2 × 0.05 kW × 10 h/day; 30 days; 150 Kyats/unit",
+    "given": "P_AC = 1.5 kW (4 h/day), P_fans = 2 × 0.05 kW = 0.10 kW (10 h/day), 30 days, rate = 150 Kyats/kWh",
+    "formula": "E_day = Σ(P_kW × t_h) ;  E_month = 30 × E_day ;  Cost = E_month × 150",
+    "calc": "E_day = (1.5 × 4) + (0.10 × 10) = 6.0 + 1.0 = 7.0 kWh/day → E_month = 7.0 × 30 = 210 kWh → Cost = 210 × 150 = 31500 Kyats",
+    "tip": "Watt ကို 1000 စား၍ kW ပြောင်းပြီး နာရီ (h) နှင့်မြှောက်မှ ယူနစ် (kWh) ရသည်။ ပစ္စည်းအရေအတွက် (two fans) ကို မမေ့ပါနှင့်။"
+  },
+  {
+    "id": 49,
+    "ch": 10,
+    "diff": "Mastery",
+    "tag": "Circuit Power",
+    "title": "Internal Resistance & External Load Power",
+    "q": "A battery of EMF E = 12 V and internal resistance r = 1.0 Ω is connected to an external resistor R = 5.0 Ω. Calculate the power P_R dissipated in the external resistor R in W.",
+    "unit": "W",
+    "ans": 20.0,
+    "displayAns": "20.0 W",
+    "hintFormula": "I = E / (R + r) ;  P_R = I²R",
+    "hintGiven": "E = 12 V, r = 1.0 Ω, R = 5.0 Ω",
+    "given": "E = 12 V, r = 1.0 Ω, R = 5.0 Ω",
+    "formula": "I = E / (R + r) ;  P_R = I² R",
+    "calc": "I = 12 / (5.0 + 1.0) = 2.0 A → P_R = (2.0)² × 5.0 = 20.0 W",
+    "tip": "စုစုပေါင်းခုခံမှု R_total = R + r ဖြင့် လျှပ်စီး I ကို အရင်ရှာပြီးမှ ပြင်ပခုခံမှု R ပေါ်ရှိ P_R = I²R ကို တွက်ပါ။"
+  },
+  {
+    "id": 50,
+    "ch": 10,
+    "diff": "Distinction",
+    "tag": "2025 DME Classic!",
+    "title": "Electric Stove Resistance & Reduced Power at Lower Voltage",
+    "q": "An electric stove is rated 1200 W, 220 V. Assuming its heating-element resistance stays constant, calculate the actual power P' consumed when the mains voltage drops to 110 V, in W.",
+    "unit": "W",
+    "ans": 300.0,
+    "displayAns": "300 W",
+    "hintFormula": "R = V_rated² / P_rated ;  P' = V'² / R",
+    "hintGiven": "P_rated = 1200 W, V_rated = 220 V, V' = 110 V",
+    "given": "P = 1200 W, V = 220 V, new supply V' = 110 V",
+    "formula": "R = V² / P ;  P' = V'² / R = P (V' / V)²",
+    "calc": "R = 220² / 1200 = 40.333 Ω → P' = 110² / 40.333 = 12100 / 40.333 = 300 W",
+    "tip": "၂၀၂၅ စာမေးပွဲပုံစံ — ဗို့အား တစ်ဝက်ကျလျှင် R မပြောင်းသဖြင့် Power သည် (½)² = ¼ (လေးပုံတစ်ပုံ) သာ ကျန်တော့သည်။"
+  },
+  {
+    "id": 51,
+    "ch": 11,
+    "diff": "Foundation",
+    "tag": "Classic 30° Angle Trap!",
+    "title": "Magnetic Flux (Plane at 30° to Magnetic Field)",
+    "q": "A flat coil of area A = 0.080 m² is placed in a uniform magnetic field B = 0.50 T so that the plane of the coil makes an angle of 30° with the field lines. Calculate the magnetic flux Φ_B through the coil in Wb.",
+    "unit": "Wb",
+    "ans": 0.02,
+    "displayAns": "0.020 Wb",
+    "hintFormula": "Φ_B = BA cos θ where θ is the angle between B and the NORMAL (θ = 90° − 30° = 60°!)",
+    "hintGiven": "B = 0.50 T, A = 0.080 m², angle with plane = 30° ⇒ θ = 60°",
+    "given": "B = 0.50 T, A = 0.080 m², plane angle = 30° → normal angle θ = 90° − 30° = 60°",
+    "formula": "Φ_B = B A cos θ",
+    "calc": "Φ_B = 0.50 × 0.080 × cos 60° = 0.040 × 0.50 = 0.020 Wb",
+    "tip": "အကြီးမားဆုံးထောင်ချောက် — မျက်နှာပြင် (plane) နှင့် 30° ဆိုလျှင် ထောင့်မတ်မျဉ်း (normal) နှင့် θ = 90° − 30° = 60° ယူရမည်။"
+  },
+  {
+    "id": 52,
+    "ch": 11,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "AC Peak Voltage from RMS Mains Voltage",
+    "q": "Standard Myanmar domestic AC mains has an RMS voltage of V_rms = 220 V. Calculate its peak (maximum) voltage V_max in V.",
+    "unit": "V",
+    "ans": 311.127,
+    "displayAns": "311.1 V",
+    "hintFormula": "V_max = √2 · V_rms ≈ 1.414 × V_rms",
+    "hintGiven": "V_rms = 220 V",
+    "given": "V_rms = 220 V",
+    "formula": "V_rms = V_max / √2  ⇒  V_max = √2 V_rms",
+    "calc": "V_max = 1.4142 × 220 = 311.13 V",
+    "tip": "V_max သည် V_rms ထက် အမြဲကြီးသည် (√2 = 1.414 ဆ)။ ပြောင်းပြန်မစားမိအောင် သတိပြုပါ။"
+  },
+  {
+    "id": 53,
+    "ch": 11,
+    "diff": "Mastery",
+    "tag": "Faraday's Law",
+    "title": "Faraday's Law — Magnitude of Induced EMF",
+    "q": "The magnetic flux through a 200-turn coil decreases uniformly from 0.060 Wb to 0.010 Wb in 0.25 s. Calculate the magnitude of the induced EMF |E| in V.",
+    "unit": "V",
+    "ans": 40.0,
+    "displayAns": "40.0 V",
+    "hintFormula": "|E| = N |ΔΦ_B| / Δt",
+    "hintGiven": "N = 200, ΔΦ_B = 0.060 − 0.010 = 0.050 Wb, Δt = 0.25 s",
+    "given": "N = 200 turns, Φ₁ = 0.060 Wb, Φ₂ = 0.010 Wb, Δt = 0.25 s",
+    "formula": "|E| = N |ΔΦ_B / Δt|",
+    "calc": "|E| = 200 × (0.050 / 0.25) = 200 × 0.20 = 40.0 V",
+    "tip": "ကွိုင်အပတ်ရေ N ဖြင့် မြှောက်ရန် မမေ့ပါနှင့်။ အနုတ်လက္ခဏာ (−) သည် Lenz's law ဦးတည်ချက်ကို ညွှန်ပြသည်။"
+  },
+  {
+    "id": 54,
+    "ch": 11,
+    "diff": "Mastery",
+    "tag": "High-Yield DME",
+    "title": "Ideal Transformer Turns Ratio & Secondary Current",
+    "q": "An ideal step-down transformer has N_p = 1000 primary turns and N_s = 200 secondary turns. Connected to a 220 V AC supply, the primary draws I_p = 0.50 A. Calculate the secondary current I_s in A.",
+    "unit": "A",
+    "ans": 2.5,
+    "displayAns": "2.50 A",
+    "hintFormula": "I_s / I_p = N_p / N_s  (current ratio is inverse of turns ratio!)",
+    "hintGiven": "N_p = 1000, N_s = 200, I_p = 0.50 A",
+    "given": "N_p = 1000, N_s = 200, V_p = 220 V, I_p = 0.50 A",
+    "formula": "V_p I_p = V_s I_s  ⇒  I_s = I_p (N_p / N_s)",
+    "calc": "I_s = 0.50 × (1000 / 200) = 0.50 × 5 = 2.50 A (while V_s = 44 V)",
+    "tip": "Step-down transformer တွင် ဗို့အား V_s ကျသွားပြီး လျှပ်စီး I_s တက်လာသည် (Ideal ဖြစ်၍ Power တူညီသည်)။"
+  },
+  {
+    "id": 55,
+    "ch": 11,
+    "diff": "Distinction",
+    "tag": "240 V vs 24,000 V Power Loss",
+    "title": "Transmission Line I²R Power Loss at 24,000 V",
+    "q": "A power plant transmits 48 kW of electrical power through transmission cables of total resistance R = 2.0 Ω. Calculate the power lost as heat (P_loss = I²R) in the cables when transmitted at V = 24,000 V, in W.",
+    "unit": "W",
+    "ans": 8.0,
+    "displayAns": "8.0 W (vs 80,000 W at 240 V!)",
+    "hintFormula": "I = P / V ;  P_loss = I² R",
+    "hintGiven": "P = 48 kW = 48,000 W, V = 24,000 V, R = 2.0 Ω",
+    "given": "P = 48,000 W, V = 24,000 V, R_line = 2.0 Ω",
+    "formula": "I = P / V ;  P_loss = I² R",
+    "calc": "At 24,000 V: I = 48000 / 24000 = 2.0 A → P_loss = (2.0)² × 2.0 = 8.0 W. (Compare at 240 V: I = 200 A → P_loss = 200² × 2 = 80,000 W — 10,000× larger!)",
+    "tip": "ဗို့အား 100 ဆမြှင့်တင်ပို့လွှတ်လျှင် လျှပ်စီး 100 ဆလျော့သွားပြီး I²R ဆုံးရှုံးမှု 100² = 10,000 ဆ လျော့နည်းသွားသည်။"
+  },
+  {
+    "id": 56,
+    "ch": 12,
+    "diff": "Foundation",
+    "tag": "Core Skill",
+    "title": "FM Radio Wave Wavelength",
+    "q": "An FM radio station broadcasts at a carrier frequency of f = 100 MHz (c = 3.0 × 10⁸ m s⁻¹). Calculate the wavelength λ of the radio wave in m.",
+    "unit": "m",
+    "ans": 3.0,
+    "displayAns": "3.0 m",
+    "hintFormula": "c = fλ  ⇒  λ = c / f",
+    "hintGiven": "c = 3.0 × 10⁸ m s⁻¹, f = 100 MHz = 1.0 × 10⁸ Hz",
+    "given": "c = 3.0 × 10⁸ m s⁻¹, f = 100 × 10⁶ Hz = 1.0 × 10⁸ Hz",
+    "formula": "λ = c / f",
+    "calc": "λ = (3.0 × 10⁸) / (1.0 × 10⁸) = 3.0 m",
+    "tip": "ရေဒီယိုလှိုင်းအားလုံးသည် လေဟာနယ်တွင် အလင်းအလျင် c = 3 × 10⁸ m s⁻¹ ဖြင့် သွားသည်။"
+  },
+  {
+    "id": 57,
+    "ch": 12,
+    "diff": "Foundation",
+    "tag": "High-Yield DME",
+    "title": "LED Series Current-Limiting Resistor",
+    "q": "A red LED has a forward voltage drop of V_LED = 2.0 V and operates safely at I = 20 mA. Calculate the required series current-limiting resistor R when powered by a V_s = 9.0 V battery, in Ω.",
+    "unit": "Ω",
+    "ans": 350.0,
+    "displayAns": "350 Ω",
+    "hintFormula": "R = (V_s − V_LED) / I  (convert mA to A!)",
+    "hintGiven": "V_s = 9.0 V, V_LED = 2.0 V, I = 20 mA = 0.020 A",
+    "given": "V_s = 9.0 V, V_LED = 2.0 V, I = 20 × 10⁻³ A = 0.020 A",
+    "formula": "R = (V_s − V_LED) / I",
+    "calc": "R = (9.0 − 2.0) / 0.020 = 7.0 / 0.020 = 350 Ω",
+    "tip": "V_s မှ LED ဗို့အား V_LED ကို အရင်နုတ်ရမည်။ 20 mA ကို 0.020 A ပြောင်းရန် မမေ့ပါနှင့်။"
+  },
+  {
+    "id": 58,
+    "ch": 12,
+    "diff": "Mastery",
+    "tag": "Zener Regulator",
+    "title": "Zener Diode Voltage Regulator Current",
+    "q": "A 6.0 V Zener diode maintains 6.0 V across a 300 Ω load resistor from a 12.0 V DC input via a series resistor R_s = 100 Ω. Calculate the current I_Z flowing through the Zener diode in mA.",
+    "unit": "mA",
+    "ans": 40.0,
+    "displayAns": "40 mA",
+    "hintFormula": "I_s = (V_in − V_Z)/R_s ; I_L = V_Z/R_L ; I_Z = I_s − I_L",
+    "hintGiven": "V_in = 12.0 V, V_Z = 6.0 V, R_s = 100 Ω, R_L = 300 Ω",
+    "given": "V_in = 12.0 V, V_Z = 6.0 V, R_s = 100 Ω, R_L = 300 Ω",
+    "formula": "I_s = (V_in − V_Z) / R_s ;  I_L = V_Z / R_L ;  I_Z = I_s − I_L",
+    "calc": "I_s = (12.0 − 6.0) / 100 = 0.060 A = 60 mA ; I_L = 6.0 / 300 = 0.020 A = 20 mA → I_Z = 60 − 20 = 40 mA",
+    "tip": "Zener diode သည် reverse bias တွင် ဗို့အား V_Z ကို တည်ငြိမ်စေပြီး ပိုလျှံလျှပ်စီး (I_s − I_L) ကို စီးဆင်းစေသည်။"
+  },
+  {
+    "id": 59,
+    "ch": 12,
+    "diff": "Mastery",
+    "tag": "Optical Communication",
+    "title": "Optical Fibre Signal Travel Time",
+    "q": "A laser data pulse travels through a 15 km optical fibre whose glass core has refractive index n = 1.50 (c = 3.0 × 10⁸ m s⁻¹). Calculate the signal travel time t in μs (1 μs = 10⁻⁶ s).",
+    "unit": "μs",
+    "ans": 75.0,
+    "displayAns": "75.0 μs",
+    "hintFormula": "v = c / n ;  t = L / v = nL / c",
+    "hintGiven": "L = 15 km = 15,000 m, n = 1.50, c = 3.0 × 10⁸ m s⁻¹",
+    "given": "L = 15,000 m, n = 1.50, c = 3.0 × 10⁸ m s⁻¹",
+    "formula": "v = c / n ;  t = L / v",
+    "calc": "v = 3.0 × 10⁸ / 1.50 = 2.0 × 10⁸ m s⁻¹ → t = 15,000 / (2.0 × 10⁸) = 7.5 × 10⁻⁵ s = 75.0 μs",
+    "tip": "ဖန်မျှင် (optical fibre) ထဲတွင် အလင်းအလျင်သည် c မဟုတ်ဘဲ v = c/n ဖြစ်သည်ကို သတိပြုပါ။"
+  },
+  {
+    "id": 60,
+    "ch": 12,
+    "diff": "Distinction",
+    "tag": "Boolean Logic Evaluation",
+    "title": "Multi-Gate Logic Circuit Truth-Table Count",
+    "q": "A 3-input digital logic circuit computes Y = (A · B) + C (inputs A and B enter an AND gate, whose output enters an OR gate with C). Out of all 8 possible binary input combinations (A, B, C), how many produce output Y = 1?",
+    "unit": "combinations",
+    "ans": 5,
+    "displayAns": "5 combinations",
+    "hintFormula": "Y = 1 whenever C = 1, OR when (A = 1 AND B = 1)",
+    "hintGiven": "8 input rows for (A, B, C) ∈ {0,1}³; Y = (A AND B) OR C",
+    "given": "Boolean expression Y = (A · B) + C over all 2³ = 8 binary combinations",
+    "formula": "AND: A·B = 1 iff A=1, B=1 ;  OR: X + C = 1 if X=1 or C=1",
+    "calc": "Rows with Y = 1: (0,0,1), (0,1,1), (1,0,1), (1,1,1) [4 rows from C=1] plus (1,1,0) [1 row from A·B=1] → Total = 5 combinations.",
+    "tip": "Boolean ညီမျှခြင်းတွင် (·) သည် AND ဖြစ်ပြီး (+) သည် OR ဖြစ်သည်။ Truth table 8 တန်းစလုံးကို စနစ်တကျစစ်ဆေးပါ။"
+  },
+  {
+    "id": 61,
+    "ch": 13,
+    "diff": "Foundation",
+    "tag": "High-Yield DME",
+    "title": "Photon Energy in eV",
+    "q": "Calculate the energy of an ultraviolet photon of wavelength λ = 200 nm in eV. (Take h = 6.626 × 10⁻³⁴ J s, c = 3.0 × 10⁸ m s⁻¹, 1 eV = 1.60 × 10⁻¹⁹ J)",
+    "unit": "eV",
+    "ans": 6.2119,
+    "displayAns": "6.21 eV",
+    "hintFormula": "E (J) = hc / λ ;  E (eV) = E (J) / (1.60 × 10⁻¹⁹)",
+    "hintGiven": "λ = 200×10⁻⁹ m, h = 6.626×10⁻³⁴ J s, c = 3.0×10⁸ m s⁻¹",
+    "given": "λ = 2.0 × 10⁻⁷ m, h = 6.626 × 10⁻³⁴ J s, c = 3.0 × 10⁸ m s⁻¹, 1 eV = 1.60 × 10⁻¹⁹ J",
+    "formula": "E = h c / λ",
+    "calc": "E = (6.626 × 10⁻³⁴ × 3.0 × 10⁸) / (2.0 × 10⁻⁷) = 9.939 × 10⁻¹⁹ J → E = 9.939×10⁻¹⁹ / 1.60×10⁻¹⁹ = 6.212 eV",
+    "tip": "Joule မှ eV ပြောင်းရန် 1.6 × 10⁻¹⁹ ဖြင့် စားပါ။ အမြန်စစ်နည်း — E(eV) ≈ 1240 / λ(nm) = 1240/200 ≈ 6.2 eV!"
+  },
+  {
+    "id": 62,
+    "ch": 13,
+    "diff": "Foundation",
+    "tag": "Half-Life Decay",
+    "title": "Radioactive Half-Life Remaining Mass",
+    "q": "A radioactive sample has an initial mass N₀ = 80 g and a half-life T_½ = 4.0 days. Calculate the mass remaining undecayed after t = 12 days, in g.",
+    "unit": "g",
+    "ans": 10.0,
+    "displayAns": "10.0 g",
+    "hintFormula": "n = t / T_½ ;  N = N₀ (½)ⁿ",
+    "hintGiven": "N₀ = 80 g, T_½ = 4.0 days, t = 12 days",
+    "given": "N₀ = 80 g, T_½ = 4.0 days, t = 12 days",
+    "formula": "N = N₀ (½)^(t / T_½)",
+    "calc": "Number of half-lives n = 12 / 4.0 = 3 → N = 80 × (½)³ = 80 / 8 = 10.0 g",
+    "tip": "Half-life တစ်ကြိမ်တိုင်း ထက်ဝက်ကျသည် — 80 g → 40 g → 20 g → 10 g (၃ ကြိမ်) ဟု အမြန်စစ်ဆေးနိုင်သည်။"
+  },
+  {
+    "id": 63,
+    "ch": 13,
+    "diff": "Mastery",
+    "tag": "Photoelectric Effect",
+    "title": "Photoelectric Maximum KE & Stopping Potential",
+    "q": "Monochromatic photons of energy 5.2 eV strike a clean metal surface whose work function is φ = 2.4 eV. Calculate the stopping potential V_s required to stop the fastest photoelectrons in V.",
+    "unit": "V",
+    "ans": 2.8,
+    "displayAns": "2.8 V",
+    "hintFormula": "K_max = hf − φ ;  eV_s = K_max",
+    "hintGiven": "hf = 5.2 eV, φ = 2.4 eV",
+    "given": "Photon energy E = 5.2 eV, work function φ = 2.4 eV",
+    "formula": "K_max = E − φ ;  V_s = K_max / e",
+    "calc": "K_max = 5.2 eV − 2.4 eV = 2.8 eV → Stopping potential V_s = 2.8 eV / e = 2.8 V",
+    "tip": "K_max ကို eV ဖြင့်ရလျှင် Stopping potential V_s ၏ ကိန်းတန်ဖိုးသည် Volt ဖြင့် တိုက်ရိုက်တူညီသည် (2.8 eV → 2.8 V)။"
+  },
+  {
+    "id": 64,
+    "ch": 13,
+    "diff": "Mastery",
+    "tag": "Classic Textbook Problem",
+    "title": "de Broglie Wavelength of a 1 eV Electron",
+    "q": "Calculate the de Broglie wavelength λ of a nonrelativistic electron with kinetic energy K = 1.0 eV, in nm. (Take h = 6.626 × 10⁻³⁴ J s, m_e = 9.11 × 10⁻³¹ kg, 1 eV = 1.60 × 10⁻¹⁹ J)",
+    "unit": "nm",
+    "ans": 1.2272,
+    "displayAns": "1.23 nm",
+    "hintFormula": "λ = h / √(2 m_e K), convert K from eV to J first!",
+    "hintGiven": "K = 1.0 eV = 1.60×10⁻¹⁹ J, m_e = 9.11×10⁻³¹ kg, h = 6.626×10⁻³⁴ J s",
+    "given": "K = 1.60 × 10⁻¹⁹ J, m_e = 9.11 × 10⁻³¹ kg, h = 6.626 × 10⁻³⁴ J s",
+    "formula": "p = √(2 m_e K) ;  λ = h / p = h / √(2 m_e K)",
+    "calc": "p = √(2 × 9.11×10⁻³¹ × 1.60×10⁻¹⁹) = 5.399 × 10⁻²⁵ kg m s⁻¹ → λ = 6.626×10⁻³⁴ / 5.399×10⁻²⁵ = 1.227 × 10⁻⁹ m = 1.227 nm",
+    "tip": "မြန်မာ Grade 12 ဖတ်စာအုပ်၏ နာမည်ကျော်ပုစ္ဆာ — 1 eV electron ၏ de Broglie wavelength သည် 1.23 nm (≈ 12.3 Å) ဖြစ်သည်။"
+  },
+  {
+    "id": 65,
+    "ch": 13,
+    "diff": "Distinction",
+    "tag": "Special Relativity",
+    "title": "Relativistic Time Dilation",
+    "q": "A spacecraft travels past Earth at a speed v = 0.80c. An onboard clock records a proper time interval of t₀ = 6.0 years. Calculate the dilated time interval t measured by observers on Earth in years.",
+    "unit": "years",
+    "ans": 10.0,
+    "displayAns": "10.0 years",
+    "hintFormula": "t = γ t₀ = t₀ / √(1 − v²/c²)",
+    "hintGiven": "t₀ = 6.0 years, v/c = 0.80",
+    "given": "Proper time t₀ = 6.0 years, v = 0.80c",
+    "formula": "γ = 1 / √(1 − v²/c²) ;  t = γ t₀",
+    "calc": "√(1 − 0.80²) = √(1 − 0.64) = √0.36 = 0.60 → γ = 1 / 0.60 = 1.667 → t = 6.0 / 0.60 = 10.0 years",
+    "tip": "ရွေ့လျားနေသောနာရီသည် နှေးသွားသဖြင့် ကမ္ဘာပေါ်မှတိုင်းသောအချိန် t သည် proper time t₀ ထက် အမြဲကြီးရမည် (t > t₀)။"
+  }
+];
+    const STORAGE_KEY = 'phy_numerical_solved_v1';
+
+    let solvedMap = {};
+    let state = { ch: 'ALL', diff: 'ALL', status: 'ALL', query: '' };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') solvedMap = parsed;
+        }
+      } catch (e) {
+        solvedMap = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(solvedMap));
+      } catch (e) {}
+    }
+
+    function parseNumericInput(raw) {
+      if (raw == null) return NaN;
+      let s = String(raw).trim();
+      if (!s) return NaN;
+      // Normalize commas, unicode minus, and scientific notation forms like 1.8×10^14 or 4*10^-4
+      s = s.replace(/,/g, '')
+           .replace(/[−–—]/g, '-')
+           .replace(/\s+/g, '')
+           .replace(/(?:×|x|\*)10\^?([+-]?\d+)/i, 'e$1');
+      if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)) return NaN;
+      return Number(s);
+    }
+
+    function isAnswerCorrect(userVal, expected) {
+      if (!Number.isFinite(userVal)) return false;
+      if (expected === 0) return Math.abs(userVal) <= 1e-9;
+      const tol = Math.abs(expected) * 0.02;
+      return Math.abs(userVal - expected) <= Math.max(tol, 1e-9);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateDashboard() {
+      const total = PROBLEMS.length;
+      const solvedIds = Object.keys(solvedMap).filter(k => solvedMap[k]);
+      const solvedCount = solvedIds.length;
+      document.getElementById('progressText').textContent = `${solvedCount} / ${total} solved`;
+      document.getElementById('progressBar').style.width = `${(solvedCount / total) * 100}%`;
+
+      const diffs = ['Foundation', 'Mastery', 'Distinction'];
+      document.getElementById('diffStats').innerHTML = diffs.map(d => {
+        const subset = PROBLEMS.filter(p => p.diff === d);
+        const done = subset.filter(p => solvedMap[p.id]).length;
+        return `<span class="stat-chip">${d}: ${done} / ${subset.length}</span>`;
+      }).join('');
+    }
+
+    function renderFilters() {
+      const chContainer = document.getElementById('chapterPills');
+      const allDone = PROBLEMS.filter(p => solvedMap[p.id]).length;
+      let chHtml = `<button type="button" class="pill ${state.ch === 'ALL' ? 'active' : ''}" data-ch="ALL">All <span class="cnt">(${allDone}/${PROBLEMS.length})</span></button>`;
+      for (let c = 1; c <= 13; c++) {
+        const subset = PROBLEMS.filter(p => p.ch === c);
+        const done = subset.filter(p => solvedMap[p.id]).length;
+        chHtml += `<button type="button" class="pill ${state.ch === c ? 'active' : ''}" data-ch="${c}" title="Ch ${c}: ${escapeHtml(CHAPTER_NAMES[c])}">Ch ${c} <span class="cnt">(${done}/${subset.length})</span></button>`;
+      }
+      chContainer.innerHTML = chHtml;
+      chContainer.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.ch;
+          state.ch = val === 'ALL' ? 'ALL' : Number(val);
+          renderAll();
+        });
+      });
+
+      const diffContainer = document.getElementById('diffPills');
+      const diffOpts = ['ALL', 'Foundation', 'Mastery', 'Distinction'];
+      diffContainer.innerHTML = diffOpts.map(d => {
+        const cnt = d === 'ALL' ? PROBLEMS.length : PROBLEMS.filter(p => p.diff === d).length;
+        const label = d === 'ALL' ? 'All Levels' : d;
+        return `<button type="button" class="pill ${state.diff === d ? 'active' : ''}" data-diff="${d}">${label} <span class="cnt">(${cnt})</span></button>`;
+      }).join('');
+      diffContainer.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.diff = btn.dataset.diff;
+          renderAll();
+        });
+      });
+
+      const statusContainer = document.getElementById('statusPills');
+      const stOpts = [
+        ['ALL', 'All'],
+        ['UNSOLVED', 'Unsolved'],
+        ['SOLVED', 'Solved']
+      ];
+      statusContainer.innerHTML = stOpts.map(([k, lbl]) =>
+        `<button type="button" class="pill ${state.status === k ? 'active' : ''}" data-st="${k}">${lbl}</button>`
+      ).join('');
+      statusContainer.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.status = btn.dataset.st;
+          renderAll();
+        });
+      });
+    }
+
+    function getFilteredProblems() {
+      const q = state.query.trim().toLowerCase();
+      return PROBLEMS.filter(p => {
+        if (state.ch !== 'ALL' && p.ch !== state.ch) return false;
+        if (state.diff !== 'ALL' && p.diff !== state.diff) return false;
+        if (state.status === 'SOLVED' && !solvedMap[p.id]) return false;
+        if (state.status === 'UNSOLVED' && solvedMap[p.id]) return false;
+        if (q) {
+          const hay = `${p.title} ${p.q} ${p.formula} ${p.tag} ch ${p.ch} ${CHAPTER_NAMES[p.ch]}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderProblems() {
+      const list = document.getElementById('problemList');
+      const items = getFilteredProblems();
+      document.getElementById('visibleCount').textContent = `Showing ${items.length} of ${PROBLEMS.length} problems`;
+
+      if (!items.length) {
+        list.innerHTML = `<div class="empty-state">No numerical problems match the current filter. Try clearing your search or selecting <strong>All</strong>.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(p => {
+        const isSolved = !!solvedMap[p.id];
+        const savedVal = isSolved && solvedMap[p.id].val !== undefined ? solvedMap[p.id].val : '';
+        const padId = String(p.id).padStart(2, '0');
+        return `
+          <article class="problem-card ${isSolved ? 'solved' : ''}" data-id="${p.id}">
+            <div class="card-meta">
+              <span class="num-tag">#${padId}</span>
+              <span class="ch-tag">Ch ${p.ch} · ${escapeHtml(CHAPTER_NAMES[p.ch])}</span>
+              <span class="diff-tag diff-${p.diff}">${p.diff}</span>
+              <span class="yield-tag">${escapeHtml(p.tag)}</span>
+              ${isSolved ? `<span class="solved-pill">✓ Solved</span>` : ''}
+            </div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p class="problem-q">${escapeHtml(p.q)}</p>
+            <div class="answer-row">
+              <div class="input-group">
+                <input type="text" inputmode="decimal" autocomplete="off"
+                  id="inp-${p.id}"
+                  value="${escapeHtml(savedVal)}"
+                  placeholder="Enter value (e.g. 42.5 or 1.8e14)"
+                  aria-label="Answer for problem ${p.id} in ${escapeHtml(p.unit)}">
+                <span class="unit-box">${escapeHtml(p.unit)}</span>
+              </div>
+              <button type="button" class="btn btn-primary" data-action="check" data-id="${p.id}">Check Answer</button>
+              <button type="button" class="btn btn-hint" data-action="hint" data-id="${p.id}">Hint</button>
+              <button type="button" class="btn btn-sol" data-action="sol" data-id="${p.id}">Worked Solution</button>
+            </div>
+            <div class="feedback ${isSolved ? 'show ok' : ''}" id="fb-${p.id}" aria-live="polite">
+              ${isSolved ? `✓ Correct! Accepted answer: ${escapeHtml(p.displayAns)} — မှန်ကန်ပါသည်။` : ''}
+            </div>
+            <div class="panel-box hint-box" id="hint-${p.id}">
+              <div><strong>Formula:</strong> ${escapeHtml(p.hintFormula)}</div>
+              <div style="margin-top:4px"><strong>Given:</strong> ${escapeHtml(p.hintGiven)}</div>
+            </div>
+            <div class="panel-box sol-box" id="sol-${p.id}">
+              <div class="sol-grid">
+                <div class="sol-step"><span class="sol-key">Given</span><span>${escapeHtml(p.given)}</span></div>
+                <div class="sol-step"><span class="sol-key">Formula</span><span><strong>${escapeHtml(p.formula)}</strong></span></div>
+                <div class="sol-step"><span class="sol-key">Calculation</span><span>${escapeHtml(p.calc)}</span></div>
+                <div class="sol-step"><span class="sol-key">Final Answer</span><span><span class="final-ans-pill">${escapeHtml(p.displayAns)}</span></span></div>
+              </div>
+              <div class="mm-tip"><strong>စာမေးပွဲအကြံပြုချက် (Exam Tip):</strong> ${escapeHtml(p.tip)}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('input[id^="inp-"]').forEach(inp => {
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            const id = Number(inp.id.replace('inp-', ''));
+            handleCheck(id);
+          }
+        });
+      });
+
+      list.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.id);
+          const action = btn.dataset.action;
+          if (action === 'check') handleCheck(id);
+          if (action === 'hint') document.getElementById(`hint-${id}`).classList.toggle('show');
+          if (action === 'sol') document.getElementById(`sol-${id}`).classList.toggle('show');
+        });
+      });
+    }
+
+    function handleCheck(id) {
+      const p = PROBLEMS.find(x => x.id === id);
+      const inp = document.getElementById(`inp-${id}`);
+      const fb = document.getElementById(`fb-${id}`);
+      const raw = inp.value.trim();
+      const val = parseNumericInput(raw);
+
+      if (!Number.isFinite(val)) {
+        fb.className = 'feedback show err';
+        fb.textContent = 'Please enter a valid number (decimals or scientific notation like 1.8e14 or 4e-4).';
+        return;
+      }
+
+      if (isAnswerCorrect(val, p.ans)) {
+        solvedMap[id] = { val: raw, ts: Date.now() };
+        saveProgress();
+        fb.className = 'feedback show ok';
+        fb.textContent = `✓ Correct! Accepted answer: ${p.displayAns} — မှန်ကန်ပါသည်။`;
+        const card = document.querySelector(`.problem-card[data-id="${id}"]`);
+        if (card) {
+          card.classList.add('solved');
+          const meta = card.querySelector('.card-meta');
+          if (meta && !meta.querySelector('.solved-pill')) {
+            meta.insertAdjacentHTML('beforeend', '<span class="solved-pill">✓ Solved</span>');
+          }
+        }
+        updateDashboard();
+        renderFilters();
+      } else {
+        let extra = 'Check your formula, unit conversion, and rounding (±2% allowed).';
+        if (p.ans !== 0) {
+          const ratio = Math.abs(val / p.ans);
+          if (Math.abs(ratio - 1000) < 30 || Math.abs(ratio - 0.001) < 0.0001 || Math.abs(ratio - 100) < 3 || Math.abs(ratio - 0.01) < 0.001) {
+            extra = 'You appear to be off by a power of 10 — double-check unit conversion (mm, cm, kW, mA, nm, etc.)!';
+          } else if (Math.abs(val + p.ans) <= Math.abs(p.ans) * 0.02) {
+            extra = 'Check your sign (+ / −)!';
+          }
+        }
+        fb.className = 'feedback show err';
+        fb.textContent = `✗ Not quite yet. ${extra}`;
+      }
+    }
+
+    function renderAll() {
+      updateDashboard();
+      renderFilters();
+      renderProblems();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.query = e.target.value;
+      renderProblems();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (confirm('Reset all 65 solved numerical drill records stored in this browser?')) {
+        solvedMap = {};
+        saveProgress();
+        renderAll();
+      }
+    });
+
+    loadProgress();
+    renderAll();
+  </script>
+</body>
+</html>
