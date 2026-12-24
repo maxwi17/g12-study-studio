@@ -63,7 +63,10 @@ export function HomeView({
       <section className="hero-grid" aria-label="Study overview">
         <div className="surface-card hero-main">
           <div>
-            <p className="hero-kicker">{t.heroKicker}</p>
+            <div className="hero-brand-row">
+              <span className="hero-slogan-pill">{t.brandSlogan}</span>
+              <p className="hero-kicker">{t.heroKicker}</p>
+            </div>
             <h1 className="display-heading">{t.heroTitle}</h1>
             <p className="hero-desc">{t.heroDesc}</p>
           </div>

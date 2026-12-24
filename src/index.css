@@ -1,42 +1,48 @@
 :root {
-  /* Calm warm-paper Light Theme */
-  --bg-canvas: #f6f4ee;
+  /* Think Education Brand Palette V1.0 (Direction A) */
+  --brand-emerald: #064e3b;
+  --brand-emerald-dark: #043b2d;
+  --brand-lime: #c9f445;
+  --brand-ink: #16251f;
+
+  --bg-canvas: #f1f8f3;
   --bg-surface: #ffffff;
-  --bg-subtle: #efece3;
-  --bg-hover: #f3f0e8;
+  --bg-subtle: #e7f2eb;
+  --bg-hover: #edf6f0;
   --bg-elevated: #ffffff;
 
-  --text-primary: #18222f;
-  --text-secondary: #4e5b6e;
-  --text-muted: #727f91;
+  --text-primary: #16251f;
+  --text-secondary: #3e544b;
+  --text-muted: #5c7268;
   --text-inverse: #ffffff;
 
-  --border-subtle: #e5e0d5;
-  --border-strong: #d3ccb9;
+  --border-subtle: #d6e6dc;
+  --border-strong: #b6d1c2;
 
-  /* Calm Myanmar Jade Primary + Warm Gold Highlight */
-  --accent-primary: #0f766e;
-  --accent-primary-hover: #0d625b;
-  --accent-primary-soft: rgba(15, 118, 110, 0.09);
-  --accent-gold: #b45309;
-  --accent-gold-soft: rgba(180, 83, 9, 0.1);
-  --accent-success: #15803d;
-  --accent-success-soft: rgba(21, 128, 61, 0.1);
+  /* Primary Emerald + Accent Lime (always dark ink text on lime, white text on emerald) */
+  --accent-primary: #064e3b;
+  --accent-primary-hover: #043b2d;
+  --accent-primary-soft: rgba(6, 78, 59, 0.09);
+  --accent-lime: #c9f445;
+  --accent-gold: #064e3b;
+  --accent-gold-soft: rgba(201, 244, 69, 0.32);
+  --accent-success: #064e3b;
+  --accent-success-soft: rgba(6, 78, 59, 0.1);
   --accent-danger: #b91c1c;
 
-  /* Subtle editorial subject tones */
-  --subj-physics: #1d5b8c;
-  --subj-chemistry: #0f766e;
+  /* Harmonious subject tones */
+  --subj-physics: #155e75;
+  --subj-chemistry: #064e3b;
   --subj-math: #9a5b13;
-  --subj-biology: #2d7046;
-  --subj-english: #3b5998;
-  --subj-myanmar: #9c3b3b;
+  --subj-biology: #166534;
+  --subj-english: #1d4ed8;
+  --subj-myanmar: #9f2d2d;
 
   /* Depth & Elevation */
-  --shadow-xs: 0 1px 2px rgba(24, 34, 47, 0.04);
-  --shadow-sm: 0 2px 8px rgba(24, 34, 47, 0.045), 0 1px 2px rgba(24, 34, 47, 0.03);
-  --shadow-md: 0 8px 24px rgba(24, 34, 47, 0.065), 0 2px 6px rgba(24, 34, 47, 0.03);
-  --shadow-lg: 0 20px 48px rgba(24, 34, 47, 0.14);
+  --shadow-xs: 0 1px 2px rgba(22, 37, 31, 0.04);
+  --shadow-sm: 0 2px 10px rgba(22, 37, 31, 0.05), 0 1px 2px rgba(22, 37, 31, 0.03);
+  --shadow-md: 0 8px 24px rgba(22, 37, 31, 0.07), 0 2px 6px rgba(22, 37, 31, 0.03);
+  --shadow-lg: 0 20px 48px rgba(22, 37, 31, 0.14);
 
   /* Radii & Spacing */
   --radius-sm: 8px;
@@ -44,47 +50,49 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Myanmar", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: "Newsreader", "Noto Sans Myanmar", Georgia, serif;
+  /* Official Brand Typography: Inter + Noto Sans Myanmar */
+  --font-sans: "Inter", "Noto Sans Myanmar", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Inter", "Noto Sans Myanmar", -apple-system, BlinkMacSystemFont, sans-serif;
   --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 [data-theme="dark"] {
-  /* Calm Slate-Night Dark Theme (no purple accents) */
-  --bg-canvas: #0e1419;
-  --bg-surface: #151d24;
-  --bg-subtle: #1c2630;
-  --bg-hover: #212c37;
-  --bg-elevated: #19222b;
+  /* Deep Emerald-Ink Dark Theme (zero purple, brand-aligned) */
+  --bg-canvas: #0b1512;
+  --bg-surface: #11211c;
+  --bg-subtle: #172b24;
+  --bg-hover: #1d352d;
+  --bg-elevated: #142721;
 
-  --text-primary: #ece9e2;
-  --text-secondary: #a4b1bf;
-  --text-muted: #768697;
-  --text-inverse: #0e1419;
+  --text-primary: #f1f8f3;
+  --text-secondary: #b4cbc0;
+  --text-muted: #7f9d8f;
+  --text-inverse: #16251f;
 
-  --border-subtle: #24313d;
-  --border-strong: #324354;
+  --border-subtle: #1f3930;
+  --border-strong: #2c4f43;
 
-  --accent-primary: #2dd4bf;
-  --accent-primary-hover: #14b8a6;
-  --accent-primary-soft: rgba(45, 212, 191, 0.12);
-  --accent-gold: #f59e0b;
-  --accent-gold-soft: rgba(245, 158, 11, 0.13);
+  --accent-primary: #c9f445;
+  --accent-primary-hover: #d7f86c;
+  --accent-primary-soft: rgba(201, 244, 69, 0.14);
+  --accent-lime: #c9f445;
+  --accent-gold: #c9f445;
+  --accent-gold-soft: rgba(201, 244, 69, 0.16);
   --accent-success: #4ade80;
-  --accent-success-soft: rgba(74, 222, 128, 0.12);
+  --accent-success-soft: rgba(74, 222, 128, 0.14);
   --accent-danger: #f87171;
 
-  --subj-physics: #60a5fa;
-  --subj-chemistry: #2dd4bf;
-  --subj-math: #f59e0b;
-  --subj-biology: #4ade80;
-  --subj-english: #93c5fd;
+  --subj-physics: #38bdf8;
+  --subj-chemistry: #34d399;
+  --subj-math: #fbbf24;
+  --subj-biology: #86efac;
+  --subj-english: #60a5fa;
   --subj-myanmar: #f87171;
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.22);
-  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.26);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.55);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.56);
 }
 
 *,
@@ -157,16 +165,31 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.brand-accent-bar {
+  display: flex;
+  width: 100%;
+  height: 4px;
+}
+
+.brand-accent-emerald {
+  flex: 4;
+  background: var(--brand-emerald);
+}
+
+.brand-accent-lime {
+  flex: 1;
+  background: var(--brand-lime);
 }
 
 .top-nav-inner {
   max-width: 1160px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 10px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -176,36 +199,57 @@ a {
 .brand-btn {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   text-align: left;
   flex-shrink: 0;
 }
 
-.brand-mark {
-  width: 36px;
-  height: 36px;
+/* Official Brand Rule (Page 3): Keep approved logo on clean white with clear space, never stretch or distort */
+.brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 4px 10px;
   border-radius: 10px;
-  background: var(--accent-primary);
-  color: var(--text-inverse);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: -0.02em;
-  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .brand-logo-wrap {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+.brand-logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 26px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .brand-title {
   font-weight: 700;
-  font-size: 15px;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  color: var(--accent-primary);
   line-height: 1.2;
 }
 
 .brand-subtitle {
   font-size: 11.5px;
+  font-weight: 500;
   color: var(--text-muted);
   line-height: 1.2;
 }
@@ -239,18 +283,18 @@ a {
 
 .nav-link-btn.active {
   background: var(--bg-surface);
-  color: var(--text-primary);
+  color: var(--accent-primary);
   font-weight: 600;
   box-shadow: var(--shadow-xs);
 }
 
 .nav-badge {
   font-size: 11px;
-  font-weight: 600;
-  padding: 1px 6px;
+  font-weight: 700;
+  padding: 1px 7px;
   border-radius: var(--radius-pill);
-  background: var(--accent-primary-soft);
-  color: var(--accent-primary);
+  background: var(--brand-lime);
+  color: var(--brand-ink);
 }
 
 .nav-actions {
@@ -266,7 +310,7 @@ a {
   gap: 8px;
   padding: 7px 12px;
   border-radius: var(--radius-pill);
-  background: var(--bg-surface);
+  background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 13px;
@@ -276,13 +320,14 @@ a {
 .search-trigger:hover {
   border-color: var(--border-strong);
   color: var(--text-primary);
+  background: var(--bg-surface);
 }
 
 .kbd-hint {
   font-size: 11px;
   padding: 1px 6px;
   border-radius: 5px;
-  background: var(--bg-subtle);
+  background: var(--bg-surface);
   color: var(--text-muted);
   border: 1px solid var(--border-subtle);
 }
@@ -295,7 +340,7 @@ a {
   height: 36px;
   padding: 0 11px;
   border-radius: var(--radius-pill);
-  background: var(--bg-surface);
+  background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 12.5px;
@@ -314,24 +359,24 @@ a {
   display: none;
 }
 
-/* Typography helpers */
+/* Typography helpers — Inter Bold in Primary Emerald (Page 4 & 5) */
 .display-heading {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(28px, 3.6vw, 40px);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.18;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   margin: 0;
-  color: var(--text-primary);
+  color: var(--accent-primary);
 }
 
 .section-heading {
-  font-family: var(--font-serif);
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin: 0;
-  color: var(--text-primary);
+  color: var(--accent-primary);
 }
 
 .section-header {
@@ -372,13 +417,33 @@ a {
   gap: 24px;
 }
 
+.hero-brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* Official Brand Accessibility Rule (Page 4): Dark ink #16251F text on Accent Lime #C9F445 */
+.hero-slogan-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-lime);
+  color: var(--brand-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 .hero-kicker {
   font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent-primary);
-  margin: 0 0 10px;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  margin: 0;
 }
 
 .hero-desc {
@@ -423,7 +488,7 @@ a {
 .progress-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: var(--accent-primary);
+  background: linear-gradient(90deg, var(--brand-emerald) 0%, #10b981 70%, var(--brand-lime) 100%);
   transition: width 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -1442,10 +1507,36 @@ a {
 
 .app-footer {
   border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
   padding: 20px 24px;
   text-align: center;
   font-size: 13px;
   color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #ffffff;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.footer-symbol-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* Responsive */
@@ -1498,7 +1589,21 @@ a {
   }
 
   .top-nav-inner {
-    padding: 10px 16px;
+    padding: 8px 14px;
+    gap: 10px;
+  }
+
+  .brand-logo-wrap {
+    padding: 3px 6px;
+  }
+
+  .brand-logo-img {
+    height: 30px;
+  }
+
+  .brand-divider,
+  .brand-meta {
+    display: none;
   }
 
   .stats-strip,

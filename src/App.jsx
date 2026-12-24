@@ -258,7 +258,17 @@ export default function App() {
         )}
       </main>
 
-      <footer className="app-footer">{t.footerText}</footer>
+      <footer className="app-footer">
+        <span className="footer-brand-badge">
+          <img
+            src="./brand/think-education-symbol.png"
+            alt=""
+            aria-hidden="true"
+            className="footer-symbol-img"
+          />
+        </span>
+        <span>{t.footerText}</span>
+      </footer>
 
       <SearchModal
         open={searchOpen}

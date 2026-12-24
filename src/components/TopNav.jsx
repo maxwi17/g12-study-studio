@@ -29,15 +29,26 @@ export function TopNav({
   return (
     <>
       <header className="top-nav">
+        <div className="brand-accent-bar" aria-hidden="true">
+          <span className="brand-accent-emerald" />
+          <span className="brand-accent-lime" />
+        </div>
         <div className="top-nav-inner">
           <button
             id="brand-home-btn"
             className="brand-btn"
             onClick={() => onSelectTab("home")}
-            aria-label="Go to G12 Study Studio home"
+            aria-label="Go to Think Education home"
           >
-            <div className="brand-mark">G12</div>
-            <div>
+            <span className="brand-logo-wrap">
+              <img
+                src="./brand/think-education-logo.png"
+                alt="Think Education — သင့်ပညာရေး"
+                className="brand-logo-img"
+              />
+            </span>
+            <span className="brand-divider" aria-hidden="true" />
+            <div className="brand-meta">
               <div className="brand-title">{t.brandTitle}</div>
               <div className="brand-subtitle">{t.brandSub}</div>
             </div>
