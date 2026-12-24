@@ -145,13 +145,14 @@ export const SUBJECTS = [
     ],
     centers: [
       { id: "bio-c1", code: "CENTER 01", title: "Definition Center", subtitle: "Key biological terms and exact definitions", url: "/BIOLOGY/Centers/Biology_Definition_Center.html" },
-      { id: "bio-c2", code: "CENTER 02", title: "Diagram Center", subtitle: "Labelled biological structures and drawings", url: "/BIOLOGY/Centers/Biology_Diagram_Center.html" },
-      { id: "bio-c3", code: "CENTER 03", title: "Comparison Center", subtitle: "Side-by-side comparison tables for exams", url: "/BIOLOGY/Centers/Biology_Comparison_Center.html" },
+      { id: "bio-c2", code: "CENTER 02", title: "Diagram Labels & Caption Trainer", subtitle: "20 interactive SVG diagrams with Guided & Exam typing modes", url: "/BIOLOGY/Centers/Biology_Diagram_Center.html" },
+      { id: "bio-c3", code: "CENTER 03", title: "Comparison Center", subtitle: "36 side-by-side exam comparison pairs across Ch 1–6", url: "/BIOLOGY/Centers/Biology_Comparison_Center.html" },
       { id: "bio-c4", code: "CENTER 04", title: "Process Center", subtitle: "Step-by-step biological mechanisms", url: "/BIOLOGY/Centers/Biology_Process_Center.html" },
       { id: "bio-c5", code: "CENTER 05", title: "Flashcard Center", subtitle: "Active recall cards for quick daily review", url: "/BIOLOGY/Centers/Biology_Flashcard_Center.html" },
       { id: "bio-c6", code: "CENTER 06", title: "Practice Center", subtitle: "Objective questions and self-checks", url: "/BIOLOGY/Centers/Biology_Practice_Center.html" },
       { id: "bio-c7", code: "CENTER 07", title: "Written Answer Center", subtitle: "Long-answer structure and marking points", url: "/BIOLOGY/Centers/Biology_Written_Answer_Center.html" },
       { id: "bio-c8", code: "CENTER 08", title: "Revision Center", subtitle: "Comprehensive pre-exam chapter summaries", url: "/BIOLOGY/Centers/Biology_Revision_Center.html" },
+      { id: "bio-c9", code: "CENTER 09", title: "Section A 30-Mark Speed Arena", subtitle: "150 T/F, Fill & MCQ drills + 30-mark timed DME simulator", url: "/BIOLOGY/Centers/Biology_SectionA_Arena.html" },
     ],
     exams: [
       { id: "bio-m1", code: "MOCK 001", title: "Biology Mock Examination 001", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Foundation", url: "/BIOLOGY/EXAM/Mock_001/index.html" },
@@ -159,6 +160,8 @@ export const SUBJECTS = [
       { id: "bio-m3", code: "MOCK 003", title: "Biology Mock Examination 003", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Mastery", url: "/BIOLOGY/EXAM/Mock_003/index.html" },
       { id: "bio-m4", code: "MOCK 004", title: "Biology Mock Examination 004", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Mastery–Distinction", url: "/BIOLOGY/EXAM/Mock_004/index.html" },
       { id: "bio-m5", code: "MOCK 005", title: "Biology Mock Examination 005", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Distinction", url: "/BIOLOGY/EXAM/Mock_005/index.html" },
+      { id: "bio-m6", code: "MOCK 006", title: "Biology Mock Examination 006 — Official 2025 Format A", subtitle: "100 Marks · 3 Hours · 30+30+40 Blueprint & Diagrams", level: "Mastery–Distinction", url: "/BIOLOGY/EXAM/Mock_006/index.html" },
+      { id: "bio-m7", code: "MOCK 007", title: "Biology Mock Examination 007 — Official 2025 Format B", subtitle: "100 Marks · 3 Hours · 30+30+40 Blueprint & Diagrams", level: "Distinction", url: "/BIOLOGY/EXAM/Mock_007/index.html" },
     ],
   },
   {

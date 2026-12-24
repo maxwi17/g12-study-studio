@@ -1,0 +1,1815 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G12 Biology | Section A 30-Mark Speed Arena</title>
+  <style>
+    :root {
+      --bio-deep: #0e4432;
+      --bio-main: #145b43;
+      --bio-mid: #176b59;
+      --bio-hover: #0f4c38;
+      --mint-soft: #dff1ec;
+      --mint-tint: #eef8f5;
+      --bg: #eef5f3;
+      --card: #ffffff;
+      --border: #cde0d9;
+      --text: #132a22;
+      --muted: #49665c;
+      --ok: #137a4b;
+      --ok-bg: #e7f8ef;
+      --ok-border: #9fe0bf;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fecaca;
+      --shadow: 0 2px 10px rgba(20, 91, 67, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15.5px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Myanmar', 'Myanmar Text', sans-serif;
+    }
+    .topbar {
+      background: var(--bio-deep);
+      color: #dff2ec;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px;
+      font-size: 13.5px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      transition: background 0.15s;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.24); }
+    .top-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #eefaf6;
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--bio-main) 0%, var(--bio-mid) 100%);
+      color: #ffffff;
+      padding: 28px 16px 38px;
+    }
+    .wrap { max-width: 1120px; margin: auto; }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    header h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(23px, 3.8vw, 34px);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    header p { margin: 4px 0; opacity: 0.95; }
+    .mm-sub {
+      font-family: 'Noto Sans Myanmar', 'Myanmar Text', system-ui, sans-serif;
+      font-size: 14.5px;
+      opacity: 0.92;
+    }
+
+    main { max-width: 1120px; margin: -22px auto 64px; padding: 0 16px; }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .mode-btn {
+      border: 1.5px solid #cde1da;
+      background: #f4faf8;
+      color: var(--bio-deep);
+      padding: 13px 14px;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .mode-btn:hover { background: var(--mint-soft); border-color: var(--bio-mid); }
+    .mode-btn.active {
+      background: linear-gradient(120deg, var(--bio-main), var(--bio-mid));
+      color: #ffffff;
+      border-color: var(--bio-main);
+      box-shadow: 0 4px 12px rgba(20, 91, 67, 0.22);
+    }
+    .mode-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .score-big { font-size: 20px; font-weight: 800; color: var(--bio-deep); }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    .filter-block { display: grid; gap: 10px; }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--bio-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      min-width: 72px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: #f5fbf9;
+      color: var(--bio-deep);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .pill:hover { border-color: var(--bio-mid); background: var(--mint-soft); }
+    .pill.active {
+      background: var(--bio-main);
+      color: #ffffff;
+      border-color: var(--bio-main);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #dcece7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bio-main), #229377);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .q-list { display: grid; gap: 14px; }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--bio-mid);
+      border-radius: 13px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .q-card.correct { border-left-color: var(--ok); background: linear-gradient(180deg, #ffffff, #f7fdf9); }
+    .q-card.wrong { border-left-color: var(--err); background: linear-gradient(180deg, #ffffff, #fff9f9); }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .tag-id { background: var(--bio-main); color: #ffffff; }
+    .tag-type { background: #e2f3ee; color: var(--bio-mid); }
+    .tag-ch { background: #edf7f4; color: #195341; border-radius: 999px; border: 1px solid #cce2da; }
+    .tag-res { margin-left: auto; border-radius: 999px; }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .tag-err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+
+    .q-text {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tf-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .choice-btn {
+      border: 1.5px solid #bad4cb;
+      background: #f5fbf9;
+      color: var(--bio-deep);
+      padding: 9px 22px;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--bio-main); background: var(--mint-soft); }
+    .choice-btn.selected { background: var(--bio-mid); color: #ffffff; border-color: var(--bio-mid); }
+    .choice-btn.is-correct { background: var(--ok); color: #ffffff; border-color: var(--ok); }
+    .choice-btn.is-wrong { background: var(--err); color: #ffffff; border-color: var(--err); }
+    .choice-btn:disabled { cursor: default; opacity: 0.95; }
+
+    .mcq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
+    .mcq-btn {
+      text-align: left;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      border: 1.5px solid #c3dad2;
+      background: #f9fcfb;
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .mcq-btn:hover:not(:disabled) { border-color: var(--bio-main); background: var(--mint-soft); }
+    .mcq-btn.selected { border-color: var(--bio-mid); background: #d7efe7; color: var(--bio-deep); }
+    .mcq-btn.is-correct { border-color: var(--ok); background: var(--ok-bg); color: #0e5a36; }
+    .mcq-btn.is-wrong { border-color: var(--err); background: var(--err-bg); color: #991b1b; }
+    .mcq-btn:disabled { cursor: default; }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #ddeee8;
+      color: var(--bio-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .mcq-btn.selected .opt-letter { background: var(--bio-mid); color: #ffffff; }
+    .mcq-btn.is-correct .opt-letter { background: var(--ok); color: #ffffff; }
+    .mcq-btn.is-wrong .opt-letter { background: var(--err); color: #ffffff; }
+
+    .fill-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .fill-input {
+      flex: 1;
+      min-width: 210px;
+      max-width: 410px;
+      padding: 9px 13px;
+      border: 1.5px solid #b2cfc5;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 600;
+      color: var(--bio-deep);
+      background: #ffffff;
+    }
+    .fill-input:focus {
+      outline: 0;
+      border-color: var(--bio-main);
+      box-shadow: 0 0 0 3px rgba(20, 91, 67, 0.16);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+    .btn-primary { background: var(--bio-main); color: #ffffff; }
+    .btn-primary:hover { background: var(--bio-hover); }
+    .btn-alt { background: var(--bio-mid); color: #ffffff; }
+    .btn-alt:hover { background: var(--bio-deep); }
+    .btn-ghost {
+      background: #edf7f4;
+      color: var(--bio-deep);
+      border: 1px solid #c1dad1;
+    }
+    .btn-ghost:hover { background: var(--mint-soft); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .exp-box {
+      margin-top: 11px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--mint-tint);
+      border: 1px solid #c2e1d7;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .exp-box code {
+      background: #ffffff;
+      border: 1px solid #c1dfd5;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      color: var(--bio-deep);
+    }
+    .exp-box .mm {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #b5d6cb;
+      font-family: 'Noto Sans Myanmar', 'Myanmar Text', system-ui, sans-serif;
+      color: #164435;
+      font-size: 13.8px;
+    }
+
+    /* Simulator */
+    .sim-sticky {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: linear-gradient(120deg, var(--bio-deep), var(--bio-mid));
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(14, 68, 50, 0.25);
+      margin-bottom: 18px;
+    }
+    .timer-box {
+      font-size: 25px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 14px;
+      border-radius: 10px;
+    }
+    .timer-box.low { background: #b91c1c; animation: pulse 1s infinite alternate; }
+    @keyframes pulse { from { opacity: 1; } to { opacity: 0.78; } }
+
+    .sim-section-hdr {
+      background: linear-gradient(95deg, #e1f2ec, #f2faf7);
+      border: 1px solid #c1ded4;
+      border-left: 5px solid var(--bio-main);
+      border-radius: 11px;
+      padding: 12px 16px;
+      margin: 22px 0 12px;
+    }
+    .sim-section-hdr h3 { margin: 0; color: var(--bio-deep); font-size: 17px; }
+    .sim-section-hdr p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+
+    .score-banner {
+      background: linear-gradient(120deg, var(--bio-deep), var(--bio-mid));
+      color: #ffffff;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(14, 68, 50, 0.22);
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .score-tile {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .score-tile span { display: block; font-size: 12px; opacity: 0.9; }
+    .score-tile strong { font-size: 20px; }
+
+    .hist-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .hist-table th, .hist-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hist-table th {
+      background: #eff8f5;
+      color: var(--bio-deep);
+      font-weight: 700;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .mode-switch { grid-template-columns: 1fr; }
+      .mcq-grid { grid-template-columns: 1fr; }
+      .sim-sticky { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Biology navigation">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← Biology Home</a>
+      <div class="top-stats">
+        <span class="stat-chip" id="hdrSolved">Practice: 0 / 150</span>
+        <span class="stat-chip" id="hdrAcc">Accuracy: 0%</span>
+        <span class="stat-chip" id="hdrBest">Sim Best: — / 30</span>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">Myanmar Grade 12 Biology • Chapters 1–6 • 25 Qs per Chapter</span>
+      <h1>Section A 30-Mark Speed Arena</h1>
+      <p>150 exam-grade True/False, Fill-in-the-Blank &amp; Multiple-Choice drills targeting real 2024–2025 DME facts and traps + 30-Mark Timed Simulator.</p>
+      <p class="mm-sub">အခန်း (၁) မှ (၆) အထိ DME စာမေးပွဲပုံစံ Section A မေးခွန်း ၁၅၀ နှင့် ၃၅ မိနစ် အမှတ် ၃၀ စမ်းသပ်စာမေးပွဲ။</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="mode-switch" role="tablist" aria-label="Arena modes">
+      <button type="button" class="mode-btn active" data-mode="practice" role="tab" aria-selected="true">
+        Practice Mode (150 Qs)
+        <span class="mode-sub">Filter by Chapter, Type &amp; Status • Instant EN/MM Explanations</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="sim" role="tab" aria-selected="false">
+        30-Mark Timed Section A Simulator
+        <span class="mode-sub">10 T/F + 10 Fill + 10 MCQ • 35-Minute Exam Timer</span>
+      </button>
+    </div>
+
+    <!-- PRACTICE MODE PANEL -->
+    <section id="panel-practice" class="panel active" aria-label="Practice mode">
+      <div class="card">
+        <div class="summary-bar">
+          <div>
+            <div class="score-big" id="pracScoreText">0 / 150 Checked (0 Correct)</div>
+            <div class="muted" id="pracSubText">Showing 150 questions • Click an option or type your answer to check immediately.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost" id="revealAllExpBtn">Show/Hide Explanations</button>
+            <button type="button" class="btn btn-ghost" id="resetPracBtn">Reset Progress</button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="pracBar"></div></div>
+        <div class="filter-block" style="margin-top:14px">
+          <div class="filter-row" id="typeFilters">
+            <span class="filter-label">Type</span>
+            <button type="button" class="pill active" data-type="ALL">All (150)</button>
+            <button type="button" class="pill" data-type="tf">True / False (50)</button>
+            <button type="button" class="pill" data-type="fill">Fill-in-the-Blank (50)</button>
+            <button type="button" class="pill" data-type="mcq">MCQ (50)</button>
+          </div>
+          <div class="filter-row" id="chFilters">
+            <span class="filter-label">Chapter</span>
+            <button type="button" class="pill active" data-ch="ALL">All Ch 1–6</button>
+            <button type="button" class="pill" data-ch="1">Ch 1 (25)</button>
+            <button type="button" class="pill" data-ch="2">Ch 2 (25)</button>
+            <button type="button" class="pill" data-ch="3">Ch 3 (25)</button>
+            <button type="button" class="pill" data-ch="4">Ch 4 (25)</button>
+            <button type="button" class="pill" data-ch="5">Ch 5 (25)</button>
+            <button type="button" class="pill" data-ch="6">Ch 6 (25)</button>
+          </div>
+          <div class="filter-row" id="statusFilters">
+            <span class="filter-label">Status</span>
+            <button type="button" class="pill active" data-status="ALL">All</button>
+            <button type="button" class="pill" data-status="UNANSWERED">Unanswered</button>
+            <button type="button" class="pill" data-status="WRONG">Missed Only</button>
+            <button type="button" class="pill" data-status="CORRECT">Mastered</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="practiceHost" class="q-list"></div>
+    </section>
+
+    <!-- TIMED SIMULATOR PANEL -->
+    <section id="panel-sim" class="panel" aria-label="30-Mark timed simulator">
+      <div class="card">
+        <div class="summary-bar" style="margin-bottom:6px">
+          <div>
+            <div class="score-big">30-Mark National Exam Section A Simulator</div>
+            <div class="muted">Generates a fresh, chapter-balanced paper across Chapters 1–6: <strong>10 True/False + 10 Fill-in-the-Blank + 10 MCQ</strong> (35:00 countdown).</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="startSimBtn">Start Fresh 30-Mark Paper</button>
+            <button type="button" class="btn btn-ghost" id="clearHistBtn">Clear History</button>
+          </div>
+        </div>
+        <div id="simHistoryHost"></div>
+      </div>
+
+      <div id="simActiveHost" style="display:none">
+        <div class="sim-sticky">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <div class="timer-box" id="simTimer">35:00</div>
+            <div>
+              <div style="font-weight:800;font-size:15px" id="simAnswered">Answered: 0 / 30</div>
+              <div style="font-size:12.5px;opacity:0.88">Q1 True/False (10) • Q2 Fill (10) • Q3 MCQ (10)</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost" id="pauseSimBtn">Pause</button>
+            <button type="button" class="btn btn-alt" id="newSimBtn">New Paper</button>
+            <button type="button" class="btn btn-primary" id="submitSimBtn">Submit &amp; Grade</button>
+          </div>
+        </div>
+
+        <div id="simResultHost"></div>
+        <div id="simPaperHost"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== CHAPTER LABELS ====================
+    const CHAPTER_NAMES = {
+      1: 'Ch 1: Introduction to Biology',
+      2: 'Ch 2: Molecular Biology',
+      3: 'Ch 3: Transport Systems',
+      4: 'Ch 4: Diseases & Immunity',
+      5: 'Ch 5: Coordination & Growth',
+      6: 'Ch 6: Biodiversity & Conservation'
+    };
+
+    // ==================== 50 TRUE / FALSE QUESTIONS (9,9,8,8,8,8) ====================
+    const TF_BANK = [
+      // Ch 1 (9)
+      { id: 'TF01', ch: 1, q: 'Olericulture is the branch of horticulture concerned with growing and harvesting grapes.', ans: false,
+        exp: 'DME Trap! Olericulture is the production of VEGETABLES. Growing grapes is called viticulture.',
+        mm: 'Olericulture သည် ဟင်းသီးဟင်းရွက်စိုက်ပျိုးခြင်းဖြစ်ပြီး စပျစ်စိုက်ပျိုးခြင်းမှာ Viticulture ဖြစ်သည်။' },
+      { id: 'TF02', ch: 1, q: 'Wool obtained from sheep is an animal fibre primarily used for making warm winter clothing rather than light summer clothing.', ans: true,
+        exp: 'Wool traps air and provides excellent thermal insulation, making it ideal for winter clothing (NOT summer clothing).',
+        mm: 'သိုးမွှေး (Wool) သည် အပူထိန်းနိုင်သောကြောင့် နွေရာသီအဝတ်အစားမဟုတ်ဘဲ ဆောင်းရာသီအနွေးထည်များအတွက် အဓိကအသုံးပြုသည်။' },
+      { id: 'TF03', ch: 1, q: 'Quinine extracted from the bark of the Cinchona tree is used to treat encephalitis.', ans: false,
+        exp: 'DME Trap! Quinine from Cinchona bark is an antimalarial drug used to treat MALARIA, not encephalitis.',
+        mm: 'Cinchona အပင်အခေါက်မှရသော Quinine သည် ဦးနှောက်ရောင်ရောဂါ (encephalitis) အတွက်မဟုတ်ဘဲ ငှက်ဖျားရောဂါ (malaria) ကုသရန် အသုံးပြုသည်။' },
+      { id: 'TF04', ch: 1, q: 'In negative feedback regulation, the accumulation of an end product slows down the process that produces it.', ans: true,
+        exp: 'Negative feedback inhibits an earlier step (such as Enzyme 1) when end product builds up, maintaining homeostasis.',
+        mm: 'Negative feedback တွင် နောက်ဆုံးထွက်ကုန်များပြားလာသောအခါ ယင်းထုတ်လုပ်မှုလုပ်ငန်းစဉ်ကို ပြန်လည်နှေးကွေးဟန့်တားပေးသည်။' },
+      { id: 'TF05', ch: 1, q: 'Hydroponics is a method of growing plants without soil by using mineral nutrient solutions in water.', ans: true,
+        exp: 'Hydroponic systems supply essential inorganic nutrients directly to plant roots in aqueous solution or inert media.',
+        mm: 'Hydroponics သည် မြေကြီးမပါဘဲ အာဟာရဓာတ်ပျော်ရည်ဖြင့် အပင်စိုက်ပျိုးသော နည်းပညာဖြစ်သည်။' },
+      { id: 'TF06', ch: 1, q: 'The silkworm (Bombyx mori) is the larval stage of a silk moth that feeds almost exclusively on mulberry leaves.', ans: true,
+        exp: 'In sericulture, Bombyx mori larvae feed on mulberry leaves before spinning a continuous silk filament cocoon.',
+        mm: 'ပိုးကောင် (Bombyx mori) သည် ပိုးစာရွက်ကို အဓိကစားသုံးသော ပိုးဖလံ၏ ပိုးလောင်းအဆင့်ဖြစ်သည်။' },
+      { id: 'TF07', ch: 1, q: 'Floriculture is the branch of horticulture that focuses specifically on the cultivation of fruit crops and nuts.', ans: false,
+        exp: 'Floriculture deals with flowers and ornamental plants; fruit and nut cultivation is called pomology.',
+        mm: 'Floriculture သည် ပန်းမန်စိုက်ပျိုးခြင်းဖြစ်ပြီး သစ်သီးဝလံစိုက်ပျိုးခြင်းမှာ Pomology ဖြစ်သည်။' },
+      { id: 'TF08', ch: 1, q: 'Digitalis (foxglove) yields medicinal compounds such as digoxin used in treating heart failure and irregular heartbeats.', ans: true,
+        exp: 'Cardiac glycosides from Digitalis purpurea strengthen heart muscle contractions and help regulate heart rhythm.',
+        mm: 'Digitalis အပင်မှရသော ဆေးဝါးများကို နှလုံးအားနည်းခြင်းနှင့် နှလုံးခုန်မမှန်ခြင်း ကုသရာတွင် သုံးသည်။' },
+      { id: 'TF09', ch: 1, q: 'Jute and cotton are important natural animal fibres produced in Myanmar.', ans: false,
+        exp: 'Jute (Corchorus) and cotton (Gossypium) are PLANT fibres (bast and seed fibres), whereas wool and silk are animal fibres.',
+        mm: 'ဂုန်လျှော် (Jute) နှင့် ဝါဂွမ်း (Cotton) တို့သည် တိရစ္ဆာန်အမျှင်မဟုတ်ဘဲ အပင်ထွက်သဘာဝအမျှင်များ ဖြစ်ကြသည်။' },
+
+      // Ch 2 (9)
+      { id: 'TF10', ch: 2, q: 'The three main types of RNA (mRNA, tRNA, and rRNA) are primarily involved in calcium synthesis.', ans: false,
+        exp: 'DME Trap! mRNA, tRNA, and rRNA work together in PROTEIN synthesis (transcription and translation), NOT calcium synthesis.',
+        mm: 'mRNA, tRNA နှင့် rRNA တို့သည် ကယ်လ်စီယမ်ဖွဲ့စည်းခြင်းမဟုတ်ဘဲ ပရိုတင်းဖွဲ့စည်းခြင်း (protein synthesis) တွင် ပါဝင်သည်။' },
+      { id: 'TF11', ch: 2, q: 'DNA contains the pentose sugar deoxyribose and the nitrogenous base thymine, whereas RNA contains ribose and uracil.', ans: true,
+        exp: 'RNA substitutes ribose for deoxyribose and uracil (U) for thymine (T), and is usually single-stranded.',
+        mm: 'DNA တွင် deoxyribose နှင့် thymine ပါဝင်ပြီး RNA တွင် ribose နှင့် uracil ပါဝင်သည်။' },
+      { id: 'TF12', ch: 2, q: 'DNA replication is called semi-conservative because each daughter DNA molecule consists of one parental strand and one newly synthesized strand.', ans: true,
+        exp: 'Each original strand serves as a template for a new complementary strand, conserving half of the parent duplex in each daughter molecule.',
+        mm: 'DNA ပွားများရာတွင် အသစ်ဖြစ်လာသော DNA တစ်ခုစီ၌ မူလကြိုးတစ်ချောင်းနှင့် အသစ်ကြိုးတစ်ချောင်းစီ ပါဝင်သောကြောင့် semi-conservative ဟုခေါ်သည်။' },
+      { id: 'TF13', ch: 2, q: 'DNA polymerase can synthesize a new DNA strand in both the 5′→3′ and 3′→5′ directions.', ans: false,
+        exp: 'DNA polymerase adds nucleotides ONLY to the free 3′-OH end, so new strand synthesis ALWAYS proceeds in the 5′→3′ direction.',
+        mm: 'DNA polymerase သည် DNA ကြိုးအသစ်ကို 5′→3′ ဦးတည်ချက်တစ်မျိုးတည်းဖြင့်သာ ပေါင်းစပ်တည်ဆောက်နိုင်သည်။' },
+      { id: 'TF14', ch: 2, q: 'In eukaryotic cells, transcription takes place in the nucleus while translation occurs at ribosomes in the cytoplasm.', ans: true,
+        exp: 'mRNA is transcribed from DNA in the nucleus and exits through nuclear pores to be translated at cytoplasmic ribosomes.',
+        mm: 'Eukaryotic ဆဲလ်များတွင် Transcription သည် နျူကလိယပ်၌ဖြစ်ပြီး Translation သည် ဆိုက်တိုပလာဇမ်ရှိ Ribosome ၌ဖြစ်သည်။' },
+      { id: 'TF15', ch: 2, q: 'The genetic code is described as degenerate because a single codon can specify several different amino acids at once.', ans: false,
+        exp: 'Degeneracy (redundancy) means MORE THAN ONE codon can code for the same amino acid, while each codon specifies ONLY ONE amino acid (unambiguous).',
+        mm: 'Genetic code သည် degenerate ဖြစ်သည်ဆိုသည်မှာ အမိုင်နိုအက်ဆစ်တစ်မျိုးအတွက် codon တစ်ခုထက်ပို၍ ရှိနိုင်ခြင်းဖြစ်သည်။ Codon တစ်ခုသည် အမိုင်နိုအက်ဆစ်တစ်မျိုးတည်းကိုသာ ကိုယ်စားပြုသည်။' },
+      { id: 'TF16', ch: 2, q: 'During gel electrophoresis, negatively charged DNA fragments migrate toward the positive electrode (anode), with smaller fragments moving faster.', ans: true,
+        exp: 'Phosphate groups give DNA a net negative charge; smaller fragments encounter less gel resistance and travel farther toward the anode.',
+        mm: 'Gel electrophoresis တွင် အနုတ်လျှပ်စစ်ဆောင်သော DNA အပိုင်းအစများသည် အပေါင်းတိုင် (anode) ဘက်သို့ရွေ့ပြီး ပိုသေးသောအပိုင်းအစများ ပိုမြန်စွာရွေ့သည်။' },
+      { id: 'TF17', ch: 2, q: 'Golden Rice is genetically modified to produce beta-carotene, a precursor of Vitamin A, in the edible grain.', ans: true,
+        exp: 'Golden Rice was engineered to help combat Vitamin A deficiency and childhood blindness in rice-dependent populations.',
+        mm: 'Golden Rice သည် စားသုံးနိုင်သောဆန်စေ့တွင် ဗီတာမင် A ၏ ရှေ့ပြေးဓာတ် beta-carotene ထုတ်လုပ်ရန် ဗီဇပြုပြင်ထားသော စပါးဖြစ်သည်။' },
+      { id: 'TF18', ch: 2, q: 'Polymerase Chain Reaction (PCR) requires heat-labile human DNA polymerase because the reaction is run at body temperature (37°C).', ans: false,
+        exp: 'PCR uses heat-stable Taq polymerase (from Thermus aquaticus) to withstand ~95°C denaturation cycles.',
+        mm: 'PCR တွင် အပူချိန်မြင့် (~95°C) ခံနိုင်သော Taq polymerase ကို အသုံးပြုရသည်။' },
+
+      // Ch 3 (8)
+      { id: 'TF19', ch: 3, q: 'The muscular wall of the right ventricle of the human heart is much thicker than the wall of the left ventricle.', ans: false,
+        exp: 'DME Classic Trap! The LEFT ventricle has a MUCH THICKER muscular wall than the right ventricle because it must pump oxygenated blood at high pressure to the entire body.',
+        mm: 'ဘယ်ဘက်အောက်ခန်း (Left ventricle) သည် ခန္ဓာကိုယ်တစ်ခုလုံးသို့ ဖိအားမြင့်ဖြင့် သွေးညှစ်ပို့ရသောကြောင့် ညာဘက်အောက်ခန်းထက် နံရံပိုထူသည်။' },
+      { id: 'TF20', ch: 3, q: 'Plant leaves are typically thin and broad to provide a large surface-area-to-volume ratio for efficient light absorption and gas exchange.', ans: true,
+        exp: 'A large surface-area-to-volume ratio maximizes sunlight capture and provides short diffusion distances for CO₂ and O₂.',
+        mm: 'အပင်အရွက်များသည် အလင်းစုပ်ယူမှုနှင့် ဓာတ်ငွေ့ဖလှယ်မှု ထိရောက်စေရန် surface-area-to-volume ratio ကြီးမားကြသည်။' },
+      { id: 'TF21', ch: 3, q: 'Phloem sieve tube elements are dead, hollow, lignified cells that transport water upward from roots to leaves.', ans: false,
+        exp: 'That describes XYLEM vessels. Phloem sieve tubes are LIVING cells (assisted by companion cells) that translocate organic solutes like sucrose both up and down.',
+        mm: 'Xylem သာလျှင် ဆဲလ်အသေပြွန်ဖြစ်ပြီး Phloem သည် သက်ရှိဆဲလ်များဖြစ်ကာ အစာ (sucrose) ကို အပေါ်အောက် နှစ်ဖက်လုံး သယ်ဆောင်သည်။' },
+      { id: 'TF22', ch: 3, q: 'The waxy Casparian strip in root endodermal cells blocks the apoplast pathway and forces water to enter the symplast pathway.', ans: true,
+        exp: 'Suberin in the Casparian strip prevents unregulated movement through cell walls, allowing selective mineral uptake across endodermal membranes.',
+        mm: 'Endodermis ရှိ ဖယောင်းဓာတ်ပါ Casparian strip သည် Apoplast လမ်းကြောင်းကိုပိတ်ဆို့ကာ ရေကို Symplast လမ်းကြောင်းမှ ဖြတ်စေသည်။' },
+      { id: 'TF23', ch: 3, q: 'Insects have a closed circulatory system in which blood remains continuously inside arteries, capillaries, and veins.', ans: false,
+        exp: 'Insects and most arthropods have an OPEN circulatory system where haemolymph bathes organs directly in a body cavity (haemocoel).',
+        mm: 'အင်းဆက်များတွင် သွေးကြောပိတ်စနစ်မဟုတ်ဘဲ ခန္ဓာကိုယ်အခေါင်းအတွင်း သွေးရည်စီးဆင်းသော Open circulatory system ရှိသည်။' },
+      { id: 'TF24', ch: 3, q: 'The sinoatrial (SA) node located in the wall of the right atrium acts as the heart’s natural pacemaker.', ans: true,
+        exp: 'Cardiac muscle is myogenic; the SA node spontaneously generates electrical impulses that initiate each heartbeat.',
+        mm: 'ညာဘက်အပေါ်ခန်း (Right atrium) နံရံရှိ SA node သည် နှလုံးခုန်နှုန်းကို စတင်ထိန်းချုပ်ပေးသော သဘာဝ pacemaker ဖြစ်သည်။' },
+      { id: 'TF25', ch: 3, q: 'During blood clotting, the enzyme thrombin converts soluble fibrinogen into an insoluble mesh of fibrin fibres.', ans: true,
+        exp: 'Insoluble fibrin strands form a meshwork that traps red blood cells and platelets to seal the wound.',
+        mm: 'သွေးခဲဖြစ်စဉ်တွင် Thrombin အင်ဇိုင်းသည် ပျော်ဝင်နိုင်သော fibrinogen ကို မပျော်ဝင်သော fibrin အမျှင်ကွန်ရက်အဖြစ် ပြောင်းလဲပေးသည်။' },
+      { id: 'TF26', ch: 3, q: 'The human lymphatic system returns excess tissue fluid to the bloodstream and filters pathogens through lymph nodes.', ans: true,
+        exp: 'Lymphatic vessels collect excess interstitial fluid as lymph, filter it at lymph nodes rich in lymphocytes, and return it via the thoracic duct.',
+        mm: 'Lymphatic system သည် ပိုလျှံတစ်ရှူးအရည်များကို သွေးကြောထဲပြန်ပို့ပေးပြီး Lymph nodes များက ရောဂါပိုးများကို စစ်ထုတ်တိုက်ဖျက်သည်။' },
+
+      // Ch 4 (8)
+      { id: 'TF27', ch: 4, q: 'In plant pathology, visible fungal spores or bacterial ooze present on a leaf are classified as symptoms rather than signs.', ans: false,
+        exp: 'DME Trap! Physical evidence of the pathogen itself (spores, mycelium, ooze) is a SIGN. The host plant’s visible reaction (wilting, chlorosis, spots) is a SYMPTOM.',
+        mm: 'မှိုမျှင်၊ မျိုးမှုန်ကဲ့သို့ ရောဂါပိုးကိုယ်တိုင်ကို မြင်တွေ့ရခြင်းမှာ Sign ဖြစ်ပြီး အပင်ညှိုးနွမ်းခြင်း၊ အရွက်ဝါခြင်းကဲ့သို့ လက္ခဏာမှာ Symptom ဖြစ်သည်။' },
+      { id: 'TF28', ch: 4, q: 'Abiotic plant diseases are caused by non-living environmental factors such as nutrient deficiency, drought, frost, or air pollution.', ans: true,
+        exp: 'Abiotic (non-infectious) disorders are not caused by living pathogens and cannot spread from plant to plant.',
+        mm: 'Abiotic အပင်ရောဂါများသည် အာဟာရချို့တဲ့ခြင်း၊ မိုးခေါင်ခြင်း၊ အအေးလွန်ကဲခြင်းစသည့် သက်မဲ့ပတ်ဝန်းကျင်အကြောင်းရင်းများကြောင့် ဖြစ်သည်။' },
+      { id: 'TF29', ch: 4, q: 'Smoking tobacco decreases the risk of developing atheroma and coronary heart disease.', ans: false,
+        exp: 'Smoking STRONGLY INCREASES the risk of atherosclerosis and CHD because carbon monoxide and nicotine damage artery endothelium and raise blood pressure.',
+        mm: 'ဆေးလိပ်သောက်ခြင်းသည် သွေးကြောအတွင်းလွှာကို ပျက်စီးစေပြီး Atheroma နှင့် နှလုံးသွေးကြောကျဉ်းရောဂါ ဖြစ်နိုင်ခြေကို များစွာမြင့်တက်စေသည်။' },
+      { id: 'TF30', ch: 4, q: 'Angina pectoris is chest pain caused by reduced oxygen supply to heart muscle due to narrowed coronary arteries.', ans: true,
+        exp: 'When atheroma narrows coronary arteries, heart muscle receives insufficient oxygenated blood during exertion, causing angina.',
+        mm: 'Angina သည် နှလုံးသွေးလွှတ်ကြောကျဉ်း၍ နှလုံးကြွက်သားသို့ အောက်ဆီဂျင်အလုံအလောက်မရသဖြင့် ဖြစ်ပေါ်သော ရင်ဘတ်အောင့်ဝေဒနာဖြစ်သည်။' },
+      { id: 'TF31', ch: 4, q: 'Malaria is caused by a bacterium transmitted by male Anopheles mosquitoes.', ans: false,
+        exp: 'Malaria is caused by the PROTOZOAN parasite Plasmodium and transmitted exclusively by infected FEMALE Anopheles mosquitoes.',
+        mm: 'ငှက်ဖျားရောဂါသည် ဘက်တီးရီးယားကြောင့်မဟုတ်ဘဲ Plasmodium ပရိုတိုဇွာပိုးကြောင့်ဖြစ်ပြီး Anopheles ခြင်မမှ ကူးစက်သည်။' },
+      { id: 'TF32', ch: 4, q: 'Statins are drugs prescribed to lower blood cholesterol levels and reduce the progression of atherosclerosis.', ans: true,
+        exp: 'Statins inhibit cholesterol synthesis in the liver, decreasing LDL cholesterol and lowering the risk of atheroma formation.',
+        mm: 'Statins ဆေးများသည် သွေးတွင်းကိုလက်စထရောကို လျှော့ချပေးပြီး Atherosclerosis ဖြစ်ပွားမှုကို ကာကွယ်လျှော့ချပေးသည်။' },
+      { id: 'TF33', ch: 4, q: 'Receiving ready-made antibodies from a mother’s breast milk or an antiserum injection provides active immunity.', ans: false,
+        exp: 'Receiving pre-formed antibodies is PASSIVE immunity (immediate but temporary, no memory cells formed). Active immunity involves producing one’s own antibodies.',
+        mm: 'မိခင်နို့ရည် သို့မဟုတ် ပဋိပစ္စည်းထိုးဆေးမှ အသင့်လုပ်ပဋိပစ္စည်းရရှိခြင်းသည် Active immunity မဟုတ်ဘဲ Passive immunity ဖြစ်သည်။' },
+      { id: 'TF34', ch: 4, q: 'Vaccination stimulates artificial active immunity by triggering the production of specific antibodies and long-lived memory cells.', ans: true,
+        exp: 'Vaccines introduce harmless antigens so the immune system builds memory lymphocytes for a rapid secondary response upon real exposure.',
+        mm: 'ကာကွယ်ဆေးထိုးခြင်းသည် ခန္ဓာကိုယ်မှ ပဋိပစ္စည်းနှင့် မှတ်ဉာဏ်ဆဲလ်များ ထုတ်လုပ်စေသော Artificial active immunity ကို ဖြစ်ပေါ်စေသည်။' },
+
+      // Ch 5 (8)
+      { id: 'TF35', ch: 5, q: 'Growth in plants is defined as a permanent, irreversible increase in size, volume, or dry mass.', ans: true,
+        exp: 'Unlike temporary swelling from water uptake alone, true biological growth involves permanent cell division and cell enlargement.',
+        mm: 'အပင်ကြီးထွားခြင်း (Growth) သည် အရွယ်အစား၊ ထုထည် သို့မဟုတ် အခြောက်ဒြပ်ထု အမြဲတမ်းပြန်မပြောင်းနိုင်အောင် တိုးပွားလာခြင်းဖြစ်သည်။' },
+      { id: 'TF36', ch: 5, q: 'Ethylene (ethene) is a gaseous plant hormone that promotes fruit ripening and leaf abscission.', ans: true,
+        exp: 'Ethylene stimulates enzymatic breakdown of cell walls and starch conversion to sugar during fruit ripening.',
+        mm: 'Ethylene သည် အသီးမှည့်စေခြင်းနှင့် အရွက်ကြွေစေခြင်းကို အားပေးသော ဓာတ်ငွေ့အပင်ဟော်မုန်းဖြစ်သည်။' },
+      { id: 'TF37', ch: 5, q: 'Abscisic acid (ABA) promotes rapid seed germination and keeps stomata widely open during drought.', ans: false,
+        exp: 'Abscisic acid (ABA) is an inhibitory stress hormone that MAINTAINS seed dormancy and CLOSES stomata to conserve water during drought.',
+        mm: 'Abscisic acid (ABA) သည် အစေ့ငြိမ်သက်မှုကို ထိန်းသိမ်းပြီး မိုးခေါင်ချိန်တွင် ရေမဆုံးရှုံးစေရန် စတိုမာတာများကို ပိတ်ပေးသည်။' },
+      { id: 'TF38', ch: 5, q: 'The sympathetic division of the autonomic nervous system prepares the body for “fight or flight” by increasing heart rate and dilating airways.', ans: true,
+        exp: 'Sympathetic activation mobilizes energy during stress or danger, whereas the parasympathetic division promotes “rest and digest”.',
+        mm: 'Sympathetic အာရုံကြောစနစ်သည် အရေးပေါ်အခြေအနေ (“fight or flight”) အတွက် နှလုံးခုန်နှုန်းမြန်စေပြီး အသက်ရှူလမ်းကြောင်းကျယ်စေသည်။' },
+      { id: 'TF39', ch: 5, q: 'The somatic nervous system controls involuntary activities such as heart rate, digestion, and glandular secretion.', ans: false,
+        exp: 'The SOMATIC nervous system controls VOLUNTARY skeletal muscles. Involuntary cardiac muscle, smooth muscle, and glands are controlled by the AUTONOMIC nervous system.',
+        mm: 'Somatic nervous system သည် စိတ်ဆန္ဒအလျောက်လှုပ်ရှားသော အရိုးကြွက်သားများကို ထိန်းချုပ်ပြီး အလိုအလျောက်လုပ်ငန်းများကို Autonomic စနစ်က ထိန်းချုပ်သည်။' },
+      { id: 'TF40', ch: 5, q: 'In the human retina, rod cells function in dim light for black-and-white vision, whereas cone cells detect colour in bright light.', ans: true,
+        exp: 'Rods are highly sensitive to low light levels; cones (red, green, blue) are concentrated in the fovea for sharp colour vision.',
+        mm: 'မျက်စိ Retina ရှိ Rod ဆဲလ်များသည် အလင်းမှိန်ချိန်တွင် အဖြူအမည်းမြင်နိုင်စေပြီး Cone ဆဲလ်များသည် အလင်းကောင်းချိန်တွင် အရောင်ခွဲခြားမြင်စေသည်။' },
+      { id: 'TF41', ch: 5, q: 'The semicircular canals of the inner ear are responsible for detecting sound waves, while the cochlea maintains body balance.', ans: false,
+        exp: 'Reversed! The COCHLEA detects sound vibrations (hearing), while the SEMICIRCULAR CANALS detect head rotation and maintain balance (equilibrium).',
+        mm: 'အကြားအာရုံအတွက် Cochlea က တာဝန်ယူပြီး ခန္ဓာကိုယ်ဟန်ချက်ထိန်းညှိရန် Semicircular canals က တာဝန်ယူသည်။' },
+      { id: 'TF42', ch: 5, q: 'Phytochrome exists in two interconvertible forms, Pr and Pfr, enabling plants to detect light quality and photoperiod.', ans: true,
+        exp: 'Pr absorbs red light (660 nm) and converts into active Pfr; Pfr absorbs far-red light (730 nm) and reverts to Pr.',
+        mm: 'Phytochrome သည် Pr နှင့် Pfr ပုံစံနှစ်မျိုးကြား ပြောင်းလဲနိုင်ပြီး အလင်းနှင့် နေ့တာအတိုအရှည် (photoperiod) ကို အာရုံခံသည်။' },
+
+      // Ch 6 (8)
+      { id: 'TF43', ch: 6, q: 'The three main levels of biodiversity are genetic diversity, species diversity, and ecosystem diversity.', ans: true,
+        exp: 'Biodiversity encompasses variation in genes within species, variety of species in an area, and diversity of ecosystems on Earth.',
+        mm: 'ဇီဝမျိုးစုံမျိုးကွဲ၏ အဓိကအဆင့် (၃) ဆင့်မှာ Genetic diversity, Species diversity နှင့် Ecosystem diversity တို့ဖြစ်သည်။' },
+      { id: 'TF44', ch: 6, q: 'Protecting endangered wildlife inside National Parks and Wildlife Sanctuaries is an example of ex-situ conservation.', ans: false,
+        exp: 'Protecting species INSIDE their natural habitat (National Parks, Wildlife Sanctuaries) is IN-SITU conservation. Zoos and seed banks are ex-situ.',
+        mm: 'အမျိုးသားဥယျာဉ်နှင့် တောရိုင်းတိရစ္ဆာန်ဘေးမဲ့တောများတွင် သဘာဝနေရင်းဒေသအတိုင်း ထိန်းသိမ်းခြင်းသည် In-situ conservation ဖြစ်သည်။' },
+      { id: 'TF45', ch: 6, q: 'Habitat destruction and habitat fragmentation are among the leading threats to global biodiversity.', ans: true,
+        exp: 'Deforestation, agriculture, and urbanization destroy habitats and break remaining ecosystems into isolated fragments that cannot sustain viable populations.',
+        mm: 'နေရင်းဒေသပျက်စီးခြင်းနှင့် အစိတ်စိတ်ကွဲပြားခြင်းတို့သည် ကမ္ဘာ့ဇီဝမျိုးစုံမျိုးကွဲများအတွက် အကြီးမားဆုံးခြိမ်းခြောက်မှုများဖြစ်သည်။' },
+      { id: 'TF46', ch: 6, q: 'Invasive alien species often outcompete native organisms because they lack natural predators in the new ecosystem.', ans: true,
+        exp: 'Introduced invasive species (such as water hyacinth) reproduce rapidly and displace native species, reducing biodiversity.',
+        mm: 'ပြင်ပမှဝင်ရောက်လာသော ကျူးကျော်မျိုးစိတ်များ (Invasive alien species) သည် သဘာဝရန်သူမရှိ၍ ဒေသရင်းမျိုးစိတ်များကို ဖိနှိပ်ပျောက်ကွယ်စေနိုင်သည်။' },
+      { id: 'TF47', ch: 6, q: 'CITES is an international agreement designed to regulate or ban international trade in endangered wild animals and plants.', ans: true,
+        exp: 'CITES stands for the Convention on International Trade in Endangered Species of Wild Fauna and Flora.',
+        mm: 'CITES သည် မျိုးသုဉ်းလုနီးပါး တောရိုင်းတိရစ္ဆာန်နှင့် အပင်များ နိုင်ငံတကာကုန်သွယ်မှုကို ထိန်းချုပ်တားမြစ်သော သဘောတူညီချက်ဖြစ်သည်။' },
+      { id: 'TF48', ch: 6, q: 'Seed banks, botanical gardens, and zoological parks are examples of ex-situ conservation.', ans: true,
+        exp: 'Ex-situ conservation preserves endangered genetic resources outside their natural habitats as a safeguard against extinction.',
+        mm: 'မျိုးစေ့ဘဏ်၊ ရုက္ခဗေဒဥယျာဉ်နှင့် တိရစ္ဆာန်ဥယျာဉ်များသည် သဘာဝပြင်ပတွင် ထိန်းသိမ်းသော Ex-situ conservation နမူနာများဖြစ်သည်။' },
+      { id: 'TF49', ch: 6, q: 'An endemic species is one that occurs naturally across every continent on Earth.', ans: false,
+        exp: 'An endemic species is native to and restricted to a SPECIFIC, limited geographical region (e.g., Burmese roofed turtle in Myanmar).',
+        mm: 'Endemic species ဆိုသည်မှာ ကမ္ဘာအနှံ့မဟုတ်ဘဲ သီးခြားဒေသတစ်ခုတည်းတွင်သာ သဘာဝအတိုင်း တွေ့ရှိရသော ဌာနေရင်းမျိုးစိတ်ဖြစ်သည်။' },
+      { id: 'TF50', ch: 6, q: 'The IUCN Red List evaluates and classifies the global conservation status of threatened plant and animal species.', ans: true,
+        exp: 'IUCN categories (such as Critically Endangered, Endangered, and Vulnerable) guide global conservation priorities.',
+        mm: 'IUCN Red List သည် ကမ္ဘာတစ်ဝှမ်းရှိ မျိုးသုဉ်းအန္တရာယ်ရှိသော မျိုးစိတ်များ၏ အဆင့်အတန်းကို သတ်မှတ်ဖော်ပြပေးသည်။' }
+    ];
+
+    // ==================== 50 FILL-IN-THE-BLANK QUESTIONS (8,8,9,9,8,8) ====================
+    const FILL_BANK = [
+      // Ch 1 (8)
+      { id: 'FB01', ch: 1, q: 'The scientific cultivation and harvesting of grapes is called ________.',
+        display: 'viticulture', accept: ['viticulture'],
+        exp: 'Viticulture is grape growing; olericulture is vegetable growing; pomology is fruit growing.',
+        mm: 'စပျစ်ပင်စိုက်ပျိုးခြင်းပညာရပ်ကို Viticulture ဟုခေါ်သည်။' },
+      { id: 'FB02', ch: 1, q: 'The branch of horticulture dealing with the production of vegetables is known as ________.',
+        display: 'olericulture', accept: ['olericulture'],
+        exp: 'Olericulture focuses on cultivating herbaceous vegetable crops for food.',
+        mm: 'ဟင်းသီးဟင်းရွက်စိုက်ပျိုးခြင်းပညာရပ်ကို Olericulture ဟုခေါ်သည်။' },
+      { id: 'FB03', ch: 1, q: 'The antimalarial drug extracted from the bark of the Cinchona tree is ________.',
+        display: 'quinine', accept: ['quinine'],
+        exp: 'Quinine from Cinchona bark has long been used to treat malaria.',
+        mm: 'Cinchona အပင်အခေါက်မှ ထုတ်ယူရရှိသော ငှက်ဖျားကုသဆေးမှာ Quinine ဖြစ်သည်။' },
+      { id: 'FB04', ch: 1, q: 'The farming of aquatic organisms such as fish, prawns, and seaweeds in controlled environments is called ________.',
+        display: 'aquaculture', accept: ['aquaculture', 'pisciculture'],
+        exp: 'Aquaculture provides a sustainable protein source alongside capture fisheries.',
+        mm: 'ငါး၊ ပုစွန်နှင့် ရေနေသတ္တဝါများ မွေးမြူခြင်းလုပ်ငန်းကို Aquaculture ဟုခေါ်သည်။' },
+      { id: 'FB05', ch: 1, q: 'The commercial rearing of silkworms (Bombyx mori) to produce raw silk is called ________.',
+        display: 'sericulture', accept: ['sericulture'],
+        exp: 'Sericulture involves raising Bombyx mori caterpillars on mulberry leaves and reeling silk from their cocoons.',
+        mm: 'ပိုးချည်ထုတ်လုပ်ရန် ပိုးကောင်မွေးမြူခြင်းလုပ်ငန်းကို Sericulture ဟုခေါ်သည်။' },
+      { id: 'FB06', ch: 1, q: 'The branch of horticulture devoted to growing fruits and nuts is called ________.',
+        display: 'pomology', accept: ['pomology'],
+        exp: 'Pomology is the study and cultivation of fruit crops.',
+        mm: 'သစ်သီးဝလံစိုက်ပျိုးခြင်းပညာရပ်ကို Pomology ဟုခေါ်သည်။' },
+      { id: 'FB07', ch: 1, q: 'A feedback mechanism in which an end product speeds up its own production (such as during blood clotting) is called ________ feedback.',
+        display: 'positive', accept: ['positive', 'positive feedback'],
+        exp: 'Positive feedback amplifies a physiological response until a specific endpoint (like a clot) is reached.',
+        mm: 'လုပ်ငန်းစဉ်ကို ပိုမိုအရှိန်မြှင့်ပေးသော တုံ့ပြန်ထိန်းညှိမှုကို Positive feedback ဟုခေါ်သည်။' },
+      { id: 'FB08', ch: 1, q: 'The five unifying themes of biology are Organization, Information, Energy and Matter, Interactions, and ________.',
+        display: 'evolution', accept: ['evolution'],
+        exp: 'Evolution is the core unifying theme explaining both the unity and diversity of life.',
+        mm: 'ဇီဝဗေဒ၏ အခြေခံခေါင်းစဉ်ကြီး ၅ ခုအနက် ငါးခုမြောက်မှာ Evolution (ဆင့်ကဲပြောင်းလဲမှု) ဖြစ်သည်။' },
+
+      // Ch 2 (8)
+      { id: 'FB09', ch: 2, q: 'The enzyme that unwinds and unzips the DNA double helix at the replication fork by breaking hydrogen bonds is ________.',
+        display: 'helicase', accept: ['helicase', 'dna helicase'],
+        exp: 'DNA helicase separates the two parental strands to expose single-stranded templates.',
+        mm: 'DNA ကြိုးနှစ်ချောင်းကြားရှိ ဟိုက်ဒရိုဂျင်စည်းနှောင်မှုများကို ဖြတ်၍ ဖြေပေးသောအင်ဇိုင်းမှာ Helicase ဖြစ်သည်။' },
+      { id: 'FB10', ch: 2, q: 'The short, discontinuous DNA segments synthesized on the lagging strand during DNA replication are called ________ fragments.',
+        display: 'Okazaki', accept: ['okazaki', 'okazaki fragments'],
+        exp: 'Okazaki fragments are synthesized 5′→3′ away from the fork and later joined by DNA ligase.',
+        mm: 'Lagging strand ပေါ်တွင် အပိုင်းလိုက်ဖွဲ့စည်းသော DNA အပိုင်းအစများကို Okazaki fragments ဟုခေါ်သည်။' },
+      { id: 'FB11', ch: 2, q: 'The enzyme that seals nicks in the sugar-phosphate backbone to join Okazaki fragments or recombinant DNA segments is DNA ________.',
+        display: 'ligase', accept: ['ligase', 'dna ligase'],
+        exp: 'DNA ligase catalyses phosphodiester bond formation to produce a continuous strand.',
+        mm: 'Okazaki fragments များ သို့မဟုတ် Recombinant DNA အပိုင်းများကို ဆက်ပေးသောအင်ဇိုင်းမှာ DNA ligase ဖြစ်သည်။' },
+      { id: 'FB12', ch: 2, q: 'In the genetic code, the universal start codon on mRNA that codes for methionine is ________.',
+        display: 'AUG', accept: ['aug', '5\'-aug-3\''],
+        exp: 'Translation begins when the ribosome and initiator tRNA recognize the start codon AUG.',
+        mm: 'ပရိုတင်းဖွဲ့စည်းမှုကို စတင်ပေးသော mRNA ၏ start codon မှာ AUG ဖြစ်သည်။' },
+      { id: 'FB13', ch: 2, q: 'The type of RNA that carries specific amino acids to the ribosome and possesses an anticodon complementary to an mRNA codon is ________.',
+        display: 'tRNA', accept: ['trna', 'transfer rna'],
+        exp: 'Transfer RNA (tRNA) acts as the molecular adaptor linking mRNA codons to the correct amino acids.',
+        mm: 'အမိုင်နိုအက်ဆစ်များကို Ribosome သို့ သယ်ဆောင်ပေးသော RNA အမျိုးအစားမှာ tRNA ဖြစ်သည်။' },
+      { id: 'FB14', ch: 2, q: 'The heat-stable DNA polymerase used in Polymerase Chain Reaction (PCR) is called ________ polymerase.',
+        display: 'Taq', accept: ['taq', 'taq polymerase', 'taq dna polymerase'],
+        exp: 'Taq polymerase is isolated from the thermophilic bacterium Thermus aquaticus.',
+        mm: 'PCR နည်းပညာတွင် အပူဒဏ်ခံနိုင်သော Taq polymerase ကို အသုံးပြုသည်။' },
+      { id: 'FB15', ch: 2, q: 'Small, circular, double-stranded DNA molecules in bacteria commonly used as vectors in genetic engineering are called ________.',
+        display: 'plasmids', accept: ['plasmid', 'plasmids'],
+        exp: 'Plasmids replicate independently of bacterial chromosomal DNA and can carry foreign genes into host cells.',
+        mm: 'ဗီဇအင်ဂျင်နီယာပညာတွင် ဗီဇသယ်ဆောင်ပေးသူ (vector) အဖြစ်သုံးသော ဘက်တီးရီးယားအဝိုင်း DNA ကို Plasmid ဟုခေါ်သည်။' },
+      { id: 'FB16', ch: 2, q: 'Golden Rice was genetically engineered to accumulate ________, a precursor of Vitamin A, in its endosperm.',
+        display: 'beta-carotene', accept: ['beta-carotene', 'beta carotene', 'β-carotene', 'carotene'],
+        exp: 'Beta-carotene gives Golden Rice its characteristic yellow-gold colour and is converted into Vitamin A in the human body.',
+        mm: 'Golden Rice တွင် ဗီတာမင် A ၏ ရှေ့ပြေးဓာတ် beta-carotene ပါဝင်အောင် ဗီဇပြုပြင်ထားသည်။' },
+
+      // Ch 3 (9)
+      { id: 'FB17', ch: 3, q: 'The movement of dissolved organic nutrients (such as sucrose and amino acids) through the phloem is called ________.',
+        display: 'translocation', accept: ['translocation'],
+        exp: 'Translocation moves assimilates from sources (e.g., leaves) to sinks (e.g., roots, fruits, growing buds).',
+        mm: 'Phloem မှတဆင့် အစာ (sucrose နှင့် amino acids) သယ်ယူပို့ဆောင်ခြင်းကို Translocation ဟုခေါ်သည်။' },
+      { id: 'FB18', ch: 3, q: 'The waterproof, woody substance that thickens and strengthens the cell walls of xylem vessels is ________.',
+        display: 'lignin', accept: ['lignin'],
+        exp: 'Lignin prevents xylem vessels from collapsing under the negative pressure (tension) of transpiration pull.',
+        mm: 'Xylem ပြွန်နံရံများကို ခိုင်မာစေပြီး ရေလုံစေသော ပစ္စည်းမှာ Lignin ဖြစ်သည်။' },
+      { id: 'FB19', ch: 3, q: 'In plant roots, water moving continuously through cell walls and intercellular spaces without crossing cell membranes follows the ________ pathway.',
+        display: 'apoplast', accept: ['apoplast', 'apoplastic', 'apoplast pathway'],
+        exp: 'The apoplast pathway is fast until water reaches the Casparian strip at the endodermis.',
+        mm: 'ဆဲလ်နံရံများနှင့် ဆဲလ်ကြားနေရာများမှတဆင့် ရေရွေ့လျားသော လမ်းကြောင်းကို Apoplast pathway ဟုခေါ်သည်။' },
+      { id: 'FB20', ch: 3, q: 'The loss of water vapour from the aerial parts of a plant, mainly through leaf stomata, is called ________.',
+        display: 'transpiration', accept: ['transpiration'],
+        exp: 'Transpiration creates the pulling force (transpiration pull) that draws the water column upward through xylem.',
+        mm: 'အပင်အရွက်ရှိ စတိုမာတာများမှ ရေငွေ့ပျံထွက်ခြင်းကို Transpiration ဟုခေါ်သည်။' },
+      { id: 'FB21', ch: 3, q: 'The laboratory apparatus used to measure the rate of water uptake and demonstrate transpiration pull in a leafy shoot is a ________.',
+        display: 'potometer', accept: ['potometer'],
+        exp: 'A potometer tracks the movement of an air bubble along a graduated capillary tube.',
+        mm: 'ရေငွေ့ပျံနှုန်းနှင့် Transpiration pull ကို တိုင်းတာပြသသော ကိရိယာကို Potometer ဟုခေါ်သည်။' },
+      { id: 'FB22', ch: 3, q: 'The chamber of the human heart that has the thickest muscular wall is the ________ ventricle.',
+        display: 'left', accept: ['left', 'left ventricle'],
+        exp: 'The left ventricle generates high blood pressure to pump oxygenated blood through the aorta to the entire systemic circulation.',
+        mm: 'လူ့နှလုံးတွင် ကြွက်သားနံရံအထူဆုံးအခန်းမှာ Left ventricle ဖြစ်သည်။' },
+      { id: 'FB23', ch: 3, q: 'The muscular wall that separates the left and right sides of the human heart to prevent mixing of oxygenated and deoxygenated blood is the ________.',
+        display: 'septum', accept: ['septum', 'interventricular septum'],
+        exp: 'The septum keeps high-pressure oxygenated blood completely separate from deoxygenated blood.',
+        mm: 'နှလုံးဘယ်ဘက်နှင့် ညာဘက်အခန်းများကြား ပိုင်းခြားထားသော ကြွက်သားနံရံကို Septum ဟုခေါ်သည်။' },
+      { id: 'FB24', ch: 3, q: 'The blood vessel that carries oxygenated blood from the lungs back to the left atrium of the heart is the pulmonary ________.',
+        display: 'vein', accept: ['vein', 'pulmonary vein'],
+        exp: 'The pulmonary vein is the unique vein carrying oxygenated blood toward the heart.',
+        mm: 'အဆုတ်မှ အောက်ဆီဂျင်ကြွယ်ဝသောသွေးကို နှလုံးဘယ်ဘက်အပေါ်ခန်းသို့ သယ်ဆောင်သောသွေးကြောမှာ Pulmonary vein ဖြစ်သည်။' },
+      { id: 'FB25', ch: 3, q: 'The main lymphatic vessel that drains lymph from most of the body back into the bloodstream near the left subclavian vein is the ________ duct.',
+        display: 'thoracic', accept: ['thoracic', 'thoracic duct'],
+        exp: 'The thoracic duct collects lymph from the lower body, abdomen, left chest, left arm, and left head.',
+        mm: 'ခန္ဓာကိုယ်အများစုမှ Lymph အရည်များကို သွေးကြောထဲပြန်လည်ပို့ဆောင်ပေးသော အဓိကပြွန်မှာ Thoracic duct ဖြစ်သည်။' },
+
+      // Ch 4 (9)
+      { id: 'FB26', ch: 4, q: 'In plant disease diagnosis, visible changes in the host plant such as wilting, leaf spots, or yellowing (chlorosis) are called ________.',
+        display: 'symptoms', accept: ['symptom', 'symptoms'],
+        exp: 'Symptoms are the host plant’s observable reactions to disease, whereas signs are physical structures of the pathogen itself.',
+        mm: 'အပင်တွင်မြင်တွေ့ရသော ညှိုးနွမ်းခြင်း၊ အရွက်ဝါခြင်းစသည့် ရောဂါလက္ခဏာများကို Symptoms ဟုခေါ်သည်။' },
+      { id: 'FB27', ch: 4, q: 'Physical evidence of a plant pathogen itself—such as fungal mycelium, fruiting bodies, or bacterial ooze—is called a ________.',
+        display: 'sign', accept: ['sign', 'signs'],
+        exp: 'Distinguishing signs (pathogen structures) from symptoms (host reactions) is a classic DME Biology question.',
+        mm: 'မှိုမျှင်၊ ဘက်တီးရီးယားအချွဲစသည့် ရောဂါပိုးကိုယ်တိုင်၏ အထောက်အထားကို Sign ဟုခေါ်သည်။' },
+      { id: 'FB28', ch: 4, q: 'The three corners of the plant disease triangle are susceptible host, virulent pathogen, and favourable ________.',
+        display: 'environment', accept: ['environment', 'environmental conditions'],
+        exp: 'Modifying any one of the three factors (host, pathogen, or environment) prevents disease outbreak.',
+        mm: 'အပင်ရောဂါတြိဂံ၏ အချက်သုံးချက်မှာ Host, Pathogen နှင့် Environment တို့ဖြစ်သည်။' },
+      { id: 'FB29', ch: 4, q: 'A fatty deposit rich in cholesterol that builds up beneath the endothelium of an artery wall is called an ________.',
+        display: 'atheroma', accept: ['atheroma', 'plaque', 'atheromatous plaque'],
+        exp: 'Atheroma formation leads to atherosclerosis, narrowing the artery lumen and restricting blood flow.',
+        mm: 'သွေးလွှတ်ကြောအတွင်းလွှာအောက်တွင် စုပုံလာသော ကိုလက်စထရောအဆီချပ်ကို Atheroma ဟုခေါ်သည်။' },
+      { id: 'FB30', ch: 4, q: 'A blood clot that forms inside a blood vessel (such as over a ruptured atheroma in a coronary artery) is called a ________.',
+        display: 'thrombus', accept: ['thrombus', 'thrombosis'],
+        exp: 'A coronary thrombus can completely block blood flow to heart muscle, causing a myocardial infarction (heart attack).',
+        mm: 'သွေးကြောအတွင်း ဖြစ်ပေါ်ပိတ်ဆို့သော သွေးခဲကို Thrombus ဟုခေါ်သည်။' },
+      { id: 'FB31', ch: 4, q: 'A tiny wire-mesh tube inserted into a narrowed coronary artery to hold it open and restore blood flow is called a ________.',
+        display: 'stent', accept: ['stent', 'coronary stent'],
+        exp: 'Stents are expanded with a small balloon catheter during angioplasty to keep narrowed arteries open.',
+        mm: 'ကျဉ်းနေသော နှလုံးသွေးလွှတ်ကြောကို ပြန်ချဲ့ထိန်းထားရန် ထည့်သွင်းသော ဇကာပြွန်ငယ်ကို Stent ဟုခေါ်သည်။' },
+      { id: 'FB32', ch: 4, q: 'The protozoan parasite that causes malaria in humans belongs to the genus ________.',
+        display: 'Plasmodium', accept: ['plasmodium'],
+        exp: 'Species such as Plasmodium falciparum and Plasmodium vivax infect human liver cells and red blood cells.',
+        mm: 'ငှက်ဖျားရောဂါဖြစ်စေသော ပရိုတိုဇွာကပ်ပါးပိုးမျိုးစုမှာ Plasmodium ဖြစ်သည်။' },
+      { id: 'FB33', ch: 4, q: 'The insect vector responsible for transmitting malaria parasites to humans is the female ________ mosquito.',
+        display: 'Anopheles', accept: ['anopheles'],
+        exp: 'Only female Anopheles mosquitoes take blood meals (for egg development) and transmit Plasmodium sporozoites.',
+        mm: 'ငှက်ဖျားပိုးကို လူသို့ကူးစက်စေသော ခြင်မျိုးစိတ်မှာ Anopheles ခြင်မဖြစ်သည်။' },
+      { id: 'FB34', ch: 4, q: 'Proteins produced by B-lymphocytes (plasma cells) that bind specifically to foreign antigens to neutralize them are called ________.',
+        display: 'antibodies', accept: ['antibody', 'antibodies', 'immunoglobulins'],
+        exp: 'Antibodies have antigen-binding sites complementary to specific pathogen surface antigens.',
+        mm: 'ပြင်ပရောဂါပိုး antigen များကို တိုက်ဖျက်ရန် B-lymphocyte များမှ ထုတ်လုပ်သော ပရိုတင်းများကို Antibodies ဟုခေါ်သည်။' },
+
+      // Ch 5 (8)
+      { id: 'FB35', ch: 5, q: 'The plant hormone responsible for phototropism, cell elongation in shoots, and apical dominance is ________.',
+        display: 'auxin', accept: ['auxin', 'auxins', 'iaa', 'indoleacetic acid'],
+        exp: 'Auxin (IAA) accumulates on the shaded side of a shoot, causing cells there to elongate faster so the shoot bends toward light.',
+        mm: 'အလင်းဘက်သို့ကွေးခြင်း (phototropism) နှင့် ထိပ်ဖူးလွှမ်းမိုးမှု (apical dominance) ကို ထိန်းချုပ်သော အပင်ဟော်မုန်းမှာ Auxin ဖြစ်သည်။' },
+      { id: 'FB36', ch: 5, q: 'The plant hormone that stimulates rapid stem elongation and breaks seed dormancy by triggering amylase production is ________.',
+        display: 'gibberellin', accept: ['gibberellin', 'gibberellins', 'ga', 'gibberellic acid'],
+        exp: 'Gibberellins promote stem internode elongation and mobilize stored starch during seed germination.',
+        mm: 'ပင်စည်ရှည်ထွက်ခြင်းနှင့် အစေ့ညှောက်ပေါက်ခြင်းကို လှုံ့ဆော်ပေးသော အပင်ဟော်မုန်းမှာ Gibberellin ဖြစ်သည်။' },
+      { id: 'FB37', ch: 5, q: 'The plant hormone that primarily promotes cell division (cytokinesis) and delays leaf senescence is ________.',
+        display: 'cytokinin', accept: ['cytokinin', 'cytokinins'],
+        exp: 'Cytokinins work alongside auxins to regulate root/shoot differentiation and keep leaves green longer.',
+        mm: 'ဆဲလ်ကွဲပွားခြင်း (cell division) ကို အဓိကလှုံ့ဆော်ပေးသော အပင်ဟော်မုန်းမှာ Cytokinin ဖြစ်သည်။' },
+      { id: 'FB38', ch: 5, q: 'The light-sensitive photoreceptor pigment in plants that detects red and far-red light to regulate flowering and germination is ________.',
+        display: 'phytochrome', accept: ['phytochrome'],
+        exp: 'Phytochrome switches between Pr (660 nm) and Pfr (730 nm) forms to measure day/night length.',
+        mm: 'အပင်များတွင် အနီရောင်နှင့် far-red အလင်းကို အာရုံခံ၍ ပန်းပွင့်ချိန်ထိန်းညှိပေးသော ရောင်ခြယ်မှာ Phytochrome ဖြစ်သည်။' },
+      { id: 'FB39', ch: 5, q: 'The insulating fatty layer wrapped around many vertebrate axons that speeds up nerve impulse conduction is the ________ sheath.',
+        display: 'myelin', accept: ['myelin', 'myelin sheath'],
+        exp: 'Myelin sheaths formed by Schwann cells allow impulses to jump rapidly from one Node of Ranvier to the next.',
+        mm: 'အာရုံကြောလှိုင်းသွားနှုန်းကို မြန်စေရန် Axon ကို ဖုံးအုပ်ထားသော အဆီလွှာကို Myelin sheath ဟုခေါ်သည်။' },
+      { id: 'FB40', ch: 5, q: 'The microscopic junction across which chemical neurotransmitters transmit nerve impulses from one neuron to the next is called a ________.',
+        display: 'synapse', accept: ['synapse', 'chemical synapse', 'synaptic cleft'],
+        exp: 'Neurotransmitters (such as acetylcholine) diffuse across the synaptic cleft to bind receptors on the postsynaptic membrane.',
+        mm: 'အာရုံကြောဆဲလ်တစ်ခုမှ နောက်တစ်ခုသို့ ဓာတုပစ္စည်းဖြင့် လှိုင်းကူးပြောင်းရာ ဆက်ကြောင်းကို Synapse ဟုခေါ်သည်။' },
+      { id: 'FB41', ch: 5, q: 'The division of the autonomic nervous system that slows heart rate and promotes “rest and digest” activities is the ________ division.',
+        display: 'parasympathetic', accept: ['parasympathetic', 'parasympathetic division', 'parasympathetic nervous system'],
+        exp: 'The parasympathetic division conserves energy and restores calm homeostasis after stress.',
+        mm: 'နှလုံးခုန်နှုန်းလျှော့ချပြီး အစာခြေခြင်းနှင့် အနားယူခြင်း (“rest and digest”) ကို ထိန်းချုပ်သောစနစ်မှာ Parasympathetic ဖြစ်သည်။' },
+      { id: 'FB42', ch: 5, q: 'The small depression on the human retina densely packed with cone cells for sharpest colour vision is the ________.',
+        display: 'fovea', accept: ['fovea', 'yellow spot', 'fovea centralis'],
+        exp: 'Light is focused directly onto the fovea when you look straight at an object.',
+        mm: 'Cone ဆဲလ်များ အထူထပ်ဆုံးစုဝေးပြီး အကြည်လင်ဆုံးမြင်နိုင်သော Retina နေရာကို Fovea (yellow spot) ဟုခေါ်သည်။' },
+
+      // Ch 6 (8)
+      { id: 'FB43', ch: 6, q: 'The variety of genes and alleles found within individuals and populations of the same species is called ________ diversity.',
+        display: 'genetic', accept: ['genetic', 'genetic diversity'],
+        exp: 'High genetic diversity allows populations to adapt to diseases and changing environmental conditions.',
+        mm: 'မျိုးစိတ်တစ်ခုအတွင်း ဗီဇမျိုးကွဲပြားစုံလင်မှုကို Genetic diversity ဟုခေါ်သည်။' },
+      { id: 'FB44', ch: 6, q: 'The breaking up of a large, continuous natural habitat into smaller, isolated patches by roads, farms, or cities is called habitat ________.',
+        display: 'fragmentation', accept: ['fragmentation', 'habitat fragmentation'],
+        exp: 'Habitat fragmentation isolates wildlife populations, reduces gene flow, and increases edge effects.',
+        mm: 'သဘာဝနေရင်းဒေသကြီးကို အပိုင်းငယ်လေးများအဖြစ် ကွဲပြားသွားစေခြင်းကို Habitat fragmentation ဟုခေါ်သည်။' },
+      { id: 'FB45', ch: 6, q: 'Harvesting wild species (such as fish, timber, or wildlife) faster than their populations can naturally recover is called ________.',
+        display: 'overexploitation', accept: ['overexploitation', 'over-exploitation', 'overharvesting', 'over-harvesting'],
+        exp: 'Overexploitation includes overfishing, poaching, and unsustainable illegal logging.',
+        mm: 'သဘာဝပြန်လည်ပွားများနှုန်းထက် ပိုမိုဖမ်းဆီးခုတ်ယူအသုံးချခြင်းကို Overexploitation ဟုခေါ်သည်။' },
+      { id: 'FB46', ch: 6, q: 'Conserving threatened species inside their natural ecosystems, such as in National Parks and Wildlife Sanctuaries, is called ________ conservation.',
+        display: 'in-situ', accept: ['in-situ', 'in situ', 'in-situ conservation', 'in situ conservation'],
+        exp: 'In-situ conservation protects both target species and the ecological interactions of their natural habitats.',
+        mm: 'သဘာဝနေရင်းဒေသအတွင်း၌ပင် ထိန်းသိမ်းစောင့်ရှောက်ခြင်းကို In-situ conservation ဟုခေါ်သည်။' },
+      { id: 'FB47', ch: 6, q: 'Storing seeds of endangered and crop plants at low temperature and low humidity in specialized facilities is done in a ________ bank.',
+        display: 'seed', accept: ['seed', 'seed bank', 'gene', 'gene bank'],
+        exp: 'Seed banks are a vital form of ex-situ conservation preserving plant genetic diversity for the future.',
+        mm: 'အပင်မျိုးစေ့များကို အပူချိန်နိမ့်တွင် ရေရှည်သိမ်းဆည်းထိန်းသိမ်းသောနေရာကို Seed bank ဟုခေါ်သည်။' },
+      { id: 'FB48', ch: 6, q: 'A biogeographic region with exceptionally high levels of endemic species that is also under severe threat of habitat loss is called a biodiversity ________.',
+        display: 'hotspot', accept: ['hotspot', 'biodiversity hotspot'],
+        exp: 'Myanmar lies within the Indo-Burma biodiversity hotspot, rich in unique flora and fauna.',
+        mm: 'ဌာနေရင်းမျိုးစိတ်အလွန်ပေါများပြီး နေရင်းဒေသပျက်စီးမှုအန္တရာယ်ရှိသော ဒေသကို Biodiversity hotspot ဟုခေါ်သည်။' },
+      { id: 'FB49', ch: 6, q: 'The international treaty whose acronym is ________ restricts cross-border trade in endangered wildlife species and products like ivory.',
+        display: 'CITES', accept: ['cites'],
+        exp: 'CITES (Convention on International Trade in Endangered Species) monitors and bans illegal international wildlife commerce.',
+        mm: 'မျိုးသုဉ်းအန္တရာယ်ရှိ တောရိုင်းတိရစ္ဆာန်နှင့်အပင် ကုန်သွယ်မှုကို တားမြစ်ထိန်းချုပ်သော သဘောတူညီချက်မှာ CITES ဖြစ်သည်။' },
+      { id: 'FB50', ch: 6, q: 'Forests managed sustainably by local villages in Myanmar to balance community livelihoods with forest conservation are called ________ forests.',
+        display: 'community', accept: ['community', 'community forests', 'community forest'],
+        exp: 'Community forests empower local people to protect biodiversity while meeting sustainable fuelwood and forest-product needs.',
+        mm: 'ဒေသခံကျေးရွာများက ရေရှည်တည်တံ့အောင် ပူးပေါင်းထိန်းသိမ်းစီမံသော သစ်တောများကို Community forests ဟုခေါ်သည်။' }
+    ];
+
+    // ==================== 50 MULTIPLE CHOICE QUESTIONS (8,8,8,8,9,9) ====================
+    const MCQ_BANK = [
+      // Ch 1 (8)
+      { id: 'MC01', ch: 1, q: 'Which branch of horticulture focuses specifically on growing vegetables for human consumption?',
+        opts: ['Viticulture', 'Olericulture', 'Floriculture', 'Pomology'], ans: 1,
+        exp: 'Olericulture = vegetables; Viticulture = grapes; Floriculture = flowers; Pomology = fruits & nuts.',
+        mm: 'Olericulture သည် ဟင်းသီးဟင်းရွက်စိုက်ပျိုးခြင်းဖြစ်သည်။' },
+      { id: 'MC02', ch: 1, q: 'Which medicinal plant yields quinine, used effectively in treating malaria?',
+        opts: ['Digitalis purpurea', 'Cinchona species', 'Corchorus capsularis', 'Gossypium hirsutum'], ans: 1,
+        exp: 'Cinchona bark provides quinine for malaria; Digitalis provides cardiac glycosides; Corchorus is jute; Gossypium is cotton.',
+        mm: 'Cinchona အပင်အခေါက်မှ ငှက်ဖျားကုသဆေး Quinine ကို ရရှိသည်။' },
+      { id: 'MC03', ch: 1, q: 'Which pair consists ONLY of natural plant fibres widely cultivated in Myanmar?',
+        opts: ['Wool and silk', 'Cotton and jute', 'Silk and cotton', 'Jute and wool'], ans: 1,
+        exp: 'Cotton (seed hairs) and jute (stem bast fibres) are plant fibres; wool and silk are animal protein fibres.',
+        mm: 'ဝါဂွမ်း (Cotton) နှင့် ဂုန်လျှော် (Jute) နှစ်မျိုးလုံးသည် အပင်ထွက်အမျှင်များ ဖြစ်ကြသည်။' },
+      { id: 'MC04', ch: 1, q: 'Which of the following is NOT one of the five unifying themes of biology?',
+        opts: ['Organization', 'Information', 'Energy and Matter', 'Spontaneous Generation'], ans: 3,
+        exp: 'The 5 unifying themes are Organization, Information, Energy & Matter, Interactions, and Evolution.',
+        mm: 'ဇီဝဗေဒ၏ အခြေခံခေါင်းစဉ် ၅ ခုတွင် Spontaneous Generation မပါဝင်ပါ။' },
+      { id: 'MC05', ch: 1, q: 'Why is wool preferred for winter garments rather than summer wear?',
+        opts: ['It dissolves quickly in rain', 'Its crimped fibres trap air and provide strong heat insulation', 'It is a synthetic plastic polymer', 'It reflects all ultraviolet rays'], ans: 1,
+        exp: 'Wool fibres trap pockets of still air, reducing heat loss from the body in cold weather.',
+        mm: 'သိုးမွှေးအမျှင်များသည် လေကိုဖမ်းထားနိုင်ပြီး ခန္ဓာကိုယ်အပူကို ထိန်းထားပေးသောကြောင့် ဆောင်းရာသီအတွက် သင့်လျော်သည်။' },
+      { id: 'MC06', ch: 1, q: 'What is the primary food plant required to raise Bombyx mori larvae in sericulture?',
+        opts: ['Teak leaves', 'Mulberry leaves', 'Bamboo shoots', 'Cotton bolls'], ans: 1,
+        exp: 'Silkworms (Bombyx mori) feed specifically on fresh mulberry leaves before spinning silk cocoons.',
+        mm: 'ပိုးကောင် (Bombyx mori) များသည် ပိုးစာရွက် (Mulberry leaves) ကို အဓိကစားသုံးသည်။' },
+      { id: 'MC07', ch: 1, q: 'A soil-free agricultural technique that grows crops in aerated mineral nutrient solutions is:',
+        opts: ['Sericulture', 'Hydroponics', 'Apiculture', 'Silviculture'], ans: 1,
+        exp: 'Hydroponics delivers dissolved essential minerals directly to plant roots without soil.',
+        mm: 'မြေကြီးမပါဘဲ အာဟာရပျော်ရည်ဖြင့် စိုက်ပျိုးသောနည်းမှာ Hydroponics ဖြစ်သည်။' },
+      { id: 'MC08', ch: 1, q: 'Which example best illustrates negative feedback regulation in biology?',
+        opts: ['Accumulated end product D inhibits Enzyme 1 in its own pathway', 'Platelets releasing chemicals that attract even more platelets to a wound', 'Uterine contractions intensifying during childbirth', 'Rapid ripening of apples triggered by ethylene gas'], ans: 0,
+        exp: 'End-product inhibition of Enzyme 1 slows further synthesis (negative feedback). The other three amplify responses (positive feedback).',
+        mm: 'နောက်ဆုံးထွက်ကုန် D များလာချိန်တွင် Enzyme 1 ကို ပြန်လည်ဟန့်တားခြင်းသည် Negative feedback ဖြစ်သည်။' },
+
+      // Ch 2 (8)
+      { id: 'MC09', ch: 2, q: 'Which nitrogenous base is present in RNA molecules but ABSENT in DNA molecules?',
+        opts: ['Adenine', 'Guanine', 'Uracil', 'Cytosine'], ans: 2,
+        exp: 'RNA contains Uracil (U) in place of DNA’s Thymine (T).',
+        mm: 'RNA တွင် Uracil (U) ပါဝင်ပြီး DNA တွင် Thymine (T) ပါဝင်သည်။' },
+      { id: 'MC10', ch: 2, q: 'If one strand of a DNA segment has the base sequence 5′-ATG CGA-3′, what is the complementary mRNA sequence transcribed from the 3′-TAC GCT-5′ template strand?',
+        opts: ['5′-AUG CGA-3′', '5′-UAC GCU-3′', '5′-ATG CGA-3′', '5′-GCA TAG-3′'], ans: 0,
+        exp: 'Complementary to template 3′-TAC GCT-5′ is 5′-AUG CGA-3′ (A pairs with U in RNA, T pairs with A, C with G).',
+        mm: 'Template 3′-TAC GCT-5′ မှ ကူးယူသော mRNA သည် T→A, A→U, C→G, G→C အရ 5′-AUG CGA-3′ ဖြစ်သည်။' },
+      { id: 'MC11', ch: 2, q: 'Which statement correctly contrasts DNA replication on the leading strand versus the lagging strand?',
+        opts: ['Both strands are synthesized discontinuously as Okazaki fragments', 'The leading strand is synthesized continuously 5′→3′ toward the fork, whereas the lagging strand is synthesized discontinuously as Okazaki fragments', 'The leading strand is synthesized 3′→5′ while the lagging strand is synthesized 5′→3′', 'DNA ligase is needed only on the leading strand'], ans: 1,
+        exp: 'DNA polymerase only synthesizes 5′→3′, so the leading strand runs continuously toward the fork while the lagging strand builds Okazaki fragments.',
+        mm: 'Leading strand ကို 5′→3′ တဆက်တည်းဖွဲ့စည်းပြီး Lagging strand ကို Okazaki fragments များအဖြစ် အပိုင်းလိုက်ဖွဲ့စည်းသည်။' },
+      { id: 'MC12', ch: 2, q: 'What are the three sequential stages of translation during protein synthesis?',
+        opts: ['Denaturation, annealing, extension', 'Initiation, elongation, termination', 'Replication, transcription, mutation', 'Unwinding, priming, ligation'], ans: 1,
+        exp: 'Translation proceeds through Initiation (at AUG), Elongation (peptide bond formation), and Termination (at a stop codon).',
+        mm: 'Translation ၏ အဆင့် (၃) ဆင့်မှာ Initiation, Elongation နှင့် Termination တို့ဖြစ်သည်။' },
+      { id: 'MC13', ch: 2, q: 'Which of the following is a STOP codon that signals the end of polypeptide synthesis?',
+        opts: ['AUG', 'UGG', 'UAA', 'GGG'], ans: 2,
+        exp: 'The three stop codons are UAA, UAG, and UGA. AUG is the start codon (methionine).',
+        mm: 'Stop codon သုံးခုမှာ UAA, UAG နှင့် UGA တို့ဖြစ်သည်။' },
+      { id: 'MC14', ch: 2, q: 'In recombinant DNA technology, which enzymes act as “molecular scissors” to cut DNA at specific recognition sequences?',
+        opts: ['DNA polymerases', 'Restriction enzymes (endonucleases)', 'RNA polymerases', 'Amylases'], ans: 1,
+        exp: 'Restriction enzymes recognize specific palindromic sequences and cut DNA to create sticky or blunt ends.',
+        mm: 'DNA ကို သတ်မှတ်နေရာမှ တိကျစွာဖြတ်တောက်ပေးသော “molecular scissors” အင်ဇိုင်းများမှာ Restriction enzymes ဖြစ်သည်။' },
+      { id: 'MC15', ch: 2, q: 'Transgenic (GM) sheep have been engineered in biotechnology primarily to:',
+        opts: ['Synthesize beta-carotene in their wool', 'Secrete valuable human therapeutic proteins (such as alpha-1-antitrypsin) in their milk', 'Perform photosynthesis in their skin', 'Replace Taq polymerase in PCR machines'], ans: 1,
+        exp: 'Genetically modified livestock (pharming) can produce human medicinal proteins in milk for easy harvesting.',
+        mm: 'ဗီဇပြုပြင်ထားသော GM သိုးများကို နို့ရည်မှတဆင့် လူသားကုသရေးပရိုတင်းများ ထုတ်လုပ်ရန် အသုံးပြုကြသည်။' },
+      { id: 'MC16', ch: 2, q: 'During gel electrophoresis of DNA, why do DNA fragments move toward the positive electrode?',
+        opts: ['DNA bases are positively charged', 'Phosphate groups in the DNA backbone carry negative charges', 'Hydrogen bonds repel the anode', 'Gel pores push larger DNA fragments faster'], ans: 1,
+        exp: 'Negatively charged phosphate groups make DNA migrate toward the positive anode; smaller fragments travel farther.',
+        mm: 'DNA ကျောရိုးရှိ Phosphate အုပ်စုများသည် အနုတ်လျှပ်စစ်ဆောင်၍ အပေါင်းတိုင် (anode) ဘက်သို့ ရွေ့လျားသည်။' },
+
+      // Ch 3 (8)
+      { id: 'MC17', ch: 3, q: 'Why does the left ventricle of the mammalian heart have a significantly thicker muscular wall than the right ventricle?',
+        opts: ['It holds three times more blood volume than the right ventricle', 'It must generate much higher pressure to pump blood around the entire body', 'It pumps deoxygenated blood only to the nearby lungs', 'It receives blood directly from the vena cava'], ans: 1,
+        exp: 'Both ventricles pump the same volume per beat, but the left ventricle pumps across the entire systemic circuit at high pressure.',
+        mm: 'Left ventricle သည် ခန္ဓာကိုယ်တစ်ခုလုံးသို့ ဖိအားမြင့်ဖြင့် သွေးပို့ရသောကြောင့် ကြွက်သားနံရံပိုထူသည်။' },
+      { id: 'MC18', ch: 3, q: 'Which combination accurately describes xylem vessels in flowering plants?',
+        opts: ['Living cells with sieve plates; bidirectional sucrose transport', 'Dead hollow lignified tubes; unidirectional upward water and mineral transport', 'Living nucleated cells; downward oxygen transport', 'Dead cells with stomata; carbon dioxide absorption'], ans: 1,
+        exp: 'Xylem vessels are dead, hollow, and lignified to withstand transpiration tension as water moves upward.',
+        mm: 'Xylem သည် လစ်ဂနင်ထူသော ဆဲလ်အသေပြွန်ဖြစ်ပြီး ရေနှင့်သတ္တုဓာတ်ကို အပေါ်သို့တစ်ဖက်တည်း သယ်ဆောင်သည်။' },
+      { id: 'MC19', ch: 3, q: 'What is the role of the Casparian strip in the root endodermis?',
+        opts: ['To absorb sunlight for root photosynthesis', 'To block the apoplast pathway and force water and minerals through living endodermal membranes', 'To pump sucrose downward into the soil', 'To prevent xylem vessels from carrying water'], ans: 1,
+        exp: 'The waxy suberin band diverts water from the apoplast into the symplast so the plant controls which mineral ions enter the xylem.',
+        mm: 'Casparian strip သည် Apoplast လမ်းကြောင်းကိုပိတ်ဆို့ပြီး ရေနှင့်သတ္တုဓာတ်များကို ဆဲလ်အမြှေးပါးမှ စိစစ်ဝင်ရောက်စေသည်။' },
+      { id: 'MC20', ch: 3, q: 'Which type of circulatory system is found in fishes (with a 2-chambered heart)?',
+        opts: ['Open circulatory system', 'Single closed circulatory system', 'Double closed circulatory system', 'Lymphatic-only circulation'], ans: 1,
+        exp: 'In fish, blood passes through the 2-chambered heart only once per complete circuit (heart → gills → body → heart).',
+        mm: 'ငါးများတွင် အခန်း ၂ ခန်းပါနှလုံးရှိပြီး သွေးတစ်ပတ်လည်ရာတွင် နှလုံးကို တစ်ကြိမ်သာဖြတ်သော Single closed circulation ရှိသည်။' },
+      { id: 'MC21', ch: 3, q: 'Which blood vessel carries deoxygenated blood AWAY from the right ventricle to the lungs?',
+        opts: ['Aorta', 'Pulmonary vein', 'Pulmonary artery', 'Vena cava'], ans: 2,
+        exp: 'Arteries always carry blood AWAY from the heart; the pulmonary artery is the only artery carrying deoxygenated blood.',
+        mm: 'Pulmonary artery သည် နှလုံးညာဘက်အောက်ခန်းမှ အောက်ဆီဂျင်နည်းသောသွေးကို အဆုတ်သို့ သယ်ဆောင်သည်။' },
+      { id: 'MC22', ch: 3, q: 'Which sequence correctly summarizes the main steps of blood clotting?',
+        opts: ['Fibrin → fibrinogen → thrombin', 'Platelets release thromboplastin → prothrombin converted to thrombin → soluble fibrinogen converted to insoluble fibrin', 'Red blood cells convert into platelets → fibrin dissolves', 'Antibodies convert haemoglobin into fibrin'], ans: 1,
+        exp: 'Thromboplastin + Ca²⁺ activate prothrombin → thrombin, which catalyses soluble fibrinogen → insoluble fibrin mesh.',
+        mm: 'Platelets → Thromboplastin → Prothrombin မှ Thrombin → ပျော်ဝင် fibrinogen မှ မပျော်ဝင် fibrin အမျှင်အဖြစ် သွေးခဲစေသည်။' },
+      { id: 'MC23', ch: 3, q: 'Which structural feature allows cardiac muscle to beat continuously without tiring throughout life?',
+        opts: ['Absence of mitochondria', 'Abundant mitochondria, rich coronary blood supply, and myogenic contraction', 'Voluntary nerve stimulation from skeletal muscles', 'Lack of cell membranes'], ans: 1,
+        exp: 'Cardiac muscle cells are rich in mitochondria for continuous aerobic respiration and are inherently myogenic.',
+        mm: 'နှလုံးကြွက်သားတွင် မိုက်တိုကွန်ဒရီးယားအများအပြား၊ နှလုံးသွေးကြောထောက်ပံ့မှုကောင်းပြီး myogenic ဂုဏ်သတ္တိရှိ၍ မမောပန်းဘဲ ခုန်နေနိုင်သည်။' },
+      { id: 'MC24', ch: 3, q: 'Which of the following is NOT a function of the human lymphatic system?',
+        opts: ['Returning excess tissue fluid to the blood circulation', 'Filtering pathogens and housing lymphocytes in lymph nodes', 'Absorbing digested fats via lacteals in the small intestine', 'Pumping oxygenated blood from the left ventricle into the aorta'], ans: 3,
+        exp: 'Pumping oxygenated blood into the aorta is the function of the heart (blood circulatory system), not the lymphatic system.',
+        mm: 'အောက်ဆီဂျင်ပါသွေးကို Aorta ထဲသို့ ညှစ်ပို့ခြင်းသည် နှလုံး၏လုပ်ငန်းဖြစ်ပြီး Lymphatic system ၏ လုပ်ငန်းမဟုတ်ပါ။' },
+
+      // Ch 4 (8)
+      { id: 'MC25', ch: 4, q: 'Which of the following is an example of a plant disease SIGN rather than a symptom?',
+        opts: ['Yellowing (chlorosis) of leaves', 'Wilting of shoots', 'White powdery fungal mycelium and spores on the leaf surface', 'Stunted plant growth'], ans: 2,
+        exp: 'Powdery mycelium/spores are the physical pathogen itself (a SIGN). Chlorosis, wilting, and stunting are host reactions (SYMPTOMS).',
+        mm: 'အရွက်ပေါ်ရှိ မှိုမျှင်နှင့် မျိုးမှုန်များသည် ရောဂါပိုးကိုယ်တိုင်ဖြစ်၍ Sign ဖြစ်သည်။ ကျန်သုံးခုမှာ Symptom ဖြစ်သည်။' },
+      { id: 'MC26', ch: 4, q: 'Which factor is an ABIOTIC cause of plant disease?',
+        opts: ['Root-knot nematodes', 'Tobacco mosaic virus', 'Severe nitrogen deficiency or frost injury', 'Rust fungus'], ans: 2,
+        exp: 'Abiotic causes are non-living environmental stresses (nutrient deficiency, frost, drought, toxins); viruses, fungi, and nematodes are biotic.',
+        mm: 'နိုက်ထရိုဂျင်ချို့တဲ့ခြင်းနှင့် ဆီးနှင်းဒဏ်တို့သည် သက်မဲ့အကြောင်းရင်း (Abiotic) ဖြစ်သည်။' },
+      { id: 'MC27', ch: 4, q: 'Which lifestyle and medical combination MOST strongly reduces the risk of coronary heart disease (CHD)?',
+        opts: ['Heavy smoking and high saturated-fat diet', 'Not smoking, regular exercise, balanced low-saturated-fat diet, and blood pressure control', 'High salt intake and sedentary habits', 'Avoiding vaccinations'], ans: 1,
+        exp: 'Avoiding smoking, exercising regularly, and controlling cholesterol/blood pressure lower endothelial damage and atheroma buildup.',
+        mm: 'ဆေးလိပ်ရှောင်ခြင်း၊ လေ့ကျင့်ခန်းပုံမှန်လုပ်ခြင်း၊ အဆီလျှော့စားခြင်းနှင့် သွေးပေါင်ထိန်းခြင်းတို့သည် နှလုံးသွေးကြောရောဂါကို ကာကွယ်သည်။' },
+      { id: 'MC28', ch: 4, q: 'Which class of cardiovascular drugs specifically reduces high blood pressure to protect artery walls from damage?',
+        opts: ['Antibiotics', 'Antihypertensives', 'Antimalarials', 'Fungicides'], ans: 1,
+        exp: 'Antihypertensives lower blood pressure, reducing mechanical stress on artery endothelium and the risk of stroke or CHD.',
+        mm: 'သွေးတိုးကျစေရန် အသုံးပြုသော နှလုံးသွေးကြောဆိုင်ရာဆေးများမှာ Antihypertensives ဖြစ်သည်။' },
+      { id: 'MC29', ch: 4, q: 'Where does Plasmodium first multiply asexually in the human body immediately after an infected female Anopheles mosquito bite?',
+        opts: ['Lung alveoli', 'Liver cells (hepatocytes)', 'Brain neurons', 'Kidney tubules'], ans: 1,
+        exp: 'Sporozoites travel in the bloodstream to human liver cells first, then emerge to infect and rupture red blood cells.',
+        mm: 'ခြင်ကိုက်ပြီးနောက် Plasmodium ပိုးသည် လူ၏အသည်းဆဲလ် (Liver cells) များတွင် အရင်ဆုံး ပွားများသည်။' },
+      { id: 'MC30', ch: 4, q: 'Why do malaria patients experience recurring episodes of high fever and chills?',
+        opts: ['Mosquitoes bite them every 48 hours', 'Infected red blood cells rupture synchronously, releasing parasites and toxins into the blood', 'Antibiotics destroy red blood cells', 'White blood cells stop dividing'], ans: 1,
+        exp: 'Periodic bursting of infected red blood cells releases merozoites and metabolic toxins, triggering intense fever cycles.',
+        mm: 'ရောဂါပိုးဝင်နေသော သွေးနီဥများ တပြိုင်နက်ပေါက်ကွဲကာ အဆိပ်များထွက်လာခြင်းကြောင့် ချမ်းတုန်အဖျားတက်ခြင်း ဖြစ်ပေါ်သည်။' },
+      { id: 'MC31', ch: 4, q: 'Which type of immunity is acquired when a person recovers naturally from a viral infection such as measles?',
+        opts: ['Natural passive immunity', 'Artificial passive immunity', 'Natural active immunity', 'Artificial active immunity'], ans: 2,
+        exp: 'The person’s own immune system responds to natural infection and retains memory cells — natural active immunity.',
+        mm: 'သဘာဝအတိုင်း ရောဂါကူးစက်ပြီး ပြန်ကောင်းလာခြင်းဖြင့် ရရှိသောခုခံအားမှာ Natural active immunity ဖြစ်သည်။' },
+      { id: 'MC32', ch: 4, q: 'Why is a secondary immune response much faster and stronger than a primary immune response?',
+        opts: ['Antibodies never degrade in blood', 'Long-lived memory B and T cells recognize the antigen immediately and divide rapidly', 'Pathogens become weaker after one year', 'Red blood cells engulf the bacteria'], ans: 1,
+        exp: 'Memory cells formed during the primary response (or vaccination) rapidly differentiate into plasma cells producing large amounts of antibodies.',
+        mm: 'ပထမအကြိမ်မှ ကျန်ရှိနေသော မှတ်ဉာဏ်ဆဲလ် (Memory cells) များက ရောဂါပိုးကို ချက်ချင်းမှတ်မိပြီး ပဋိပစ္စည်းအမြောက်အမြား လျင်မြန်စွာထုတ်ပေးနိုင်သည်။' },
+
+      // Ch 5 (9)
+      { id: 'MC33', ch: 5, q: 'Which plant hormone causes a shoot illuminated from one side to bend toward the light (positive phototropism)?',
+        opts: ['Abscisic acid', 'Auxin (IAA)', 'Ethylene', 'Phytochrome'], ans: 1,
+        exp: 'Auxin migrates to the shaded side of the shoot, stimulating faster cell elongation there so the shoot curves toward the light.',
+        mm: 'Auxin (IAA) သည် အရိပ်ဘက်ခြမ်းတွင် စုပုံကာ ဆဲလ်များပိုရှည်စေခြင်းဖြင့် အပင်ကို အလင်းဘက်သို့ ကွေးညွတ်စေသည်။' },
+      { id: 'MC34', ch: 5, q: 'Which plant hormone is sprayed commercially to ripen bananas and mangoes uniformly before sale?',
+        opts: ['Ethylene (ethene)', 'Abscisic acid', 'Cytokinin', 'Auxin'], ans: 0,
+        exp: 'Ethylene is the gaseous ripening hormone that accelerates starch-to-sugar conversion and fruit softening.',
+        mm: 'အသီးများ ညီညာစွာမှည့်စေရန် Ethylene ဟော်မုန်းကို အသုံးပြုကြသည်။' },
+      { id: 'MC35', ch: 5, q: 'During drought stress, which plant hormone triggers guard cells to lose water and close stomata?',
+        opts: ['Gibberellin', 'Cytokinin', 'Abscisic acid (ABA)', 'Auxin'], ans: 2,
+        exp: 'Abscisic acid (ABA) acts as a drought stress signal causing stomatal closure to minimize transpiration water loss.',
+        mm: 'မိုးခေါင်ချိန်တွင် ရေမဆုံးရှုံးစေရန် စတိုမာတာပိတ်စေသော ဟော်မုန်းမှာ Abscisic acid (ABA) ဖြစ်သည်။' },
+      { id: 'MC36', ch: 5, q: 'What happens to plant phytochrome when it absorbs red light (660 nm) during daylight?',
+        opts: ['Pfr converts into inactive Pr', 'Pr converts into biologically active Pfr', 'Chlorophyll turns into auxin', 'Phytochrome is permanently destroyed'], ans: 1,
+        exp: 'Red light (660 nm) converts Pr → Pfr (active form); far-red light (730 nm) or darkness reverts Pfr → Pr.',
+        mm: 'အနီရောင်အလင်း (660 nm) စုပ်ယူသောအခါ Pr မှ တက်ကြွသော Pfr အဖြစ် ပြောင်းလဲသည်။' },
+      { id: 'MC37', ch: 5, q: 'Which sequence shows the correct pathway of a nerve impulse through a spinal reflex arc?',
+        opts: ['Effector → motor neuron → relay neuron → sensory neuron → receptor', 'Receptor → sensory neuron → relay neuron → motor neuron → effector', 'Receptor → motor neuron → brain → sensory neuron → effector', 'Relay neuron → receptor → sensory neuron → effector'], ans: 1,
+        exp: 'A reflex arc runs from Receptor → Sensory neuron → Relay neuron (spinal cord) → Motor neuron → Effector.',
+        mm: 'Reflex arc လမ်းကြောင်းမှန်မှာ Receptor → Sensory neuron → Relay neuron → Motor neuron → Effector ဖြစ်သည်။' },
+      { id: 'MC38', ch: 5, q: 'Which pair of structures constitutes the Central Nervous System (CNS) of humans?',
+        opts: ['Cranial nerves and spinal nerves', 'Brain and spinal cord', 'Sympathetic and parasympathetic nerves', 'Sensory receptors and effectors'], ans: 1,
+        exp: 'The CNS consists of the brain and spinal cord; all nerves branching outside them belong to the Peripheral Nervous System (PNS).',
+        mm: 'လူ့ဗဟိုအာရုံကြောစနစ် (CNS) တွင် ဦးနှောက် (Brain) နှင့် ကျောရိုးအာရုံကြောမကြီး (Spinal cord) တို့ ပါဝင်သည်။' },
+      { id: 'MC39', ch: 5, q: 'Which physiological change is triggered by the PARASYMPATHETIC nervous system?',
+        opts: ['Dilation of pupils and rapid heartbeat', 'Slowing of heart rate and stimulation of digestive activity', 'Release of adrenaline during sudden danger', 'Inhibition of salivation'], ans: 1,
+        exp: 'Parasympathetic nerves control “rest and digest”, slowing the heart and promoting digestion.',
+        mm: 'Parasympathetic စနစ်သည် နှလုံးခုန်နှုန်းကိုနှေးစေပြီး အစာခြေလုပ်ငန်းကို အားပေးသည်။' },
+      { id: 'MC40', ch: 5, q: 'Which part of the human eye regulates the diameter of the pupil to control how much light enters the eye?',
+        opts: ['Retina', 'Cornea', 'Iris', 'Optic nerve'], ans: 2,
+        exp: 'Circular and radial muscles in the coloured iris contract or relax to narrow or widen the pupil.',
+        mm: 'မျက်စိထဲဝင်မည့် အလင်းပမာဏကို Pupil အကျယ်အကျဉ်းပြောင်းလဲထိန်းချုပ်ပေးသောအစိတ်အပိုင်းမှာ Iris ဖြစ်သည်။' },
+      { id: 'MC41', ch: 5, q: 'Which structure in the human inner ear contains sensory hair cells that convert sound vibrations into nerve impulses?',
+        opts: ['Eustachian tube', 'Cochlea', 'Semicircular canals', 'Pinna'], ans: 1,
+        exp: 'The coiled, fluid-filled cochlea houses the organ of Corti for hearing; semicircular canals detect balance.',
+        mm: 'အသံတုန်ခါမှုများကို အာရုံကြောလှိုင်းအဖြစ် ပြောင်းလဲပေးသော နားအတွင်းပိုင်းအင်္ဂါမှာ Cochlea ဖြစ်သည်။' },
+
+      // Ch 6 (9)
+      { id: 'MC42', ch: 6, q: 'Which level of biodiversity refers to the variety of habitats such as tropical rainforests, mangroves, coral reefs, and wetlands?',
+        opts: ['Genetic diversity', 'Species diversity', 'Ecosystem diversity', 'Cellular diversity'], ans: 2,
+        exp: 'Ecosystem diversity encompasses the variety of biological communities, habitats, and ecological processes.',
+        mm: 'မိုးသစ်တော၊ ဒီရေတော၊ သန္တာကျောက်တန်းစသည့် ဂေဟစနစ်မျိုးစုံကွဲပြားမှုကို Ecosystem diversity ဟုခေါ်သည်။' },
+      { id: 'MC43', ch: 6, q: 'Which of the following is an example of IN-SITU conservation in Myanmar?',
+        opts: ['Storing rare orchid seeds in a cold seed bank', 'Maintaining Burmese star tortoises in a zoo enclosure', 'Protecting Eld’s deer within Shwesettaw Wildlife Sanctuary', 'Growing medicinal plants in an urban botanical garden'], ans: 2,
+        exp: 'Shwesettaw Wildlife Sanctuary protects wildlife inside its natural habitat (in-situ); seed banks, zoos, and botanical gardens are ex-situ.',
+        mm: 'ရွှေစက်တော်တောရိုင်းတိရစ္ဆာန်ဘေးမဲ့တောတွင် သဘာဝနေရင်းဒေသအတိုင်း ထိန်းသိမ်းခြင်းသည် In-situ conservation ဖြစ်သည်။' },
+      { id: 'MC44', ch: 6, q: 'Which of the following is an example of EX-SITU conservation?',
+        opts: ['Natma Taung National Park', 'Indawgyi Lake Wildlife Sanctuary', 'Cryopreservation and seed banks', 'Alaungdaw Kathapa National Park'], ans: 2,
+        exp: 'Seed banks and cryopreservation preserve genetic material outside natural ecosystems (ex-situ).',
+        mm: 'မျိုးစေ့ဘဏ် (Seed banks) နှင့် Cryopreservation တို့သည် သဘာဝပြင်ပတွင်ထိန်းသိမ်းသော Ex-situ conservation ဖြစ်သည်။' },
+      { id: 'MC45', ch: 6, q: 'Why does habitat fragmentation threaten the long-term survival of large wildlife species?',
+        opts: ['It increases genetic variation within small groups', 'It divides populations into small isolated groups prone to inbreeding and local extinction', 'It eliminates all invasive species', 'It creates unlimited food supply'], ans: 1,
+        exp: 'Small, disconnected fragments restrict movement and mating, increasing inbreeding and vulnerability to extinction.',
+        mm: 'နေရင်းဒေသအစိတ်စိတ်ကွဲပြားခြင်းကြောင့် တိရစ္ဆာန်အုပ်စုငယ်များ သီးခြားဖြစ်သွားပြီး မျိုးဗီဇချို့ယွင်းမှုနှင့် မျိုးသုဉ်းအန္တရာယ် ဖြစ်စေသည်။' },
+      { id: 'MC46', ch: 6, q: 'What is the main purpose of CITES in global biodiversity conservation?',
+        opts: ['To build hydroelectric dams inside national parks', 'To ensure international trade in wild animals and plants does not threaten their survival', 'To introduce foreign crops into rainforests', 'To measure ocean salinity'], ans: 1,
+        exp: 'CITES regulates and bans international commercial trade in endangered wildlife species and their body parts.',
+        mm: 'CITES ၏ အဓိကရည်ရွယ်ချက်မှာ တောရိုင်းတိရစ္ဆာန်နှင့် အပင်များ နိုင်ငံတကာကုန်သွယ်မှုကြောင့် မျိုးမသုဉ်းစေရန် ထိန်းချုပ်ကာကွယ်ခြင်းဖြစ်သည်။' },
+      { id: 'MC47', ch: 6, q: 'Which organization maintains the global Red List categorizing species as Critically Endangered, Endangered, or Vulnerable?',
+        opts: ['WHO', 'IUCN', 'FIFA', 'IUPAC'], ans: 1,
+        exp: 'The International Union for Conservation of Nature (IUCN) publishes the Red List of Threatened Species.',
+        mm: 'ကမ္ဘာ့မျိုးသုဉ်းအန္တရာယ်ရှိမျိုးစိတ်စာရင်း (Red List) ကို IUCN က ထုတ်ပြန်သတ်မှတ်သည်။' },
+      { id: 'MC48', ch: 6, q: 'Which human activity directly represents OVEREXPLOITATION of biodiversity?',
+        opts: ['Establishing a community forest', 'Illegal poaching of elephants and unsustainable overfishing', 'Restoring degraded mangrove wetlands', 'Creating wildlife corridors between parks'], ans: 1,
+        exp: 'Poaching and overfishing remove individuals faster than natural reproduction can replace them.',
+        mm: 'တရားမဝင်ဆင်သတ်ဖြတ်ခြင်းနှင့် အလွန်အကျွံငါးဖမ်းခြင်းတို့သည် Overexploitation ၏ တိုက်ရိုက်နမူနာဖြစ်သည်။' },
+      { id: 'MC49', ch: 6, q: 'Why is preserving high genetic diversity within crop and wild populations critical?',
+        opts: ['It makes all individuals genetically identical', 'It increases the chance that some individuals survive new diseases or climate shifts', 'It stops natural selection from occurring', 'It prevents pollination'], ans: 1,
+        exp: 'Genetic variation provides raw material for adaptation when diseases, pests, or environmental changes strike.',
+        mm: 'ဗီဇမျိုးကွဲပြားမှုများခြင်းသည် ရောဂါအသစ် သို့မဟုတ် ရာသီဥတုပြောင်းလဲမှုဒဏ်ကို ခံနိုင်ရည်ရှိသော မျိုးဆက်များ ရှင်သန်ကျန်ရစ်စေသည်။' },
+      { id: 'MC50', ch: 6, q: 'Which protected area category in Myanmar is specifically managed in partnership with local villagers for both conservation and sustainable local use?',
+        opts: ['Botanical garden', 'Community forest', 'Zoological park', 'Cryobank'], ans: 1,
+        exp: 'Community forests combine local stewardship with sustainable harvesting and forest conservation.',
+        mm: 'ဒေသခံကျေးရွာများနှင့် ပူးပေါင်းထိန်းသိမ်း၍ ရေရှည်တည်တံ့စွာ အသုံးပြုနိုင်သောနေရာမှာ Community forest ဖြစ်သည်။' }
+    ];
+
+    const ALL_QUESTIONS = [
+      ...TF_BANK.map(q => ({ ...q, type: 'tf' })),
+      ...FILL_BANK.map(q => ({ ...q, type: 'fill' })),
+      ...MCQ_BANK.map(q => ({ ...q, type: 'mcq' }))
+    ];
+
+    // ==================== UTILITIES ====================
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[’'`]/g, "'")
+        .replace(/[–—−]/g, '-')
+        .replace(/β/g, 'beta')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function gradeFill(userVal, q) {
+      const norm = normalizeAnswer(userVal);
+      if (!norm) return false;
+      const compact = norm.replace(/[\s-]+/g, '');
+      const pool = [q.display, ...(q.accept || [])];
+      return pool.some(a => {
+        const na = normalizeAnswer(a);
+        return norm === na || compact === na.replace(/[\s-]+/g, '');
+      });
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Chapter-balanced random pick of 10 questions across all 6 chapters
+    function pickBalanced(bank, count) {
+      const byCh = {};
+      for (let c = 1; c <= 6; c++) byCh[c] = shuffle(bank.filter(q => q.ch === c));
+      const picked = [];
+      // First pass: 1 from every chapter (6 items)
+      shuffle([1, 2, 3, 4, 5, 6]).forEach(c => {
+        if (picked.length < count && byCh[c].length) picked.push(byCh[c].pop());
+      });
+      // Second pass: remaining 4 from random distinct chapters -> 10 items
+      const extra = shuffle([1, 2, 3, 4, 5, 6]);
+      for (const c of extra) {
+        if (picked.length >= count) break;
+        if (byCh[c].length) picked.push(byCh[c].pop());
+      }
+      return shuffle(picked);
+    }
+
+    // ==================== STORAGE ====================
+    const PRAC_KEY = 'bio-secA-practice-v1';
+    const SIM_KEY = 'bio-secA-sim-v1';
+
+    let practiceState = {}; // { [id]: { val, ok } }
+    let filterType = 'ALL';
+    let filterCh = 'ALL';
+    let filterStatus = 'ALL';
+    let forceShowExp = false;
+
+    function loadPractice() {
+      try {
+        practiceState = JSON.parse(localStorage.getItem(PRAC_KEY) || '{}') || {};
+      } catch (e) { practiceState = {}; }
+    }
+    function savePractice() {
+      try { localStorage.setItem(PRAC_KEY, JSON.stringify(practiceState)); } catch (e) {}
+    }
+
+    function loadSimHistory() {
+      try {
+        const d = JSON.parse(localStorage.getItem(SIM_KEY) || 'null');
+        if (d && Array.isArray(d.attempts)) return d;
+      } catch (e) {}
+      return { bestScore: 0, attempts: [] };
+    }
+    function saveSimHistory(hist) {
+      try { localStorage.setItem(SIM_KEY, JSON.stringify(hist)); } catch (e) {}
+    }
+
+    // ==================== HEADER & PRACTICE UI ====================
+    function updateHeaderStats() {
+      const entries = Object.values(practiceState);
+      const solved = entries.length;
+      const correct = entries.filter(e => e.ok).length;
+      const acc = solved ? Math.round((correct / solved) * 100) : 0;
+      const hist = loadSimHistory();
+      document.getElementById('hdrSolved').textContent = `Practice: ${solved} / ${ALL_QUESTIONS.length}`;
+      document.getElementById('hdrAcc').textContent = `Accuracy: ${acc}%`;
+      document.getElementById('hdrBest').textContent = hist.attempts.length ? `Sim Best: ${hist.bestScore} / 30` : 'Sim Best: — / 30';
+      document.getElementById('pracScoreText').textContent = `${solved} / ${ALL_QUESTIONS.length} Checked (${correct} Correct • ${acc}%)`;
+      document.getElementById('pracBar').style.width = `${Math.round((solved / ALL_QUESTIONS.length) * 100)}%`;
+    }
+
+    function getFilteredQuestions() {
+      return ALL_QUESTIONS.filter(q => {
+        if (filterType !== 'ALL' && q.type !== filterType) return false;
+        if (filterCh !== 'ALL' && q.ch !== Number(filterCh)) return false;
+        const st = practiceState[q.id];
+        if (filterStatus === 'UNANSWERED' && st) return false;
+        if (filterStatus === 'WRONG' && (!st || st.ok)) return false;
+        if (filterStatus === 'CORRECT' && (!st || !st.ok)) return false;
+        return true;
+      });
+    }
+
+    function renderPractice() {
+      const host = document.getElementById('practiceHost');
+      const items = getFilteredQuestions();
+      document.getElementById('pracSubText').textContent =
+        `Showing ${items.length} of ${ALL_QUESTIONS.length} questions • Click an answer or type & press Enter to check.`;
+
+      if (!items.length) {
+        host.innerHTML = `<div class="empty-state"><strong>No questions match this filter.</strong><br>Try switching Chapter, Type, or Status back to <em>All</em>.</div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const typeLabels = { tf: 'True / False', fill: 'Fill-in-the-Blank', mcq: 'MCQ' };
+
+      host.innerHTML = items.map(q => {
+        const st = practiceState[q.id];
+        const cardCls = st ? (st.ok ? 'correct' : 'wrong') : '';
+        const showExp = Boolean(st) || forceShowExp;
+
+        let bodyHtml = '';
+        if (q.type === 'tf') {
+          const tCls = st ? (q.ans === true ? 'is-correct' : (st.val === true ? 'is-wrong' : '')) : '';
+          const fCls = st ? (q.ans === false ? 'is-correct' : (st.val === false ? 'is-wrong' : '')) : '';
+          bodyHtml = `
+            <div class="tf-row">
+              <button type="button" class="choice-btn ${tCls}" data-tf="true">TRUE</button>
+              <button type="button" class="choice-btn ${fCls}" data-tf="false">FALSE</button>
+            </div>`;
+        } else if (q.type === 'fill') {
+          const val = st ? st.val : '';
+          bodyHtml = `
+            <div class="fill-row">
+              <input type="text" class="fill-input" value="${escapeHtml(val)}" placeholder="Type your answer..." aria-label="Answer for ${q.id}">
+              <button type="button" class="btn btn-primary" data-check-fill="1">Check</button>
+              ${st && !st.ok ? `<button type="button" class="btn btn-ghost" data-retry-fill="1">Clear</button>` : ''}
+            </div>`;
+        } else {
+          bodyHtml = `
+            <div class="mcq-grid">
+              ${q.opts.map((opt, idx) => {
+                let cls = '';
+                if (st) {
+                  if (idx === q.ans) cls = 'is-correct';
+                  else if (idx === st.val) cls = 'is-wrong';
+                }
+                return `<button type="button" class="mcq-btn ${cls}" data-mcq="${idx}"><span class="opt-letter">${letters[idx]}</span><span>${escapeHtml(opt)}</span></button>`;
+              }).join('')}
+            </div>`;
+        }
+
+        const resTag = st
+          ? `<span class="tag tag-res ${st.ok ? 'tag-ok' : 'tag-err'}">${st.ok ? '✓ Correct' : `✗ Incorrect${q.type === 'fill' ? ` (Ans: ${escapeHtml(q.display)})` : q.type === 'tf' ? ` (Ans: ${q.ans ? 'TRUE' : 'FALSE'})` : ` (Ans: ${letters[q.ans]})`}`}</span>`
+          : '';
+
+        const expHtml = showExp
+          ? `<div class="exp-box">
+               ${q.type === 'fill' ? `<strong>Accepted Answer:</strong> <code>${escapeHtml(q.display)}</code> — ` : `<strong>Explanation:</strong> `}
+               ${escapeHtml(q.exp)}
+               <div class="mm"><strong>မြန်မာရှင်းလင်းချက်:</strong> ${escapeHtml(q.mm)}</div>
+             </div>`
+          : '';
+
+        return `
+          <article class="q-card ${cardCls}" data-qid="${q.id}" data-qtype="${q.type}">
+            <div class="q-meta">
+              <span class="tag tag-id">${q.id}</span>
+              <span class="tag tag-type">${typeLabels[q.type]}</span>
+              <span class="tag tag-ch">${CHAPTER_NAMES[q.ch]}</span>
+              ${resTag}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            ${bodyHtml}
+            ${expHtml}
+          </article>`;
+      }).join('');
+
+      host.querySelectorAll('.q-card').forEach(card => {
+        const qid = card.dataset.qid;
+        const q = ALL_QUESTIONS.find(x => x.id === qid);
+
+        if (q.type === 'tf') {
+          card.querySelectorAll('button[data-tf]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const val = btn.dataset.tf === 'true';
+              practiceState[qid] = { val, ok: val === q.ans };
+              savePractice();
+              updateHeaderStats();
+              renderPractice();
+            });
+          });
+        } else if (q.type === 'fill') {
+          const inp = card.querySelector('.fill-input');
+          const checkBtn = card.querySelector('button[data-check-fill]');
+          const retryBtn = card.querySelector('button[data-retry-fill]');
+          const doCheck = () => {
+            const val = inp.value.trim();
+            if (!val) { inp.focus(); return; }
+            practiceState[qid] = { val, ok: gradeFill(val, q) };
+            savePractice();
+            updateHeaderStats();
+            renderPractice();
+          };
+          checkBtn.addEventListener('click', doCheck);
+          inp.addEventListener('keydown', e => { if (e.key === 'Enter') doCheck(); });
+          if (retryBtn) {
+            retryBtn.addEventListener('click', () => {
+              delete practiceState[qid];
+              savePractice();
+              updateHeaderStats();
+              renderPractice();
+            });
+          }
+        } else {
+          card.querySelectorAll('button[data-mcq]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const val = Number(btn.dataset.mcq);
+              practiceState[qid] = { val, ok: val === q.ans };
+              savePractice();
+              updateHeaderStats();
+              renderPractice();
+            });
+          });
+        }
+      });
+    }
+
+    // ==================== 30-MARK TIMED SIMULATOR ====================
+    const SIM_DURATION_SEC = 35 * 60; // 35 minutes
+    let simState = {
+      paper: null,
+      answers: { tf: {}, fill: {}, mcq: {} },
+      submitted: false,
+      reviewFilter: 'ALL',
+      remainingSec: SIM_DURATION_SEC,
+      paused: false,
+      timerId: null
+    };
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function stopSimTimer() {
+      if (simState.timerId) {
+        clearInterval(simState.timerId);
+        simState.timerId = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const box = document.getElementById('simTimer');
+      box.textContent = formatTime(simState.remainingSec);
+      box.classList.toggle('low', simState.remainingSec <= 300 && !simState.submitted);
+    }
+
+    function startSimTimer() {
+      stopSimTimer();
+      simState.timerId = setInterval(() => {
+        if (simState.paused || simState.submitted) return;
+        simState.remainingSec -= 1;
+        updateTimerUI();
+        if (simState.remainingSec <= 0) {
+          submitSimulator(true);
+        }
+      }, 1000);
+    }
+
+    function updateSimAnsweredCount() {
+      if (!simState.paper) return;
+      const tfCount = Object.keys(simState.answers.tf).length;
+      const fillCount = Object.values(simState.answers.fill).filter(v => String(v || '').trim().length > 0).length;
+      const mcqCount = Object.keys(simState.answers.mcq).length;
+      document.getElementById('simAnswered').textContent = `Answered: ${tfCount + fillCount + mcqCount} / 30`;
+    }
+
+    function renderSimHistory() {
+      const hist = loadSimHistory();
+      const host = document.getElementById('simHistoryHost');
+      if (!hist.attempts.length) {
+        host.innerHTML = `<p class="muted" style="margin:10px 0 0">No timed simulator attempts yet. Click <strong>Start Fresh 30-Mark Paper</strong> to test your exam speed!</p>`;
+        return;
+      }
+      const avg = (hist.attempts.reduce((a, b) => a + b.total, 0) / hist.attempts.length).toFixed(1);
+      const rows = hist.attempts.slice(0, 8).map((a, i) => `
+        <tr>
+          <td>#${hist.attempts.length - i}</td>
+          <td>${escapeHtml(a.date)}</td>
+          <td><strong>${a.total} / 30</strong> (${Math.round(a.total * 100 / 30)}%)</td>
+          <td>T/F ${a.tf}/10 • Fill ${a.fill}/10 • MCQ ${a.mcq}/10</td>
+          <td>${escapeHtml(a.timeUsed)}</td>
+        </tr>`).join('');
+      host.innerHTML = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <span class="tag tag-ok">Best Score: ${hist.bestScore} / 30 (${Math.round(hist.bestScore * 100 / 30)}%)</span>
+          <span class="tag tag-ch">Attempts: ${hist.attempts.length}</span>
+          <span class="tag tag-ch">Average: ${avg} / 30</span>
+        </div>
+        <table class="hist-table">
+          <thead><tr><th>Run</th><th>Date</th><th>Score</th><th>Breakdown</th><th>Time Used</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function startNewSimulator() {
+      stopSimTimer();
+      simState = {
+        paper: {
+          tf: pickBalanced(TF_BANK, 10),
+          fill: pickBalanced(FILL_BANK, 10),
+          mcq: pickBalanced(MCQ_BANK, 10)
+        },
+        answers: { tf: {}, fill: {}, mcq: {} },
+        submitted: false,
+        reviewFilter: 'ALL',
+        remainingSec: SIM_DURATION_SEC,
+        paused: false,
+        timerId: null
+      };
+      document.getElementById('simActiveHost').style.display = 'block';
+      document.getElementById('simResultHost').innerHTML = '';
+      document.getElementById('pauseSimBtn').textContent = 'Pause';
+      document.getElementById('pauseSimBtn').disabled = false;
+      document.getElementById('submitSimBtn').disabled = false;
+      updateTimerUI();
+      renderSimPaper();
+      updateSimAnsweredCount();
+      startSimTimer();
+    }
+
+    function renderSimPaper() {
+      const p = simState.paper;
+      const host = document.getElementById('simPaperHost');
+      const letters = ['A', 'B', 'C', 'D'];
+      const onlyMistakes = simState.submitted && simState.reviewFilter === 'WRONG';
+
+      let html = '';
+
+      // Section 1: 10 True / False
+      html += `<div class="sim-section-hdr"><h3>Question 1 — True or False (10 Marks)</h3><p>Write TRUE or FALSE for each statement (1 mark each).</p></div><div class="q-list">`;
+      p.tf.forEach((q, idx) => {
+        const chosen = simState.answers.tf[q.id];
+        const ok = simState.submitted && chosen === q.ans;
+        if (onlyMistakes && ok) return;
+        const cardCls = simState.submitted ? (ok ? 'correct' : 'wrong') : '';
+        html += `
+          <article class="q-card ${cardCls}" data-stype="tf" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">Q1 (${idx + 1})</span>
+              <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${q.ans ? 'TRUE' : 'FALSE'})`}</span>` : ''}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            <div class="tf-row">
+              <button type="button" class="choice-btn ${!simState.submitted ? (chosen === true ? 'selected' : '') : (q.ans === true ? 'is-correct' : (chosen === true ? 'is-wrong' : ''))}" ${simState.submitted ? 'disabled' : ''} data-val="true">TRUE</button>
+              <button type="button" class="choice-btn ${!simState.submitted ? (chosen === false ? 'selected' : '') : (q.ans === false ? 'is-correct' : (chosen === false ? 'is-wrong' : ''))}" ${simState.submitted ? 'disabled' : ''} data-val="false">FALSE</button>
+            </div>
+            ${simState.submitted ? `<div class="exp-box"><strong>Explanation:</strong> ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာရှင်းလင်းချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>`;
+      });
+      html += `</div>`;
+
+      // Section 2: 10 Fill-in-the-Blank
+      html += `<div class="sim-section-hdr"><h3>Question 2 — Fill in the Blanks (10 Marks)</h3><p>Enter the exact biology term or scientific name (1 mark each).</p></div><div class="q-list">`;
+      p.fill.forEach((q, idx) => {
+        const val = simState.answers.fill[q.id] || '';
+        const ok = simState.submitted && gradeFill(val, q);
+        if (onlyMistakes && ok) return;
+        const cardCls = simState.submitted ? (ok ? 'correct' : 'wrong') : '';
+        html += `
+          <article class="q-card ${cardCls}" data-stype="fill" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">Q2 (${idx + 1})</span>
+              <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${escapeHtml(q.display)})`}</span>` : ''}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            <div class="fill-row">
+              <input type="text" class="fill-input" value="${escapeHtml(val)}" ${simState.submitted ? 'disabled' : ''} placeholder="Your answer..." aria-label="Simulator fill ${idx + 1}">
+            </div>
+            ${simState.submitted ? `<div class="exp-box"><strong>Correct Answer:</strong> <code>${escapeHtml(q.display)}</code> — ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာရှင်းလင်းချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>`;
+      });
+      html += `</div>`;
+
+      // Section 3: 10 MCQ
+      html += `<div class="sim-section-hdr"><h3>Question 3 — Multiple Choice (10 Marks)</h3><p>Select the single best answer A, B, C, or D (1 mark each).</p></div><div class="q-list">`;
+      p.mcq.forEach((q, idx) => {
+        const chosen = simState.answers.mcq[q.id];
+        const ok = simState.submitted && chosen === q.ans;
+        if (onlyMistakes && ok) return;
+        const cardCls = simState.submitted ? (ok ? 'correct' : 'wrong') : '';
+        html += `
+          <article class="q-card ${cardCls}" data-stype="mcq" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">Q3 (${idx + 1})</span>
+              <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${letters[q.ans]})`}</span>` : ''}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            <div class="mcq-grid">
+              ${q.opts.map((opt, oi) => {
+                let cls = '';
+                if (!simState.submitted) {
+                  if (oi === chosen) cls = 'selected';
+                } else {
+                  if (oi === q.ans) cls = 'is-correct';
+                  else if (oi === chosen) cls = 'is-wrong';
+                }
+                return `<button type="button" class="mcq-btn ${cls}" ${simState.submitted ? 'disabled' : ''} data-opt="${oi}"><span class="opt-letter">${letters[oi]}</span><span>${escapeHtml(opt)}</span></button>`;
+              }).join('')}
+            </div>
+            ${simState.submitted ? `<div class="exp-box"><strong>Explanation:</strong> ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာရှင်းလင်းချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>`;
+      });
+      html += `</div>`;
+
+      host.innerHTML = html;
+
+      if (!simState.submitted) {
+        host.querySelectorAll('article[data-stype="tf"]').forEach(card => {
+          const qid = card.dataset.qid;
+          card.querySelectorAll('button[data-val]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              simState.answers.tf[qid] = (btn.dataset.val === 'true');
+              card.querySelectorAll('button[data-val]').forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateSimAnsweredCount();
+            });
+          });
+        });
+
+        host.querySelectorAll('article[data-stype="fill"]').forEach(card => {
+          const qid = card.dataset.qid;
+          const inp = card.querySelector('.fill-input');
+          inp.addEventListener('input', () => {
+            simState.answers.fill[qid] = inp.value;
+            updateSimAnsweredCount();
+          });
+        });
+
+        host.querySelectorAll('article[data-stype="mcq"]').forEach(card => {
+          const qid = card.dataset.qid;
+          card.querySelectorAll('button[data-opt]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              simState.answers.mcq[qid] = Number(btn.dataset.opt);
+              card.querySelectorAll('button[data-opt]').forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateSimAnsweredCount();
+            });
+          });
+        });
+      }
+    }
+
+    function submitSimulator(autoTimeout) {
+      if (simState.submitted || !simState.paper) return;
+      stopSimTimer();
+      simState.submitted = true;
+      document.getElementById('pauseSimBtn').disabled = true;
+      document.getElementById('submitSimBtn').disabled = true;
+
+      const p = simState.paper;
+      const tfScore = p.tf.filter(q => simState.answers.tf[q.id] === q.ans).length;
+      const fillScore = p.fill.filter(q => gradeFill(simState.answers.fill[q.id] || '', q)).length;
+      const mcqScore = p.mcq.filter(q => simState.answers.mcq[q.id] === q.ans).length;
+      const total = tfScore + fillScore + mcqScore;
+      const pct = Math.round((total / 30) * 100);
+      const timeUsed = formatTime(SIM_DURATION_SEC - simState.remainingSec);
+
+      const hist = loadSimHistory();
+      if (total > hist.bestScore) hist.bestScore = total;
+      hist.attempts.unshift({
+        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
+        total, tf: tfScore, fill: fillScore, mcq: mcqScore, timeUsed
+      });
+      if (hist.attempts.length > 20) hist.attempts = hist.attempts.slice(0, 20);
+      saveSimHistory(hist);
+      renderSimHistory();
+      updateHeaderStats();
+
+      const badgeText = pct >= 80 ? 'Distinction Pace (ဂုဏ်ထူးအဆင့်!)' : pct >= 60 ? 'Credit Pace (ကောင်းမွန်သည်)' : 'Keep Drilling (ထပ်မံလေ့ကျင့်ပါ)';
+      document.getElementById('simResultHost').innerHTML = `
+        <div class="score-banner">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <div style="font-size:13px;opacity:0.92">${autoTimeout ? 'Time Up — Auto-Graded!' : 'Section A Paper Graded'} • ${badgeText}</div>
+              <div style="font-size:30px;font-weight:800;margin-top:2px">${total} / 30 Marks (${pct}%)</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" id="revAllBtn">Show All (30)</button>
+              <button type="button" class="btn btn-ghost" id="revWrongBtn">Missed Only (${30 - total})</button>
+            </div>
+          </div>
+          <div class="score-grid">
+            <div class="score-tile"><span>True / False</span><strong>${tfScore} / 10</strong></div>
+            <div class="score-tile"><span>Fill in Blanks</span><strong>${fillScore} / 10</strong></div>
+            <div class="score-tile"><span>Multiple Choice</span><strong>${mcqScore} / 10</strong></div>
+            <div class="score-tile"><span>Time Used</span><strong>${timeUsed}</strong></div>
+          </div>
+        </div>`;
+
+      document.getElementById('revAllBtn').addEventListener('click', () => {
+        simState.reviewFilter = 'ALL';
+        renderSimPaper();
+      });
+      document.getElementById('revWrongBtn').addEventListener('click', () => {
+        simState.reviewFilter = 'WRONG';
+        renderSimPaper();
+      });
+
+      renderSimPaper();
+      document.getElementById('simResultHost').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==================== WIRING ====================
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === m);
+          b.setAttribute('aria-selected', b.dataset.mode === m ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(p => {
+          p.classList.toggle('active', p.id === `panel-${m}`);
+        });
+      });
+    });
+
+    document.getElementById('typeFilters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-type]');
+      if (!btn) return;
+      filterType = btn.dataset.type;
+      document.querySelectorAll('#typeFilters .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderPractice();
+    });
+
+    document.getElementById('chFilters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-ch]');
+      if (!btn) return;
+      filterCh = btn.dataset.ch;
+      document.querySelectorAll('#chFilters .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderPractice();
+    });
+
+    document.getElementById('statusFilters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-status]');
+      if (!btn) return;
+      filterStatus = btn.dataset.status;
+      document.querySelectorAll('#statusFilters .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderPractice();
+    });
+
+    document.getElementById('revealAllExpBtn').addEventListener('click', () => {
+      forceShowExp = !forceShowExp;
+      renderPractice();
+    });
+
+    document.getElementById('resetPracBtn').addEventListener('click', () => {
+      if (confirm('Reset all saved Biology Section A practice progress?')) {
+        practiceState = {};
+        savePractice();
+        updateHeaderStats();
+        renderPractice();
+      }
+    });
+
+    document.getElementById('startSimBtn').addEventListener('click', startNewSimulator);
+    document.getElementById('newSimBtn').addEventListener('click', () => {
+      if (simState.submitted || confirm('Generate a brand-new 30-mark paper and reset the 35:00 timer?')) {
+        startNewSimulator();
+      }
+    });
+    document.getElementById('pauseSimBtn').addEventListener('click', () => {
+      simState.paused = !simState.paused;
+      document.getElementById('pauseSimBtn').textContent = simState.paused ? 'Resume' : 'Pause';
+    });
+    document.getElementById('submitSimBtn').addEventListener('click', () => {
+      if (confirm('Submit your 30-mark Biology Section A paper for automatic grading?')) {
+        submitSimulator(false);
+      }
+    });
+    document.getElementById('clearHistBtn').addEventListener('click', () => {
+      if (confirm('Clear all saved Simulator score history?')) {
+        saveSimHistory({ bestScore: 0, attempts: [] });
+        renderSimHistory();
+        updateHeaderStats();
+      }
+    });
+
+    // Init
+    loadPractice();
+    updateHeaderStats();
+    renderPractice();
+    renderSimHistory();
+  </script>
+</body>
+</html>
