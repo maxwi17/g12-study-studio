@@ -10,6 +10,7 @@ import { SavedNotesView } from "./components/SavedNotesView";
 import { PlannerView } from "./components/PlannerView";
 import { StudyViewer } from "./components/StudyViewer";
 import { SearchModal } from "./components/SearchModal";
+import { OfflineModal } from "./components/OfflineModal";
 
 export default function App() {
   const [state, setState] = useState(() => loadStudioState());
@@ -17,12 +18,60 @@ export default function App() {
   const [selectedSubjectId, setSelectedSubjectId] = useState(null);
   const [activeItem, setActiveItem] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [offlineOpen, setOfflineOpen] = useState(false);
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator !== "undefined" ? navigator.onLine : true
+  );
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [isInstalled, setIsInstalled] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia?.("(display-mode: standalone)")?.matches ||
+        window.navigator?.standalone === true
+      : false
+  );
 
   // Sync theme to document root and persist state
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", state.theme);
     saveStudioState(state);
   }, [state]);
+
+  // Listen for online/offline transitions & native phone install prompt
+  useEffect(() => {
+    const goOnline = () => setIsOnline(true);
+    const goOffline = () => setIsOnline(false);
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    const onInstalled = () => {
+      setIsInstalled(true);
+      setInstallPrompt(null);
+    };
+    window.addEventListener("online", goOnline);
+    window.addEventListener("offline", goOffline);
+    window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("online", goOnline);
+      window.removeEventListener("offline", goOffline);
+      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  const handleTriggerInstall = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    try {
+      const choice = await installPrompt.userChoice;
+      if (choice?.outcome === "accepted") {
+        setInstallPrompt(null);
+      }
+    } catch {
+      // ignore cancelled prompt
+    }
+  };
 
   // Always start at the top when switching pages or subjects
   useEffect(() => {
@@ -186,6 +235,9 @@ export default function App() {
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
         onOpenSearch={() => setSearchOpen(true)}
+        onOpenOffline={() => setOfflineOpen(true)}
+        isOnline={isOnline}
+        canInstallPrompt={!!installPrompt}
         theme={state.theme}
         onToggleTheme={handleToggleTheme}
         lang={lang}
@@ -274,6 +326,17 @@ export default function App() {
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         onOpenItem={handleOpenItem}
+        lang={lang}
+        t={t}
+      />
+
+      <OfflineModal
+        open={offlineOpen}
+        onClose={() => setOfflineOpen(false)}
+        isOnline={isOnline}
+        isInstalled={isInstalled}
+        canInstallPrompt={!!installPrompt}
+        onTriggerInstall={handleTriggerInstall}
         lang={lang}
         t={t}
       />

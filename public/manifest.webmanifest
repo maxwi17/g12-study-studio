@@ -1,0 +1,33 @@
+{
+  "name": "Think Education — Grade 12 Learning (သင့်ပညာရေး)",
+  "short_name": "Think Education",
+  "description": "Education for Everyone. Offline-ready Myanmar Grade 12 Matriculation learning app across all six subjects.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F1F8F3",
+  "theme_color": "#064E3B",
+  "lang": "en",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "./brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./brand/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

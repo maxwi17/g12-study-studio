@@ -1,17 +1,22 @@
 import {
   BookMarked,
   CalendarClock,
+  Download,
   FileCheck2,
   LayoutGrid,
   Moon,
   Search,
   Sun,
+  WifiOff,
 } from "lucide-react";
 
 export function TopNav({
   activeTab,
   onSelectTab,
   onOpenSearch,
+  onOpenOffline,
+  isOnline,
+  canInstallPrompt,
   theme,
   onToggleTheme,
   lang,
@@ -82,6 +87,17 @@ export function TopNav({
             </button>
 
             <button
+              id="offline-app-btn"
+              className={`icon-pill-btn ${!isOnline || canInstallPrompt ? "offline-highlight" : ""}`}
+              onClick={onOpenOffline}
+              aria-label={t.offlineBtnLabel}
+              title={t.offlineBtnLabel}
+            >
+              {isOnline ? <Download size={15} /> : <WifiOff size={15} />}
+              <span className="offline-btn-text">{t.offlineBtnShort}</span>
+            </button>
+
+            <button
               id="toggle-lang-btn"
               className="icon-pill-btn"
               onClick={onToggleLang}
@@ -101,6 +117,12 @@ export function TopNav({
             </button>
           </div>
         </div>
+        {!isOnline && (
+          <div className="offline-top-strip" role="status">
+            <WifiOff size={14} />
+            <span>{t.offlineBannerText}</span>
+          </div>
+        )}
       </header>
 
       <nav className="mobile-nav" aria-label="Mobile navigation">
