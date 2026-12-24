@@ -117,7 +117,7 @@ export const COPY = {
     navSaved: "မှတ်သားထားသော",
     navPlanner: "လေ့လာမှုအစီအစဉ်",
     searchPlaceholder: "သင်ခန်းစာ၊ လေ့ကျင့်ခန်း၊ စာမေးပွဲ ရှာဖွေရန်...",
-    searchBtn: "သင်ခန်းစာ ရှာရန်",
+    searchBtn: "ရှာရန်",
     heroKicker: "သင့်ပညာရေး · Grade 12 သင်ယူရေး",
     heroTitle: "သင့်ရဲ့ နောက်ခြေလှမ်းကို ဒီမှာ စတင်ပါ။",
     heroDesc:

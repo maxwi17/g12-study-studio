@@ -1550,6 +1550,13 @@ a {
 }
 
 /* Responsive */
+@media (max-width: 1180px) {
+  .brand-divider,
+  .brand-meta {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .planner-grid {
