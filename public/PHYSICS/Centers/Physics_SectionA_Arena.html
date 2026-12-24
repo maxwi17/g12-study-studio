@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Myanmar G12 Physics — Section A Speed Arena (150 Qs + 40-Mark Simulator)</title>
+  <title>Myanmar G12 Physics — Section A Speed Arena (270 Qs + 40-Mark Simulator)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -191,6 +191,7 @@
     }
     .tag-id { background: var(--navy); color: #fff; }
     .tag-ch { background: var(--sky); color: var(--blue); border-radius: 999px; }
+    .tag-sec { background: #eef4fa; color: #36526d; border: 1px solid #d1e0ee; border-radius: 999px; font-weight: 600; }
     .tag-res { margin-left: auto; border-radius: 999px; }
     .tag-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
     .tag-err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
@@ -409,26 +410,26 @@
 
   <header>
     <div class="wrap">
-      <span class="eyebrow">150 Official-Style Section A Questions • Chapters 1–13</span>
+      <span class="eyebrow">270 Official-Style Section A Questions • Chapters 1–13</span>
       <h1>Physics Section A Speed Arena</h1>
-      <p>50 True/False • 50 Fill-in-the-Blanks • 50 Multiple-Choice + Timed 40-Mark National Section A Simulator (45:00)</p>
-      <p class="mm-sub">မြန်မာနိုင်ငံ တက္ကသိုလ်ဝင်စာမေးပွဲ ရူပဗေဒ အပိုင်း (A) အမှတ် (၄၀) အမြန်လေ့ကျင့်ရေးကွင်း — မေးခွန်း ၁၅၀ နှင့် ၄၅ မိနစ် စာမေးပွဲပုံစံတူ</p>
+      <p>90 True/False • 90 Fill-in-the-Blanks • 90 Multiple-Choice + Timed 40-Mark National Section A Simulator (45:00)</p>
+      <p class="mm-sub">မြန်မာနိုင်ငံ တက္ကသိုလ်ဝင်စာမေးပွဲ ရူပဗေဒ အပိုင်း (A) အမှတ် (၄၀) အမြန်လေ့ကျင့်ရေးကွင်း — မေးခွန်း ၂၇၀ နှင့် ၄၅ မိနစ် စာမေးပွဲပုံစံတူ</p>
     </div>
   </header>
 
   <main>
     <div class="tabs-bar" role="tablist" aria-label="Arena Modes">
       <button type="button" class="tab-btn active" data-tab="tf" role="tab" aria-selected="true">
-        True / False (50)
-        <span class="tab-sub" id="tabStatTF">0 / 50 mastered</span>
+        True / False (90)
+        <span class="tab-sub" id="tabStatTF">0 / 90 mastered</span>
       </button>
       <button type="button" class="tab-btn" data-tab="fill" role="tab" aria-selected="false">
-        Fill in the Blanks (50)
-        <span class="tab-sub" id="tabStatFill">0 / 50 mastered</span>
+        Fill in the Blanks (90)
+        <span class="tab-sub" id="tabStatFill">0 / 90 mastered</span>
       </button>
       <button type="button" class="tab-btn" data-tab="mcq" role="tab" aria-selected="false">
-        Multiple-Choice (50)
-        <span class="tab-sub" id="tabStatMCQ">0 / 50 mastered</span>
+        Multiple-Choice (90)
+        <span class="tab-sub" id="tabStatMCQ">0 / 90 mastered</span>
       </button>
       <button type="button" class="tab-btn sim-tab" data-tab="sim" role="tab" aria-selected="false">
         Timed 40-Mark Simulator
@@ -441,7 +442,7 @@
       <div class="card">
         <div class="summary-bar">
           <div>
-            <div class="score-big" id="tfScoreText">0 / 50 Correct</div>
+            <div class="score-big" id="tfScoreText">0 / 90 Correct</div>
             <div class="muted">Official DME Question 1 style — watch out for classic physics traps!</div>
           </div>
           <button type="button" class="btn btn-ghost" id="resetTfBtn">Reset T/F Answers</button>
@@ -456,7 +457,7 @@
       <div class="card">
         <div class="summary-bar">
           <div>
-            <div class="score-big" id="fillScoreText">0 / 50 Correct</div>
+            <div class="score-big" id="fillScoreText">0 / 90 Correct</div>
             <div class="muted">Official DME Question 2 style — smart case-insensitive grader accepts unit/term aliases (e.g. <code>tesla</code> or <code>T</code>, <code>4.2</code>).</div>
           </div>
           <button type="button" class="btn btn-ghost" id="resetFillBtn">Reset Fill Answers</button>
@@ -471,7 +472,7 @@
       <div class="card">
         <div class="summary-bar">
           <div>
-            <div class="score-big" id="mcqScoreText">0 / 50 Correct</div>
+            <div class="score-big" id="mcqScoreText">0 / 90 Correct</div>
             <div class="muted">Official DME Question 3 style — 4 options (A–D) across all 13 textbook chapters.</div>
           </div>
           <button type="button" class="btn btn-ghost" id="resetMcqBtn">Reset MCQ Answers</button>
@@ -516,7 +517,7 @@
     </section>
 
     <footer>
-      Myanmar Grade 12 Physics Section A Speed Arena • 150 Curated Objective Items • Best-score history saved under <code>phy_seca_sim_v1</code>
+      Myanmar Grade 12 Physics Section A Speed Arena • 270 Curated Objective Items • Best-score history saved under <code>phy_seca_sim_v1</code>
     </footer>
   </main>
 
@@ -922,6 +923,366 @@
     "ans": true,
     "exp": "This is the second postulate of special relativity: c = 3.0 × 10⁸ m s⁻¹ in all inertial frames regardless of source or observer motion.",
     "mm": "လေဟာနယ်ရှိ အလင်းအလျင် c သည် မည်သည့် inertial observer အတွက်မဆို အမြဲတူညီသည် (Special Relativity ဒုတိယအခြေခံချက်)။"
+  },
+  {
+    "id": "TF51",
+    "ch": 1,
+    "sec": "1.1",
+    "q": "The spinning of the Earth about its own polar axis is rotational motion, whereas a satellite revolving around the Earth executes circular motion.",
+    "ans": true,
+    "exp": "Rotational motion occurs when an extended rigid body turns about an internal axis (e.g. Earth on its axis, a whole Ferris wheel, or fan blades); circular motion describes a body or point moving along a circular path around an external centre (e.g. an orbiting satellite or a Ferris wheel seat).",
+    "mm": "ကမ္ဘာသည် မိမိဝင်ရိုးပေါ်လည်ပတ်ခြင်းသည် rotational motion ဖြစ်ပြီး ဂြိုဟ်တုက ကမ္ဘာကိုပတ်ခြင်းသည် circular motion ဖြစ်သည်။"
+  },
+  {
+    "id": "TF52",
+    "ch": 1,
+    "sec": "1.1",
+    "q": "All particles in a rotating rigid body share the same tangential speed v, regardless of how far they lie from the axis of rotation.",
+    "ans": false,
+    "exp": "Every particle of a rotating rigid body has the SAME angular velocity ω, but DIFFERENT tangential speeds v = rω that increase with distance r from the axis.",
+    "mm": "Rigid body တစ်ခုတွင် အမှုန်တိုင်း၏ angular velocity ω တူညီသော်လည်း v = rω ဖြစ်၍ ဝင်ရိုးမှဝေးလေ tangential speed ပိုမြန်လေဖြစ်သည်။"
+  },
+  {
+    "id": "TF53",
+    "ch": 1,
+    "sec": "1.1",
+    "q": "During rotation, a rigid body does not deform and the separation between any two of its particles stays constant.",
+    "ans": true,
+    "exp": "By definition, a rigid body maintains a fixed shape and size so the distance between every pair of particles remains invariant during motion.",
+    "mm": "Rigid body သည် ပုံသဏ္ဌာန်မပြောင်းလဲဘဲ မည်သည့်အမှုန်နှစ်ခုကြား အကွာအဝေးမဆို အမြဲကိန်းသေဖြစ်သည်။"
+  },
+  {
+    "id": "TF54",
+    "ch": 1,
+    "sec": "1.2",
+    "q": "Facing an analogue wall clock, the angular velocity vector ω of the clockwise-moving second hand points perpendicularly out of the clock face toward you.",
+    "ans": false,
+    "exp": "By the right-hand rule, curling the fingers of your right hand clockwise along the second hand's rotation makes your thumb point INTO the clock face, away from the viewer.",
+    "mm": "Right-hand rule အရ လက်ချောင်းများကို နာရီလက်တံအတိုင်းကွေးလျှင် လက်မသည် နာရီမျက်နှာပြင်အတွင်းဘက် (into the clock face) သို့ ညွှန်ပြသည်။"
+  },
+  {
+    "id": "TF55",
+    "ch": 1,
+    "sec": "1.3",
+    "q": "When a spinning wheel slows down (decreasing angular speed), the tangential acceleration a_t of a point on its rim points opposite to its linear velocity v.",
+    "ans": true,
+    "exp": "Tangential acceleration changes speed: it acts in the same direction as v when ω increases, and opposite to v when ω decreases.",
+    "mm": "လည်ပတ်နှုန်း ω နှေးသွားလျှင် tangential acceleration a_t သည် အလျင် v နှင့် ဆန့်ကျင်ဘက်သို့ ဦးတည်သည်။"
+  },
+  {
+    "id": "TF56",
+    "ch": 1,
+    "sec": "1.3",
+    "q": "In non-uniform circular motion with non-zero tangential acceleration (a_t ≠ 0), the angle between the resultant linear acceleration and the centripetal acceleration is exactly 90°.",
+    "ans": false,
+    "exp": "Because the resultant acceleration a is the vector sum of perpendicular components a_c and a_t (both non-zero), the angle between a and a_c satisfies tan φ = a_t / a_c, so it is strictly less than 90°.",
+    "mm": "a သည် a_c နှင့် a_t တို့၏ ရလဒ် vector ဖြစ်သောကြောင့် a နှင့် a_c ကြားထောင့်သည် 90° ထက် အမြဲငယ် (< 90°) သည်။"
+  },
+  {
+    "id": "TF57",
+    "ch": 2,
+    "sec": "2.1",
+    "q": "On a banked highway curve, the inner edge of the roadway is built higher than the outer edge.",
+    "ans": false,
+    "exp": "A banked road raises the OUTER edge above the inner edge so the normal reaction tilts inward toward the centre of the curve.",
+    "mm": "လမ်းကွေ့စောင်း (banked curve) တွင် အပြင်ဘက်အနား (outer edge) ကို အတွင်းဘက်အနားထက် ပိုမြှင့်ထားရသည်။"
+  },
+  {
+    "id": "TF58",
+    "ch": 2,
+    "sec": "2.1",
+    "q": "The banking angle θ of a sloped curved track is defined as the angle between the road surface and the vertical.",
+    "ans": false,
+    "exp": "The banking angle θ is always measured between the tilted road surface and the HORIZONTAL plane.",
+    "mm": "Banking angle θ ကို လမ်းမျက်နှာပြင်နှင့် ရေပြင်ညီမျဉ်း (horizontal) ကြားမှ တိုင်းတာသည်။ ဒေါင်လိုက်မှ မဟုတ်ပါ။"
+  },
+  {
+    "id": "TF59",
+    "ch": 2,
+    "sec": "2.1",
+    "q": "At the exact design (limiting) speed of a banked curve, friction between the tyres and the road is not required to keep the vehicle on its circular path.",
+    "ans": true,
+    "exp": "At v = √(rg tan θ), the horizontal component of the normal force (N sin θ) alone supplies the full required centripetal force.",
+    "mm": "သတ်မှတ်အမြန်နှုန်း v = √(rg tan θ) တွင် N sin θ တစ်ခုတည်းက ဗဟိုဆွဲအားပေးနိုင်၍ ပွတ်တိုက်အား (friction) မလိုအပ်ပါ။"
+  },
+  {
+    "id": "TF60",
+    "ch": 2,
+    "sec": "2.1",
+    "q": "For vehicles travelling at the same speed, a curve with a larger radius allows a smaller banking angle.",
+    "ans": true,
+    "exp": "From tan θ = v²/(rg), banking angle θ decreases as curve radius r increases for a given speed v.",
+    "mm": "tan θ = v²/(rg) ဖြစ်သောကြောင့် အကွေ့အချင်းဝက် r ကြီးလေ စောင်းထောင့် θ သေးလေဖြစ်သည်။"
+  },
+  {
+    "id": "TF61",
+    "ch": 2,
+    "sec": "2.2",
+    "q": "When a ball is swung on a string in a circle, the centrifugal force is a real Newton's third-law reaction force acting outward on the ball.",
+    "ans": false,
+    "exp": "Centrifugal force is an apparent (fictitious) outward effect due to inertia; it is NOT a real physical reaction force acting on the orbiting ball.",
+    "mm": "Centrifugal force သည် inertia ကြောင့် ခံစားရသော အတုအယောင်အားဖြစ်ပြီး ဘောလုံးပေါ်သက်ရောက်သော အစစ်အမှန် reaction force မဟုတ်ပါ။"
+  },
+  {
+    "id": "TF62",
+    "ch": 2,
+    "sec": "2.1",
+    "q": "At the bottom of a vertical circular path, the net force on a revolving object is directed vertically upward toward the centre.",
+    "ans": true,
+    "exp": "At the lowest point, upward tension (or normal force) exceeds downward weight so the resultant centripetal force F_net = T − mg points upward toward the centre.",
+    "mm": "ဒေါင်လိုက်စက်ဝိုင်း၏ အနိမ့်ဆုံးအမှတ်တွင် အပေါ်တင်းအားက အလေးချိန်ထက်ကြီး၍ ရလဒ်အား (net force) သည် ဗဟိုဘက် အပေါ်သို့ဦးတည်သည်။"
+  },
+  {
+    "id": "TF63",
+    "ch": 3,
+    "sec": "3.1",
+    "q": "In physics, a fluid is defined as any substance—liquid or gas—that flows because it offers no permanent resistance to deforming forces.",
+    "ans": true,
+    "exp": "Both liquids and gases are fluids because they deform continuously under applied shear stress and cannot permanently resist shape-changing forces.",
+    "mm": "အရည်နှင့် ဓာတ်ငွေ့နှစ်မျိုးစလုံးသည် ပုံပျက်စေသောအားကို အမြဲတမ်းမခုခံနိုင်၍ စီးဆင်းနိုင်သော fluid များဖြစ်သည်။"
+  },
+  {
+    "id": "TF64",
+    "ch": 3,
+    "sec": "3.1",
+    "q": "Surface tension and capillarity belong to hydrostatics (liquids at rest), whereas steady pipe flow belongs to hydrodynamics.",
+    "ans": true,
+    "exp": "Hydrostatics deals with equilibrium properties of liquids at rest (including surface tension and capillarity); hydrodynamics studies fluids in motion.",
+    "mm": "Surface tension နှင့် capillarity သည် ရပ်နေသောအရည် (Hydrostatics) ဖြစ်ပြီး ရွေ့လျားစီးဆင်းမှုသည် Hydrodynamics ဖြစ်သည်။"
+  },
+  {
+    "id": "TF65",
+    "ch": 3,
+    "sec": "3.1",
+    "q": "Liquids such as hydraulic car brake oil are practically incompressible and keep a nearly constant density at constant temperature.",
+    "ans": true,
+    "exp": "Because liquid molecules are closely packed, their volume and density change negligibly under pressure at fixed temperature, making liquids ideal for hydraulic brakes.",
+    "mm": "ကားဘရိတ်ဆီကဲ့သို့ အရည်များသည် ဖိသိပ်၍မရသလောက်ဖြစ်ပြီး အပူချိန်တူလျှင် သိပ်သည်းဆ ကိန်းသေဖြစ်သည်။"
+  },
+  {
+    "id": "TF66",
+    "ch": 3,
+    "sec": "3.2",
+    "q": "In laminar fluid flow, smooth streamlines cross one another repeatedly as fluid velocity fluctuates randomly.",
+    "ans": false,
+    "exp": "In laminar flow, fluid layers glide smoothly along non-crossing streamlines (e.g. a gentle sea breeze). Crossing, whirling, and fluctuating flow is turbulent flow (e.g. a storm).",
+    "mm": "Laminar flow တွင် streamline များ လုံးဝမဖြတ်တောက်ဘဲ ချောမွေ့စွာစီးသည်။ ရှုပ်ထွေးမွှေနှောက်စီးခြင်းမှာ turbulent flow ဖြစ်သည်။"
+  },
+  {
+    "id": "TF67",
+    "ch": 3,
+    "sec": "3.4",
+    "q": "Fluid viscosity is an extensive property whose value increases whenever you take a larger mass of the same liquid.",
+    "ans": false,
+    "exp": "Viscosity is an INTENSIVE property of a substance; it depends on the fluid's nature and temperature, not on the sample's mass or volume.",
+    "mm": "Viscosity သည် ပမာဏပေါ်မမူတည်သော intensive property ဖြစ်သည် (extensive မဟုတ်ပါ)။"
+  },
+  {
+    "id": "TF68",
+    "ch": 3,
+    "sec": "3.4",
+    "q": "Gases possess viscosity, and unlike liquids, the viscosity of a gas increases when its temperature rises.",
+    "ans": true,
+    "exp": "Higher temperature speeds up gas molecules and increases momentum exchange between adjacent gas layers, causing gas viscosity to increase with temperature.",
+    "mm": "ဓာတ်ငွေ့များတွင်လည်း viscosity ရှိပြီး အပူချိန်မြင့်လေ ဓာတ်ငွေ့ viscosity တိုးလေဖြစ်သည် (အရည်နှင့် ပြောင်းပြန်)။"
+  },
+  {
+    "id": "TF69",
+    "ch": 3,
+    "sec": "3.4",
+    "q": "Once a falling sphere in a viscous fluid reaches terminal velocity, the net force acting on the sphere becomes zero.",
+    "ans": true,
+    "exp": "As speed grows, upward viscous drag grows until upward drag plus buoyancy exactly balances downward weight, making net force zero and speed constant.",
+    "mm": "Terminal velocity ရောက်လျှင် အပေါ်ခုခံအား + ပေါလောပေါ်အား = အလေးချိန် ဖြစ်၍ ရလဒ်အား (net force) = 0 ဖြစ်သည်။"
+  },
+  {
+    "id": "TF70",
+    "ch": 3,
+    "sec": "3.5",
+    "q": "A dense metal paperclip, coin, or razor blade—as well as a water strider insect—can rest on clean water because cohesive forces make the surface behave like a stretched elastic skin.",
+    "ans": true,
+    "exp": "Cohesive attraction among surface water molecules creates surface tension, forming an elastic-like film that supports small dense objects placed gently on top.",
+    "mm": "Cohesion ကြောင့်ဖြစ်သော မျက်နှာပြင်တင်းအားသည် ကြွပ်ဆတ်သားရေပြားကဲ့သို့ ဖြစ်နေ၍ သင်တုန်းဓား၊ ကလစ်နှင့် ရေပိုးကောင်များကို ထမ်းထားနိုင်သည်။"
+  },
+  {
+    "id": "TF71",
+    "ch": 3,
+    "sec": "3.6",
+    "q": "Doubling the internal diameter of a clean glass capillary tube doubles the height to which water rises inside it.",
+    "ans": false,
+    "exp": "Capillary rise h = (2γ cos θ)/(ρgr) is inversely proportional to tube radius r (and diameter), so doubling the diameter HALVES the capillary rise.",
+    "mm": "h ∝ 1/r ဖြစ်သောကြောင့် ပြွန်အချင်း ၂ ဆကြီးလျှင် ရေတက်အမြင့် ထက်ဝက် (half) သာ ရှိတော့မည်။"
+  },
+  {
+    "id": "TF72",
+    "ch": 4,
+    "sec": "4.1",
+    "q": "Renewable energy sources are categorized as non-conventional sources, whereas finite sources like coal, oil, natural gas, and nuclear uranium are conventional non-renewable sources.",
+    "ans": true,
+    "exp": "Conventional (non-renewable) energy comes from finite fossil and nuclear reserves; non-conventional (renewable) energy comes from naturally replenished sources such as solar, wind, hydro, biomass, and geothermal.",
+    "mm": "Renewable = non-conventional ဖြစ်ပြီး coal, oil, natural gas, nuclear တို့သည် conventional (non-renewable) ဖြစ်သည်။"
+  },
+  {
+    "id": "TF73",
+    "ch": 4,
+    "sec": "4.1",
+    "q": "Every deposit of coal formed by coalification has an identical chemical composition.",
+    "ans": false,
+    "exp": "Coalification transforms decomposed plants under high temperature and pressure over geological time, producing coal whose composition varies widely depending on depth, temperature, pressure, and original plant matter.",
+    "mm": "Coalification ဖြစ်စဉ်အပူချိန်နှင့်ဖိအား ကွာခြားမှုကြောင့် ကျောက်မီးသွေး၏ ဓာတုဖွဲ့စည်းပုံသည် တစ်နေရာနှင့်တစ်နေရာ မတူညီပါ။"
+  },
+  {
+    "id": "TF74",
+    "ch": 4,
+    "sec": "4.1",
+    "q": "Nuclear-powered ships can sail for long durations without refuelling, and nuclear reactors also yield radioisotope by-products valuable in medicine.",
+    "ans": true,
+    "exp": "Nuclear fuel has immense energy density allowing long voyages without refuelling, and reactor-produced radioisotopes are widely applied in medical diagnosis and therapy.",
+    "mm": "နျူကလီးယားသင်္ဘောများသည် လောင်စာပြန်ဖြည့်ရန်မလိုဘဲ ကာလရှည်သွားနိုင်ပြီး ဘေးထွက် radioisotope များကို ဆေးပညာတွင် သုံးသည်။"
+  },
+  {
+    "id": "TF75",
+    "ch": 4,
+    "sec": "4.2",
+    "q": "On a clear summer noon, the solar irradiance reaching Earth's surface equals the full solar constant of 1350 W m⁻².",
+    "ans": false,
+    "exp": "The solar constant above the atmosphere is about 1350 W m⁻², but atmospheric absorption and scattering reduce peak clear-summer-noon irradiance at Earth's surface to about 1000 W m⁻².",
+    "mm": "လေထုအပြင်ဘက် Solar constant မှာ 1350 W m⁻² ဖြစ်သော်လည်း မြေပြင်ပေါ် နေ့လယ်ခင်းတွင် 1000 W m⁻² ခန့်သာ ရောက်ရှိသည်။"
+  },
+  {
+    "id": "TF76",
+    "ch": 4,
+    "sec": "4.3",
+    "q": "Windmills are specifically designed to generate grid electricity, whereas wind turbines only produce mechanical work such as pumping water.",
+    "ans": false,
+    "exp": "It is the other way around: windmills convert wind into direct mechanical energy (grinding grain, pumping water), while wind turbines convert wind into electrical energy.",
+    "mm": "ပြောင်းပြန်ဖြစ်နေသည် — Windmill သည် စက်မှုစွမ်းအင် (mechanical) ထုတ်ပြီး Wind turbine က လျှပ်စစ် (electricity) ထုတ်သည်။"
+  },
+  {
+    "id": "TF77",
+    "ch": 4,
+    "sec": "4.3",
+    "q": "A diversion (run-of-river) hydroelectric facility channels part of a flowing river through a canal or penstock and may not require constructing a large dam.",
+    "ans": true,
+    "exp": "Unlike impoundment plants that rely on a large storage dam and reservoir, diversion (run-of-river) facilities divert a portion of river flow without needing a huge dam.",
+    "mm": "Diversion (run-of-river) ရေအားလျှပ်စစ်စက်ရုံသည် ဆည်ကြီးဆောက်ရန်မလိုဘဲ မြစ်ရေတစ်စိတ်တစ်ပိုင်းကို လွှဲယူမောင်းနှင်သည်။"
+  },
+  {
+    "id": "TF78",
+    "ch": 4,
+    "sec": "4.3",
+    "q": "Hydroelectric power plants cause no direct air-quality pollution during electricity generation, yet their reservoirs can still disrupt migratory fish and trap downstream sediments.",
+    "ans": true,
+    "exp": "Hydropower emits no operational air pollutants, but dams flood flat basins, trap nutrient-rich sediments, hinder migratory fish, act as heat sinks, cause anaerobic plant decay, and create mosquito breeding grounds.",
+    "mm": "ရေအားလျှပ်စစ်သည် လေထုညစ်ညမ်းမှုမရှိသော်လည်း နုန်းမြေပိတ်ဆို့ခြင်း၊ ရွှေ့ပြောင်းငါးများကို ထိခိုက်ခြင်းစသည့် သဘာဝပတ်ဝန်းကျင်သက်ရောက်မှုများရှိသည်။"
+  },
+  {
+    "id": "TF79",
+    "ch": 4,
+    "sec": "4.4",
+    "q": "Ocean tides used in tidal barrage power plants are driven mainly by the gravitational attraction of the Sun rather than the Moon.",
+    "ans": false,
+    "exp": "Because the Moon is much closer to Earth than the Sun, tidal rises and falls are driven primarily by the Moon's gravitational pull.",
+    "mm": "ဒီရေအတက်အကျသည် နေထက် ကမ္ဘာနှင့်ပိုနီးသော လ (Moon) ၏ ဆွဲငင်အားကြောင့် အဓိကဖြစ်ပေါ်သည်။"
+  },
+  {
+    "id": "TF80",
+    "ch": 4,
+    "sec": "4.4",
+    "q": "An Ocean Thermal Energy Conversion (OTEC) plant requires a temperature difference of at least 20 K (20 °C) between warm surface water and cold water about 2 km deep to boil a volatile working fluid such as ammonia.",
+    "ans": true,
+    "exp": "OTEC uses warm surface seawater (≥ 20 °C warmer than deep water at ~2 km) to vaporize a low-boiling volatile liquid like ammonia to spin a turbine, then condenses it with deep cold water.",
+    "mm": "OTEC တွင် မျက်နှာပြင်ရေနှင့် အနက် 2 km ရှိ ရေအေးကြား အပူချိန်ခြားနားမှု အနည်းဆုံး 20 K (20 °C) ရှိမှ ammonia ကဲ့သို့ volatile liquid ကို ဆူပွက်စေနိုင်သည်။"
+  },
+  {
+    "id": "TF81",
+    "ch": 4,
+    "sec": "4.5",
+    "q": "A wind power plant operates without requiring either a boiler or cooling water.",
+    "ans": true,
+    "exp": "Unlike coal, gas, or nuclear thermal stations, wind turbines directly convert wind kinetic energy to electricity with zero boiler fuel and zero cooling water consumption.",
+    "mm": "လေအားလျှပ်စစ်စက်ရုံသည် ဘွိုင်လာ (boiler) နှင့် အအေးခံရေ (cooling water) လုံးဝမလိုအပ်ပါ။"
+  },
+  {
+    "id": "TF82",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "Metals that are good conductors of electricity are generally good conductors of heat as well because both rely heavily on free electrons.",
+    "ans": true,
+    "exp": "Mobile free electrons rapidly transport both electric charge and thermal kinetic energy through metallic lattices.",
+    "mm": "သတ္တုများရှိ လွတ်လပ်သောအီလက်ထရွန် (free electrons) များကြောင့် လျှပ်စစ်ကူးကောင်းသောသတ္တုများသည် အပူကူးလည်းကောင်းသည်။"
+  },
+  {
+    "id": "TF83",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "Heat transfer by convection occurs readily inside solid copper rods as well as in liquids and gases.",
+    "ans": false,
+    "exp": "Convection requires bulk movement of fluid matter, so it occurs ONLY in fluids (liquids and gases) and never in solids.",
+    "mm": "Convection သည် အရည်နှင့်ဓာတ်ငွေ့ (fluids) များတွင်သာ ဖြစ်ပေါ်ပြီး အစိုင်အခဲ (solids) တွင် လုံးဝမဖြစ်နိုင်ပါ။"
+  },
+  {
+    "id": "TF84",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "An object at 0 °C or −10 °C does not emit any thermal radiation because it is cold.",
+    "ans": false,
+    "exp": "ALL bodies with an absolute temperature above 0 K (absolute zero) emit thermal radiation—including objects at −10 °C (263 K) and 0 °C (273 K).",
+    "mm": "0 K (absolute zero) ထက်မြင့်သော မည်သည့်အရာဝတ္ထုမဆို (−10 °C နှင့် 0 °C အပါအဝင်) အပူဖြာထွက်မှု (radiation) အမြဲထုတ်လွှတ်သည်။"
+  },
+  {
+    "id": "TF85",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "Because emissivity depends on radiation wavelength (frequency), a surface that looks shiny in visible light can still emit or absorb infrared or ultraviolet radiation effectively.",
+    "ans": true,
+    "exp": "Emissivity e is not fixed across the whole electromagnetic spectrum; it varies with wavelength/frequency, so visible shininess does not guarantee low IR or UV emissivity.",
+    "mm": "Emissivity သည် လှိုင်းအလျား/ကြိမ်နှုန်းပေါ် မူတည်သဖြင့် မြင်နိုင်သောအလင်းတွင် တောက်ပြောင်နေသော်လည်း IR/UV ကို စုပ်ယူ/ထုတ်လွှတ်နိုင်သည်။"
+  },
+  {
+    "id": "TF86",
+    "ch": 5,
+    "sec": "5.2",
+    "q": "By the Zeroth Law of Thermodynamics, two objects in thermal equilibrium must possess the exact same amount of heat.",
+    "ans": false,
+    "exp": "Thermal equilibrium means the two bodies have the same TEMPERATURE (so no net heat flows between them), NOT the same amount of heat or internal energy.",
+    "mm": "Zeroth Law အရ thermal equilibrium တွင် အပူချိန် (temperature) တူညီခြင်းသာဖြစ်ပြီး အပူပမာဏ (heat) တူရန်မလိုပါ။"
+  },
+  {
+    "id": "TF87",
+    "ch": 5,
+    "sec": "5.2",
+    "q": "When a gas expands very slowly at constant temperature so that Q = W, the total internal energy stored inside the gas must itself equal zero.",
+    "ans": false,
+    "exp": "Careful trap! In an isothermal process (ΔT = 0), the CHANGE in internal energy ΔU = 0 (so Q = W), but the internal energy U itself is non-zero and remains constant.",
+    "mm": "အရေးကြီးထောင်ချောက် — Isothermal တွင် ΔU = 0 (ပြောင်းလဲမှုသုည) ဖြစ်သော်လည်း U ကိုယ်တိုင်သည် 0 မဟုတ်ပါ (ကိန်းသေဖြစ်သည်)။"
+  },
+  {
+    "id": "TF88",
+    "ch": 5,
+    "sec": "5.2",
+    "q": "In the standard First Law convention ΔU = Q − W, Q is positive when heat is added to the system (negative when removed), and W is positive when work is done by the system (negative when done on the system).",
+    "ans": true,
+    "exp": "+Q means heat absorbed by the system (−Q = heat lost); +W means expansion work done BY the system (−W = compression work done ON the system).",
+    "mm": "+Q = အပူဝင်၊ −Q = အပူထွက်၊ +W = စနစ်ကအလုပ်လုပ် (ပြန့်ကား)၊ −W = စနစ်ပေါ်အလုပ်လုပ် (ဖိသိပ်)။"
+  },
+  {
+    "id": "TF89",
+    "ch": 5,
+    "sec": "5.3",
+    "q": "Although called a four-stroke engine, one complete cycle of a gasoline (Otto) engine involves six distinct processes, including two constant-volume stages where the piston does not move.",
+    "ans": true,
+    "exp": "The six processes are: intake stroke, compression stroke, explosion (piston stationary, constant V), power stroke, valve exhaust (piston stationary, constant V), and exhaust stroke.",
+    "mm": "ဓာတ်ဆီအင်ဂျင်တွင် 4 stroke အပြင် ပစ္စတင်မရွေ့သော explosion နှင့် valve exhaust ၂ ခုပေါင်း၍ စုစုပေါင်း ဖြစ်စဉ် ၆ ခုရှိသည်။"
+  },
+  {
+    "id": "TF90",
+    "ch": 5,
+    "sec": "5.3",
+    "q": "A real engine operating between two heat reservoirs can surpass the efficiency of a hypothetical Carnot engine working between the same temperatures.",
+    "ans": false,
+    "exp": "Carnot's theorem states that no real engine operating between T_H and T_C can exceed the efficiency of a reversible Carnot engine, which sets the theoretical upper limit.",
+    "mm": "စိတ်ကူးယဉ် Carnot engine သည် အမြင့်ဆုံးဖြစ်နိုင်သော စွမ်းဆောင်ရည်ကန့်သတ်ချက် (upper limit) ဖြစ်၍ မည်သည့်အင်ဂျင်မှ မကျော်နိုင်ပါ။"
   }
 ];
     const FILL_BANK = [
@@ -1656,6 +2017,594 @@
     ],
     "exp": "Louis de Broglie proposed wave-particle duality for matter: λ = h / (mv).",
     "mm": "ရွေ့လျားနေသော အမှုန်များ၏ လှိုင်းအလျား λ = h/p ကို de Broglie wavelength ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB51",
+    "ch": 1,
+    "sec": "1.1",
+    "q": "An extended object that does not deform during rotation, keeping the distance between any two of its particles constant, is called a _____ body.",
+    "display": "rigid",
+    "accept": [
+      "rigid",
+      "rigid body"
+    ],
+    "exp": "A rigid body maintains fixed inter-particle distances so all particles rotate together with a common angular velocity ω.",
+    "mm": "လည်ပတ်စဉ် ပုံသဏ္ဌာန်မပျက်ဘဲ အမှုန်ချင်းအကွာအဝေး ကိန်းသေရှိသောအရာကို rigid body ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB52",
+    "ch": 1,
+    "sec": "1.1",
+    "q": "As a rigid body turns, the circular plane traced by each particle is _____ to the axis of rotation.",
+    "display": "perpendicular",
+    "accept": [
+      "perpendicular",
+      "normal",
+      "at right angles",
+      "90 degrees",
+      "orthogonal"
+    ],
+    "exp": "Every particle revolves in a circle lying in a plane perpendicular (normal) to the fixed rotation axis.",
+    "mm": "အမှုန်တိုင်း၏ လည်ပတ်ရာစက်ဝိုင်းမျက်နှာပြင်သည် လည်ပတ်ဝင်ရိုးနှင့် ထောင့်မှန်ကျ (perpendicular) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB53",
+    "ch": 1,
+    "sec": "1.2",
+    "q": "The direction of the angular velocity vector ω along the axis of rotation is determined using the _____ rule.",
+    "display": "right-hand",
+    "accept": [
+      "right-hand",
+      "right hand",
+      "righthand",
+      "right-hand rule",
+      "right hand rule"
+    ],
+    "exp": "Curl the fingers of your right hand in the direction of rotation; your extended thumb points along the angular velocity vector ω.",
+    "mm": "Angular velocity vector ၏ ဦးတည်ချက်ကို right-hand rule ဖြင့် ဆုံးဖြတ်သည်။"
+  },
+  {
+    "id": "FB54",
+    "ch": 1,
+    "sec": "1.3",
+    "q": "Because centripetal acceleration always acts along the radius toward the centre of the circular path, it is also known as _____ acceleration.",
+    "display": "radial",
+    "accept": [
+      "radial",
+      "radial acceleration"
+    ],
+    "exp": "Centripetal acceleration a_c = v²/r = rω² is directed radially inward and is equally called radial acceleration.",
+    "mm": "Centripetal acceleration သည် အချင်းဝက်တစ်လျှောက် ဗဟိုဘက်သို့ဦးတည်သောကြောင့် radial acceleration ဟုလည်း ခေါ်သည်။"
+  },
+  {
+    "id": "FB55",
+    "ch": 1,
+    "sec": "1.3",
+    "q": "For a particle moving along a circle of radius r, the ratios s/θ, v/ω, and a_t/α are all equal to _____.",
+    "display": "r (radius)",
+    "accept": [
+      "r",
+      "radius",
+      "the radius",
+      "r (radius)"
+    ],
+    "exp": "Since s = rθ, v = rω, and a_t = rα, each linear-to-angular ratio equals the circular radius r.",
+    "mm": "s = rθ, v = rω, a_t = rα ဖြစ်သဖြင့် s/θ = v/ω = a_t/α = r (အချင်းဝက်) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB56",
+    "ch": 1,
+    "sec": "1.2",
+    "q": "Looking at the front of a ceiling fan that rotates clockwise while speeding up, its angular acceleration vector α points _____ the plane of rotation (away from the viewer).",
+    "display": "into",
+    "accept": [
+      "into",
+      "inward",
+      "into the plane",
+      "into the page",
+      "away from viewer"
+    ],
+    "exp": "Clockwise rotation gives ω pointing into the plane; because angular speed is increasing, α points in the same direction as ω (into the plane).",
+    "mm": "နာရီလက်တံအတိုင်း အရှိန်တင်လည်ပတ်လျှင် ω နှင့် α နှစ်ခုစလုံး မျက်နှာပြင်အတွင်းဘက် (into) သို့ ညွှန်ပြသည်။"
+  },
+  {
+    "id": "FB57",
+    "ch": 2,
+    "sec": "2.1",
+    "q": "When an aeroplane banks (tilts) to execute a horizontal circular turn, the required centripetal force is provided by the horizontal component of the upward _____ force.",
+    "display": "lift",
+    "accept": [
+      "lift",
+      "lift force",
+      "upward lift",
+      "aerodynamic lift"
+    ],
+    "exp": "Upward lift acts perpendicular to the plane's body; tilting the wings directs a horizontal component of lift toward the centre of the turn.",
+    "mm": "လေယာဉ်ကွေ့ရန် စောင်းလိုက်သောအခါ အပေါ်ပင့်အား (lift force) ၏ ရေပြင်ညီအစိတ်အပိုင်းက ဗဟိုဆွဲအားပေးသည်။"
+  },
+  {
+    "id": "FB58",
+    "ch": 2,
+    "sec": "2.1",
+    "q": "On a frictionless banked highway curve, the vertical component of the normal reaction force balances the _____ of the car.",
+    "display": "weight",
+    "accept": [
+      "weight",
+      "mg",
+      "gravitational force",
+      "weight of the car"
+    ],
+    "exp": "Resolving the tilted normal force gives N cos θ = mg (balancing weight) and N sin θ = mv²/r (providing centripetal force).",
+    "mm": "Banked curve တွင် Normal force ၏ ဒေါင်လိုက်အစိတ်အပိုင်း N cos θ သည် ကား၏ အလေးချိန် (weight = mg) ကို မျှခြေထိန်းပေးသည်။"
+  },
+  {
+    "id": "FB59",
+    "ch": 2,
+    "sec": "2.2",
+    "q": "The apparent outward force felt by a rider during a sharp turn is a fictitious effect caused by the rider's own _____.",
+    "display": "inertia",
+    "accept": [
+      "inertia"
+    ],
+    "exp": "Due to inertia, a moving body resists changes in direction and tends to continue straight ahead, creating the sensation of an outward centrifugal push.",
+    "mm": "ကားကွေ့စဉ် အပြင်သို့တွန်းခံရသလို ခံစားရခြင်းမှာ ခန္ဓာကိုယ်၏ inertia ကြောင့် ဖြစ်သည်။"
+  },
+  {
+    "id": "FB60",
+    "ch": 2,
+    "sec": "2.2",
+    "q": "A laboratory centrifuge separates denser suspended particles from liquids using the _____ principle accelerated by rapid circular rotation.",
+    "display": "sedimentation",
+    "accept": [
+      "sedimentation",
+      "sedimentation principle"
+    ],
+    "exp": "High radial acceleration mimics intensified gravity, rapidly driving denser particles outward to settle by sedimentation.",
+    "mm": "Laboratory centrifuge သည် လျင်မြန်စွာလည်ပတ်စေပြီး အနည်ထိုင်ခြင်း (sedimentation) နိယာမဖြင့် အမှုန်များကို ခွဲထုတ်သည်။"
+  },
+  {
+    "id": "FB61",
+    "ch": 2,
+    "sec": "2.2",
+    "q": "A centrifugal pump is a hydraulic machine that converts rotational mechanical energy into _____ energy (or pressure energy) of a fluid.",
+    "display": "hydraulic",
+    "accept": [
+      "hydraulic",
+      "hydraulic energy",
+      "pressure",
+      "pressure energy",
+      "hydraulic/pressure"
+    ],
+    "exp": "A spinning impeller imparts kinetic energy to the fluid and converts it into hydraulic/pressure energy to lift or transport liquids.",
+    "mm": "Centrifugal pump သည် စက်မှုစွမ်းအင်ကို အရည်၏ hydraulic (သို့) pressure စွမ်းအင်အဖြစ် ပြောင်းလဲပေးသည်။"
+  },
+  {
+    "id": "FB62",
+    "ch": 2,
+    "sec": "2.2",
+    "q": "A centrifugal governor is a mechanical feedback device used to measure and regulate the rotational _____ of an engine or machine.",
+    "display": "speed",
+    "accept": [
+      "speed",
+      "rotational speed",
+      "angular speed",
+      "machine speed"
+    ],
+    "exp": "As engine speed rises, rotating flyweights move outward and automatically throttle fuel/steam supply to keep machine speed steady.",
+    "mm": "Centrifugal governor သည် စက်/အင်ဂျင်၏ လည်ပတ်အမြန်နှုန်း (speed) ကို တိုင်းတာထိန်းညှိပေးသော ကိရိယာဖြစ်သည်။"
+  },
+  {
+    "id": "FB63",
+    "ch": 3,
+    "sec": "3.1",
+    "q": "The branch of fluid mechanics dealing with liquids at rest (such as surface tension and capillarity) is called _____.",
+    "display": "hydrostatics",
+    "accept": [
+      "hydrostatics",
+      "hydrostatic",
+      "fluid statics"
+    ],
+    "exp": "Hydrostatics studies equilibrium liquids at rest, while hydrodynamics studies liquids in motion.",
+    "mm": "ရပ်နေသောအရည်များကို လေ့လာသည့်ဘာသာရပ်ကို hydrostatics ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB64",
+    "ch": 3,
+    "sec": "3.2",
+    "q": "In steady laminar flow, the smooth path followed by a fluid particle—everywhere tangent to the velocity vector—is called a _____.",
+    "display": "streamline",
+    "accept": [
+      "streamline",
+      "stream line",
+      "streamlines"
+    ],
+    "exp": "Every fluid particle passing a given point follows the exact same streamline in steady laminar flow.",
+    "mm": "တည်ငြိမ်စီးဆင်းမှုတွင် အရည်အမှုန်များ လိုက်ပါစီးဆင်းသော ချောမွေ့သည့်လမ်းကြောင်းကို streamline ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB65",
+    "ch": 3,
+    "sec": "3.3",
+    "q": "The curved sideways or vertical deflection of a spinning ball travelling through air due to asymmetric airflow pressure is called the _____ effect.",
+    "display": "Magnus",
+    "accept": [
+      "magnus",
+      "magnus effect"
+    ],
+    "exp": "A spinning ball drags boundary air faster on one side and slower on the opposite side, generating a Bernoulli pressure difference called the Magnus effect.",
+    "mm": "လည်ပတ်နေသောဘောလုံး လေထဲတွင် လမ်းကြောင်းကွေးညွတ်သွားခြင်းကို Magnus effect ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB66",
+    "ch": 3,
+    "sec": "3.4",
+    "q": "The SI unit of dynamic viscosity (1 N s m⁻² = 1 Pa·s) is also named one _____ (symbol Pl).",
+    "display": "poiseuille",
+    "accept": [
+      "poiseuille",
+      "pl",
+      "poiseuille (pl)"
+    ],
+    "exp": "1 poiseuille (1 Pl) = 1 Pa·s = 1 N s m⁻² = 10 poise.",
+    "mm": "Dynamic viscosity ၏ SI ယူနစ် 1 Pa·s ကို poiseuille (Pl) ဟုလည်း ခေါ်သည်။"
+  },
+  {
+    "id": "FB67",
+    "ch": 3,
+    "sec": "3.4",
+    "q": "The tangential shearing force per unit area between adjacent fluid layers is called _____ stress, and is proportional to the velocity gradient.",
+    "display": "shear",
+    "accept": [
+      "shear",
+      "shearing",
+      "shear stress",
+      "shearing stress"
+    ],
+    "exp": "Newton's law of viscosity states that shear stress (F/A) = η (dv/dy), directly proportional to the velocity gradient.",
+    "mm": "ဧရိယာတစ်ယူနစ်ပေါ်သက်ရောက်သော ဖြတ်တောက်အားကို shear stress ဟုခေါ်ပြီး velocity gradient နှင့် တိုက်ရိုက်အချိုးကျသည်။"
+  },
+  {
+    "id": "FB68",
+    "ch": 3,
+    "sec": "3.4",
+    "q": "Dynamic (absolute) viscosity measures internal resistance under an external force, whereas _____ viscosity measures a fluid's flow resistance under gravity (ν = η/ρ).",
+    "display": "kinematic",
+    "accept": [
+      "kinematic",
+      "kinematic viscosity"
+    ],
+    "exp": "Kinematic viscosity ν = η / ρ describes fluid flow driven solely by gravity, unlike dynamic (absolute) viscosity η under an external shearing force.",
+    "mm": "ပြင်ပအားကြောင့်စီးဆင်းမှုကို dynamic viscosity ဟုခေါ်ပြီး ကမ္ဘာ့ဆွဲအား (gravity) အောက်စီးဆင်းမှုကို kinematic viscosity ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB69",
+    "ch": 3,
+    "sec": "3.5",
+    "q": "The SI unit of surface tension γ (force per unit length) is _____.",
+    "display": "N m⁻¹",
+    "accept": [
+      "n/m",
+      "n m-1",
+      "n m^-1",
+      "n m⁻¹",
+      "newton per meter",
+      "newton per metre",
+      "newtons per meter",
+      "newtons per metre",
+      "j/m2",
+      "j m-2",
+      "j m^-2",
+      "j m⁻²"
+    ],
+    "exp": "Surface tension γ = F/l has SI unit newton per metre (N m⁻¹, equivalent to J m⁻²).",
+    "mm": "Surface tension ၏ SI ယူနစ်သည် N m⁻¹ (သို့) J m⁻² ဖြစ်သည်။"
+  },
+  {
+    "id": "FB70",
+    "ch": 3,
+    "sec": "3.6",
+    "q": "The attractive intermolecular force between molecules of DIFFERENT substances (such as water and glass) is called _____ force.",
+    "display": "adhesive",
+    "accept": [
+      "adhesive",
+      "adhesion",
+      "adhesive force"
+    ],
+    "exp": "Adhesion binds unlike molecules (water to glass), while cohesion binds like molecules (water to water).",
+    "mm": "မတူညီသောပစ္စည်းမော်လီကျူးများကြား ဆွဲအားကို adhesive force (adhesion) ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB71",
+    "ch": 3,
+    "sec": "3.6",
+    "q": "In a clean narrow glass tube of 1 mm internal bore diameter, pure water rises by capillary action to a height of approximately _____ cm.",
+    "display": "5",
+    "accept": [
+      "5",
+      "5 cm",
+      "5.0",
+      "5.0 cm",
+      "about 5",
+      "about 5 cm"
+    ],
+    "exp": "Using h = 2γ/(ρgr) for water in clean glass with diameter 1 mm (r = 0.5 mm) gives a classic textbook rise of roughly 5 cm (actually ~3–5 cm, quoted in the Myanmar G12 textbook as ~5 cm).",
+    "mm": "အတွင်းအချင်း 1 mm ရှိသော ဖန်ပြွန်ငယ်ထဲတွင် ရေသည် ခန့်မှန်းခြေ 5 cm အထိ မြင့်တက်သည် (ကျောင်းသုံးစာအုပ်အချက်အလက်)။"
+  },
+  {
+    "id": "FB72",
+    "ch": 4,
+    "sec": "4.1",
+    "q": "Roughly _____ % of the world's conventional oil reserves are estimated to have already been discovered.",
+    "display": "90",
+    "accept": [
+      "90",
+      "90%",
+      "ninety",
+      "ninety percent"
+    ],
+    "exp": "The Grade 12 Physics textbook notes that about 90% of global oil reserves have already been located, highlighting the urgency of renewable energy.",
+    "mm": "ကမ္ဘာ့ရေနံသိုက်များ၏ 90% ခန့်ကို ရှာဖွေတွေ့ရှိပြီးဖြစ်သည်ဟု ပြဋ္ဌာန်းစာအုပ်တွင် ဖော်ပြထားသည်။"
+  },
+  {
+    "id": "FB73",
+    "ch": 4,
+    "sec": "4.1",
+    "q": "The natural process in which buried decomposed plant matter slowly converts into coal under high temperature and pressure is called _____.",
+    "display": "coalification",
+    "accept": [
+      "coalification"
+    ],
+    "exp": "Coalification compacts and alters ancient plant debris under high heat and pressure into peat, lignite, bituminous coal, and anthracite.",
+    "mm": "အပင်ရုပ်ကြွင်းများ အပူချိန်နှင့်ဖိအားမြင့်အောက်တွင် ကျောက်မီးသွေးအဖြစ်ပြောင်းလဲခြင်းကို coalification ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB74",
+    "ch": 4,
+    "sec": "4.2",
+    "q": "The solar irradiance (sunlight energy arriving per unit area on a surface) is commonly referred to as _____.",
+    "display": "insolation",
+    "accept": [
+      "insolation",
+      "solar insolation"
+    ],
+    "exp": "Insolation (incident solar radiation) measures the sunlight power received per square metre on a given area.",
+    "mm": "မျက်နှာပြင်တစ်ခုပေါ်ကျရောက်သော နေရောင်ခြည်ပြင်းအား (solar irradiance) ကို insolation ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB75",
+    "ch": 4,
+    "sec": "4.2",
+    "q": "The solar constant—the average solar irradiance just outside Earth's atmosphere—is approximately _____ W m⁻².",
+    "display": "1350",
+    "accept": [
+      "1350",
+      "1350 w m-2",
+      "1350 w/m2",
+      "1350 w m⁻²",
+      "1350 w m^-2",
+      "1.35 kw/m2"
+    ],
+    "exp": "Above Earth's atmosphere, incoming solar irradiance is 1350 W m⁻² (while clear-summer-noon irradiance at Earth's surface is ~1000 W m⁻²).",
+    "mm": "ကမ္ဘာ့လေထုအပြင်ဘက်ရှိ Solar constant မှာ 1350 W m⁻² ဖြစ်သည် (မြေပြင်ပေါ်တွင် 1000 W m⁻² ခန့်ဖြစ်သည်)။"
+  },
+  {
+    "id": "FB76",
+    "ch": 4,
+    "sec": "4.3",
+    "q": "To avoid ground-level turbulence and reach stronger winds, commercial wind turbine towers are typically at least _____ m high.",
+    "display": "30",
+    "accept": [
+      "30",
+      "30 m",
+      "30m",
+      "30 meters",
+      "30 metres"
+    ],
+    "exp": "Wind speed increases and becomes less turbulent above 30 m height, so utility wind turbine towers are built 30 m or taller.",
+    "mm": "လေတိုက်နှုန်းပိုကောင်းပြီး ငြိမ်သက်စေရန် Wind turbine မျှော်စင်များကို အနည်းဆုံး 30 m မြင့်အောင် ဆောက်လုပ်သည်။"
+  },
+  {
+    "id": "FB77",
+    "ch": 4,
+    "sec": "4.3",
+    "q": "In an impoundment hydroelectric plant (dam → pressure head → conduit → turbine → generator → transformers), the enclosed water conduit feeding the turbine is called a _____.",
+    "display": "penstock",
+    "accept": [
+      "penstock",
+      "penstock pipe"
+    ],
+    "exp": "A penstock is the heavy pressurized pipe conveying water from the reservoir head down to spin the hydroelectric turbine blades.",
+    "mm": "ဆည်ရေကို ဖိအားဖြင့် တာဘိုင်ဆီသို့ ပို့ဆောင်ပေးသော ရေပိုက်ကြီးကို penstock ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB78",
+    "ch": 4,
+    "sec": "4.4",
+    "q": "A dam-like wall constructed across a narrow coastal opening or estuary to trap tidal water and drive turbines is called a tidal _____.",
+    "display": "barrage",
+    "accept": [
+      "barrage",
+      "tidal barrage"
+    ],
+    "exp": "A tidal barrage spans a narrow bay or estuary to capture high-tide water and release it through turbines as the tide ebbs.",
+    "mm": "ကျဉ်းမြောင်းသော ပင်လယ်ဝ/ကွေ့ကို ပိတ်ဆောက်၍ ဒီရေစွမ်းအင်ထုတ်သော တမံကို tidal barrage ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB79",
+    "ch": 4,
+    "sec": "4.4",
+    "q": "Thermochemical pyrolysis and gasification of biomass inside gasifiers produces a combustible gas mixture of CO and H₂ known as _____.",
+    "display": "syngas",
+    "accept": [
+      "syngas",
+      "synthesis gas",
+      "syn gas"
+    ],
+    "exp": "Gasifiers convert solid biomass at high temperatures with limited oxygen into synthesis gas (syngas, mainly CO + H₂).",
+    "mm": "Gasifier ထဲတွင် biomass ကို အပူပေးပြောင်းလဲရာမှရသော CO + H₂ ဓာတ်ငွေ့အရောကို syngas ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB80",
+    "ch": 4,
+    "sec": "4.4",
+    "q": "The chemical process that converts vegetable oils or animal fats into biodiesel is called _____.",
+    "display": "transesterification",
+    "accept": [
+      "transesterification"
+    ],
+    "exp": "Transesterification reacts triglycerides (plant oils or animal fats) with alcohol to produce biodiesel fuel.",
+    "mm": "ဟင်းသီးဟင်းရွက်ဆီနှင့် တိရစ္ဆာန်အဆီများမှ biodiesel ထုတ်လုပ်သော ဓာတုဖြစ်စဉ်ကို transesterification ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB81",
+    "ch": 4,
+    "sec": "4.5",
+    "q": "Besides acting as potent greenhouse gases, chlorofluorocarbons (CFCs) destroy the Earth's protective stratospheric _____ layer.",
+    "display": "ozone",
+    "accept": [
+      "ozone",
+      "ozone layer",
+      "o3"
+    ],
+    "exp": "Chlorine atoms released from CFCs catalytically break down stratospheric ozone (O₃), increasing harmful UV radiation reaching Earth.",
+    "mm": "CFC ဓာတ်ငွေ့များသည် ကမ္ဘာကို UV ရောင်ခြည်မှ ကာကွယ်ပေးသော အိုဇုန်း (ozone) အလွှာကို ပျက်စီးစေသည်။"
+  },
+  {
+    "id": "FB82",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "The SI unit of thermal conductivity κ in Fourier's law of conduction is _____.",
+    "display": "W m⁻¹ K⁻¹",
+    "accept": [
+      "w m-1 k-1",
+      "w m^-1 k^-1",
+      "w/(m k)",
+      "w/(m·k)",
+      "w/mk",
+      "w m⁻¹ k⁻¹",
+      "w m-1 c-1",
+      "w/(m c)",
+      "watt per meter kelvin",
+      "watt per metre kelvin",
+      "j s-1 m-1 k-1"
+    ],
+    "exp": "From H = κA(ΔT/Δx), κ = HΔx/(AΔT) has SI unit W m⁻¹ K⁻¹ (equivalent to W m⁻¹ °C⁻¹).",
+    "mm": "Thermal conductivity κ ၏ SI ယူနစ်သည် W m⁻¹ K⁻¹ ဖြစ်သည်။"
+  },
+  {
+    "id": "FB83",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "In heat conduction, the rate of heat flow H (in W) is called heat current, whereas the heat flow per unit cross-sectional area H/A (in W m⁻²) is called heat _____ density.",
+    "display": "flux",
+    "accept": [
+      "flux",
+      "heat flux",
+      "flux density"
+    ],
+    "exp": "Heat flux density q = H/A = κ(dT/dx) is measured in W m⁻², while heat current H = dQ/dt is measured in watts (W).",
+    "mm": "H (W) ကို heat current ဟုခေါ်ပြီး H/A (W m⁻²) ကို heat flux density ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB84",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "In a household hot-water tank heated by a lower boiler, less-dense hot water rises by convection and is drawn off from the _____ of the storage tank.",
+    "display": "top",
+    "accept": [
+      "top",
+      "upper part",
+      "top of the tank"
+    ],
+    "exp": "Hot water rising from the boiler collects at the top of the insulated storage tank while cooler denser water sinks to the bottom to be reheated.",
+    "mm": "အပူပေးထားသောရေနွေးသည် သိပ်သည်းဆနည်း၍ အပေါ်တက်သောကြောင့် ရေနွေးပိုက်ကို တိုင်ကီ၏ အပေါ်ပိုင်း (top) မှ ထုတ်ယူသည်။"
+  },
+  {
+    "id": "FB85",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "Because opaque solids absorb incoming thermal radiation within a few microns of their outer boundary, thermal radiation is considered a _____ phenomenon.",
+    "display": "surface",
+    "accept": [
+      "surface",
+      "surface phenomenon"
+    ],
+    "exp": "In opaque solids, radiant absorption and emission take place in a microscopic skin layer at the surface rather than deep inside the bulk.",
+    "mm": "အလင်းမပေါက်သောအစိုင်အခဲများတွင် အပူဖြာထွက်မှုစုပ်ယူခြင်းသည် မျက်နှာပြင်အလွှာပါး (microns) ၌သာဖြစ်၍ surface phenomenon ဖြစ်သည်။"
+  },
+  {
+    "id": "FB86",
+    "ch": 5,
+    "sec": "5.2",
+    "q": "A thermodynamic change performed very slowly so the system passes through a continuous sequence of near-equilibrium states is called a _____ process.",
+    "display": "quasi-static",
+    "accept": [
+      "quasi-static",
+      "quasistatic",
+      "quasi static",
+      "quasi-static process"
+    ],
+    "exp": "A quasi-static process proceeds slowly enough that pressure and temperature stay uniform throughout the system at every instant.",
+    "mm": "စနစ်ကို အလွန်ဖြည်းညင်းစွာ ပြောင်းလဲစေသောဖြစ်စဉ်ကို quasi-static process ဟုခေါ်သည်။"
+  },
+  {
+    "id": "FB87",
+    "ch": 5,
+    "sec": "5.2",
+    "q": "Unlike internal energy U, neither heat Q nor work W is stored inside a body; both represent energy in _____.",
+    "display": "transit",
+    "accept": [
+      "transit",
+      "transfer",
+      "energy in transit"
+    ],
+    "exp": "Heat and work exist only while energy is being transferred across a system boundary—they are energy in transit, not state properties.",
+    "mm": "အပူ Q နှင့် အလုပ် W တို့သည် စနစ်ထဲသိုလှောင်ထားသောအရာမဟုတ်ဘဲ ကူးပြောင်းနေသောစွမ်းအင် (energy in transit) ဖြစ်သည်။"
+  },
+  {
+    "id": "FB88",
+    "ch": 5,
+    "sec": "5.3",
+    "q": "For an ideal 4-stroke gasoline engine with compression ratio r = 8 and γ = 1.4, the theoretical thermal efficiency is approximately _____ %.",
+    "display": "56",
+    "accept": [
+      "56",
+      "56%",
+      "56.5",
+      "56.5%",
+      "56.47",
+      "56.47%"
+    ],
+    "exp": "η = (1 − 1/8⁰·⁴) × 100% = (1 − 1/2.297) × 100% ≈ 56% (textbook benchmark value).",
+    "mm": "r = 8, γ = 1.4 အတွက် ဓာတ်ဆီအင်ဂျင်၏ သီအိုရီစွမ်းဆောင်ရည်မှာ 56% ဖြစ်သည် (ကျောင်းသုံးစာအုပ်တန်ဖိုး)။"
+  },
+  {
+    "id": "FB89",
+    "ch": 5,
+    "sec": "5.3",
+    "q": "During the intake stroke of a diesel engine, only pure _____ enters the cylinder before fuel is sprayed in by an injector.",
+    "display": "air",
+    "accept": [
+      "air",
+      "pure air",
+      "fresh air"
+    ],
+    "exp": "Unlike a gasoline engine that intakes an air-fuel mixture, a diesel engine draws in only air, compresses it to high temperature, and then injects fuel for self-ignition.",
+    "mm": "ဒီဇယ်အင်ဂျင်၏ intake stroke တွင် လေ (air) တစ်မျိုးတည်းသာ ဝင်ရောက်ပြီး ဖိသိပ်ပြီးမှ injector ဖြင့် လောင်စာဖျန်းပေးသည်။"
+  },
+  {
+    "id": "FB90",
+    "ch": 5,
+    "sec": "5.3",
+    "q": "Lord _____ proposed using an ideal Carnot engine as an absolute thermodynamic thermometer via the relation Q_H / Q_C = T_H / T_C.",
+    "display": "Kelvin",
+    "accept": [
+      "kelvin",
+      "lord kelvin",
+      "william thomson"
+    ],
+    "exp": "Because Carnot efficiency depends only on reservoir temperatures and not on the working substance, Lord Kelvin defined the absolute temperature scale from Q_H/Q_C = T_H/T_C.",
+    "mm": "Carnot engine ကို အပူချိန်တိုင်းကိရိယာ (thermometer) အဖြစ် အသုံးပြုရန် အဆိုပြုခဲ့သူမှာ Lord Kelvin ဖြစ်သည်။"
   }
 ];
     const MCQ_BANK = [
@@ -2358,6 +3307,606 @@
     "ans": 1,
     "exp": "Length contraction gives L = L₀√(1 − v²/c²) < L₀.",
     "mm": "Length contraction အရ အလင်းအလျင်နီးပါးရွေ့လျားနေသော အရာဝတ္ထု၏ အလျားသည် တိုသွား (contracts) သည်ဟု တိုင်းတာရသည်။"
+  },
+  {
+    "id": "MC51",
+    "ch": 1,
+    "sec": "1.1",
+    "q": "Which of the following is an example of circular motion rather than rotational motion of an extended body about its own axis?",
+    "opts": [
+      "The Earth spinning on its polar axis",
+      "A whole ceiling fan spinning about its central shaft",
+      "A single passenger seat moving around a turning Ferris wheel",
+      "A bicycle wheel spinning on a stationary stand"
+    ],
+    "ans": 2,
+    "exp": "A Ferris wheel seat (or the tip of a fan blade, or an orbiting satellite) moves around an external centre in circular motion, whereas the entire Ferris wheel, fan, or spinning Earth undergoes rotational motion.",
+    "mm": "Ferris wheel တစ်ခုလုံးလည်ခြင်းသည် rotational motion ဖြစ်ပြီး ထိုင်ခုံတစ်ခုတည်း ပတ်သွားခြင်း (သို့) ပန်ကာအဖျားရွေ့ခြင်းသည် circular motion ဖြစ်သည်။"
+  },
+  {
+    "id": "MC52",
+    "ch": 1,
+    "sec": "1.1",
+    "q": "Points A and B lie on a rigid rotating disc at distances 4 cm and 12 cm from the central axis. Which statement is TRUE?",
+    "opts": [
+      "A and B have the same angular velocity ω, while B has three times the tangential speed of A",
+      "A and B have the same tangential speed v, while B has greater ω",
+      "B has a smaller angular velocity ω than A",
+      "Both points have identical linear velocity vectors at every instant"
+    ],
+    "ans": 0,
+    "exp": "In a rigid body, ω is identical for all particles, and tangential speed v = rω is proportional to radius r (12/4 = 3×).",
+    "mm": "Rigid body တွင် ω တူညီပြီး v = rω ဖြစ်၍ အချင်းဝက် ၃ ဆဝေးသော B ၏ tangential speed သည် A ထက် ၃ ဆကြီးသည်။"
+  },
+  {
+    "id": "MC53",
+    "ch": 1,
+    "sec": "1.2",
+    "q": "The second hand of a working wall clock sweeps clockwise at constant angular speed. What is the direction of its angular acceleration vector α?",
+    "opts": [
+      "Into the clock face",
+      "Out of the clock face",
+      "Along the second hand toward the rim",
+      "None of these (α = 0 because ω is constant)"
+    ],
+    "ans": 3,
+    "exp": "Classic trap! While ω points into the clock face, the second hand moves at constant angular speed, so Δω = 0 and α = 0 (no direction).",
+    "mm": "နာရီစက္ကန့်လက်တံသည် အမြန်နှုန်းကိန်းသေ (constant ω) ဖြင့်သွား၍ α = 0 ဖြစ်သောကြောင့် ဦးတည်ချက်မရှိ (None of these) ဖြစ်သည်။"
+  },
+  {
+    "id": "MC54",
+    "ch": 1,
+    "sec": "1.2",
+    "q": "Looking directly at a flywheel rotating clockwise as it gradually SLOWS DOWN, which way does its angular acceleration vector α point?",
+    "opts": [
+      "Into the flywheel face",
+      "Out of the flywheel face toward the viewer",
+      "Clockwise along the rim",
+      "Radially inward toward the axle"
+    ],
+    "ans": 1,
+    "exp": "By the right-hand rule, clockwise rotation gives ω pointing INTO the face. Because the wheel is decelerating, α points opposite to ω—OUT of the face toward the viewer.",
+    "mm": "နာရီလက်တံအတိုင်းလည်၍ ω သည် အတွင်းဘက်ညွှန်သည်။ အရှိန်နှေး (slowing down) နေသဖြင့် α သည် ω နှင့်ဆန့်ကျင်ဘက် (out of the face) သို့ ညွှန်သည်။"
+  },
+  {
+    "id": "MC55",
+    "ch": 1,
+    "sec": "1.3",
+    "q": "When the angular speed ω of a revolving particle is INCREASING, how is its tangential acceleration a_t directed relative to its linear velocity v?",
+    "opts": [
+      "Opposite to v",
+      "Perpendicular to v toward the centre",
+      "In the same direction as v",
+      "Parallel to the axis of rotation"
+    ],
+    "ans": 2,
+    "exp": "Increasing speed requires tangential acceleration a_t along the exact same direction as instantaneous velocity v.",
+    "mm": "ω တိုးလာလျှင် a_t သည် အလျင် v နှင့် တစ်ထပ်တည်း (same direction) ဦးတည်သည်။"
+  },
+  {
+    "id": "MC56",
+    "ch": 1,
+    "sec": "1.3",
+    "q": "For a particle in non-uniform circular motion (where both a_t ≠ 0 and a_c ≠ 0), the angle φ between the resultant linear acceleration a and the centripetal acceleration a_c is always:",
+    "opts": [
+      "Equal to 0°",
+      "Less than 90° (0° < φ < 90°)",
+      "Equal to 90°",
+      "Greater than 90°"
+    ],
+    "ans": 1,
+    "exp": "Since a_t ⊥ a_c with both magnitudes positive, tan φ = a_t / a_c > 0, giving an acute angle strictly between 0° and 90°.",
+    "mm": "a_t နှင့် a_c နှစ်ခုစလုံး သုညမဟုတ်သဖြင့် ရလဒ်အရှိန် a နှင့် a_c ကြားထောင့်သည် 90° ထက် အမြဲငယ် (< 90°) သည်။"
+  },
+  {
+    "id": "MC57",
+    "ch": 2,
+    "sec": "2.1",
+    "q": "In level flight, an aeroplane's upward lift force acts perpendicular to its wings/body. When the pilot tilts (banks) the plane to turn horizontally, what supplies the centripetal force?",
+    "opts": [
+      "The horizontal component of the lift force",
+      "The vertical component of the aeroplane's weight",
+      "Air resistance along the tail",
+      "The vertical component of the lift force"
+    ],
+    "ans": 0,
+    "exp": "Banking tilts the lift vector inward: its vertical component still balances weight mg while its horizontal component provides centripetal force mv²/r.",
+    "mm": "လေယာဉ်စောင်းကွေ့သောအခါ Lift force ၏ ရေပြင်ညီအစိတ်အပိုင်း (horizontal component) က ဗဟိုဆွဲအားပေးသည်။"
+  },
+  {
+    "id": "MC58",
+    "ch": 2,
+    "sec": "2.1",
+    "q": "Which statement accurately describes the limiting (design) speed v = √(rg tan θ) on a frictionless banked curve?",
+    "opts": [
+      "It decreases as the banking angle θ increases",
+      "It depends directly on the mass of the vehicle",
+      "It increases with banking angle θ and is independent of the vehicle's mass",
+      "It requires strong tyre friction to hold even at the exact design speed"
+    ],
+    "ans": 2,
+    "exp": "From N sin θ = mv²/r and N cos θ = mg, mass m cancels out; v = √(rg tan θ) rises with θ and r, requiring no friction at that exact speed.",
+    "mm": "v = √(rg tan θ) တွင် ဒြပ်ထု m မပါဝင်ဘဲ banking angle θ ကြီးလေ limiting speed မြင့်လေဖြစ်သည်။"
+  },
+  {
+    "id": "MC59",
+    "ch": 2,
+    "sec": "2.2",
+    "q": "How do the magnitude and apparent direction of centrifugal force compare with those of centripetal force in uniform circular motion?",
+    "opts": [
+      "Smaller in magnitude and tangent to the circle",
+      "Equal in magnitude and radially outward (opposite to centripetal force)",
+      "Equal in magnitude and radially inward",
+      "Twice as large and directed along the axis"
+    ],
+    "ans": 1,
+    "exp": "In a rotating reference frame, the apparent centrifugal force has the same magnitude mv²/r as centripetal force but seems directed radially outward.",
+    "mm": "Centrifugal force သည် centripetal force နှင့် ပမာဏတူပြီး ဦးတည်ချက်ဆန့်ကျင်ဘက် (ဗဟိုမှအပြင်သို့) ဖြစ်သည်။"
+  },
+  {
+    "id": "MC60",
+    "ch": 2,
+    "sec": "2.2",
+    "q": "Which laboratory device relies on high radial acceleration and the sedimentation principle to separate suspended components of different densities?",
+    "opts": [
+      "Centrifugal governor",
+      "Mercury barometer",
+      "Venturi flowmeter",
+      "Laboratory centrifuge"
+    ],
+    "ans": 3,
+    "exp": "A laboratory centrifuge spins sample tubes at high speed so radial acceleration rapidly sediments denser particles to the outer end.",
+    "mm": "သိပ်သည်းဆမတူသောအမှုန်များကို sedimentation နိယာမဖြင့် ခွဲထုတ်ပေးသောကိရိယာမှာ Laboratory centrifuge ဖြစ်သည်။"
+  },
+  {
+    "id": "MC61",
+    "ch": 2,
+    "sec": "2.2",
+    "q": "Which pair correctly matches a centrifugal device with its primary function?",
+    "opts": [
+      "Centrifugal pump → converts mechanical energy to hydraulic/pressure energy; Centrifugal governor → regulates machine speed",
+      "Centrifugal pump → regulates engine speed; Centrifugal governor → separates blood cells",
+      "Centrifugal governor → converts hydraulic energy to electricity; Laboratory centrifuge → pumps water uphill",
+      "Centrifugal pump → measures banking angle; Centrifugal governor → creates friction"
+    ],
+    "ans": 0,
+    "exp": "A centrifugal pump turns mechanical input into fluid hydraulic/pressure energy, whereas a centrifugal governor measures and regulates engine/machine speed.",
+    "mm": "Centrifugal pump = စက်မှုစွမ်းအင်မှ hydraulic/pressure စွမ်းအင်ပြောင်း၊ Centrifugal governor = စက်အမြန်နှုန်းထိန်းညှိ။"
+  },
+  {
+    "id": "MC62",
+    "ch": 2,
+    "sec": "2.1",
+    "q": "A bob tied to a cord swings through the lowest point (bottom) of a vertical circle. What is the direction of the net force on the bob at that instant?",
+    "opts": [
+      "Vertically downward",
+      "Horizontally along the tangent",
+      "Vertically upward toward the centre of the circle",
+      "Zero because tension cancels weight"
+    ],
+    "ans": 2,
+    "exp": "To curve upward around the bottom of the circle, tension must exceed weight (T > mg), yielding a net centripetal force pointing vertically upward.",
+    "mm": "အနိမ့်ဆုံးအမှတ်တွင် T > mg ဖြစ်သဖြင့် ရလဒ်အား (net force) သည် ဗဟိုဘက် အပေါ်သို့ဦးတည်သည်။"
+  },
+  {
+    "id": "MC63",
+    "ch": 3,
+    "sec": "3.1",
+    "q": "Why are gases readily compressible—obeying Boyle's law (P–V) and Charles' law (V–T)—whereas liquids are treated as incompressible?",
+    "opts": [
+      "Gas molecules have large empty spaces between them, while liquid molecules are tightly packed",
+      "Gases have stronger cohesive forces than liquids",
+      "Liquids have zero intermolecular forces",
+      "Gases offer permanent resistance to deforming forces"
+    ],
+    "ans": 0,
+    "exp": "Wide intermolecular spacing lets gases compress easily under pressure (Boyle's law) or expand with temperature (Charles' law), unlike closely packed liquids.",
+    "mm": "ဓာတ်ငွေ့မော်လီကျူးများကြား နေရာလွတ်ကျယ်သဖြင့် ဖိသိပ်၍ရပြီး Boyle's law နှင့် Charles' law ကို လိုက်နာသည်။"
+  },
+  {
+    "id": "MC64",
+    "ch": 3,
+    "sec": "3.2",
+    "q": "Which pair correctly illustrates laminar flow versus turbulent flow?",
+    "opts": [
+      "Raging storm wind (laminar) vs gentle sea breeze (turbulent)",
+      "Gentle sea breeze (laminar) vs violent storm wind (turbulent)",
+      "Whirling river rapids (laminar) vs slow oil in a narrow tube (turbulent)",
+      "Both sea breeze and storm are always laminar"
+    ],
+    "ans": 1,
+    "exp": "A steady, gentle sea breeze moves in smooth non-crossing layers (laminar), whereas a violent storm has irregular, whirling velocities (turbulent).",
+    "mm": "ပင်လယ်လေညင်း (sea breeze) သည် laminar flow ဥပမာဖြစ်ပြီး မုန်တိုင်း (storm) သည် turbulent flow ဥပမာဖြစ်သည်။"
+  },
+  {
+    "id": "MC65",
+    "ch": 3,
+    "sec": "3.2",
+    "q": "Water flows steadily at a volume flow rate of 2 m³ s⁻¹ through a pipe section of diameter x. What is the volume flow rate when the same pipe widens to diameter 2x?",
+    "opts": [
+      "0.5 m³ s⁻¹",
+      "1.0 m³ s⁻¹",
+      "4.0 m³ s⁻¹",
+      "2 m³ s⁻¹"
+    ],
+    "ans": 3,
+    "exp": "Continuity trap! Speed drops to one-quarter when diameter doubles (area × 4), so the VOLUME FLOW RATE Q = Av stays completely unchanged at 2 m³ s⁻¹.",
+    "mm": "အလွန်မေးလေ့ရှိသောထောင်ချောက် — ပိုက်အချင်း ၂ ဆကျယ်သွားလျှင် အလျင် ၄ ပုံ ၁ ပုံ နှေးသွားသော်လည်း volume flow rate (A·v) မှာ 2 m³ s⁻¹ အတိုင်း မပြောင်းလဲပါ။"
+  },
+  {
+    "id": "MC66",
+    "ch": 3,
+    "sec": "3.3",
+    "q": "How does Bernoulli's principle explain the upward lift on an aeroplane wing (aerofoil)?",
+    "opts": [
+      "Air flows slower above the curved upper surface, raising pressure on top",
+      "Air flows faster over the curved upper surface, creating lower pressure above than below",
+      "Static air pressure is identical above and below the wing",
+      "Air stops completely underneath the wing"
+    ],
+    "ans": 1,
+    "exp": "Faster airflow above the cambered top surface reduces static pressure there relative to the slower, higher-pressure air beneath, producing upward lift.",
+    "mm": "တောင်ပံအပေါ်ဘက်တွင် လေစီးပိုမြန်၍ ဖိအားနည်းသွားပြီး အောက်ဘက်ဖိအားပိုကြီးသဖြင့် အပေါ်ပင့်အား (lift) ဖြစ်ပေါ်သည်။"
+  },
+  {
+    "id": "MC67",
+    "ch": 3,
+    "sec": "3.3",
+    "q": "Why can gale-force cyclone winds blow the roof upward off a house?",
+    "opts": [
+      "High-speed wind rushing above the roof reduces outside air pressure below the higher still-air pressure inside the house",
+      "Fast wind above the roof creates much higher downward pressure on top",
+      "Air inside the house flows faster than the external cyclone",
+      "Surface tension pulls the roof upward"
+    ],
+    "ans": 0,
+    "exp": "By Bernoulli's principle, rapid airflow over the roof lowers pressure above it, so the higher static pressure inside pushes the roof upward.",
+    "mm": "အမိုးပေါ် လေပြင်းတိုက်သောအခါ အပြင်ဖိအားကျဆင်းသွားပြီး အိမ်အတွင်းရှိ ပိုမြင့်သောလေဖိအားက အမိုးကို အပေါ်သို့တွန်းလှန်သည်။"
+  },
+  {
+    "id": "MC68",
+    "ch": 3,
+    "sec": "3.3",
+    "q": "A ball travelling to the right through still air spins CLOCKWISE (so its top surface moves right against the relative leftward airflow). Due to the Magnus effect, compared with the bottom of the ball, the top experiences:",
+    "opts": [
+      "Higher air speed and lower pressure",
+      "Lower air speed and higher pressure (deflecting the ball downward)",
+      "Identical air speed and equal pressure",
+      "Zero airflow and upward lift"
+    ],
+    "ans": 1,
+    "exp": "At the top, the rightward-moving surface opposes the leftward airflow, slowing the air and raising pressure; at the bottom, surface and airflow move together (faster air, lower pressure), pushing the ball downward.",
+    "mm": "ညာဘက်သွားပြီး နာရီလက်တံအတိုင်းလည်နေသောဘောလုံး၏ အပေါ်ဘက်တွင် လေစီးနှေး၍ ဖိအားမြင့်ပြီး အောက်ဘက်တွင် လေစီးမြန်၍ ဖိအားနည်းသဖြင့် အောက်သို့ကွေးကျသည်။"
+  },
+  {
+    "id": "MC69",
+    "ch": 3,
+    "sec": "3.3",
+    "q": "In a hand sprayer or perfume atomizer, what forces the liquid up the vertical tube toward the nozzle?",
+    "opts": [
+      "Gravity reversing inside the narrow tube",
+      "High pressure created by rapid air blowing across the nozzle tip",
+      "Higher air pressure inside the container pushing liquid toward the low-pressure fast airflow at the nozzle",
+      "Electromagnetic induction inside the bulb"
+    ],
+    "ans": 2,
+    "exp": "Squeezing the bulb sends fast-moving air across the top of the dip tube, lowering pressure there; the higher atmospheric pressure inside the bottle pushes liquid up into the jet.",
+    "mm": "Nozzle ဝတွင် လေအမြန်မှုတ်ထုတ်၍ ဖိအားနည်းသွားသောအခါ ဘူးအတွင်းရှိ ပိုမြင့်သောဖိအားက အရည်ကို အပေါ်သို့တွန်းတင်ပေးသည်။"
+  },
+  {
+    "id": "MC70",
+    "ch": 3,
+    "sec": "3.4",
+    "q": "As a small metal sphere accelerates downward from rest through a tall cylinder of viscous oil, how does the viscous drag force behave?",
+    "opts": [
+      "It decreases as the sphere speeds up",
+      "It stays zero until the sphere hits the bottom",
+      "It increases with falling speed until drag plus buoyancy equals weight at terminal velocity",
+      "It always remains larger than the sphere's weight"
+    ],
+    "ans": 2,
+    "exp": "By Stokes' law (F_d = 6πηrv), viscous drag grows proportionally with speed v until net force reaches zero at constant terminal velocity.",
+    "mm": "အလျင်မြန်လာလေ viscous drag ကြီးလာလေဖြစ်ပြီး terminal velocity ရောက်လျှင် အလေးချိန်နှင့်မျှခြေဖြစ်သွားသည်။"
+  },
+  {
+    "id": "MC71",
+    "ch": 3,
+    "sec": "3.6",
+    "q": "When a liquid wets a clean glass capillary tube (such as pure water in glass), which set of conditions holds?",
+    "opts": [
+      "Cohesion > adhesion, obtuse contact angle (> 90°), capillary depression",
+      "Adhesion > cohesion, acute contact angle (< 90°), capillary rise with h ∝ γ/r",
+      "Adhesion = cohesion, 180° contact angle, no meniscus",
+      "Cohesion > adhesion, acute contact angle, capillary rise"
+    ],
+    "ans": 1,
+    "exp": "Wetting liquids have stronger adhesion to glass than internal cohesion, giving a concave meniscus with an acute contact angle and rise h = 2γ cos θ / (ρgr) ∝ γ/r (whereas mercury has cohesion > adhesion and an obtuse angle).",
+    "mm": "ဖန်ကိုစိုစွတ်စေသောရေတွင် adhesion > cohesion ဖြစ်၍ ထောင့်ကျဉ်း (acute angle) ဖြစ်ပေါ်ပြီး h ∝ γ/r အတိုင်း ပြွန်ထဲမြင့်တက်သည်။"
+  },
+  {
+    "id": "MC72",
+    "ch": 4,
+    "sec": "4.1",
+    "q": "Which element is the primary combustible constituent of fossil fuels, and which natural-gas hydrocarbon is also produced in swamps and during animal digestion?",
+    "opts": [
+      "Nitrogen; ammonia",
+      "Sulphur; carbon dioxide",
+      "Carbon; methane (CH₄)",
+      "Hydrogen; ozone"
+    ],
+    "ans": 2,
+    "exp": "Carbon is the main constituent of coal, oil, and natural gas; methane (CH₄) is the primary component of natural gas and is naturally generated in wetlands/swamps and ruminant animal digestion.",
+    "mm": "ရုပ်ကြွင်းလောင်စာများ၏ အဓိကပါဝင်ဓာတ်မှာ ကာဗွန် (Carbon) ဖြစ်ပြီး ရွှံ့နွံနှင့် တိရစ္ဆာန်အစာချေမှုမှ မီသိန်း (Methane) ထွက်သည်။"
+  },
+  {
+    "id": "MC73",
+    "ch": 4,
+    "sec": "4.1",
+    "q": "Besides fuels like gasoline, crude oil is the feedstock for manufacturing plastics and synthetic materials in the _____ industry, while national energy demand grows with population, urbanisation, industrialisation, net capital income, and technology.",
+    "opts": [
+      "Petrochemical",
+      "Geothermal",
+      "Hydrostatic",
+      "Acoustic"
+    ],
+    "ans": 0,
+    "exp": "Crude oil refining yields transportation fuels (gasoline, diesel) as well as petrochemical feedstocks for plastics, synthetic fibres, and chemicals.",
+    "mm": "ရေနံစိမ်းမှ ဓာတ်ဆီအပြင် ပလတ်စတစ်စသည့် petrochemical ထုတ်ကုန်များကို ထုတ်လုပ်သည်။"
+  },
+  {
+    "id": "MC74",
+    "ch": 4,
+    "sec": "4.2",
+    "q": "Roughly what percentage of incoming sunlight is absorbed or scattered by Earth's atmosphere and clouds, and what irradiance reaches Earth's surface on a clear summer noon?",
+    "opts": [
+      "10% lost; 1350 W m⁻² at surface",
+      "30% lost; 1500 W m⁻² at surface",
+      "85% lost; 200 W m⁻² at surface",
+      "54% absorbed/scattered; about 1000 W m⁻² at surface"
+    ],
+    "ans": 3,
+    "exp": "About 54% of incoming solar radiation is absorbed or scattered by the atmosphere and clouds; clear summer-noon surface irradiance is about 1000 W m⁻².",
+    "mm": "နေရောင်ခြည်၏ 54% ခန့်ကို လေထုနှင့်တိမ်များက စုပ်ယူ/ပြန့်ကြဲစေပြီး ကြည်လင်သောနွေနေ့လယ် မြေပြင်ပေါ်တွင် 1000 W m⁻² ခန့်ရောက်သည်။"
+  },
+  {
+    "id": "MC75",
+    "ch": 4,
+    "sec": "4.2",
+    "q": "Which statement accurately matches solar hardware components taught in Chapter 4?",
+    "opts": [
+      "Solar cell = p-n junction semiconductor diode generating electron-hole pairs; flat-plate collector uses copper pipes; linear Fresnel CSP uses second-stage reflectors; power tower uses a central receiver",
+      "Solar cell = iron coil; flat-plate collector uses plastic pipes; power tower uses no mirrors",
+      "Flat-plate collector creates electron-hole pairs; solar cell boils seawater directly",
+      "Linear Fresnel CSP uses underground magma; power tower uses wind blades"
+    ],
+    "ans": 0,
+    "exp": "PV cells are p-n junction diodes creating electron-hole pairs; flat-plate thermal collectors circulate fluid through blackened copper pipes; CSP includes linear Fresnel systems (with second-stage reflectors) and solar power towers (with a central receiver).",
+    "mm": "Solar cell = p-n junction (electron-hole pairs)၊ Flat-plate collector = ကြေးနီပိုက် (copper)၊ Linear Fresnel = second-stage reflectors၊ Power tower = central receiver။"
+  },
+  {
+    "id": "MC76",
+    "ch": 4,
+    "sec": "4.3",
+    "q": "A wind turbine rotor consists of 2 or 3 blades mounted on a shaft. If the blade length r is DOUBLED at the same wind speed, the available wind power becomes:",
+    "opts": [
+      "2 times as large",
+      "4 times as large",
+      "8 times as large",
+      "Unchanged"
+    ],
+    "ans": 1,
+    "exp": "Swept circular area is A = πr², so P = ½ρ(πr²)v³ ∝ r². Doubling blade length r quadruples (2² = 4×) the wind power!",
+    "mm": "P ∝ A = πr² ဖြစ်သောကြောင့် ပန်ကာအလျား r ၂ ဆရှည်လျှင် လေစွမ်းအင် 2² = 4 ဆ တိုးလာသည်။"
+  },
+  {
+    "id": "MC77",
+    "ch": 4,
+    "sec": "4.3",
+    "q": "Which hydropower plant type acts like a giant battery to store electricity, and what three factors is useful hydroelectric power directly proportional to?",
+    "opts": [
+      "Run-of-river plant; proportional to air density × wind speed³",
+      "Tidal barrage; proportional to reservoir surface temperature",
+      "Pumped storage hydropower; useful power ∝ water density × pressure head × volume flow rate",
+      "Impoundment plant; proportional to penstock diameter alone"
+    ],
+    "ans": 2,
+    "exp": "Pumped storage hydropower pumps water uphill during low demand to store electrical energy; useful hydro power P = ηρgQh ∝ density × pressure head × volume flow rate.",
+    "mm": "Pumped storage hydropower သည် လျှပ်စစ်စွမ်းအင်သိုလှောင်နိုင်ပြီး အသုံးဝင်ပါဝါသည် ရေသိပ်သည်းဆ × pressure head × volume flow rate နှင့် တိုက်ရိုက်အချိုးကျသည်။"
+  },
+  {
+    "id": "MC78",
+    "ch": 4,
+    "sec": "4.3",
+    "q": "Which set lists real environmental impacts associated with large hydroelectric dam reservoirs?",
+    "opts": [
+      "Severe coal smoke and acid rain during turbine rotation",
+      "Flooding flat basins, anaerobic decay of submerged plants (methane), blocking sediments, heat-sink effects, and mosquito breeding",
+      "Release of high-level radioactive waste into rivers",
+      "Depletion of stratospheric ozone by CFC leaks"
+    ],
+    "ans": 1,
+    "exp": "Although hydropower avoids operational air pollution, dammed reservoirs flood flat basins, cause anaerobic decay of submerged vegetation, trap downstream sediments, act as heat sinks, impede migratory fish, and breed mosquitoes.",
+    "mm": "ဆည်ကြီးများသည် မြေပြန့်ချိုင့်ဝှမ်းရေလွှမ်းခြင်း၊ ရေမြုပ်အပင်များ လေမဲ့ဆွေးမြည့်ခြင်း၊ နုန်းပိတ်ဆို့ခြင်း၊ အပူစုပ်ကန်ဖြစ်ခြင်းနှင့် ခြင်ပေါက်ပွားခြင်းတို့ကို ဖြစ်စေနိုင်သည်။"
+  },
+  {
+    "id": "MC79",
+    "ch": 4,
+    "sec": "4.4",
+    "q": "Which essential geological features enable a geothermal power plant to generate steam for driving turbines?",
+    "opts": [
+      "Deep heat from magma, hot underground rocks, and sufficient rock permeability for water circulation (with environmental mitigation)",
+      "Cold deep-ocean trenches at 2 km depth and liquid ammonia",
+      "Narrow coastal bays exposed to lunar tides",
+      "Open flat plains with wind speeds above 10 m s⁻¹"
+    ],
+    "ans": 0,
+    "exp": "Geothermal systems rely on magmatic heat warming permeable hot rock formations containing water/steam that drives steam turbines, accompanied by careful environmental mitigation.",
+    "mm": "Geothermal တွင် magma အပူ၊ ပူပြင်းသောကျောက်လွှာနှင့် ရေစိမ့်ဝင်နိုင်မှု (permeability) တို့လိုအပ်ပြီး ထွက်လာသောရေနွေးငွေ့ဖြင့် တာဘိုင်မောင်းသည်။"
+  },
+  {
+    "id": "MC80",
+    "ch": 4,
+    "sec": "4.4",
+    "q": "Which statement correctly summarizes biomass conversion methods and their products?",
+    "opts": [
+      "Direct combustion is rarely used; fermentation produces diesel oil",
+      "Anaerobic digestion produces solid coal; transesterification produces syngas",
+      "Pyrolysis uses cold seawater; direct combustion produces uranium",
+      "Direct combustion is the most common method; fermentation yields ethanol; anaerobic digestion yields biogas/biomethane"
+    ],
+    "ans": 3,
+    "exp": "Direct combustion is the most widespread biomass use; biochemical fermentation yields ethanol, anaerobic digestion yields biogas/biomethane, transesterification yields biodiesel, and pyrolysis/gasification in gasifiers yields syngas.",
+    "mm": "Direct combustion သည် အသုံးအများဆုံးဖြစ်ပြီး fermentation မှ ethanol၊ anaerobic digestion မှ biogas/biomethane ရရှိသည်။"
+  },
+  {
+    "id": "MC81",
+    "ch": 4,
+    "sec": "4.5",
+    "q": "Which toxic additive in leaded petrol impairs children's mental development and raises adult risks of high blood pressure and cancer, and which set lists major greenhouse gases?",
+    "opts": [
+      "Mercury (Hg); N₂ and O₂",
+      "Lead (Pb); CO₂, CH₄, H₂O vapour, NOₓ, and CFCs",
+      "Copper (Cu); He and Ar",
+      "Iron (Fe); H₂ and Cl₂"
+    ],
+    "ans": 1,
+    "exp": "Lead (Pb) from leaded petrol harms children's neurological development and causes adult hypertension/cancer; key greenhouse gases include CO₂, CH₄, water vapour, nitrogen oxides (NOₓ), and CFCs.",
+    "mm": "ခဲဓာတ်ပါဓာတ်ဆီမှ Lead (Pb) သည် ကလေးဦးနှောက်ဖွံ့ဖြိုးမှုကိုထိခိုက်ပြီး လူကြီးသွေးတိုး/ကင်ဆာဖြစ်စေသည်။ Greenhouse gases များမှာ CO₂, CH₄, H₂O vapour, NOₓ, CFCs တို့ဖြစ်သည်။"
+  },
+  {
+    "id": "MC82",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "Which sequence correctly orders metals from HIGHEST to LOWEST thermal conductivity, and what is the SI unit of temperature gradient (dT/dx)?",
+    "opts": [
+      "Iron > Aluminium > Copper > Silver; K m",
+      "Silver > Copper > Aluminium > Iron (with Silver > Gold); K m⁻¹",
+      "Aluminium > Silver > Iron > Copper; W m⁻²",
+      "Copper > Iron > Aluminium > Silver; J K⁻¹"
+    ],
+    "ans": 1,
+    "exp": "Thermal conductivity follows Silver > Copper > Gold > Aluminium > Iron (so Silver > Gold and Copper > Aluminium > Iron), and temperature gradient dT/dx has SI unit K m⁻¹.",
+    "mm": "အပူကူးနှုန်းအစဉ်မှာ Silver > Copper > Aluminium > Iron (Silver > Gold) ဖြစ်ပြီး temperature gradient dT/dx ၏ ယူနစ်မှာ K m⁻¹ ဖြစ်သည်။"
+  },
+  {
+    "id": "MC83",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "What causes natural convection currents to circulate inside a fluid heated from below?",
+    "opts": [
+      "Free electrons drifting through fixed atoms",
+      "Electromagnetic radiation travelling at 3 × 10⁸ m s⁻¹",
+      "Buoyant force and pressure differences because warmer fluid expands and becomes less dense",
+      "Hotter fluid becoming denser and sinking to the bottom"
+    ],
+    "ans": 2,
+    "exp": "Heated fluid expands, becoming less dense than the cooler surrounding fluid; upward buoyant force pushes the warmer fluid upward while denser cool fluid sinks.",
+    "mm": "ပူလာသောအရည်/ဓာတ်ငွေ့သည် သိပ်သည်းဆနည်းသွားပြီး buoyant force နှင့် ဖိအားခြားနားမှုကြောင့် အပေါ်တက်ကာ convection စီးကြောင်းဖြစ်ပေါ်သည်။"
+  },
+  {
+    "id": "MC84",
+    "ch": 5,
+    "sec": "5.1",
+    "q": "Which statement about thermal radiation is TRUE?",
+    "opts": [
+      "It is the fastest mode of heat transfer (3 × 10⁸ m s⁻¹ with no attenuation in vacuum), a good emitter is a good absorber, and a shiny silver-coated surface has e ≪ 1",
+      "It is slower than conduction and fades completely in empty space",
+      "A good absorber of radiation is always a very poor emitter",
+      "A shiny silver-coated thermos wall has emissivity e = 1"
+    ],
+    "ans": 0,
+    "exp": "Thermal radiation travels at the speed of light c = 3 × 10⁸ m s⁻¹ unattenuated in vacuum; good absorbers are equally good emitters, whereas shiny silvered surfaces reflect radiation and have e ≪ 1.",
+    "mm": "Radiation သည် အမြန်ဆုံး (3 × 10⁸ m s⁻¹) ဖြစ်ပြီး လေဟာနယ်တွင်အားမလျော့ပါ။ စုပ်ယူကောင်းသူသည် ထုတ်လွှတ်လည်းကောင်းပြီး ငွေရောင်တောက်မျက်နှာပြင်တွင် e ≪ 1 ဖြစ်သည်။"
+  },
+  {
+    "id": "MC85",
+    "ch": 5,
+    "sec": "5.2",
+    "q": "The internal energy U of an ideal gas depends solely on which quantity, and in which process are Q, W (= PΔV), and ΔU ALL non-zero?",
+    "opts": [
+      "Volume V; isochoric process",
+      "Pressure P; isothermal process",
+      "Absolute temperature T; isobaric process",
+      "Container material; adiabatic process"
+    ],
+    "ans": 2,
+    "exp": "Ideal-gas internal energy U depends ONLY on absolute temperature T (independent of P or V). In an isobaric (constant-pressure) expansion/compression, W = PΔV ≠ 0, ΔU ≠ 0, and Q ≠ 0.",
+    "mm": "Ideal gas ၏ U သည် အပူချိန် T တစ်ခုတည်းပေါ်သာ မူတည်သည်။ Isobaric ဖြစ်စဉ်တွင် Q, W (= PΔV), ΔU သုံးခုစလုံး 0 မဟုတ်ပါ။"
+  },
+  {
+    "id": "MC86",
+    "ch": 5,
+    "sec": "5.2",
+    "q": "For a heat engine operating in a complete continuous cycle (absorbing Q_H and rejecting Q_C), what are the net change in internal energy ΔU and net work output W per cycle?",
+    "opts": [
+      "ΔU = Q_H and W = 0",
+      "ΔU = Q_H − Q_C and W = Q_C",
+      "ΔU = 0 and W = Q_H + Q_C",
+      "ΔU = 0 and W = Q_H − Q_C"
+    ],
+    "ans": 3,
+    "exp": "Because the working substance returns to its exact initial thermodynamic state after each full cycle, ΔU = 0, so the First Law gives W = Q_net = Q_H − Q_C.",
+    "mm": "စက်ဝိုင်းတစ်ပတ်ပြည့် (complete cycle) လျှင် မူလအခြေအနေပြန်ရောက်၍ ΔU = 0 ဖြစ်ပြီး ရလဒ်အလုပ် W = Q_H − Q_C ဖြစ်သည်။"
+  },
+  {
+    "id": "MC87",
+    "ch": 5,
+    "sec": "5.3",
+    "q": "In a 4-stroke gasoline engine, during which TWO processes is the piston stationary (constant volume), and what occurs during the intake stroke?",
+    "opts": [
+      "Explosion (spark ignition, both valves closed) and valve exhaust (exhaust valve open); during intake, the piston moves down with intake valve open, exhaust closed, and cylinder pressure slightly lower than outside",
+      "Compression and power strokes; both valves remain open during intake",
+      "Intake and exhaust strokes; the spark plug fires throughout exhaust",
+      "Compression and explosion; cylinder pressure is much higher than outside during intake"
+    ],
+    "ans": 0,
+    "exp": "Gasoline 6-process cycle: (1) Intake: piston down, intake open, exhaust closed, P slightly < P_atm; (2) Compression: piston up, both closed; (3) Explosion: spark, piston stationary, both closed; (4) Power: piston down, both closed; (5) Valve exhaust: piston stationary, exhaust open; (6) Exhaust stroke: piston up, exhaust open.",
+    "mm": "Explosion နှင့် valve exhaust တွင် ပစ္စတင်မရွေ့ပါ (constant V)။ Intake တွင် ပစ္စတင်အောက်ဆင်းပြီး အဝင်ဗားပွင့်၊ အထွက်ဗားပိတ်ကာ အတွင်းဖိအားအနည်းငယ်နိမ့်သည်။"
+  },
+  {
+    "id": "MC88",
+    "ch": 5,
+    "sec": "5.3",
+    "q": "How does ignition take place in a diesel engine (which may be built as a 2-stroke or 4-stroke engine)?",
+    "opts": [
+      "A high-voltage spark plug ignites an air-fuel vapour drawn in during intake",
+      "Fuel sprayed by an injector self-ignites upon contacting the intensely hot, high-pressure compressed air",
+      "External heating coils warm the intake valve",
+      "Fuel ignites spontaneously before compression begins"
+    ],
+    "ans": 1,
+    "exp": "A diesel engine compresses pure air to very high pressure and temperature; an injector then sprays diesel fuel, which self-ignites without a spark plug.",
+    "mm": "ဒီဇယ်အင်ဂျင်တွင် spark plug မပါဘဲ ပြင်းထန်စွာဖိသိပ်ထားသော လေပူထဲသို့ injector ဖြင့် လောင်စာဖျန်းပေး၍ အလိုအလျောက်မီးလောင် (self-ignite) သည်။"
+  },
+  {
+    "id": "MC89",
+    "ch": 5,
+    "sec": "5.3",
+    "q": "Which row correctly matches the official Grade 12 Physics textbook temperatures for room temperature, steam, petrol burning, and diesel burning respectively?",
+    "opts": [
+      "273 K, 300 K, 580 K, 773 K",
+      "293 K, 373 K, 600 K, 800 K",
+      "300 K, 373 K, 680 K, 873 K",
+      "300 K, 400 K, 780 K, 973 K"
+    ],
+    "ans": 2,
+    "exp": "Official textbook values: Room = 300 K, Steam = 373 K, Petrol burning = 680 K, Diesel burning = 873 K.",
+    "mm": "ကျောင်းသုံးစာအုပ်တန်ဖိုးများ — အခန်းအပူချိန် 300 K၊ ရေနွေးငွေ့ 373 K၊ ဓာတ်ဆီလောင်ကျွမ်း 680 K၊ ဒီဇယ်လောင်ကျွမ်း 873 K။"
+  },
+  {
+    "id": "MC90",
+    "ch": 5,
+    "sec": "5.3",
+    "q": "A hypothetical Carnot heat engine operates through which four reversible thermodynamic processes?",
+    "opts": [
+      "Two isobaric and two isochoric processes",
+      "Four adiabatic processes",
+      "Two isothermal and two isobaric processes",
+      "Two isothermal and two adiabatic processes"
+    ],
+    "ans": 3,
+    "exp": "The ideal Carnot cycle consists of isothermal expansion, adiabatic expansion, isothermal compression, and adiabatic compression (2 isothermal + 2 adiabatic reversible steps).",
+    "mm": "စိတ်ကူးယဉ် Carnot engine တွင် reversible ဖြစ်စဉ် ၄ ခု (isothermal ၂ ခု + adiabatic ၂ ခု) ပါဝင်သည်။"
   }
 ];
 
@@ -2484,6 +4033,7 @@
             <div class="q-meta">
               <span class="tag tag-id">${q.id}</span>
               <span class="tag tag-ch">Ch ${q.ch} · ${escapeHtml(CHAPTER_NAMES[q.ch])}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${answered ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ Correct' : `✗ Answer: ${q.ans ? 'TRUE' : 'FALSE'}`}</span>` : ''}
             </div>
             <p class="q-text">${idx + 1}. ${escapeHtml(q.q)}</p>
@@ -2525,6 +4075,7 @@
             <div class="q-meta">
               <span class="tag tag-id">${q.id}</span>
               <span class="tag tag-ch">Ch ${q.ch} · ${escapeHtml(CHAPTER_NAMES[q.ch])}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${checked ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ Correct' : `✗ Expected: ${escapeHtml(q.display)}`}</span>` : ''}
             </div>
             <p class="q-text">${idx + 1}. ${escapeHtml(q.q)}</p>
@@ -2576,6 +4127,7 @@
             <div class="q-meta">
               <span class="tag tag-id">${q.id}</span>
               <span class="tag tag-ch">Ch ${q.ch} · ${escapeHtml(CHAPTER_NAMES[q.ch])}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${answered ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ Correct' : `✗ Answer: ${letters[q.ans]}`}</span>` : ''}
             </div>
             <p class="q-text">${idx + 1}. ${escapeHtml(q.q)}</p>
@@ -2768,6 +4320,7 @@
             <div class="q-meta">
               <span class="tag tag-id">Q1 (${idx + 1})</span>
               <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${q.ans ? 'TRUE' : 'FALSE'})`}</span>` : ''}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
@@ -2793,6 +4346,7 @@
             <div class="q-meta">
               <span class="tag tag-id">Q2 (${idx + 1})</span>
               <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${escapeHtml(q.display)})`}</span>` : ''}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
@@ -2817,6 +4371,7 @@
             <div class="q-meta">
               <span class="tag tag-id">Q3 (${idx + 1})</span>
               <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${letters[q.ans]})`}</span>` : ''}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
@@ -2953,17 +4508,17 @@
     });
 
     document.getElementById('resetTfBtn').addEventListener('click', () => {
-      if (confirm('Reset all 50 True/False answers?')) {
+      if (confirm(`Reset all ${TF_BANK.length} True/False answers?`)) {
         practice.tf = {}; savePractice(); updateHeaderStats(); renderTF();
       }
     });
     document.getElementById('resetFillBtn').addEventListener('click', () => {
-      if (confirm('Reset all 50 Fill-in-the-Blank answers?')) {
+      if (confirm(`Reset all ${FILL_BANK.length} Fill-in-the-Blank answers?`)) {
         practice.fill = {}; savePractice(); updateHeaderStats(); renderFill();
       }
     });
     document.getElementById('resetMcqBtn').addEventListener('click', () => {
-      if (confirm('Reset all 50 Multiple-Choice answers?')) {
+      if (confirm(`Reset all ${MCQ_BANK.length} Multiple-Choice answers?`)) {
         practice.mcq = {}; savePractice(); updateHeaderStats(); renderMCQ();
       }
     });
