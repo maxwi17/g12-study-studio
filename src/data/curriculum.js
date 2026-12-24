@@ -68,8 +68,10 @@ export const SUBJECTS = [
       { id: "chm-c2", code: "CENTER 02", title: "Formula Center", subtitle: "Formulas, units, and worked examples", url: "/CHEMISTRY/Centers/Formula_Center.html" },
       { id: "chm-c3", code: "CENTER 03", title: "Chemical Equation & Reaction Center", subtitle: "Balance equations and predict reaction products", url: "/CHEMISTRY/Centers/Chemical_Reaction_Center.html" },
       { id: "chm-c4", code: "CENTER 04", title: "Periodic Table Center", subtitle: "Explore all 118 elements interactively", url: "/CHEMISTRY/Centers/Periodic_Table_Center.html" },
-      { id: "chm-c5", code: "CENTER 05", title: "Calculation Practice Center", subtitle: "Step-by-step numerical chemistry problems", url: "/CHEMISTRY/Centers/Calculation_Practice_Center.html" },
+      { id: "chm-c5", code: "CENTER 05", title: "Calculation Practice Center", subtitle: "60 verified numerical problems across Chapters 1–8", url: "/CHEMISTRY/Centers/Calculation_Practice_Center.html" },
       { id: "chm-c6", code: "CENTER 06", title: "Revision & Memorization Center", subtitle: "Flashcards and mixed revision quizzes", url: "/CHEMISTRY/Centers/Revision_and_Memorization_Center.html" },
+      { id: "chm-c7", code: "CENTER 07", title: "Section A 30-Mark Speed Arena", subtitle: "150 T/F, Fill & MCQ drills + 30-mark timed DME simulator", url: "/CHEMISTRY/Centers/Chemistry_SectionA_Arena.html" },
+      { id: "chm-c8", code: "CENTER 08", title: "Organic, IR Spectroscopy & Polymers Center", subtitle: "Reaction maps, interactive IR peak lab, polymers & 30-q quiz", url: "/CHEMISTRY/Centers/Organic_IR_Polymers_Center.html" },
     ],
     exams: [
       { id: "chm-m1", code: "MOCK 001", title: "Chemistry Mock Examination 001", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Foundation", url: "/CHEMISTRY/EXAM/Mock_001/index.html" },
@@ -77,6 +79,8 @@ export const SUBJECTS = [
       { id: "chm-m3", code: "MOCK 003", title: "Chemistry Mock Examination 003", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Mastery", url: "/CHEMISTRY/EXAM/Mock_003/index.html" },
       { id: "chm-m4", code: "MOCK 004", title: "Chemistry Mock Examination 004", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Mastery–Distinction", url: "/CHEMISTRY/EXAM/Mock_004/index.html" },
       { id: "chm-m5", code: "MOCK 005", title: "Chemistry Mock Examination 005", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Distinction", url: "/CHEMISTRY/EXAM/Mock_005/index.html" },
+      { id: "chm-m6", code: "MOCK 006", title: "Chemistry Mock Examination 006 — National Prediction A", subtitle: "100 Marks · 3 Hours · 2025/2026 DME Format", level: "Mastery–Distinction", url: "/CHEMISTRY/EXAM/Mock_006/index.html" },
+      { id: "chm-m7", code: "MOCK 007", title: "Chemistry Mock Examination 007 — National Prediction B", subtitle: "100 Marks · 3 Hours · 2025/2026 DME Format", level: "Distinction", url: "/CHEMISTRY/EXAM/Mock_007/index.html" },
     ],
   },
   {

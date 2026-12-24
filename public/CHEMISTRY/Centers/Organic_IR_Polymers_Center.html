@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G12 Chemistry | Organic, IR Spectroscopy &amp; Polymers Master Center</title>
+  <style>
+    :root {
+      --teal-deep: #123c4a;
+      --teal-mid: #124c55;
+      --btn-main: #14685f;
+      --btn-alt: #17636c;
+      --btn-hover: #0f524b;
+      --mint-soft: #e3f2f1;
+      --mint-tint: #eef8f7;
+      --bg: #eef4f5;
+      --card: #ffffff;
+      --border: #cfe0e3;
+      --text: #132830;
+      --muted: #4b636c;
+      --ok: #137a4b;
+      --ok-bg: #e7f8ef;
+      --ok-border: #9fe0bf;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fecaca;
+      --shadow: 0 2px 10px rgba(18, 60, 74, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15.5px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Myanmar', 'Myanmar Text', sans-serif;
+    }
+    .topbar {
+      background: #0d2e39;
+      color: #d9ecee;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px;
+      font-size: 13.5px;
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.15s;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.22); }
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ebf7f8;
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--teal-deep) 0%, var(--teal-mid) 100%);
+      color: #ffffff;
+      padding: 28px 16px 38px;
+    }
+    .wrap { max-width: 1140px; margin: auto; }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    header h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(22px, 3.6vw, 33px);
+      line-height: 1.22;
+      font-weight: 800;
+    }
+    header p { margin: 4px 0; opacity: 0.94; }
+    .mm {
+      font-family: 'Noto Sans Myanmar', 'Myanmar Text', system-ui, sans-serif;
+    }
+
+    main { max-width: 1140px; margin: -22px auto 64px; padding: 0 16px; }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 9px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: 1.5px solid #d4e4e7;
+      background: #f5fafa;
+      color: var(--teal-deep);
+      padding: 11px 8px;
+      border-radius: 11px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--mint-soft); border-color: var(--btn-alt); }
+    .tab-btn.active {
+      background: linear-gradient(120deg, var(--teal-deep), var(--btn-alt));
+      color: #ffffff;
+      border-color: var(--teal-deep);
+      box-shadow: 0 3px 10px rgba(18, 60, 74, 0.22);
+    }
+    .tab-sub { display: block; font-size: 11px; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: var(--teal-deep);
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      color: var(--teal-deep);
+    }
+    .muted { color: var(--muted); font-size: 13.8px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #f6fbfb;
+      color: var(--teal-deep);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .pill:hover { border-color: var(--btn-main); background: var(--mint-soft); }
+    .pill.active { background: var(--teal-deep); color: #ffffff; border-color: var(--teal-deep); }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+    .btn-primary { background: var(--btn-main); color: #ffffff; }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-alt { background: var(--btn-alt); color: #ffffff; }
+    .btn-alt:hover { background: var(--teal-deep); }
+    .btn-ghost {
+      background: #eff7f8;
+      color: var(--teal-deep);
+      border: 1px solid #c3d9dd;
+    }
+    .btn-ghost:hover { background: #dff0f2; }
+
+    .search-input {
+      width: 100%;
+      max-width: 420px;
+      padding: 9px 13px;
+      border: 1.5px solid #b8d2d7;
+      border-radius: 9px;
+      font: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+    .search-input:focus { outline: 0; border-color: var(--btn-main); box-shadow: 0 0 0 3px rgba(20, 104, 95, 0.15); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 13px; }
+
+    .fg-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--btn-alt);
+      border-radius: 13px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .fg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .fg-formula {
+      font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      background: var(--mint-soft);
+      color: var(--teal-deep);
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #e5f3f3;
+      color: var(--teal-mid);
+    }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .tag-err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+    .tag-id { background: var(--teal-deep); color: #ffffff; border-radius: 6px; }
+
+    .mm-tip {
+      margin-top: 8px;
+      padding: 8px 11px;
+      background: var(--mint-tint);
+      border-left: 3px solid var(--btn-main);
+      border-radius: 7px;
+      font-family: 'Noto Sans Myanmar', 'Myanmar Text', system-ui, sans-serif;
+      font-size: 13.5px;
+      color: #17434d;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    table.data-table th, table.data-table td {
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: #e9f4f5;
+      color: var(--teal-deep);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    table.data-table tr:hover td { background: #f8fcfc; }
+    code.chem {
+      font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      background: #edf6f6;
+      color: var(--teal-deep);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    /* Boiling point bar comparison */
+    .bp-row { display: grid; grid-template-columns: 190px 1fr 74px; gap: 10px; align-items: center; margin: 9px 0; font-size: 14px; }
+    .bp-track { height: 14px; background: #e3eff0; border-radius: 999px; overflow: hidden; }
+    .bp-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--btn-main), var(--btn-alt)); }
+
+    /* SVG containers */
+    .svg-box {
+      background: #fbfefe;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .svg-box svg { display: block; margin: auto; max-width: 100%; height: auto; }
+    .map-node { cursor: pointer; transition: opacity 0.15s; }
+    .map-node:hover { opacity: 0.88; }
+    .map-detail {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      background: var(--mint-tint);
+      border: 1px solid #bde0de;
+    }
+
+    .rxn-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--btn-main);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .eq-box {
+      font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      background: #f1f8f8;
+      border: 1px solid #cce2e3;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin: 8px 0;
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--teal-deep);
+      overflow-x: auto;
+    }
+
+    /* IR Lab */
+    .ir-band { cursor: pointer; transition: opacity 0.15s; }
+    .ir-band:hover { opacity: 0.85; }
+    .ir-info-card {
+      margin-top: 14px;
+      padding: 15px 17px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #edf8f7, #f7fbfb);
+      border: 1.5px solid var(--btn-main);
+    }
+    .dist-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--btn-alt);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    details.walk {
+      margin-top: 8px;
+      background: #f5fbfb;
+      border: 1px solid #cbe3e3;
+      border-radius: 9px;
+      padding: 8px 12px;
+    }
+    details.walk summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--btn-main);
+    }
+
+    /* Quiz */
+    .q-list { display: grid; gap: 14px; }
+    .q-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--btn-alt);
+      border-radius: 13px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow);
+    }
+    .q-card.correct { border-left-color: var(--ok); background: linear-gradient(180deg, #ffffff, #f7fdf9); }
+    .q-card.wrong { border-left-color: var(--err); background: linear-gradient(180deg, #ffffff, #fff9f9); }
+    .q-meta { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 8px; }
+    .q-text { margin: 0 0 11px; font-weight: 700; color: var(--text); }
+    .mcq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+    .mcq-btn {
+      text-align: left;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      border: 1.5px solid #c6dade;
+      background: #f9fcfc;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14.2px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .mcq-btn:hover { border-color: var(--btn-main); background: var(--mint-soft); }
+    .mcq-btn.is-correct { border-color: var(--ok); background: var(--ok-bg); color: #0e5a36; }
+    .mcq-btn.is-wrong { border-color: var(--err); background: var(--err-bg); color: #991b1b; }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #dfeeef;
+      color: var(--teal-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .mcq-btn.is-correct .opt-letter { background: var(--ok); color: #ffffff; }
+    .mcq-btn.is-wrong .opt-letter { background: var(--err); color: #ffffff; }
+
+    .exp-box {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: var(--mint-tint);
+      border: 1px solid #c4e2e0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .tabs-bar { grid-template-columns: repeat(2, 1fr); }
+      .bp-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (max-width: 540px) {
+      .tabs-bar { grid-template-columns: 1fr; }
+      .mcq-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Chemistry navigation">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← Chemistry Home</a>
+      <span class="stat-chip" id="hdrQuizStat">Ch 8 Quiz: 0 / 30 Answered</span>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">Myanmar Grade 12 Chemistry • Chapter 8 Mastery Studio</span>
+      <h1>Organic, IR Spectroscopy &amp; Polymers Master Center</h1>
+      <p>Interactive functional groups, reaction pathways, chemical tests, live IR wavenumber lab, polymer reference, and 30-question exam quiz.</p>
+      <p class="mm" style="font-size:14.5px;opacity:0.9">အခန်း (၈) အော်ဂဲနစ်ဒြပ်ပေါင်းများ၊ IR Spectroscopy နှင့် ပိုလီမာများ အပြည့်အစုံ လေ့လာလေ့ကျင့်ရေးစင်တာ။</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs-bar" role="tablist" aria-label="Chapter 8 study tabs">
+      <button type="button" class="tab-btn active" data-tab="fg" role="tab" aria-selected="true">
+        1. Functional Groups
+        <span class="tab-sub">IUPAC, Common &amp; H-Bonding</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="rxn" role="tab" aria-selected="false">
+        2. Reactions &amp; Tests
+        <span class="tab-sub">Pathway Map &amp; ID Table</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="ir" role="tab" aria-selected="false">
+        3. IR &amp; Mass Spec Lab
+        <span class="tab-sub">Interactive Wavenumber Axis</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="poly" role="tab" aria-selected="false">
+        4. Polymers Studio
+        <span class="tab-sub">Synthetic, Natural &amp; Eco</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+        5. Ch 8 Mastery Quiz
+        <span class="tab-sub">30 Auto-Graded Questions</span>
+      </button>
+    </div>
+
+    <!-- ==================== TAB 1: FUNCTIONAL GROUPS & IUPAC ==================== -->
+    <section id="panel-fg" class="panel active" aria-label="Functional groups and IUPAC naming">
+      <div class="card">
+        <h2>Functional Groups &amp; IUPAC Naming Explorer</h2>
+        <p class="muted">Filter the 7 Chapter 8 organic families to master functional group formulas, suffixes/prefixes, IUPAC vs common names, and exam traps.</p>
+        <div class="pill-row" id="fgFilterRow">
+          <button type="button" class="pill active" data-fg="ALL">All 7 Classes</button>
+          <button type="button" class="pill" data-fg="Alcohol">Alcohols</button>
+          <button type="button" class="pill" data-fg="Ether">Ethers</button>
+          <button type="button" class="pill" data-fg="Aldehyde">Aldehydes</button>
+          <button type="button" class="pill" data-fg="Ketone">Ketones</button>
+          <button type="button" class="pill" data-fg="Carboxylic Acid">Carboxylic Acids</button>
+          <button type="button" class="pill" data-fg="Ester">Esters</button>
+          <button type="button" class="pill" data-fg="Amide">Amides</button>
+        </div>
+        <div id="fgCardsHost" class="grid-2"></div>
+      </div>
+
+      <div class="card">
+        <h2>IUPAC vs Common Names Reference Table</h2>
+        <p class="muted">High-frequency Myanmar National Exam naming conversions — memorize every pair below.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Formula</th><th>Class</th><th>IUPAC Name</th><th>Common / Trivial Name</th><th>Exam Note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="chem">CH₃OH</code></td><td>Alcohol</td><td>Methanol</td><td>Methyl alcohol / Wood spirit</td><td>1° alcohol; forms H-bonds</td></tr>
+              <tr><td><code class="chem">CH₃CH₂OH</code></td><td>Alcohol</td><td>Ethanol</td><td>Ethyl alcohol / Grain alcohol</td><td>Isomer of methoxymethane</td></tr>
+              <tr><td><code class="chem">CH₃OCH₃</code></td><td>Ether</td><td>Methoxymethane</td><td>Dimethyl ether</td><td>No intermolecular H-bond (gas at room T)</td></tr>
+              <tr><td><code class="chem">CH₃OCH₂CH₃</code></td><td>Ether</td><td>Methoxyethane</td><td>Ethyl methyl ether</td><td>Smaller alkoxy group gets <em>-oxy</em></td></tr>
+              <tr><td><code class="chem">HCHO</code></td><td>Aldehyde</td><td>Methanal</td><td>Formaldehyde</td><td>Terminal <code class="chem">-CHO</code> always C-1</td></tr>
+              <tr><td><code class="chem">CH₃CHO</code></td><td>Aldehyde</td><td>Ethanal</td><td>Acetaldehyde</td><td>Positive Tollens' &amp; Fehling's tests</td></tr>
+              <tr><td><code class="chem">CH₃COCH₃</code></td><td>Ketone</td><td>Propanone</td><td>Acetone / Dimethyl ketone</td><td>Nail polish remover (NOT acid!)</td></tr>
+              <tr><td><code class="chem">CH₃COCH₂CH₃</code></td><td>Ketone</td><td>Butanone (2-butanone)</td><td>Ethyl methyl ketone</td><td>Simplest asymmetrical ketone</td></tr>
+              <tr><td><code class="chem">HCOOH</code></td><td>Carboxylic Acid</td><td>Methanoic acid</td><td>Formic acid</td><td>Found in ant stings</td></tr>
+              <tr><td><code class="chem">CH₃COOH</code></td><td>Carboxylic Acid</td><td>Ethanoic acid</td><td>Acetic acid</td><td>Main acid in vinegar (4–8%)</td></tr>
+              <tr><td><code class="chem">CH₃COOCH₂CH₃</code></td><td>Ester</td><td>Ethyl ethanoate</td><td>Ethyl acetate</td><td>Alcohol part named first (<em>ethyl</em>)</td></tr>
+              <tr><td><code class="chem">CH₃CONH₂</code></td><td>1° Amide</td><td>Ethanamide</td><td>Acetamide</td><td>Solid at room temp (strong H-bonds)</td></tr>
+              <tr><td><code class="chem">CH₃CONHCH₃</code></td><td>2° Amide</td><td><em>N</em>-methyl ethanamide</td><td><em>N</em>-methylacetamide</td><td><em>N</em>- prefix marks substituent on nitrogen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Boiling Point &amp; Water Solubility — Hydrogen Bonding Comparison</h2>
+        <p class="muted">Compare compounds of nearly identical molar mass (~46–60 g mol⁻¹) to see how intermolecular forces control boiling point.</p>
+        <div class="bp-row"><strong>Methoxymethane (Mr 46)</strong><div class="bp-track"><div class="bp-fill" style="width:16%;background:#7da3ab"></div></div><strong>−24 °C</strong></div>
+        <div class="bp-row"><strong>Propanone (Mr 58)</strong><div class="bp-track"><div class="bp-fill" style="width:42%;background:#3a8994"></div></div><strong>56 °C</strong></div>
+        <div class="bp-row"><strong>Ethyl methanoate (Mr 74)</strong><div class="bp-track"><div class="bp-fill" style="width:41%;background:#4a939e"></div></div><strong>54 °C</strong></div>
+        <div class="bp-row"><strong>Ethanol (Mr 46)</strong><div class="bp-track"><div class="bp-fill" style="width:56%;background:#17636c"></div></div><strong>78 °C</strong></div>
+        <div class="bp-row"><strong>Ethanoic acid (Mr 60)</strong><div class="bp-track"><div class="bp-fill" style="width:78%;background:#14685f"></div></div><strong>118 °C</strong></div>
+        <div class="bp-row"><strong>Ethanamide (Mr 59)</strong><div class="bp-track"><div class="bp-fill" style="width:100%;background:#123c4a"></div></div><strong>221 °C</strong></div>
+        <div class="mm-tip">
+          <strong>Key Rule (စာမေးပွဲအချက်အလက်):</strong> Ether, Aldehyde, Ketone နှင့် Ester တို့သည် မော်လီကျူးအချင်းချင်း H-bond မဖွဲ့နိုင်သော်လည်း ရေမော်လီကျူးနှင့် H-bond ဖွဲ့နိုင်၍ ကာဗွန်နည်းသောအမျိုးအစားများ ရေတွင်ပျော်ဝင်သည်။ Alcohol, Carboxylic acid (dimer ဖွဲ့) နှင့် Amide တို့သည် မော်လီကျူးအချင်းချင်း အားကောင်းသော H-bond ရှိ၍ ဆူမှတ်မြင့်သည်။
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: REACTIONS & CHEMICAL TESTS ==================== -->
+    <section id="panel-rxn" class="panel" aria-label="Organic reaction map and chemical tests">
+      <div class="card">
+        <h2>Interactive Organic Reaction Pathway Map</h2>
+        <p class="muted">Click any compound node or reaction pathway on the diagram below to inspect reagents, conditions, equations, and exam traps.</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 920 345" width="920" height="345" role="img" aria-label="Chapter 8 Organic Reaction Pathway Map">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#14685f"></path>
+              </marker>
+            </defs>
+            <!-- Arrows -->
+            <!-- 1° Alcohol <-> Aldehyde -->
+            <line x1="195" y1="75" x2="318" y2="75" stroke="#14685f" stroke-width="2.5" marker-end="url(#arr)"/>
+            <line x1="318" y1="92" x2="195" y2="92" stroke="#17636c" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="256" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#123c4a">[O] Distil</text>
+            <text x="256" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#17636c">[H] LiAlH₄</text>
+
+            <!-- Aldehyde -> Carboxylic Acid -->
+            <line x1="472" y1="83" x2="588" y2="83" stroke="#14685f" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="530" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#123c4a">[O] Reflux</text>
+
+            <!-- 1° Alcohol -> Carboxylic Acid (Fermentation / Reflux arc) -->
+            <path d="M 118 52 Q 395 4 668 52" fill="none" stroke="#0f524b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+            <text x="395" y="21" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f524b">K₂Cr₂O₇/H⁺ Reflux OR Acetobacter + O₂ (Fermentation)</text>
+
+            <!-- Carboxylic Acid <-> Ester -->
+            <line x1="650" y1="115" x2="565" y2="190" stroke="#14685f" stroke-width="2.5" marker-end="url(#arr)"/>
+            <line x1="582" y1="198" x2="668" y2="122" stroke="#17636c" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="572" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#123c4a">+ R'OH / H₂SO₄</text>
+            <text x="652" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#17636c">Hydrolysis</text>
+
+            <!-- Carboxylic Acid <-> Amide -->
+            <line x1="705" y1="115" x2="778" y2="190" stroke="#14685f" stroke-width="2.5" marker-end="url(#arr)"/>
+            <line x1="762" y1="198" x2="689" y2="122" stroke="#17636c" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="780" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#123c4a">1. NH₃  2. Heat</text>
+            <text x="703" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#17636c">H⁺ / OH⁻</text>
+
+            <!-- Ester -> Biodiesel -->
+            <line x1="530" y1="252" x2="530" y2="288" stroke="#14685f" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="612" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#123c4a">+ CH₃OH (Transesterification)</text>
+
+            <!-- 2° Alcohol <-> Ketone -->
+            <line x1="195" y1="215" x2="295" y2="215" stroke="#14685f" stroke-width="2.5" marker-end="url(#arr)"/>
+            <line x1="295" y1="232" x2="195" y2="232" stroke="#17636c" stroke-width="2.5" marker-end="url(#arr)"/>
+            <text x="245" y="207" text-anchor="middle" font-size="11.5" font-weight="700" fill="#123c4a">K₂Cr₂O₇/H⁺</text>
+            <text x="245" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#17636c">LiAlH₄ / NaBH₄</text>
+
+            <!-- Clickable Nodes -->
+            <g class="map-node" data-node="alc1">
+              <rect x="35" y="54" width="158" height="58" rx="11" fill="#123c4a"/>
+              <text x="114" y="79" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">1° Alcohol</text>
+              <text x="114" y="98" text-anchor="middle" fill="#c7e8e6" font-size="11.5">R–CH₂OH</text>
+            </g>
+
+            <g class="map-node" data-node="ald">
+              <rect x="320" y="54" width="150" height="58" rx="11" fill="#17636c"/>
+              <text x="395" y="79" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">Aldehyde</text>
+              <text x="395" y="98" text-anchor="middle" fill="#c7e8e6" font-size="11.5">R–CHO</text>
+            </g>
+
+            <g class="map-node" data-node="acid">
+              <rect x="590" y="54" width="166" height="58" rx="11" fill="#14685f"/>
+              <text x="673" y="79" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">Carboxylic Acid</text>
+              <text x="673" y="98" text-anchor="middle" fill="#c7e8e6" font-size="11.5">R–COOH</text>
+            </g>
+
+            <g class="map-node" data-node="alc2">
+              <rect x="35" y="194" width="158" height="58" rx="11" fill="#123c4a"/>
+              <text x="114" y="219" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">2° Alcohol</text>
+              <text x="114" y="238" text-anchor="middle" fill="#c7e8e6" font-size="11.5">R–CH(OH)–R'</text>
+            </g>
+
+            <g class="map-node" data-node="ket">
+              <rect x="297" y="194" width="145" height="58" rx="11" fill="#17636c"/>
+              <text x="369" y="219" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">Ketone</text>
+              <text x="369" y="238" text-anchor="middle" fill="#c7e8e6" font-size="11.5">R–CO–R'</text>
+            </g>
+
+            <g class="map-node" data-node="ester">
+              <rect x="462" y="194" width="142" height="58" rx="11" fill="#14685f"/>
+              <text x="533" y="219" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">Ester</text>
+              <text x="533" y="238" text-anchor="middle" fill="#c7e8e6" font-size="11.5">R–COOR'</text>
+            </g>
+
+            <g class="map-node" data-node="amide">
+              <rect x="725" y="194" width="156" height="58" rx="11" fill="#124c55"/>
+              <text x="803" y="219" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">Amide</text>
+              <text x="803" y="238" text-anchor="middle" fill="#c7e8e6" font-size="11.5">R–CONH₂ / R–CONHR'</text>
+            </g>
+
+            <g class="map-node" data-node="biodiesel">
+              <rect x="430" y="290" width="215" height="44" rx="10" fill="#0f524b"/>
+              <text x="537" y="317" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Biodiesel + Glycerol</text>
+            </g>
+
+            <g class="map-node" data-node="alc3">
+              <rect x="35" y="286" width="320" height="44" rx="10" fill="#eef6f6" stroke="#17636c" stroke-width="1.5"/>
+              <text x="195" y="313" text-anchor="middle" fill="#123c4a" font-size="12.5" font-weight="700">3° Alcohol (R₃C–OH): Resists K₂Cr₂O₇/H⁺ oxidation</text>
+            </g>
+          </svg>
+        </div>
+        <div id="mapDetailBox" class="map-detail">
+          <strong>Click any box in the reaction map above</strong> to view its key transformations, reagents, and Myanmar exam tip!
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Searchable Organic Reactions Bank (12 Key Exam Equations)</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px">
+          <input type="text" id="rxnSearch" class="search-input" placeholder="Search reaction, reagent (e.g. transesterification, amide, LiAlH4)..." aria-label="Search organic reactions">
+          <div class="pill-row" id="rxnCatFilters" style="margin:0">
+            <button type="button" class="pill active" data-cat="ALL">All</button>
+            <button type="button" class="pill" data-cat="Oxidation/Reduction">Oxidation &amp; Reduction</button>
+            <button type="button" class="pill" data-cat="Esters">Esters &amp; Biodiesel</button>
+            <button type="button" class="pill" data-cat="Amides">Amides</button>
+          </div>
+        </div>
+        <div id="rxnCardsHost" class="grid-2"></div>
+      </div>
+
+      <div class="card">
+        <h2>Chemical Tests Identification Table</h2>
+        <p class="muted">Classic qualitative laboratory tests used to distinguish Chapter 8 organic functional groups.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Test / Reagent</th><th>Target Group</th><th>Positive Observation</th><th>Does NOT React With</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Metallic Sodium (<code class="chem">Na</code>)</strong></td>
+                <td>Alcohols (<code class="chem">-OH</code>) &amp; Carboxylic Acids (<code class="chem">-COOH</code>)</td>
+                <td>Effervescence of colourless <code class="chem">H₂</code> gas (pops with lit splint)</td>
+                <td>Ethers, Aldehydes, Ketones, Esters</td>
+              </tr>
+              <tr>
+                <td><strong>Aqueous <code class="chem">NaHCO₃</code> or <code class="chem">Na₂CO₃</code></strong></td>
+                <td>Carboxylic Acids (<code class="chem">-COOH</code>) only</td>
+                <td>Brisk effervescence of <code class="chem">CO₂</code> gas (turns limewater milky)</td>
+                <td>Alcohols, Aldehydes, Ketones, Esters, Amides</td>
+              </tr>
+              <tr>
+                <td><strong>Tollens' Reagent (<code class="chem">[Ag(NH₃)₂]⁺</code>, warm)</strong></td>
+                <td>Aldehydes (<code class="chem">-CHO</code>)</td>
+                <td>Bright <strong>silver mirror</strong> deposited on test tube wall</td>
+                <td>Ketones, Alcohols, Carboxylic acids</td>
+              </tr>
+              <tr>
+                <td><strong>Fehling's / Benedict's Solution (warm)</strong></td>
+                <td>Aliphatic Aldehydes (<code class="chem">-CHO</code>)</td>
+                <td>Blue <code class="chem">Cu²⁺</code> solution forms a <strong>brick-red precipitate</strong> (<code class="chem">Cu₂O</code>)</td>
+                <td>Ketones, Alcohols</td>
+              </tr>
+              <tr>
+                <td><strong>Acidified <code class="chem">K₂Cr₂O₇ / H⁺</code> (warm)</strong></td>
+                <td>1° Alcohols, 2° Alcohols, Aldehydes</td>
+                <td>Orange <code class="chem">Cr₂O₇²⁻</code> turns <strong>green</strong> <code class="chem">Cr³⁺</code></td>
+                <td>3° Alcohols, Ketones, Carboxylic acids</td>
+              </tr>
+              <tr>
+                <td><strong>Lucas Reagent (anhydrous <code class="chem">ZnCl₂</code> / conc. <code class="chem">HCl</code>)</strong></td>
+                <td>Distinguishes 1°, 2°, 3° Alcohols</td>
+                <td>3°: immediate cloudiness; 2°: cloudy in 5–10 min; 1°: clear at room T</td>
+                <td>Non-alcohols</td>
+              </tr>
+              <tr>
+                <td><strong>2,4-DNPH (Brady's Reagent)</strong></td>
+                <td>Carbonyls (Aldehydes &amp; Ketones)</td>
+                <td>Yellow / orange crystalline precipitate</td>
+                <td>Alcohols, Ethers, Acids, Esters</td>
+              </tr>
+              <tr>
+                <td><strong>Warm <code class="chem">NaOH(aq)</code> + Moist Red Litmus</strong></td>
+                <td>Amides (<code class="chem">-CONH₂</code> / <code class="chem">-CONHR</code>)</td>
+                <td>Pungent <code class="chem">NH₃</code> or amine gas turns moist red litmus <strong>blue</strong></td>
+                <td>Esters, Alcohols, Acids</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: INTERACTIVE IR & MASS SPEC LAB ==================== -->
+    <section id="panel-ir" class="panel" aria-label="Interactive IR spectroscopy and mass spectrometry lab">
+      <div class="card">
+        <h2>Interactive IR Spectroscopy Wavenumber Lab (4000 → 500 cm⁻¹)</h2>
+        <p class="muted">Click any functional group button below — or click a band directly on the IR spectrum — to inspect its exact wavenumber range, peak shape, and diagnostic power.</p>
+
+        <div class="pill-row" id="irBtnRow"></div>
+
+        <div class="svg-box">
+          <svg id="irSvg" viewBox="0 0 920 290" width="920" height="290" role="img" aria-label="Interactive Infrared Transmittance Spectrum">
+            <!-- Grid background -->
+            <rect x="60" y="20" width="820" height="215" fill="#ffffff" stroke="#b9d1d6" stroke-width="1.5"/>
+            <!-- Fingerprint region shading (1500 to 500 cm-1) -->
+            <!-- Scale: x = 60 + ((4000 - wn) / 3500) * 820 -->
+            <!-- 1500 -> x = 60 + (2500/3500)*820 = 645.7 -->
+            <rect x="646" y="21" width="233" height="213" fill="#f3f8f9"/>
+            <text x="762" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#52707a">Fingerprint Region (&lt;1500 cm⁻¹)</text>
+
+            <!-- Horizontal transmittance gridlines -->
+            <line x1="60" y1="65" x2="880" y2="65" stroke="#e8f1f3" stroke-width="1"/>
+            <line x1="60" y1="120" x2="880" y2="120" stroke="#e8f1f3" stroke-width="1"/>
+            <line x1="60" y1="175" x2="880" y2="175" stroke="#e8f1f3" stroke-width="1"/>
+            <text x="52" y="34" text-anchor="end" font-size="11" fill="#4b636c">100%</text>
+            <text x="52" y="124" text-anchor="end" font-size="11" fill="#4b636c">50%</text>
+            <text x="52" y="232" text-anchor="end" font-size="11" fill="#4b636c">0%</text>
+            <text x="18" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#123c4a" transform="rotate(-90 18 130)">Transmittance (%)</text>
+
+            <!-- Baseline at 95% (y=32) -->
+            <line x1="60" y1="32" x2="880" y2="32" stroke="#99b5bc" stroke-width="1.4"/>
+
+            <!-- Dynamic highlight region & peaks injected by JS -->
+            <g id="irHighlightLayer"></g>
+            <g id="irPeaksLayer"></g>
+
+            <!-- X-axis ticks: 4000, 3500, 3000, 2500, 2000, 1500, 1000, 500 -->
+            <g font-size="11.5" fill="#123c4a" font-weight="700">
+              <line x1="60" y1="235" x2="60" y2="242" stroke="#123c4a"/><text x="60" y="257" text-anchor="middle">4000</text>
+              <line x1="177" y1="235" x2="177" y2="242" stroke="#123c4a"/><text x="177" y="257" text-anchor="middle">3500</text>
+              <line x1="294" y1="235" x2="294" y2="242" stroke="#123c4a"/><text x="294" y="257" text-anchor="middle">3000</text>
+              <line x1="411" y1="235" x2="411" y2="242" stroke="#123c4a"/><text x="411" y="257" text-anchor="middle">2500</text>
+              <line x1="529" y1="235" x2="529" y2="242" stroke="#123c4a"/><text x="529" y="257" text-anchor="middle">2000</text>
+              <line x1="646" y1="235" x2="646" y2="242" stroke="#123c4a"/><text x="646" y="257" text-anchor="middle">1500</text>
+              <line x1="763" y1="235" x2="763" y2="242" stroke="#123c4a"/><text x="763" y="257" text-anchor="middle">1000</text>
+              <line x1="880" y1="235" x2="880" y2="242" stroke="#123c4a"/><text x="880" y="257" text-anchor="middle">500</text>
+              <text x="470" y="280" text-anchor="middle" font-size="12.5">Wavenumber, ν̃ (cm⁻¹) — Higher Energy ← → Lower Energy</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="irInfoHost" class="ir-info-card"></div>
+
+        <div class="grid-3" style="margin-top:14px">
+          <div class="fg-card" style="border-top-color:#14685f">
+            <h3>1. Why Light Atoms Vibrate Faster</h3>
+            <p class="muted" style="margin:0">Lighter atoms (like H in <code class="chem">O–H</code>, <code class="chem">N–H</code>, <code class="chem">C–H</code>) vibrate at <strong>higher wavenumbers</strong> (2500–3600 cm⁻¹) than heavier atoms (<code class="chem">C–O</code>, <code class="chem">C–Cl</code>).</p>
+          </div>
+          <div class="fg-card" style="border-top-color:#17636c">
+            <h3>2. Stronger Bonds = Higher ν̃</h3>
+            <p class="muted" style="margin:0">Triple bonds &gt; double bonds &gt; single bonds: <code class="chem">C≡C</code> (~2150) &gt; <code class="chem">C=O</code> (~1715) &gt; <code class="chem">C–O</code> (~1150 cm⁻¹).</p>
+          </div>
+          <div class="fg-card" style="border-top-color:#123c4a">
+            <h3>3. Stretching &amp; Bending</h3>
+            <p class="muted" style="margin:0">IR radiation causes molecular bond vibrations (stretching &amp; bending) only when the vibration changes the molecule’s dipole moment.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>6 Real National Exam "Distinguish Compound A vs B by IR" Walkthroughs</h2>
+        <p class="muted">Practice explaining how infrared spectroscopy distinguishes closely related organic pairs — a guaranteed Section B/C exam favourite.</p>
+        <div id="irDistHost" class="grid-2" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Mass Spectrometry Quick Guide</h2>
+        <div class="grid-3" style="margin-top:10px">
+          <div class="fg-card">
+            <h3>Molecular Ion Peak (<code class="chem">M⁺</code>)</h3>
+            <p class="muted" style="margin:0">Formed when one electron is knocked off the molecule (<code class="chem">M + e⁻ → M⁺ + 2e⁻</code>). Its <em>m/z</em> value directly equals the relative molecular mass (<code class="chem">Mr</code>).</p>
+          </div>
+          <div class="fg-card">
+            <h3>Base Peak (100% Height)</h3>
+            <p class="muted" style="margin:0">The tallest peak in the spectrum, assigned 100% relative abundance. It represents the <strong>most stable</strong> (most abundant) positive fragment ion.</p>
+          </div>
+          <div class="fg-card">
+            <h3>Fragmentation Pattern</h3>
+            <p class="muted" style="margin:0">High-energy <code class="chem">M⁺</code> breaks into smaller cations + neutral radicals (only positive ions are detected). Differences like −15 (<code class="chem">CH₃</code>) or −17 (<code class="chem">OH</code>) reveal structure.</p>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:12px">
+          <table class="data-table">
+            <thead>
+              <tr><th>Compound</th><th>Formula (Mr)</th><th>M⁺ Peak (m/z)</th><th>Key Fragment Ions (m/z)</th><th>Exam Insight</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ethanol</strong></td><td><code class="chem">CH₃CH₂OH</code> (46)</td><td>46</td><td><strong>31</strong> [<code class="chem">CH₂OH</code>]⁺ (base), 45 [<code class="chem">CH₃CHOH</code>]⁺, 15 [<code class="chem">CH₃</code>]⁺</td><td>Loss of 15 (<code class="chem">CH₃•</code>) gives diagnostic m/z 31</td></tr>
+              <tr><td><strong>Propanone</strong></td><td><code class="chem">CH₃COCH₃</code> (58)</td><td>58</td><td><strong>43</strong> [<code class="chem">CH₃CO</code>]⁺ (base), 15 [<code class="chem">CH₃</code>]⁺</td><td>Acylium ion [<code class="chem">CH₃CO</code>]⁺ at m/z 43 is very stable</td></tr>
+              <tr><td><strong>Ethanoic acid</strong></td><td><code class="chem">CH₃COOH</code> (60)</td><td>60</td><td><strong>43</strong> [<code class="chem">CH₃CO</code>]⁺ (base), 45 [<code class="chem">COOH</code>]⁺, 15 [<code class="chem">CH₃</code>]⁺</td><td>Loss of 17 (<code class="chem">•OH</code>) → 43; loss of 15 (<code class="chem">•CH₃</code>) → 45</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MACROMOLECULES & POLYMERS STUDIO ==================== -->
+    <section id="panel-poly" class="panel" aria-label="Macromolecules and polymers studio">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Addition vs Condensation Polymerisation</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Feature</th><th>Addition</th><th>Condensation</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Monomers</strong></td><td>Unsaturated (<code class="chem">C=C</code> double bond)</td><td>Bifunctional (<code class="chem">-COOH</code>, <code class="chem">-OH</code>, <code class="chem">-NH₂</code>)</td></tr>
+                <tr><td><strong>By-product</strong></td><td>None (100% atom economy)</td><td>Small molecule eliminated (<code class="chem">H₂O</code> or <code class="chem">HCl</code>)</td></tr>
+                <tr><td><strong>Backbone</strong></td><td>All-carbon chain (<code class="chem">–C–C–</code>)</td><td>Contains ester (<code class="chem">-COO-</code>) or amide (<code class="chem">-CONH-</code>) links</td></tr>
+                <tr><td><strong>Examples</strong></td><td>LDPE, HDPE, PP, PVC, PTFE, Polystyrene</td><td>Nylon-6,6, Terylene (PET), Proteins, Starch</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Homopolymer vs Copolymer</h2>
+          <p><strong>Homopolymer:</strong> Formed from <em>one single type</em> of monomer unit repeated along the chain (e.g., Polyethene from ethene; PVC from chloroethene; Teflon from tetrafluoroethene; Starch from glucose).</p>
+          <p><strong>Copolymer:</strong> Formed from <em>two or more different types</em> of monomer units (e.g., Nylon-6,6 from hexanedioic acid + 1,6-diaminohexane; Terylene from terephthalic acid + ethane-1,2-diol; Proteins from 20 different amino acids).</p>
+          <div class="mm-tip">
+            <strong>မြန်မာမှတ်စု:</strong> Monomer တစ်မျိုးတည်းဖြင့်ဖွဲ့လျှင် <strong>Homopolymer</strong>၊ နှစ်မျိုး သို့မဟုတ် နှစ်မျိုးထက်ပို၍ ပေါင်းစပ်ဖွဲ့လျှင် <strong>Copolymer</strong> ဖြစ်သည်။
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Complete Polymer Reference Table</h2>
+        <p class="muted">Filter by category to study every synthetic, natural, and eco-degradable polymer required for Grade 12 Chemistry.</p>
+        <div class="pill-row" id="polyFilterRow">
+          <button type="button" class="pill active" data-pcat="ALL">All Polymers (11)</button>
+          <button type="button" class="pill" data-pcat="Addition">Addition (6)</button>
+          <button type="button" class="pill" data-pcat="Condensation">Synthetic Condensation (2)</button>
+          <button type="button" class="pill" data-pcat="Natural">Natural Macromolecules (3)</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="polyTable">
+            <thead>
+              <tr><th>Polymer</th><th>Type</th><th>Monomer(s)</th><th>Repeat Unit / Linkage</th><th>Key Properties &amp; Everyday Uses</th></tr>
+            </thead>
+            <tbody id="polyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Eco-Friendly Polymers: Photodegradable vs Biodegradable / Bioplastics</h2>
+        <div class="grid-2" style="margin-top:10px">
+          <div class="fg-card" style="border-top-color:#b45309">
+            <h3>Photodegradable Plastics</h3>
+            <p style="margin:6px 0">Contain light-sensitive functional groups (such as carbonyl <code class="chem">C=O</code> groups) built into the polymer chain. Exposure to <strong>sunlight (UV radiation)</strong> breaks the bonds, fragmenting the plastic into smaller pieces.</p>
+            <div class="mm-tip">နေရောင်ခြည် (UV အလင်း) ကြောင့် စည်းနှောင်မှုများပြတ်တောက်ကာ ပြိုကွဲပျက်စီးသော ပလတ်စတစ်များဖြစ်သည်။</div>
+          </div>
+          <div class="fg-card" style="border-top-color:#137a4b">
+            <h3>Biodegradable Plastics &amp; Bioplastics</h3>
+            <p style="margin:6px 0"><strong>Bioplastics</strong> (e.g. PLA from corn starch, PHA from bacteria) are derived from renewable biomass. <strong>Biodegradable plastics</strong> contain hydrolysable ester/amide links broken down by microorganisms (bacteria &amp; fungi) into <code class="chem">CO₂</code>, <code class="chem">H₂O</code>, and biomass.</p>
+            <div class="mm-tip">သဘာဝအပင်ဇီဝပစ္စည်းများမှထုတ်ပြီး အဏုဇီဝပိုးမွှား (bacteria/fungi) များဖြင့် ဆွေးမြေ့ပြိုကွဲနိုင်သည်။</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 30-QUESTION CH 8 MASTERY QUIZ ==================== -->
+    <section id="panel-quiz" class="panel" aria-label="30-question Chapter 8 mastery quiz">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <h2 style="margin:0">30-Question Chapter 8 Mastery Quiz</h2>
+            <div class="muted" id="quizSummary">0 / 30 Answered • 0 Correct (0%) — Progress saved automatically.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost" id="resetQuizBtn">Reset Quiz</button>
+          </div>
+        </div>
+        <div class="pill-row" id="quizCatFilters" style="margin-bottom:4px">
+          <button type="button" class="pill active" data-qcat="ALL">All (30)</button>
+          <button type="button" class="pill" data-qcat="Naming">IUPAC &amp; Functional Groups (8)</button>
+          <button type="button" class="pill" data-qcat="Reactions">Reactions &amp; Tests (8)</button>
+          <button type="button" class="pill" data-qcat="IR">IR &amp; Mass Spec (7)</button>
+          <button type="button" class="pill" data-qcat="Polymers">Polymers (7)</button>
+        </div>
+      </div>
+
+      <div id="quizHost" class="q-list"></div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== TAB 1 DATA: FUNCTIONAL GROUPS ====================
+    const FG_DATA = [
+      {
+        name: 'Alcohol', formula: 'R–OH', group: 'Hydroxyl (–OH)', suffix: '-ol (prefix: hydroxy-)',
+        examples: 'Methanol (CH₃OH), Ethanol (CH₃CH₂OH), Propan-2-ol',
+        bonding: 'Forms strong intermolecular H-bonds → high boiling point; small alcohols fully miscible with water.',
+        mm: 'Alcohol များသည် –OH အုပ်စုပါ၍ မော်လီကျူးအချင်းချင်း H-bond ဖွဲ့နိုင်ကာ ဆူမှတ်မြင့်သည်။'
+      },
+      {
+        name: 'Ether', formula: 'R–O–R′', group: 'Alkoxy (–O–)', suffix: 'alkoxyalkane (e.g. methoxyethane)',
+        examples: 'Methoxymethane (CH₃OCH₃, dimethyl ether), Methoxyethane (CH₃OCH₂CH₃)',
+        bonding: 'NO intermolecular H-bonds → much lower bp than isomeric alcohol; weakly polar, can H-bond with water.',
+        mm: 'Ether တွင် O–H စည်းနှောင်မှုမရှိ၍ အချင်းချင်း H-bond မဖွဲ့နိုင်ဘဲ alcohol ထက် ဆူမှတ်များစွာနိမ့်သည်။'
+      },
+      {
+        name: 'Aldehyde', formula: 'R–CHO', group: 'Terminal Carbonyl (–CH=O)', suffix: '-al (C=O is always C-1)',
+        examples: 'Methanal (HCHO, formaldehyde), Ethanal (CH₃CHO, acetaldehyde), Propanal',
+        bonding: 'Dipole-dipole attraction (no self H-bonding); lower bp than alcohols, higher than alkanes; oxidised easily.',
+        mm: 'Aldehyde ၏ –CHO အုပ်စုသည် ကာဗွန်ကြိုးအစွန်းတွင် အမြဲရှိပြီး Tollens နှင့် Fehling စမ်းသပ်မှု အောင်မြင်သည်။'
+      },
+      {
+        name: 'Ketone', formula: 'R–CO–R′', group: 'Internal Carbonyl (>C=O)', suffix: '-one',
+        examples: 'Propanone (CH₃COCH₃, acetone / dimethyl ketone), 2-Butanone (ethyl methyl ketone)',
+        bonding: 'Polar C=O dipole-dipole forces; resists mild oxidation (negative Tollens’/Fehling’s); propanone is nail polish remover.',
+        mm: 'Ketone တွင် C=O သည် အလယ်၌ရှိပြီး propanone (acetone) ကို လက်သည်းဆိုးဆေးဖျက်ဆေးတွင် သုံးသည်။'
+      },
+      {
+        name: 'Carboxylic Acid', formula: 'R–COOH', group: 'Carboxyl (–COOH)', suffix: '-oic acid',
+        examples: 'Methanoic acid (HCOOH, formic), Ethanoic acid (CH₃COOH, acetic), Propanoic acid',
+        bonding: 'Forms strong H-bonded dimers → higher bp than alcohols of similar mass; reacts with NaHCO₃ giving CO₂.',
+        mm: 'Carboxylic acid များသည် dimer ဖွဲ့၍ ဆူမှတ်မြင့်ပြီး NaHCO₃ နှင့် CO₂ ဓာတ်ငွေ့ထွက်သည်။'
+      },
+      {
+        name: 'Ester', formula: 'R–COOR′', group: 'Ester (–COO–)', suffix: 'alkyl ...oate (alcohol first, acid second)',
+        examples: 'Methyl ethanoate (CH₃COOCH₃), Ethyl ethanoate (CH₃COOCH₂CH₃)',
+        bonding: 'No intermolecular H-bonding → volatile with pleasant fruity odours; used in flavourings, perfumes, biodiesel.',
+        mm: 'Ester အမည်ပေးရာတွင် alcohol ဘက်မှ alkyl ကို အရင်ရေးပြီး acid ဘက်ကို -oate ဖြင့် ဆုံးသည်။'
+      },
+      {
+        name: 'Amide', formula: 'R–CONH₂ / R–CONHR′', group: 'Amide (–CONH–)', suffix: '-amide (N-alkyl for 2°/3°)',
+        examples: 'Ethanamide (CH₃CONH₂), N-methyl ethanamide (CH₃CONHCH₃)',
+        bonding: '1° & 2° amides form very extensive intermolecular H-bonds → highest bp (most are solids at room temp).',
+        mm: '1° နှင့် 2° Amide များသည် အားကောင်းသော H-bond ကြောင့် အခန်းအပူချိန်တွင် အစိုင်အခဲဖြစ်လေ့ရှိသည်။'
+      }
+    ];
+
+    function renderFGCards(filter) {
+      const host = document.getElementById('fgCardsHost');
+      const list = filter === 'ALL' ? FG_DATA : FG_DATA.filter(d => d.name === filter);
+      host.innerHTML = list.map(d => `
+        <article class="fg-card">
+          <div class="fg-head">
+            <h3 style="margin:0">${d.name}</h3>
+            <span class="fg-formula">${d.formula}</span>
+          </div>
+          <div style="font-size:13.8px;margin-bottom:5px"><strong>Group:</strong> ${d.group} &nbsp;•&nbsp; <strong>IUPAC Suffix:</strong> <code class="chem">${d.suffix}</code></div>
+          <div style="font-size:13.8px;margin-bottom:5px"><strong>Examples:</strong> ${d.examples}</div>
+          <div style="font-size:13.8px;color:var(--muted)"><strong>Properties:</strong> ${d.bonding}</div>
+          <div class="mm-tip">${d.mm}</div>
+        </article>`).join('');
+    }
+
+    // ==================== TAB 2 DATA: MAP + REACTIONS ====================
+    const MAP_DETAILS = {
+      alc1: { title: 'Primary (1°) Alcohol (R–CH₂OH)', body: 'Oxidised by acidified K₂Cr₂O₇/H⁺: gentle warming with distillation gives an <strong>aldehyde</strong>; heating under reflux gives a <strong>carboxylic acid</strong>. Also undergoes aerobic fermentation (Acetobacter + O₂) to form ethanoic acid, and esterification with carboxylic acids.', mm: '1° Alcohol ကို K₂Cr₂O₇/H⁺ ဖြင့် ညင်သာစွာပေါင်းခံလျှင် Aldehyde ရပြီး reflux အပူပေးလျှင် Carboxylic acid ရသည်။' },
+      ald: { title: 'Aldehyde (R–CHO)', body: 'Reduced back to a <strong>1° alcohol</strong> using LiAlH₄ (in dry ether) or NaBH₄. Easily oxidised to a <strong>carboxylic acid</strong> by K₂Cr₂O₇/H⁺, Tollens’ reagent (silver mirror), or Fehling’s solution (brick-red Cu₂O).', mm: 'Aldehyde ကို LiAlH₄ ဖြင့် 1° Alcohol ပြန်ပြောင်းနိုင်ပြီး Tollens/Fehling စမ်းသပ်မှု အောင်မြင်သည်။' },
+      acid: { title: 'Carboxylic Acid (R–COOH)', body: 'Reacts with alcohols (+ conc. H₂SO₄, reflux) → <strong>Esters</strong>. Reacts with NH₃ then strong heat → <strong>Primary Amides</strong>. Reacts with NaHCO₃/Na₂CO₃ → brisk CO₂ effervescence.', mm: 'Carboxylic acid သည် alcohol နှင့် ester ဖြစ်ပြီး NH₃ နှင့် အပူပေးလျှင် amide ဖြစ်သည်။' },
+      alc2: { title: 'Secondary (2°) Alcohol (R–CH(OH)–R′)', body: 'Oxidised by acidified K₂Cr₂O₇/H⁺ under reflux to a <strong>ketone</strong> (orange Cr₂O₇²⁻ turns green Cr³⁺). Does not oxidise further to a carboxylic acid under normal conditions.', mm: '2° Alcohol ကို ဓာတ်တိုးလျှင် Ketone ရရှိပြီး ၎င်းမှ ဆက်လက်ဓာတ်မတိုးတော့ပါ။' },
+      ket: { title: 'Ketone (R–CO–R′)', body: 'Reduced back to a <strong>2° alcohol</strong> using LiAlH₄ or NaBH₄. Gives negative Tollens’ and Fehling’s tests, distinguishing ketones from aldehydes.', mm: 'Ketone ကို LiAlH₄ သို့မဟုတ် NaBH₄ ဖြင့် 2° Alcohol ပြန်ပြောင်းနိုင်သည်။' },
+      ester: { title: 'Ester (R–COOR′)', body: 'Formed by esterification. Undergoes <strong>acidic hydrolysis</strong> (H⁺/H₂O, reversible → acid + alcohol), <strong>basic hydrolysis / saponification</strong> (NaOH, irreversible → sodium carboxylate + alcohol), and <strong>transesterification</strong> (with CH₃OH → biodiesel).', mm: 'Ester ကို အက်ဆစ် သို့မဟုတ် ဘေ့စ်ဖြင့် hydrolysis ပြုလုပ်နိုင်သည်။' },
+      amide: { title: 'Amide (R–CONH₂ / R–CONHR′)', body: 'Prepared by heating ammonium carboxylate salt. <strong>Acidic hydrolysis</strong> gives carboxylic acid + ammonium/alkylammonium salt; <strong>basic hydrolysis</strong> gives carboxylate salt + NH₃ or amine gas (turns red litmus blue).', mm: 'Amide ကို NaOH နှင့် အပူပေး hydrolysis လုပ်လျှင် NH₃ (သို့) amine ဓာတ်ငွေ့ထွက်သည်။' },
+      biodiesel: { title: 'Biodiesel via Transesterification', body: 'Vegetable oil / animal fat (triglyceride) + 3 CH₃OH ⇌ 3 Fatty acid methyl esters (Biodiesel) + Glycerol (NaOH/KOH catalyst). Renewable, cleaner-burning fuel.', mm: 'ဟင်းသီးဟင်းရွက်ဆီနှင့် မီသနောကို NaOH catalyst ဖြင့် ဓာတ်ပြုကာ ဘိုင်အိုဒီဇယ်ထုတ်လုပ်သည်။' },
+      alc3: { title: 'Tertiary (3°) Alcohol (R₃C–OH)', body: 'Has NO hydrogen atom attached to the carbon bearing the –OH group, so it resists oxidation by acidified K₂Cr₂O₇ (orange colour stays orange). Reacts fastest with Lucas reagent (immediate cloudiness).', mm: '3° Alcohol တွင် C–H မရှိ၍ K₂Cr₂O₇/H⁺ ဖြင့် ဓာတ်မတိုးနိုင်ဘဲ Lucas reagent နှင့် ချက်ချင်းနောက်ကျိသည်။' }
+    };
+
+    const RXN_DATA = [
+      { title: 'Oxidation of 1° Alcohol → Aldehyde', cat: 'Oxidation/Reduction',
+        eq: 'CH₃CH₂OH + [O]  --(K₂Cr₂O₇ / dil. H₂SO₄, distil)-->  CH₃CHO + H₂O',
+        note: 'Distil off the aldehyde immediately as it forms so it does not oxidise further to ethanoic acid. Orange solution turns green.',
+        mm: 'Ethanol ကို K₂Cr₂O₇/H⁺ ဖြင့် ချက်ချင်းပေါင်းခံထုတ်လျှင် ethanal ရသည်။' },
+      { title: 'Complete Oxidation of 1° Alcohol → Carboxylic Acid', cat: 'Oxidation/Reduction',
+        eq: 'CH₃CH₂OH + 2[O]  --(excess K₂Cr₂O₇ / H⁺, reflux)-->  CH₃COOH + H₂O',
+        note: 'Heating under reflux with excess oxidising agent ensures complete oxidation to ethanoic acid.',
+        mm: 'Reflux အပူပေးခြင်းဖြင့် 1° alcohol မှ carboxylic acid အထိ အပြည့်အဝဓာတ်တိုးသည်။' },
+      { title: 'Oxidation of 2° Alcohol → Ketone', cat: 'Oxidation/Reduction',
+        eq: 'CH₃CH(OH)CH₃ + [O]  --(K₂Cr₂O₇ / H⁺, reflux)-->  CH₃COCH₃ + H₂O',
+        note: 'Propan-2-ol oxidises to propanone (acetone). Tertiary alcohols (e.g. 2-methylpropan-2-ol) show NO reaction.',
+        mm: 'Propan-2-ol ကို ဓာတ်တိုးလျှင် propanone ရရှိသည်။' },
+      { title: 'Reduction of Aldehyde → 1° Alcohol', cat: 'Oxidation/Reduction',
+        eq: 'CH₃CHO + 2[H]  --(LiAlH₄ in dry ether OR NaBH₄)-->  CH₃CH₂OH',
+        note: 'Reducing agents donate hydride (H⁻) across the polar C=O double bond.',
+        mm: 'Aldehyde ကို LiAlH₄ သို့မဟုတ် NaBH₄ ဖြင့် 1° alcohol ပြန်ပြောင်းသည်။' },
+      { title: 'Reduction of Ketone → 2° Alcohol', cat: 'Oxidation/Reduction',
+        eq: 'CH₃COCH₃ + 2[H]  --(LiAlH₄ in dry ether OR NaBH₄)-->  CH₃CH(OH)CH₃',
+        note: 'Propanone reduces cleanly to propan-2-ol.',
+        mm: 'Ketone ကို LiAlH₄ သို့မဟုတ် NaBH₄ ဖြင့် 2° alcohol ပြန်ပြောင်းသည်။' },
+      { title: 'Aerobic Fermentation of Ethanol → Ethanoic Acid', cat: 'Oxidation/Reduction',
+        eq: 'CH₃CH₂OH + O₂  --(Acetobacter bacteria, air)-->  CH₃COOH + H₂O',
+        note: 'Biological oxidation of ethanol in wine/cider exposed to air produces vinegar (dilute ethanoic acid).',
+        mm: 'လေထဲရှိ Acetobacter ဘက်တီးရီးယားဖြင့် ethanol မှ ethanoic acid (ရှာလကာရည်) ထုတ်လုပ်သည်။' },
+      { title: 'Esterification (Acid + Alcohol ⇌ Ester + Water)', cat: 'Esters',
+        eq: 'CH₃COOH + CH₃CH₂OH  ⇌ (conc. H₂SO₄, reflux)  CH₃COOCH₂CH₃ + H₂O',
+        note: 'Reversible condensation reaction; conc. H₂SO₄ acts as catalyst and dehydrating agent. Gives fruity-smelling ethyl ethanoate.',
+        mm: 'Conc. H₂SO₄ catalyst ဖြင့် reflux အပူပေးလျှင် အသီးနံ့မွှေးသော ester ရရှိသည်။' },
+      { title: 'Acidic Hydrolysis of Esters', cat: 'Esters',
+        eq: 'CH₃COOCH₂CH₃ + H₂O  ⇌ (dil. H₂SO₄ / H⁺, reflux)  CH₃COOH + CH₃CH₂OH',
+        note: 'Reverse of esterification; equilibrium reaction producing the original carboxylic acid and alcohol.',
+        mm: 'အက်ဆစ် catalyst ဖြင့် ester ကို ရေဖြင့်ပြန်ဖြိုခွဲလျှင် acid နှင့် alcohol ပြန်ရသည်။' },
+      { title: 'Basic Hydrolysis of Esters (Saponification)', cat: 'Esters',
+        eq: 'CH₃COOCH₂CH₃ + NaOH(aq)  --(heat)-->  CH₃COONa + CH₃CH₂OH',
+        note: 'Irreversible reaction (goes to completion) because the carboxylate salt (CH₃COONa) does not re-esterify. Used to make soap from fats.',
+        mm: 'NaOH ဖြင့် အပူပေး hydrolysis လုပ်ခြင်းသည် အပြည့်အဝပြီးဆုံးပြီး ဆပ်ပြာချက်နည်း (saponification) ဖြစ်သည်။' },
+      { title: 'Transesterification (Biodiesel Production)', cat: 'Esters',
+        eq: 'Triglyceride (Vegetable Oil) + 3 CH₃OH  --(NaOH/KOH)-->  3 RCOOCH₃ (Biodiesel) + Glycerol',
+        note: 'Replaces the glycerol backbone with methyl groups from methanol, forming fatty acid methyl esters (FAME = biodiesel).',
+        mm: 'ဟင်းသီးဟင်းရွက်ဆီနှင့် methanol မှ biodiesel နှင့် glycerol ထုတ်လုပ်ခြင်းဖြစ်သည်။' },
+      { title: 'Amide Preparation from Carboxylic Acid + NH₃', cat: 'Amides',
+        eq: 'CH₃COOH + NH₃ → CH₃COONH₄  --(strong heat)-->  CH₃CONH₂ + H₂O',
+        note: 'First forms ammonium ethanoate salt by acid-base neutralisation; heating dehydrates the salt into ethanamide.',
+        mm: 'ပထမအဆင့်တွင် ammonium salt ရပြီး အပူပေးလျှင် ရေထွက်သွားကာ amide ဖြစ်ပေါ်သည်။' },
+      { title: 'Acidic & Basic Hydrolysis of Amides (incl. N-methyl ethanamide)', cat: 'Amides',
+        eq: 'Acidic: CH₃CONHCH₃ + H₂O + HCl --(heat)--> CH₃COOH + CH₃NH₃⁺Cl⁻\nBasic:  CH₃CONHCH₃ + NaOH(aq) --(heat)--> CH₃COONa + CH₃NH₂(g)↑',
+        note: 'For primary amide (CH₃CONH₂): acidic gives CH₃COOH + NH₄Cl; basic gives CH₃COONa + NH₃(g) (turns moist red litmus blue).',
+        mm: 'N-methyl ethanamide ကို HCl ဖြင့် hydrolysis လုပ်လျှင် CH₃COOH + CH₃NH₃Cl ရပြီး NaOH ဖြင့်လုပ်လျှင် CH₃COONa + CH₃NH₂ ဓာတ်ငွေ့ရသည်။' }
+    ];
+
+    let rxnCat = 'ALL';
+    function renderReactions() {
+      const q = document.getElementById('rxnSearch').value.trim().toLowerCase();
+      const list = RXN_DATA.filter(r => {
+        if (rxnCat !== 'ALL' && r.cat !== rxnCat) return false;
+        if (!q) return true;
+        return (r.title + ' ' + r.eq + ' ' + r.note + ' ' + r.cat).toLowerCase().includes(q);
+      });
+      const host = document.getElementById('rxnCardsHost');
+      if (!list.length) {
+        host.innerHTML = `<div class="muted" style="padding:14px">No reactions matched your search.</div>`;
+        return;
+      }
+      host.innerHTML = list.map(r => `
+        <article class="rxn-card">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px">
+            <h3 style="margin:0;font-size:15.5px">${r.title}</h3>
+            <span class="tag">${r.cat}</span>
+          </div>
+          <div class="eq-box" style="white-space:pre-wrap">${r.eq}</div>
+          <p style="margin:6px 0 0;font-size:13.8px;color:var(--muted)">${r.note}</p>
+          <div class="mm-tip">${r.mm}</div>
+        </article>`).join('');
+    }
+
+    // ==================== TAB 3 DATA: IR SPECTROSCOPY LAB ====================
+    const IR_BANDS = [
+      {
+        id: 'oh_alc', label: 'O–H (Alcohol)', wnMin: 3200, wnMax: 3600, center: 3380, depth: 155, shape: 'broad', color: '#0d7a6f',
+        range: '3200–3600 cm⁻¹', intensity: 'Strong, broad, smooth U-shaped trough',
+        compounds: 'Alcohols (CH₃CH₂OH, propan-2-ol)',
+        tip: 'Distinguished from carboxylic acid O–H because alcohol O–H stays above 3200 cm⁻¹ and does NOT overlap the C–H region (2850–3000 cm⁻¹).',
+        mm: 'Alcohol ၏ O–H peak သည် 3200–3600 cm⁻¹ တွင် ချောမွေ့ကျယ်ပြန့်သော U ပုံစံရှိသည်။'
+      },
+      {
+        id: 'oh_acid', label: 'O–H (Carboxylic Acid)', wnMin: 2500, wnMax: 3300, center: 2950, depth: 170, shape: 'verybroad', color: '#b45309',
+        range: '2500–3300 cm⁻¹', intensity: 'Strong, VERY broad band (overlaps C–H stretch)',
+        compounds: 'Carboxylic acids (HCOOH, CH₃COOH, CH₃CH₂COOH)',
+        tip: 'Always paired with a strong, sharp C=O peak (~1700–1725 cm⁻¹). This duo (very broad O–H + sharp C=O) is unmistakable for –COOH.',
+        mm: 'Carboxylic acid တွင် 2500–3300 cm⁻¹ အလွန်ကျယ်ပြန့်သော O–H နှင့် C=O (~1710 cm⁻¹) တွဲလျက်တွေ့ရသည်။'
+      },
+      {
+        id: 'nh_amide', label: 'N–H (Amide)', wnMin: 3300, wnMax: 3500, center: 3400, depth: 115, shape: 'doublet', color: '#6b21a8',
+        range: '3300–3500 cm⁻¹', intensity: 'Medium intensity, sharper than O–H (2 peaks for 1° –CONH₂; 1 peak for 2° –CONHR)',
+        compounds: 'Amides (CH₃CONH₂, CH₃CH₂CONH₂, N-methyl ethanamide)',
+        tip: 'Appears alongside an amide C=O peak around 1640–1690 cm⁻¹. Use N–H vs very broad O–H to distinguish amides from carboxylic acids!',
+        mm: '1° Amide တွင် 3300–3500 cm⁻¹ ၌ ချွန်သော N–H peak နှစ်ခုတွေ့ရပြီး 2° amide တွင် တစ်ခုတွေ့ရသည်။'
+      },
+      {
+        id: 'ch_alk', label: 'C–H (Alkane sp³)', wnMin: 2850, wnMax: 3000, center: 2930, depth: 125, shape: 'sharpcluster', color: '#334155',
+        range: '2850–3000 cm⁻¹', intensity: 'Medium to strong, sharp cluster just below 3000 cm⁻¹',
+        compounds: 'Present in virtually ALL organic compounds with alkyl chains',
+        tip: 'Not diagnostic by itself because almost every organic molecule contains saturated C–H bonds.',
+        mm: 'C–H (sp³) peak သည် အော်ဂဲနစ်ဒြပ်ပေါင်းအများစုတွင် 2850–3000 cm⁻¹ ၌ တွေ့ရသည်။'
+      },
+      {
+        id: 'co_double', label: 'C=O (Carbonyl)', wnMin: 1680, wnMax: 1750, center: 1715, depth: 185, shape: 'dagger', color: '#be123c',
+        range: '1680–1750 cm⁻¹', intensity: 'Very strong, sharp, narrow “dagger” peak',
+        compounds: 'Aldehydes (~1725), Ketones (~1715), Acids (~1710), Esters (~1740), Amides (~1680)',
+        tip: 'The single most recognizable peak in IR spectroscopy! Immediately separates carbonyl compounds from alcohols and ethers.',
+        mm: '1680–1750 cm⁻¹ ရှိ ချွန်ထက်အားကောင်းသော C=O peak သည် IR တွင် အထင်ရှားဆုံးဖြစ်သည်။'
+      },
+      {
+        id: 'co_single', label: 'C–O (Single Bond)', wnMin: 1050, wnMax: 1300, center: 1180, depth: 135, shape: 'medium', color: '#17636c',
+        range: '1050–1300 cm⁻¹', intensity: 'Strong absorption inside the fingerprint region',
+        compounds: 'Alcohols, Ethers (only key functional peak!), Esters, Carboxylic acids',
+        tip: 'An ether (like CH₃OCH₃) shows C–O (1050–1300 cm⁻¹) and C–H, with NO O–H and NO C=O!',
+        mm: 'Ether များတွင် O–H နှင့် C=O မရှိဘဲ 1050–1300 cm⁻¹ ၌ C–O peak သာ အဓိကတွေ့ရသည်။'
+      }
+    ];
+
+    function wnToX(wn) {
+      return 60 + ((4000 - wn) / 3500) * 820;
+    }
+
+    function buildPeakPath(b) {
+      const xL = wnToX(b.wnMax);
+      const xR = wnToX(b.wnMin);
+      const xC = wnToX(b.center);
+      const base = 32;
+      const tip = base + b.depth;
+
+      if (b.shape === 'broad') {
+        return `M ${xL} ${base} C ${xL + 15} ${tip}, ${xR - 15} ${tip}, ${xR} ${base}`;
+      }
+      if (b.shape === 'verybroad') {
+        return `M ${xL} ${base} C ${xL + 28} ${tip - 15}, ${xC - 25} ${tip + 5}, ${xC} ${tip - 10} C ${xC + 30} ${tip}, ${xR - 25} ${tip - 20}, ${xR} ${base}`;
+      }
+      if (b.shape === 'doublet') {
+        const x1 = xL + (xR - xL) * 0.34;
+        const x2 = xL + (xR - xL) * 0.68;
+        return `M ${xL} ${base} L ${x1} ${tip} L ${xC} ${base + 48} L ${x2} ${tip - 12} L ${xR} ${base}`;
+      }
+      if (b.shape === 'sharpcluster') {
+        const x1 = xL + (xR - xL) * 0.32;
+        const x2 = xL + (xR - xL) * 0.65;
+        return `M ${xL} ${base} L ${x1} ${tip} L ${xC} ${base + 65} L ${x2} ${tip - 18} L ${xR} ${base}`;
+      }
+      if (b.shape === 'dagger') {
+        return `M ${xC - 11} ${base} L ${xC - 4} ${base + 40} L ${xC} ${tip} L ${xC + 4} ${base + 40} L ${xC + 11} ${base}`;
+      }
+      return `M ${xL + 6} ${base} L ${xC - 12} ${tip - 15} L ${xC} ${base + 70} L ${xC + 15} ${tip} L ${xR - 6} ${base}`;
+    }
+
+    let activeIR = 'co_double';
+
+    function renderIRLab() {
+      const btnRow = document.getElementById('irBtnRow');
+      btnRow.innerHTML = IR_BANDS.map(b =>
+        `<button type="button" class="pill ${b.id === activeIR ? 'active' : ''}" data-ir="${b.id}">${b.label} (${b.range})</button>`
+      ).join('');
+
+      const hlLayer = document.getElementById('irHighlightLayer');
+      const pkLayer = document.getElementById('irPeaksLayer');
+      const sel = IR_BANDS.find(b => b.id === activeIR);
+
+      const hx1 = wnToX(sel.wnMax);
+      const hx2 = wnToX(sel.wnMin);
+      hlLayer.innerHTML = `
+        <rect x="${hx1}" y="21" width="${Math.max(14, hx2 - hx1)}" height="213" fill="${sel.color}" opacity="0.14"/>
+        <text x="${(hx1 + hx2) / 2}" y="226" text-anchor="middle" font-size="11.5" font-weight="800" fill="${sel.color}">${sel.range}</text>`;
+
+      pkLayer.innerHTML = IR_BANDS.map(b => {
+        const isSel = b.id === activeIR;
+        const d = buildPeakPath(b);
+        return `
+          <g class="ir-band" data-ir="${b.id}">
+            <path d="${d}" fill="none" stroke="${b.color}" stroke-width="${isSel ? 3.5 : 1.7}" opacity="${isSel ? 1 : 0.35}"/>
+            <text x="${wnToX(b.center)}" y="${isSel ? 54 : 46}" text-anchor="middle" font-size="${isSel ? 12 : 10}" font-weight="${isSel ? 800 : 600}" fill="${b.color}" opacity="${isSel ? 1 : 0.55}">${b.label.split(' ')[0]}</text>
+          </g>`;
+      }).join('');
+
+      document.getElementById('irInfoHost').innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <h3 style="margin:0;color:${sel.color}">${sel.label} Absorption Band</h3>
+          <span class="tag" style="background:${sel.color};color:#fff">${sel.range}</span>
+        </div>
+        <p style="margin:4px 0"><strong>Peak Shape &amp; Intensity:</strong> ${sel.intensity}</p>
+        <p style="margin:4px 0"><strong>Found In:</strong> ${sel.compounds}</p>
+        <p style="margin:4px 0"><strong>Exam Tip:</strong> ${sel.tip}</p>
+        <div class="mm-tip">${sel.mm}</div>`;
+    }
+
+    const IR_DISTINGUISH = [
+      {
+        pair: '1. Propanoic acid (CH₃CH₂COOH) vs Propanamide (CH₃CH₂CONH₂)',
+        ans: 'Both show a strong C=O stretch (~1680–1720 cm⁻¹). Propanoic acid shows a <strong>very broad O–H band at 2500–3300 cm⁻¹</strong>, whereas propanamide lacks this broad O–H and instead shows <strong>two medium, sharper N–H stretches at 3300–3500 cm⁻¹</strong>.',
+        mm: 'Propanoic acid တွင် 2500–3300 cm⁻¹ ကျယ်ပြန့်သော O–H ရှိပြီး propanamide တွင် 3300–3500 cm⁻¹ ၌ N–H peak နှစ်ခုရှိသည်။'
+      },
+      {
+        pair: '2. Ethanol (CH₃CH₂OH) vs Methoxymethane (CH₃OCH₃)',
+        ans: 'Both are C₂H₆O isomers with a C–O stretch (1050–1300 cm⁻¹). Ethanol displays a <strong>strong, broad O–H absorption at 3200–3600 cm⁻¹</strong>, whereas methoxymethane (an ether) has <strong>NO absorption above 3000 cm⁻¹</strong>.',
+        mm: 'Ethanol တွင် 3200–3600 cm⁻¹ O–H peak ရှိပြီး ether (CH₃OCH₃) တွင် O–H peak လုံးဝမရှိပါ။'
+      },
+      {
+        pair: '3. Ethanal (CH₃CHO) vs Ethanol (CH₃CH₂OH)',
+        ans: 'Ethanal (aldehyde) has a <strong>strong, sharp C=O peak around 1720–1740 cm⁻¹</strong> and NO O–H peak. Ethanol (alcohol) has a <strong>broad O–H peak at 3200–3600 cm⁻¹</strong> and NO C=O peak.',
+        mm: 'Ethanal တွင် C=O (~1725 cm⁻¹) ရှိပြီး O–H မရှိပါ။ Ethanol တွင် O–H ရှိပြီး C=O မရှိပါ။'
+      },
+      {
+        pair: '4. Ethanoic acid (CH₃COOH) vs Methyl ethanoate (CH₃COOCH₃)',
+        ans: 'Both show strong C=O (~1710–1740 cm⁻¹) and C–O peaks. Ethanoic acid uniquely shows a <strong>very broad O–H band across 2500–3300 cm⁻¹</strong>, which is completely absent in methyl ethanoate (ester).',
+        mm: 'Ethanoic acid တွင် 2500–3300 cm⁻¹ ကျယ်ပြန့်သော O–H ရှိပြီး ester ဖြစ်သော methyl ethanoate တွင် O–H မရှိပါ။'
+      },
+      {
+        pair: '5. Propanone (CH₃COCH₃) vs Propan-2-ol (CH₃CH(OH)CH₃)',
+        ans: 'Propanone (ketone) exhibits a <strong>strong, sharp C=O peak near 1715 cm⁻¹</strong> and no O–H band. Propan-2-ol (alcohol) lacks the C=O peak and exhibits a <strong>broad O–H band at 3200–3600 cm⁻¹</strong>.',
+        mm: 'Propanone တွင် C=O peak ရှိပြီး O–H မရှိပါ။ Propan-2-ol တွင် O–H peak ရှိပြီး C=O မရှိပါ။'
+      },
+      {
+        pair: '6. Propan-1-ol (CH₃CH₂CH₂OH) vs Propanoic acid (CH₃CH₂COOH)',
+        ans: 'Propan-1-ol shows only a smooth O–H band (3200–3600 cm⁻¹) and <strong>NO C=O peak</strong>. Propanoic acid shows BOTH a <strong>strong sharp C=O peak (~1710 cm⁻¹)</strong> AND a <strong>very broad O–H band (2500–3300 cm⁻¹)</strong>.',
+        mm: 'Propanoic acid တွင် C=O peak (~1710 cm⁻¹) ပါဝင်ပြီး propan-1-ol တွင် C=O မပါဝင်ပါ။'
+      }
+    ];
+
+    function renderIRDistinguish() {
+      document.getElementById('irDistHost').innerHTML = IR_DISTINGUISH.map(d => `
+        <article class="dist-card">
+          <h3 style="margin:0;font-size:15px">${d.pair}</h3>
+          <details class="walk">
+            <summary>Reveal Model Exam Answer</summary>
+            <p style="margin:8px 0 6px;font-size:14px">${d.ans}</p>
+            <div class="mm-tip">${d.mm}</div>
+          </details>
+        </article>`).join('');
+    }
+
+    // ==================== TAB 4 DATA: POLYMERS ====================
+    const POLY_DATA = [
+      { name: 'LDPE (Low-Density Polyethene)', cat: 'Addition', mono: 'Ethene (CH₂=CH₂)', unit: '–[CH₂–CH₂]n– (branched chains)',
+        props: 'Flexible, soft, lower melting point, waterproof. Uses: plastic carrier bags, squeeze bottles, cling film.' },
+      { name: 'HDPE (High-Density Polyethene)', cat: 'Addition', mono: 'Ethene (CH₂=CH₂)', unit: '–[CH₂–CH₂]n– (linear chains)',
+        props: 'Rigid, stronger, higher density & melting point than LDPE. Uses: milk jugs, detergent bottles, water pipes, crates.' },
+      { name: 'Polypropene (PP)', cat: 'Addition', mono: 'Propene (CH₂=CHCH₃)', unit: '–[CH₂–CH(CH₃)]n–',
+        props: 'Tough, lightweight, fatigue-resistant, higher melting point. Uses: ropes, carpets, food containers, car bumpers, syringes.' },
+      { name: 'PVC (Polyvinyl chloride)', cat: 'Addition', mono: 'Chloroethene (CH₂=CHCl)', unit: '–[CH₂–CHCl]n–',
+        props: 'Rigid & durable (or flexible with plasticisers), waterproof, flame-retardant. Uses: drain pipes, window frames, electrical wire insulation.' },
+      { name: 'Teflon (PTFE)', cat: 'Addition', mono: 'Tetrafluoroethene (CF₂=CF₂)', unit: '–[CF₂–CF₂]n–',
+        props: 'Heat-resistant, chemically inert, ultra-low friction (non-stick). Uses: non-stick cookware coatings, chemical seals, plumbers’ tape.' },
+      { name: 'Styrofoam (Polystyrene, PS)', cat: 'Addition', mono: 'Phenylethene / Styrene (CH₂=CH–C₆H₅)', unit: '–[CH₂–CH(C₆H₅)]n–',
+        props: 'Hard, lightweight, brittle; expanded foam is an excellent thermal insulator. Uses: disposable cups, food trays, shock-absorbing packaging.' },
+      { name: 'Nylon-6,6 (Polyamide)', cat: 'Condensation', mono: 'Hexanedioic acid + 1,6-diaminohexane', unit: 'Amide linkage (–CONH–), copolymer',
+        props: 'Strong, elastic, abrasion-resistant fibres. Uses: ropes, fishing lines, textiles, parachutes, toothbrush bristles.' },
+      { name: 'Terylene / PET (Polyester)', cat: 'Condensation', mono: 'Benzene-1,4-dicarboxylic acid + Ethane-1,2-diol', unit: 'Ester linkage (–COO–), copolymer',
+        props: 'Crease-resistant, durable, recyclable. Uses: clothing fabrics, beverage bottles, food packaging films.' },
+      { name: 'Proteins (Polypeptides)', cat: 'Natural', mono: 'α-Amino acids (20 types)', unit: 'Covalent peptide bonds (–CONH–)',
+        props: 'Natural condensation copolymers. Uses: enzymes, muscle fibres, haemoglobin, antibodies, structural tissue.' },
+      { name: 'Starch & Cellulose', cat: 'Natural', mono: 'Glucose (α-glucose / β-glucose)', unit: 'Glycosidic linkages (–C–O–C–)',
+        props: 'Natural polysaccharides. Starch stores energy in plants; cellulose provides rigid plant cell walls (paper & cotton).' },
+      { name: 'DNA (Deoxyribonucleic acid)', cat: 'Natural', mono: 'Nucleotides (deoxyribose + phosphate + A/T/C/G base)', unit: 'Sugar-phosphate phosphodiester backbone',
+        props: 'Double-helix natural condensation polymer storing and transmitting hereditary genetic information in living cells.' }
+    ];
+
+    function renderPolymers(cat) {
+      const list = cat === 'ALL' ? POLY_DATA : POLY_DATA.filter(p => p.cat === cat);
+      document.getElementById('polyTableBody').innerHTML = list.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td><span class="tag">${p.cat}</span></td>
+          <td>${p.mono}</td>
+          <td><code class="chem">${p.unit}</code></td>
+          <td>${p.props}</td>
+        </tr>`).join('');
+    }
+
+    // ==================== TAB 5 DATA: 30-QUESTION CHAPTER 8 MASTERY QUIZ ====================
+    const CH8_QUIZ = [
+      // Naming & Functional Groups (8)
+      { id: 'Q01', cat: 'Naming', q: 'What is the IUPAC name of dimethyl ketone (CH₃COCH₃)?',
+        opts: ['Propanal', 'Propanone', 'Propanoic acid', 'Methoxyethane'], ans: 1,
+        exp: 'A 3-carbon ketone with C=O on carbon-2 is named propanone (commonly called acetone or dimethyl ketone).',
+        mm: 'CH₃COCH₃ ၏ IUPAC အမည်မှာ propanone ဖြစ်သည်။' },
+      { id: 'Q02', cat: 'Naming', q: 'What is the IUPAC name of ethyl methyl ketone (CH₃COCH₂CH₃)?',
+        opts: ['Butanal', '2-Butanone (butanone)', 'Methoxypropane', 'Methyl propanoate'], ans: 1,
+        exp: 'A 4-carbon chain with the ketone carbonyl at C-2 is named 2-butanone (or simply butanone).',
+        mm: 'Ethyl methyl ketone ၏ IUPAC အမည်မှာ 2-butanone ဖြစ်သည်။' },
+      { id: 'Q03', cat: 'Naming', q: 'What is the IUPAC name of the ether CH₃OCH₂CH₃?',
+        opts: ['Ethoxymethane', 'Methoxyethane', 'Propan-1-ol', 'Ethyl methanoate'], ans: 1,
+        exp: 'The shorter carbon chain (CH₃O–) is the methoxy substituent attached to the longer parent alkane (ethane) → methoxyethane.',
+        mm: 'အတိုဆုံးကာဗွန်ကြိုးကို -oxy တပ်၍ methoxyethane ဟု ခေါ်သည်။' },
+      { id: 'Q04', cat: 'Naming', q: 'Which formula represents N-methyl ethanamide?',
+        opts: ['CH₃CH₂CONH₂', 'CH₃CONHCH₃', 'CH₃COOCH₃', 'HCON(CH₃)₂'], ans: 1,
+        exp: 'Ethanamide (CH₃CONH₂) with one H on nitrogen replaced by a methyl group gives CH₃CONHCH₃.',
+        mm: 'N ပေါ်တွင် methyl အုပ်စုချိတ်ထားသော ethanamide မှာ CH₃CONHCH₃ ဖြစ်သည်။' },
+      { id: 'Q05', cat: 'Naming', q: 'What is the IUPAC name of the ester formed from methanol and propanoic acid (CH₃CH₂COOCH₃)?',
+        opts: ['Propyl methanoate', 'Methyl propanoate', 'Ethyl ethanoate', 'Methoxypropanone'], ans: 1,
+        exp: 'The alcohol part (methanol → methyl) is named first, followed by the acid part (propanoic acid → propanoate).',
+        mm: 'Alcohol ဘက်မှ methyl ကို အရင်ရေး၍ methyl propanoate ဟုခေါ်သည်။' },
+      { id: 'Q06', cat: 'Naming', q: 'Why does ethanol (bp 78 °C) have a much higher boiling point than its isomer methoxymethane (bp −24 °C)?',
+        opts: ['Ethanol has a higher molar mass', 'Ethanol forms intermolecular hydrogen bonds while methoxymethane cannot', 'Methoxymethane is ionic', 'Ethanol contains a C=O double bond'], ans: 1,
+        exp: 'Both have Mr = 46, but only ethanol has an O–H bond capable of forming strong intermolecular hydrogen bonds.',
+        mm: 'Ethanol တွင် မော်လီကျူးအချင်းချင်း H-bond ရှိပြီး methoxymethane တွင် မရှိသောကြောင့် ဆူမှတ်ကွာခြားသည်။' },
+      { id: 'Q07', cat: 'Naming', q: 'Which organic compound is known trivially as formic acid?',
+        opts: ['Ethanoic acid (CH₃COOH)', 'Methanoic acid (HCOOH)', 'Propanoic acid (C₂H₅COOH)', 'Methanal (HCHO)'], ans: 1,
+        exp: 'HCOOH is methanoic acid (IUPAC) and formic acid (common name, found in ants).',
+        mm: 'Formic acid ၏ IUPAC အမည်မှာ methanoic acid (HCOOH) ဖြစ်သည်။' },
+      { id: 'Q08', cat: 'Naming', q: 'Which functional group is present in nail polish remover (acetone)?',
+        opts: ['Carboxylic acid (–COOH)', 'Ether (–O–)', 'Ketone (>C=O)', 'Amide (–CONH₂)'], ans: 2,
+        exp: 'Acetone is propanone (CH₃COCH₃), which belongs to the ketone family.',
+        mm: 'Acetone (propanone) သည် ketone အုပ်စုဝင်ဖြစ်သည်။' },
+
+      // Reactions & Tests (8)
+      { id: 'Q09', cat: 'Reactions', q: 'Heating propan-2-ol under reflux with acidified potassium dichromate (K₂Cr₂O₇/H⁺) produces:',
+        opts: ['Propanal', 'Propanone', 'Propanoic acid', 'No reaction'], ans: 1,
+        exp: 'Propan-2-ol is a secondary (2°) alcohol, so oxidation converts it into the ketone propanone.',
+        mm: '2° Alcohol ဖြစ်သော propan-2-ol ကို ဓာတ်တိုးလျှင် propanone ရသည်။' },
+      { id: 'Q10', cat: 'Reactions', q: 'Which reagent reduces ethanal (CH₃CHO) back into ethanol (CH₃CH₂OH)?',
+        opts: ['Acidified K₂Cr₂O₇', 'LiAlH₄ in dry ether (or NaBH₄)', 'Conc. H₂SO₄', 'Aqueous NaHCO₃'], ans: 1,
+        exp: 'LiAlH₄ or NaBH₄ reduces aldehydes to primary alcohols and ketones to secondary alcohols.',
+        mm: 'Aldehyde ကို 1° alcohol ပြန်ပြောင်းရန် LiAlH₄ သို့မဟုတ် NaBH₄ သုံးသည်။' },
+      { id: 'Q11', cat: 'Reactions', q: 'What are the products of basic hydrolysis (saponification) of ethyl ethanoate with aqueous NaOH?',
+        opts: ['Ethanoic acid + ethanol', 'Sodium ethanoate + ethanol', 'Sodium ethanoate + methanol', 'Ethanamide + ethanol'], ans: 1,
+        exp: 'CH₃COOCH₂CH₃ + NaOH → CH₃COONa (sodium ethanoate) + CH₃CH₂OH (ethanol).',
+        mm: 'Ethyl ethanoate ကို NaOH နှင့် hydrolysis လုပ်လျှင် sodium ethanoate နှင့် ethanol ရသည်။' },
+      { id: 'Q12', cat: 'Reactions', q: 'Transesterification of vegetable oil (triglycerides) with methanol in the presence of NaOH yields:',
+        opts: ['Soap + water', 'Biodiesel (fatty acid methyl esters) + glycerol', 'Ethanoic acid + ethanol', 'Polyethene + hydrogen'], ans: 1,
+        exp: 'Transesterification converts triglycerides + 3 CH₃OH into 3 fatty acid methyl esters (biodiesel) + glycerol.',
+        mm: 'Transesterification ဖြင့် biodiesel နှင့် glycerol ရရှိသည်။' },
+      { id: 'Q13', cat: 'Reactions', q: 'Heating N-methyl ethanamide (CH₃CONHCH₃) with aqueous NaOH produces sodium ethanoate and:',
+        opts: ['Ammonia gas (NH₃)', 'Methylamine (CH₃NH₂)', 'Methanol (CH₃OH)', 'Ethanoic acid (CH₃COOH)'], ans: 1,
+        exp: 'CH₃CONHCH₃ + NaOH → CH₃COONa + CH₃NH₂ (methylamine gas).',
+        mm: 'N-methyl ethanamide ကို NaOH ဖြင့် hydrolysis လုပ်လျှင် CH₃COONa နှင့် CH₃NH₂ ရသည်။' },
+      { id: 'Q14', cat: 'Reactions', q: 'Which chemical test distinguishes ethanal (aldehyde) from propanone (ketone) by forming a bright silver mirror?',
+        opts: ['NaHCO₃ solution', 'Tollens’ reagent ([Ag(NH₃)₂]⁺)', 'Lucas reagent', 'Metallic sodium'], ans: 1,
+        exp: 'Aldehydes reduce Tollens’ reagent to metallic silver (silver mirror), whereas ketones do not react.',
+        mm: 'Tollens reagent သည် aldehyde နှင့်သာ ငွေရောင်မှန် (silver mirror) ဖြစ်ပေါ်သည်။' },
+      { id: 'Q15', cat: 'Reactions', q: 'When Fehling’s solution is warmed with an aliphatic aldehyde, the positive observation is a:',
+        opts: ['White precipitate', 'Brick-red precipitate (Cu₂O)', 'Colourless gas that pops', 'Purple solution'], ans: 1,
+        exp: 'Aliphatic aldehydes reduce blue Cu²⁺ in Fehling’s solution to brick-red copper(I) oxide (Cu₂O).',
+        mm: 'Fehling စမ်းသပ်မှုတွင် aldehyde သည် အုတ်နီရောင် Cu₂O အနည်ကျစေသည်။' },
+      { id: 'Q16', cat: 'Reactions', q: 'Which reagent gives brisk CO₂ effervescence with ethanoic acid but NO reaction with ethanol?',
+        opts: ['Metallic Na', 'Aqueous NaHCO₃', 'Acidified K₂Cr₂O₇', 'LiAlH₄'], ans: 1,
+        exp: 'Carboxylic acids react with NaHCO₃ to liberate CO₂ gas; alcohols do not react with NaHCO₃.',
+        mm: 'NaHCO₃ သည် carboxylic acid နှင့်သာ CO₂ အမြှုပ်ထွက်သည်။' },
+
+      // IR & Mass Spec (7)
+      { id: 'Q17', cat: 'IR', q: 'What molecular process occurs when an organic compound absorbs infrared (IR) radiation?',
+        opts: ['Nuclear fission', 'Bond vibrations (stretching and bending)', 'Ionisation of inner-shell electrons', 'Loss of protons from nuclei'], ans: 1,
+        exp: 'IR photons excite covalent bonds to higher vibrational energy levels (stretching and bending).',
+        mm: 'IR ရောင်ခြည်စုပ်ယူခြင်းကြောင့် စည်းနှောင်မှုများ ဆန့်ခြင်းနှင့် ကွေးခြင်း တုန်ခါမှုဖြစ်သည်။' },
+      { id: 'Q18', cat: 'IR', q: 'In IR spectroscopy, how does atomic mass affect the vibrational wavenumber of bonds with similar strength?',
+        opts: ['Heavier atoms vibrate at higher wavenumbers', 'Lighter atoms vibrate at higher wavenumbers', 'Atomic mass has zero effect', 'Only noble gases vibrate in IR'], ans: 1,
+        exp: 'Lighter atoms (like H in O–H, N–H, C–H) vibrate at higher frequencies/wavenumbers than heavier atoms.',
+        mm: 'ပိုပေါ့သော အက်တမ်များသည် ပိုမြင့်သော wavenumber ဖြင့် တုန်ခါသည်။' },
+      { id: 'Q19', cat: 'IR', q: 'An unknown compound shows BOTH a very broad peak at 2500–3300 cm⁻¹ and a strong sharp peak at 1710 cm⁻¹. Which class is it?',
+        opts: ['Alcohol', 'Ketone', 'Carboxylic acid', 'Ether'], ans: 2,
+        exp: 'Very broad O–H (2500–3300 cm⁻¹) plus sharp C=O (~1710 cm⁻¹) is the hallmark of a carboxylic acid.',
+        mm: '2500–3300 cm⁻¹ ကျယ်ပြန့် O–H နှင့် 1710 cm⁻¹ C=O တွဲတွေ့လျှင် carboxylic acid ဖြစ်သည်။' },
+      { id: 'Q20', cat: 'IR', q: 'Which IR peak distinguishes propanamide (CH₃CH₂CONH₂) from propanoic acid (CH₃CH₂COOH)?',
+        opts: ['Presence of C–H near 2950 cm⁻¹', 'Presence of two medium N–H peaks at 3300–3500 cm⁻¹ (no broad 2500–3300 O–H)', 'Absence of C=O peak', 'Presence of C≡C peak'], ans: 1,
+        exp: 'Propanamide shows sharper N–H stretches (3300–3500 cm⁻¹) instead of the very broad carboxylic O–H band.',
+        mm: 'Propanamide တွင် 3300–3500 cm⁻¹ ၌ N–H peak နှစ်ခုပါပြီး ကျယ်ပြန့် O–H မပါပါ။' },
+      { id: 'Q21', cat: 'IR', q: 'An organic liquid C₂H₆O shows NO peak above 3000 cm⁻¹ and NO peak near 1700 cm⁻¹, only C–H and C–O (1120 cm⁻¹). It is:',
+        opts: ['Ethanol', 'Methoxymethane', 'Ethanal', 'Ethanoic acid'], ans: 1,
+        exp: 'Absence of O–H and C=O leaves methoxymethane (CH₃OCH₃), an ether.',
+        mm: 'O–H နှင့် C=O မရှိဘဲ C–O သာတွေ့လျှင် ether (methoxymethane) ဖြစ်သည်။' },
+      { id: 'Q22', cat: 'IR', q: 'In a mass spectrum, what information does the molecular ion peak (M⁺) directly provide?',
+        opts: ['Boiling point', 'Relative molecular mass (Mr)', 'pH of the compound', 'Activation energy'], ans: 1,
+        exp: 'The m/z value of M⁺ (formed by losing one electron) equals the relative molecular mass of the compound.',
+        mm: 'Mass spectrum ရှိ M⁺ peak သည် ဒြပ်ပေါင်း၏ relative molecular mass (Mr) ကို တိုက်ရိုက်ပြသည်။' },
+      { id: 'Q23', cat: 'IR', q: 'In the mass spectrum of propanone (CH₃COCH₃, Mr = 58), the intense base peak at m/z = 43 corresponds to which fragment ion?',
+        opts: ['[CH₃]⁺', '[CH₃CO]⁺', '[COOH]⁺', '[CH₂OH]⁺'], ans: 1,
+        exp: 'Losing a methyl radical (•CH₃, mass 15) from M⁺ (58) leaves the stable acylium ion [CH₃CO]⁺ at m/z = 43.',
+        mm: '58 − 15 = 43 ဖြစ်၍ [CH₃CO]⁺ fragment ion ဖြစ်သည်။' },
+
+      // Polymers (7)
+      { id: 'Q24', cat: 'Polymers', q: 'Which polymer is synthesised by ADDITION polymerisation of tetrafluoroethene (CF₂=CF₂) and is heat-resistant & non-stick?',
+        opts: ['PVC', 'Teflon (PTFE)', 'Nylon-6,6', 'Terylene (PET)'], ans: 1,
+        exp: 'Polytetrafluoroethene (Teflon) is an addition polymer valued for heat resistance and non-stick cookware.',
+        mm: 'CF₂=CF₂ မှ ထုတ်လုပ်သော အပူခံမကပ်သည့် ပိုလီမာမှာ Teflon (PTFE) ဖြစ်သည်။' },
+      { id: 'Q25', cat: 'Polymers', q: 'Which synthetic polymer is hard, lightweight, brittle, and used for disposable insulated cups?',
+        opts: ['Polystyrene (Styrofoam)', 'LDPE', 'Nylon-6,6', 'Teflon'], ans: 0,
+        exp: 'Polystyrene (Styrofoam) is rigid, light, brittle, and widely used as insulating foam.',
+        mm: 'မာကျောပေါ့ပါးကျွတ်ဆတ်ပြီး အပူကာခွက်လုပ်ရာတွင် သုံးသည်မှာ Styrofoam (polystyrene) ဖြစ်သည်။' },
+      { id: 'Q26', cat: 'Polymers', q: 'What type of linkage joins the monomer units in Nylon-6,6 and in natural proteins?',
+        opts: ['Ester linkage (–COO–)', 'Amide / peptide linkage (–CONH–)', 'Ether linkage (–O–)', 'Carbon-carbon double bond'], ans: 1,
+        exp: 'Both Nylon-6,6 (synthetic polyamide) and proteins (natural polyamides) contain –CONH– amide/peptide bonds.',
+        mm: 'Nylon-6,6 နှင့် ပရိုတင်း နှစ်မျိုးလုံးတွင် amide / peptide bond (–CONH–) ဖြင့် ချိတ်ဆက်သည်။' },
+      { id: 'Q27', cat: 'Polymers', q: 'Terylene (PET) is a synthetic condensation copolymer containing which functional linkage?',
+        opts: ['Amide linkage', 'Ester linkage (–COO–)', 'Glycosidic linkage', 'Ionic bond'], ans: 1,
+        exp: 'Terylene is a polyester formed from a dicarboxylic acid and a diol via ester (–COO–) linkages.',
+        mm: 'Terylene (PET) သည် ester linkage (–COO–) ပါဝင်သော polyester ဖြစ်သည်။' },
+      { id: 'Q28', cat: 'Polymers', q: 'Why does HDPE have higher density and strength than LDPE even though both are made from ethene?',
+        opts: ['HDPE contains chlorine atoms', 'HDPE has linear, unbranched chains that pack closely together', 'LDPE is a condensation polymer', 'HDPE is made from propene'], ans: 1,
+        exp: 'Linear HDPE chains pack tightly with stronger dispersion forces; branched LDPE chains cannot pack closely.',
+        mm: 'HDPE တွင် ဖြောင့်တန်းသောကြိုးများ နီးကပ်စွာစီနေ၍ သိပ်သည်းဆနှင့် ခိုင်ခံ့မှု ပိုမြင့်သည်။' },
+      { id: 'Q29', cat: 'Polymers', q: 'How do photodegradable plastics break down in the environment?',
+        opts: ['By absorbing sunlight (UV radiation) at photosensitive groups', 'By reacting only with liquid nitrogen', 'By dissolving immediately in cold water', 'They never break down'], ans: 0,
+        exp: 'Photodegradable plastics incorporate UV-absorbing carbonyl groups that trigger chain cleavage in sunlight.',
+        mm: 'Photodegradable ပလတ်စတစ်များသည် နေရောင်ခြည် (UV) ဖြင့် ပြိုကွဲပျက်စီးသည်။' },
+      { id: 'Q30', cat: 'Polymers', q: 'What is the full chemical name of the natural genetic polymer DNA?',
+        opts: ['Dinitrogen amino acid', 'Deoxyribonucleic acid', 'Dicarboxylic nucleic acid', 'Dehydrated ribose acid'], ans: 1,
+        exp: 'DNA stands for deoxyribonucleic acid, a natural polynucleotide made of nucleotide monomers.',
+        mm: 'DNA ၏ အရှည်မှာ deoxyribonucleic acid ဖြစ်သည်။' }
+    ];
+
+    const QUIZ_KEY = 'chem-ch8-quiz-v1';
+    let quizState = {}; // { [id]: chosenIndex }
+    let quizCat = 'ALL';
+
+    function loadQuiz() {
+      try { quizState = JSON.parse(localStorage.getItem(QUIZ_KEY) || '{}') || {}; }
+      catch (e) { quizState = {}; }
+    }
+    function saveQuiz() {
+      try { localStorage.setItem(QUIZ_KEY, JSON.stringify(quizState)); } catch (e) {}
+    }
+
+    function updateQuizStats() {
+      const answered = Object.keys(quizState).length;
+      const correct = CH8_QUIZ.filter(q => quizState[q.id] === q.ans).length;
+      const pct = answered ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById('hdrQuizStat').textContent = `Ch 8 Quiz: ${correct}/${CH8_QUIZ.length} Correct (${answered} done)`;
+      document.getElementById('quizSummary').textContent =
+        `${answered} / ${CH8_QUIZ.length} Answered • ${correct} Correct (${pct}%) — Progress saved automatically.`;
+    }
+
+    function renderQuiz() {
+      const host = document.getElementById('quizHost');
+      const letters = ['A', 'B', 'C', 'D'];
+      const list = quizCat === 'ALL' ? CH8_QUIZ : CH8_QUIZ.filter(q => q.cat === quizCat);
+
+      host.innerHTML = list.map(q => {
+        const chosen = quizState[q.id];
+        const done = chosen !== undefined;
+        const ok = done && chosen === q.ans;
+        const cardCls = done ? (ok ? 'correct' : 'wrong') : '';
+        return `
+          <article class="q-card ${cardCls}" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">${q.id}</span>
+              <span class="tag">${q.cat}</span>
+              ${done ? `<span class="tag ${ok ? 'tag-ok' : 'tag-err'}" style="margin-left:auto">${ok ? '✓ Correct' : `✗ Incorrect (Ans: ${letters[q.ans]})`}</span>` : ''}
+            </div>
+            <p class="q-text">${q.q}</p>
+            <div class="mcq-grid">
+              ${q.opts.map((opt, idx) => {
+                let cls = '';
+                if (done) {
+                  if (idx === q.ans) cls = 'is-correct';
+                  else if (idx === chosen) cls = 'is-wrong';
+                }
+                return `<button type="button" class="mcq-btn ${cls}" data-opt="${idx}"><span class="opt-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+              }).join('')}
+            </div>
+            ${done ? `<div class="exp-box"><strong>Explanation:</strong> ${q.exp}<div class="mm-tip" style="margin-top:6px">${q.mm}</div></div>` : ''}
+          </article>`;
+      }).join('');
+
+      host.querySelectorAll('.q-card').forEach(card => {
+        const qid = card.dataset.qid;
+        card.querySelectorAll('button[data-opt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            quizState[qid] = Number(btn.dataset.opt);
+            saveQuiz();
+            updateQuizStats();
+            renderQuiz();
+          });
+        });
+      });
+    }
+
+    // ==================== WIRING ====================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === t);
+          b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(p => {
+          p.classList.toggle('active', p.id === `panel-${t}`);
+        });
+      });
+    });
+
+    // Tab 1 filter
+    document.getElementById('fgFilterRow').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-fg]');
+      if (!btn) return;
+      document.querySelectorAll('#fgFilterRow .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderFGCards(btn.dataset.fg);
+    });
+
+    // Tab 2 interactive SVG map + reaction search
+    document.querySelectorAll('.map-node').forEach(node => {
+      node.addEventListener('click', () => {
+        const d = MAP_DETAILS[node.dataset.node];
+        if (!d) return;
+        document.getElementById('mapDetailBox').innerHTML = `
+          <h3 style="margin:0 0 5px;color:var(--teal-deep)">${d.title}</h3>
+          <p style="margin:0">${d.body}</p>
+          <div class="mm-tip">${d.mm}</div>`;
+      });
+    });
+
+    document.getElementById('rxnSearch').addEventListener('input', renderReactions);
+    document.getElementById('rxnCatFilters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-cat]');
+      if (!btn) return;
+      rxnCat = btn.dataset.cat;
+      document.querySelectorAll('#rxnCatFilters .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderReactions();
+    });
+
+    // Tab 3 IR Lab interaction
+    document.getElementById('irBtnRow').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-ir]');
+      if (!btn) return;
+      activeIR = btn.dataset.ir;
+      renderIRLab();
+    });
+    document.getElementById('irSvg').addEventListener('click', e => {
+      const g = e.target.closest('.ir-band');
+      if (!g) return;
+      activeIR = g.dataset.ir;
+      renderIRLab();
+    });
+
+    // Tab 4 polymer filter
+    document.getElementById('polyFilterRow').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-pcat]');
+      if (!btn) return;
+      document.querySelectorAll('#polyFilterRow .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderPolymers(btn.dataset.pcat);
+    });
+
+    // Tab 5 quiz filter & reset
+    document.getElementById('quizCatFilters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-qcat]');
+      if (!btn) return;
+      quizCat = btn.dataset.qcat;
+      document.querySelectorAll('#quizCatFilters .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderQuiz();
+    });
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      if (confirm('Reset all 30 Chapter 8 quiz answers?')) {
+        quizState = {};
+        saveQuiz();
+        updateQuizStats();
+        renderQuiz();
+      }
+    });
+
+    // Init all tabs
+    renderFGCards('ALL');
+    renderReactions();
+    renderIRLab();
+    renderIRDistinguish();
+    renderPolymers('ALL');
+    loadQuiz();
+    updateQuizStats();
+    renderQuiz();
+  </script>
+</body>
+</html>
