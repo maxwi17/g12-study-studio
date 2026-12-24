@@ -199,7 +199,7 @@ a {
 .brand-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-align: left;
   flex-shrink: 0;
 }
@@ -228,7 +228,7 @@ a {
 
 .brand-divider {
   width: 1px;
-  height: 26px;
+  height: 24px;
   background: var(--border-subtle);
   flex-shrink: 0;
 }
@@ -241,14 +241,18 @@ a {
 
 .brand-title {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13.5px;
   letter-spacing: -0.015em;
   color: var(--accent-primary);
   line-height: 1.2;
 }
 
+[data-theme="dark"] .brand-title {
+  color: var(--text-primary);
+}
+
 .brand-subtitle {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--text-muted);
   line-height: 1.2;
@@ -257,7 +261,7 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   background: var(--bg-subtle);
   padding: 4px;
   border-radius: var(--radius-pill);
@@ -267,10 +271,10 @@ a {
 .nav-link-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
+  gap: 6px;
+  padding: 6px 11px;
   border-radius: var(--radius-pill);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
   transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
@@ -307,14 +311,15 @@ a {
 .search-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
+  gap: 7px;
+  padding: 6px 11px;
   border-radius: var(--radius-pill);
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 12.5px;
   transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+  white-space: nowrap;
 }
 
 .search-trigger:hover {
@@ -359,7 +364,7 @@ a {
   display: none;
 }
 
-/* Typography helpers — Inter Bold in Primary Emerald (Page 4 & 5) */
+/* Typography helpers — Inter Bold in Primary Emerald (Light) & Crisp White (Dark) */
 .display-heading {
   font-family: var(--font-sans);
   font-size: clamp(28px, 3.6vw, 40px);
@@ -367,7 +372,7 @@ a {
   line-height: 1.18;
   letter-spacing: -0.025em;
   margin: 0;
-  color: var(--accent-primary);
+  color: var(--brand-emerald);
 }
 
 .section-heading {
@@ -376,7 +381,12 @@ a {
   font-weight: 700;
   letter-spacing: -0.02em;
   margin: 0;
-  color: var(--accent-primary);
+  color: var(--brand-emerald);
+}
+
+[data-theme="dark"] .display-heading,
+[data-theme="dark"] .section-heading {
+  color: var(--text-primary);
 }
 
 .section-header {
