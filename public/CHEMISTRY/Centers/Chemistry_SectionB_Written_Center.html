@@ -1,0 +1,2597 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Think Education | G12 Chemistry Section B (70-Mark Written Model Q&amp;A Center)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald: #064E3B;
+      --emerald-deep: #043629;
+      --emerald-mid: #0B6B52;
+      --emerald-soft: #E3F3EA;
+      --emerald-tint: #ECF7F1;
+      --lime: #C9F445;
+      --lime-hover: #B8E635;
+      --bg: #F1F8F3;
+      --card: #FFFFFF;
+      --border: #CBE0D4;
+      --text: #16251F;
+      --muted: #466055;
+      --ok: #0F7648;
+      --ok-bg: #E5F8EE;
+      --ok-border: #9CE0BE;
+      --warn: #9A5506;
+      --warn-bg: #FEF6E0;
+      --warn-border: #F4D58D;
+      --err: #B42318;
+      --err-bg: #FEECEC;
+      --shadow: 0 4px 16px rgba(6, 78, 59, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mm {
+      font-family: 'Noto Sans Myanmar', 'Inter', system-ui, sans-serif;
+    }
+
+    .topbar {
+      background: var(--emerald-deep);
+      color: #E7F5EE;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.15s ease;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.22); }
+    .top-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chip {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ECF9F2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .chip-lime {
+      background: var(--lime);
+      color: var(--text);
+      border-color: var(--lime);
+      font-weight: 800;
+    }
+
+    header.hero {
+      background: linear-gradient(130deg, var(--emerald-deep) 0%, var(--emerald) 55%, var(--emerald-mid) 100%);
+      color: #FFFFFF;
+      padding: 30px 16px 46px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    header.hero h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    header.hero p {
+      margin: 4px 0;
+      max-width: 820px;
+      opacity: 0.95;
+    }
+    .hero-mm {
+      font-size: 14.5px;
+      opacity: 0.92;
+      margin-top: 6px;
+    }
+
+    main {
+      max-width: 1140px;
+      margin: -24px auto 72px;
+      padding: 0 16px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .mode-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--emerald);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover { background: var(--emerald-soft); border-color: var(--emerald); }
+    .mode-btn.active {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald);
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.25);
+    }
+    .mode-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 2px;
+      opacity: 0.88;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .progress-bar-bg {
+      height: 10px;
+      background: var(--emerald-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald) 0%, #159A69 100%);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill:hover { border-color: var(--emerald); background: var(--emerald-soft); }
+    .pill.active {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid var(--emerald);
+      background: var(--emerald);
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--emerald-mid); border-color: var(--emerald-mid); }
+    .btn-lime {
+      background: var(--lime);
+      color: var(--text);
+      border-color: #B4DF32;
+      font-weight: 800;
+    }
+    .btn-lime:hover { background: var(--lime-hover); border-color: #A0CC26; }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--emerald);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--emerald-soft); border-color: var(--emerald); }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+    .q-card.mastered {
+      border-color: var(--ok-border);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FDF9 100%);
+    }
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-ch { background: var(--emerald); color: #FFFFFF; }
+    .badge-cat { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-marks { background: var(--lime); color: var(--text); font-weight: 800; }
+    .badge-done { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+
+    .q-title {
+      margin: 4px 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--emerald-deep);
+      line-height: 1.35;
+    }
+    .q-prompt {
+      background: var(--bg);
+      border-left: 4px solid var(--emerald);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 10px 0 12px;
+      font-size: 15px;
+    }
+    .q-prompt p { margin: 4px 0; }
+
+    .hint-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 14px;
+      color: #5C3504;
+    }
+    .hint-box strong { color: var(--warn); }
+
+    .draft-area {
+      width: 100%;
+      min-height: 92px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font: inherit;
+      font-size: 14.5px;
+      resize: vertical;
+      margin: 8px 0 10px;
+      color: var(--text);
+      background: #FCFEFD;
+    }
+    .draft-area:focus {
+      outline: none;
+      border-color: var(--emerald);
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .answer-panel {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border);
+    }
+    .answer-body {
+      background: #FAFDFA;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.8px;
+    }
+    .answer-body h4 {
+      margin: 10px 0 6px;
+      color: var(--emerald);
+      font-size: 14.5px;
+    }
+    .answer-body h4:first-child { margin-top: 0; }
+    .answer-body ul, .answer-body ol {
+      margin: 6px 0 8px;
+      padding-left: 20px;
+    }
+    .answer-body li { margin-bottom: 4px; }
+    .chem-block {
+      background: #0F261E;
+      color: #E8FAEE;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 8px 0;
+      line-height: 1.55;
+      white-space: pre;
+    }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 13.8px;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .mini-table th {
+      background: var(--emerald-soft);
+      color: var(--emerald-deep);
+      font-weight: 700;
+    }
+
+    .rubric-box {
+      margin-top: 12px;
+      background: var(--emerald-tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .rubric-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--emerald-deep);
+      font-size: 14px;
+    }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.12s;
+    }
+    .rubric-item:hover { background: rgba(6, 78, 59, 0.06); }
+    .rubric-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pt-tag {
+      margin-left: auto;
+      background: var(--lime);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tip-box {
+      margin-top: 10px;
+      background: #EEF6FF;
+      border: 1px solid #C5DDFC;
+      color: #16375E;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13.5px;
+    }
+
+    /* Mini-Exam Panel */
+    .exam-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .timer-clock {
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: var(--lime);
+      color: var(--text);
+      padding: 4px 14px;
+      border-radius: 10px;
+    }
+    .exam-score-banner {
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-mid) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .grade-pill {
+      background: var(--lime);
+      color: var(--text);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 32px;
+      padding: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .mode-switch { grid-template-columns: 1fr; }
+      .q-card { padding: 15px; }
+      .timer-clock { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="../index.html">← Chemistry Homepage</a>
+    <div class="top-chips">
+      <span class="chip chip-lime">40 Model Q&amp;As · Ch 1–8</span>
+      <span class="chip" id="topMasteredChip">0 / 40 Mastered</span>
+      <span class="chip" id="topMiniChip">Mini-Exam Best: —</span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Think Education · Center 09 · 2025–2026 Exam Mastery</span>
+    <h1>Chemistry Section B (70-Mark Written Model Q&amp;A) Center</h1>
+    <p>40 high-yield structured written questions across Chapters 1–8 with verified calculations, step-by-step model answers, interactive marking-point rubrics, bilingual Myanmar hints, and a 25-mark timed mini-exam generator.</p>
+    <p class="hero-mm mm">ဓာတုဗေဒ အပိုင်း (ခ) ၇၀-မှတ် ရေးဖြေ စံပြမေးခွန်းနှင့် အဖြေများ — အခန်း ၁ မှ ၈ အထိ အမှတ်ပေးစည်းမျဉ်းဖြင့် ကိုယ်တိုင်စစ်ဆေး လေ့ကျင့်နိုင်ပါသည်။</p>
+  </div>
+</header>
+
+<main>
+  <div class="mode-switch" role="tablist" aria-label="Center Mode">
+    <button type="button" class="mode-btn active" id="tabBank" role="tab" aria-selected="true">
+      Model Q&amp;A Study Bank (40 Questions)
+      <span class="mode-sub">Filter Ch 1–8 · Active Recall · Marking Checkboxes · Myanmar Hints</span>
+    </button>
+    <button type="button" class="mode-btn" id="tabExam" role="tab" aria-selected="false">
+      Timed Section B Mini-Exam (5 Qs = 25 Marks)
+      <span class="mode-sub">Auto-generated 25-mark paper · Countdown Timer · Rubric Self-Grading</span>
+    </button>
+  </div>
+
+  <!-- PANEL 1: STUDY BANK -->
+  <section id="panelBank" class="panel active">
+    <div class="card">
+      <div class="progress-row">
+        <div>
+          <strong id="progressLabel">0 / 40 Questions Mastered (0 / 180 Marking Points Checked)</strong>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-lime" id="btnToggleAllAns">Reveal All Answers</button>
+          <button type="button" class="btn btn-sm btn-outline" id="btnToggleHints">Show All Myanmar Hints</button>
+          <button type="button" class="btn btn-sm btn-outline" id="btnUnmastered">Unmastered Only</button>
+          <button type="button" class="btn btn-sm btn-outline" id="btnResetProgress">Reset Progress</button>
+        </div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+
+      <div class="filter-label">Filter by Chapter (5 High-Yield Questions per Chapter)</div>
+      <div class="pill-group" id="chapterPills"></div>
+
+      <div class="filter-label">Filter by Question Category</div>
+      <div class="pill-group" id="categoryPills"></div>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search topic, formula, IR peak, reaction, or Myanmar hint (e.g. Hess, AlCl3, 2500, PCBs, Nylon)..." aria-label="Search questions">
+        <span class="chip" style="background:var(--emerald-soft);color:var(--emerald-deep);border-color:var(--border);" id="matchCountChip">Showing 40 of 40</span>
+      </div>
+    </div>
+
+    <div id="questionList"></div>
+  </section>
+
+  <!-- PANEL 2: TIMED MINI-EXAM GENERATOR -->
+  <section id="panelExam" class="panel">
+    <div class="card">
+      <h2 style="margin:0 0 6px;color:var(--emerald-deep);font-size:21px;">Timed Section B Mini-Exam Generator (Exact 25 Marks)</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px;">
+        Generates a fresh set of <strong>5 written Section B questions totaling exactly 25 marks</strong> (mirroring a timed slice of the official 70-mark Section B paper). Write your answers under the timer, then submit to unlock the official marking-point rubric and compute your score out of 25.
+      </p>
+      <div class="exam-controls">
+        <div class="field">
+          <label for="examFocus">Syllabus Scope</label>
+          <select id="examFocus">
+            <option value="all">Full Syllabus Mix (Ch 1–8 · 5 Distinct Chapters)</option>
+            <option value="physical">Physical Chemistry Focus (Ch 1–5)</option>
+            <option value="inorg_org">Transition, Green &amp; Organic Focus (Ch 6–8)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="examDuration">Countdown Duration</label>
+          <select id="examDuration">
+            <option value="45">45 Minutes (Exam Pace · 1.8 min/mark)</option>
+            <option value="35">35 Minutes (Speed Drill)</option>
+            <option value="60">60 Minutes (Extended Practice)</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="btn btn-lime" id="btnGenerateExam" style="width:100%;">Generate New 25-Mark Mini-Exam</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="examArea"></div>
+  </section>
+
+  <footer>
+    Think Education Grade 12 Myanmar Learning Studio · Chemistry Section B Written Center · 100% Original Model Answers &amp; Verified Calculations
+  </footer>
+</main>
+
+<script>
+const CHAPTER_NAMES = {
+  1: 'Ch 1 · Chemical Bonding',
+  2: 'Ch 2 · Energy Changes',
+  3: 'Ch 3 · Chemical Kinetics',
+  4: 'Ch 4 · Chemical Equilibrium',
+  5: 'Ch 5 · Acid-Base Reactions',
+  6: 'Ch 6 · Transition Elements',
+  7: 'Ch 7 · Green Environment',
+  8: 'Ch 8 · Organic & Polymers'
+};
+
+const CATEGORIES = ['All', 'Short 2–3m', 'Long 5m', 'Comparison', 'Reaction/IR', 'Calculation'];
+
+const QUESTIONS = [
+  /* ===================== CHAPTER 1 ===================== */
+  {
+    id: 'CH1-1',
+    ch: 1,
+    cat: 'Long 5m',
+    marks: 5,
+    title: 'Lewis Structures and Mixed Bonding in Na₂CO₃ and NH₄Cl',
+    prompt: '(a) Draw the Lewis electron-dot structures of sodium carbonate (Na₂CO₃) and ammonium chloride (NH₄Cl). (b) Identify all types of chemical bonds present in each compound.',
+    hint: 'အိုင်ယွန်နစ်ဒြပ်ပေါင်းဖြစ်သော်လည်း polyatomic ion (CO₃²⁻ နှင့် NH₄⁺) အတွင်းတွင် covalent bond များ ပါဝင်သည်။ NH₄⁺ တွင် coordinate (dative) bond တစ်ခုပါရှိကြောင်း မမေ့ပါနှင့်။',
+    answerHtml: `
+      <h4>(a) Lewis Structures</h4>
+      <div class="chem-block">Sodium carbonate (Na₂CO₃):
+                  .. 2-
+                 [:O:]
+                  |
+  2 [Na]⁺    ..   C = O:    (with 3 equivalent resonance structures;
+            :O:  /   ..      two C–O single bonds + one C=O double bond)
+             ..
+
+Ammonium chloride (NH₄Cl):
+             H
+             |          .. -
+        [ H–N→H ]⁺    [:Cl:]
+             |          ..
+             H
+  (Three normal N–H covalent bonds + one N→H coordinate covalent bond)</div>
+      <h4>(b) Types of Chemical Bonds Present</h4>
+      <ul>
+        <li><strong>Na₂CO₃:</strong>
+          <ol>
+            <li><strong>Ionic bonds</strong> (electrostatic attraction) between the two <code>Na⁺</code> cations and the carbonate polyatomic anion <code>CO₃²⁻</code>.</li>
+            <li><strong>Polar covalent bonds</strong> (two C–O single bonds and one C=O double bond, delocalised across three resonance forms) within the <code>CO₃²⁻</code> ion.</li>
+          </ol>
+        </li>
+        <li><strong>NH₄Cl:</strong>
+          <ol>
+            <li><strong>Ionic bond</strong> between the ammonium cation <code>NH₄⁺</code> and the chloride anion <code>Cl⁻</code>.</li>
+            <li><strong>Three polar covalent bonds</strong> (N–H) inside <code>NH₄⁺</code>.</li>
+            <li><strong>One coordinate (dative) covalent bond</strong> (<code>N→H</code>) formed when the nitrogen lone pair in <code>NH₃</code> is donated to an <code>H⁺</code> ion.</li>
+          </ol>
+        </li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Correct Lewis structure of Na₂CO₃ showing 2 [Na]⁺ and [CO₃]²⁻ with octets complete' },
+      { pts: 1, text: 'Correct Lewis structure of NH₄Cl showing [NH₄]⁺ and [:Cl:]⁻ with lone pairs' },
+      { pts: 1, text: 'Identifies both ionic (Na⁺ / CO₃²⁻) and polar covalent (C–O / C=O) bonds in Na₂CO₃' },
+      { pts: 1, text: 'Identifies ionic (NH₄⁺ / Cl⁻) and covalent (N–H) bonds in NH₄Cl' },
+      { pts: 1, text: 'Explicitly identifies the coordinate (dative) covalent bond formed by N lone pair → H⁺ in NH₄⁺' }
+    ],
+    tip: 'Examiners frequently deduct 1 mark if students forget square brackets and charges on polyatomic ions or omit lone pairs on O and Cl.'
+  },
+  {
+    id: 'CH1-2',
+    ch: 1,
+    cat: 'Comparison',
+    marks: 4,
+    title: 'Why AlCl₃ Is Covalent Whereas AlF₃ Is Ionic',
+    prompt: 'Aluminium forms AlF₃ with fluorine and AlCl₃ with chlorine. Explain, using electronegativity differences and ion polarising power, why AlF₃ is predominantly ionic while anhydrous AlCl₃ is covalent. State one physical property difference that supports this.',
+    hint: 'Pauling electronegativity ကွာခြားချက် ΔEN (AlF₃ = 2.5 > 1.8 ဖြစ်၍ ionic၊ AlCl₃ = 1.5 < 1.8 ဖြစ်၍ covalent) နှင့် Al³⁺ ၏ Cl⁻ electron cloud ကို ဆွဲဆန့် (polarise) နိုင်စွမ်းကို တွဲဖက်ရှင်းပြပါ။',
+    answerHtml: `
+      <h4>1. Electronegativity Difference (Pauling Scale)</h4>
+      <p>Using standard electronegativity values: <code>Al = 1.5</code>, <code>Cl = 3.0</code>, <code>F = 4.0</code>:</p>
+      <ul>
+        <li><strong>AlF₃:</strong> ΔEN = 4.0 − 1.5 = <strong>2.5</strong> (&gt; 1.8). Because the electronegativity difference is large, fluorine completely pulls valence electrons from aluminium to form discrete <code>Al³⁺</code> and <code>F⁻</code> ions (<strong>ionic bonding</strong>).</li>
+        <li><strong>AlCl₃:</strong> ΔEN = 3.0 − 1.5 = <strong>1.5</strong> (&lt; 1.8). Chlorine is less electronegative than fluorine, so electron sharing predominates (<strong>polar covalent bonding</strong>).</li>
+      </ul>
+      <h4>2. Polarising Power (Charge Density Explanation)</h4>
+      <p>The <code>Al³⁺</code> ion has a high positive charge (+3) and very small ionic radius, giving it high polarising power. The larger <code>Cl⁻</code> ion has a more diffuse, easily distorted electron cloud, so <code>Al³⁺</code> strongly polarises <code>Cl⁻</code> and pulls electron density back into the shared region, creating covalent character (forming <code>Al₂Cl₆</code> dimers in vapour). By contrast, <code>F⁻</code> is very small and tightly held, resisting polarisation so <code>AlF₃</code> remains ionic.</p>
+      <h4>3. Supporting Physical Property Contrast</h4>
+      <ul>
+        <li><strong>AlF₃:</strong> Giant ionic lattice with very high melting point (~1290 °C); conducts electricity when molten.</li>
+        <li><strong>Anhydrous AlCl₃:</strong> Simple molecular covalent solid that sublimes at a low temperature (~180 °C) and does not conduct electricity in the liquid state.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Calculates ΔEN(AlF₃) = 2.5 (> 1.8 → ionic) using Al = 1.5 and F = 4.0' },
+      { pts: 1, text: 'Calculates ΔEN(AlCl₃) = 1.5 (< 1.8 → covalent) using Al = 1.5 and Cl = 3.0' },
+      { pts: 1, text: 'Explains high polarising power of small Al³⁺ distorting larger Cl⁻ cloud vs compact F⁻' },
+      { pts: 1, text: 'States a clear physical property contrast (high m.p. ionic AlF₃ vs low-sublimation covalent AlCl₃)' }
+    ],
+    tip: 'Always quote the 1.8 ΔEN threshold clearly alongside the numerical difference for full Section B credit.'
+  },
+  {
+    id: 'CH1-3',
+    ch: 1,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'Molecular Polarity: Why CO Is Polar While CO₂ Is Non-Polar',
+    prompt: 'Both carbon monoxide (CO) and carbon dioxide (CO₂) contain polar carbon–oxygen bonds. Explain clearly why CO is a polar molecule whereas CO₂ is a non-polar molecule.',
+    hint: 'Bond polarity နှင့် Molecular polarity ကို ခွဲခြားပြပါ။ CO₂ သည် linear (180°) ဖြစ်သောကြောင့် ဆန့်ကျင်ဘက် bond dipole နှစ်ခု ချေဖျက်သွားသည်။',
+    answerHtml: `
+      <ul>
+        <li><strong>Carbon monoxide (CO):</strong> CO is a diatomic molecule containing two atoms of different electronegativity (<code>C = 2.5</code>, <code>O = 3.5</code>, ΔEN = 1.0). The single bond dipole points from carbon toward oxygen and has no opposing bond to cancel it, so CO has a permanent <strong>net dipole moment (μ ≠ 0)</strong> and is <strong>polar</strong>.</li>
+        <li><strong>Carbon dioxide (CO₂):</strong> Although each <code>C=O</code> bond is polar (δ⁺C=Oδ⁻), the CO₂ molecule has a <strong>symmetrical linear geometry</strong> (<code>O=C=O</code>, bond angle <strong>180°</strong>).</li>
+        <li>The two equal <code>C=O</code> bond dipoles act in exactly opposite directions and <strong>cancel each other out</strong>, giving a <strong>zero net dipole moment (μ = 0)</strong>; hence CO₂ is <strong>non-polar</strong>.</li>
+      </ul>
+      <div class="chem-block">CO:   δ+ C ≡ O δ-   (→ net dipole ≠ 0, POLAR)
+CO₂:  δ- O = C = O δ-  (←  +  →  cancel at 180°, μ = 0, NON-POLAR)</div>
+    `,
+    rubric: [
+      { pts: 1, text: 'Explains CO is diatomic with unequal electronegativity (C = 2.5, O = 3.5) → uncancelled net dipole' },
+      { pts: 1, text: 'Identifies CO₂ as symmetrical linear (O=C=O, 180°) with polar C=O bonds' },
+      { pts: 1, text: 'States the two equal and opposite bond dipoles cancel out, giving zero net dipole moment (non-polar)' }
+    ],
+    tip: 'Do not say "CO₂ has non-polar bonds"—its C=O bonds ARE polar; only the overall molecule is non-polar by symmetry.'
+  },
+  {
+    id: 'CH1-4',
+    ch: 1,
+    cat: 'Long 5m',
+    marks: 5,
+    title: 'VSEPR Shapes & Bond Angles of H₂O, H₂S, SiF₄ and Coordinate Bond in H₃O⁺',
+    prompt: '(a) Using VSEPR theory, predict the molecular shape and approximate bond angle of H₂O, H₂S, and SiF₄, and explain why the bond angle in H₂O is smaller than 109.5° while H₂S is smaller still. (b) Explain how a coordinate bond forms in the hydronium ion (H₃O⁺) and state its shape.',
+    hint: 'LP–LP > LP–BP > BP–BP တွန်းကန်အားအစဉ်ကို ဖော်ပြပါ။ H₂O (104.5°), H₂S (~92°), SiF₄ (109.5°, tetrahedral) နှင့် H₃O⁺ (H₂O ၏ lone pair → H⁺) ကို တိကျစွာ ဖြေပါ။',
+    answerHtml: `
+      <h4>(a) VSEPR Shapes and Bond Angles</h4>
+      <table class="mini-table">
+        <thead><tr><th>Molecule</th><th>Bonding Pairs + Lone Pairs</th><th>Molecular Shape</th><th>Bond Angle</th></tr></thead>
+        <tbody>
+          <tr><td><strong>H₂O</strong></td><td>2 BP + 2 LP (4 electron pairs)</td><td>Bent / V-shaped (Angular)</td><td><strong>104.5°</strong></td></tr>
+          <tr><td><strong>H₂S</strong></td><td>2 BP + 2 LP (4 electron pairs)</td><td>Bent / V-shaped (Angular)</td><td><strong>~92°</strong></td></tr>
+          <tr><td><strong>SiF₄</strong></td><td>4 BP + 0 LP (4 electron pairs)</td><td>Tetrahedral</td><td><strong>109.5°</strong></td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Why H₂O (104.5°) &lt; 109.5°:</strong> Electron-pair repulsions decrease in the order <code>LP–LP &gt; LP–BP &gt; BP–BP</code>. The two lone pairs on oxygen push the two O–H bonding pairs closer together from the ideal tetrahedral angle (109.5°) down to 104.5°.</li>
+        <li><strong>Why H₂S (~92°) &lt; H₂O (104.5°):</strong> Sulfur is larger and less electronegative than oxygen, so the S–H bonding electron pairs lie further from the central sulfur nucleus and repel each other less strongly, allowing the lone pairs to compress the H–S–H angle further to ~92°.</li>
+        <li><strong>SiF₄:</strong> All 4 electron pairs around Si are identical bonding pairs with zero lone pairs, so symmetrical repulsion yields a regular <strong>tetrahedron (109.5°)</strong>.</li>
+      </ul>
+      <h4>(b) Coordinate Bond in Hydronium Ion (H₃O⁺)</h4>
+      <p>A water molecule has two lone pairs on oxygen, whereas a hydrogen ion (<code>H⁺</code>) has an empty 1s orbital. Oxygen donates one lone pair to be shared with <code>H⁺</code>, creating a <strong>coordinate (dative) covalent bond</strong>:</p>
+      <div class="chem-block">H₂O:  +  H⁺  →  [H₂O→H]⁺  (H₃O⁺)   |   3 BP + 1 LP  →  Trigonal pyramidal (~107°)</div>
+    `,
+    rubric: [
+      { pts: 1, text: 'Correctly states H₂O: 2 BP + 2 LP, bent/V-shaped, 104.5° with LP–LP > LP–BP > BP–BP explanation' },
+      { pts: 1, text: 'Correctly states H₂S: bent/V-shaped, ~92° and explains lower electronegativity / larger size of S' },
+      { pts: 1, text: 'Correctly states SiF₄: 4 BP + 0 LP, tetrahedral, 109.5°' },
+      { pts: 1, text: 'Explains H₃O⁺ coordinate bond as O lone pair in H₂O donated to empty orbital of H⁺' },
+      { pts: 1, text: 'Identifies H₃O⁺ shape as trigonal pyramidal (~107°)' }
+    ],
+    tip: 'Distinguish electron-pair geometry (tetrahedral for H₂O) from molecular shape (bent / V-shaped).'
+  },
+  {
+    id: 'CH1-5',
+    ch: 1,
+    cat: 'Comparison',
+    marks: 6,
+    title: 'Conditions to Form an Ionic Compound & Graphite Structure and Conductivity',
+    prompt: '(a) State three favourable conditions required for the formation of an ionic compound from a metal and a non-metal. (b) Describe the giant covalent layered structure of graphite and explain why graphite is soft/slippery and conducts electricity along its layers.',
+    hint: 'Ionic ဖြစ်ရန် ΔEN ကြီးခြင်း၊ သတ္တု၏ IE နိမ့်ခြင်း၊ သတ္တုမဟုတ်၏ EA မြင့်ခြင်း။ Graphite တွင် C တစ်လုံးသည် အခြား C ၃ လုံးနှင့် ဆဋ္ဌဂံ (hexagonal) အလွှာဖွဲ့ပြီး ကျန် 1 electron သည် လွတ်လပ်စွာ ရွေ့နိုင်သည်။',
+    answerHtml: `
+      <h4>(a) Favourable Conditions for Forming an Ionic Compound</h4>
+      <ol>
+        <li><strong>Low ionisation energy (IE) of the metal atom:</strong> The metal (e.g., Group I/II) loses valence electrons easily to form a cation.</li>
+        <li><strong>High electron affinity (EA) / high electronegativity of the non-metal atom:</strong> The non-metal (e.g., Group VII/VI) readily accepts electrons to form an anion, creating a large electronegativity difference (<code>ΔEN ≥ 1.8</code>).</li>
+        <li><strong>High lattice energy:</strong> Strong electrostatic attraction between oppositely charged ions releases substantial energy when the 3D crystal lattice forms, stabilising the ionic solid.</li>
+      </ol>
+      <h4>(b) Graphite: Hexagonal Layer Structure &amp; Properties</h4>
+      <ul>
+        <li><strong>Hexagonal layer network:</strong> Each carbon atom in graphite is covalently bonded to <strong>three</strong> neighbouring carbon atoms (sp² arrangement, 120° bond angle), forming flat two-dimensional sheets of fused <strong>hexagonal rings</strong>.</li>
+        <li><strong>Softness &amp; lubricating action:</strong> Adjacent hexagonal carbon sheets are held together only by <strong>weak van der Waals (London dispersion) forces</strong>, allowing layers to slide easily over one another.</li>
+        <li><strong>Electrical conductivity:</strong> Each carbon atom has 4 valence electrons, and only 3 are used in covalent bonding; the <strong>fourth valence electron per carbon atom is delocalised</strong> across the flat hexagonal layer. These mobile delocalised electrons carry an electric current parallel to the layers.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'States low ionisation energy of the metal atom (forms cation easily)' },
+      { pts: 1, text: 'States high electron affinity / electronegativity of non-metal (large ΔEN ≥ 1.8)' },
+      { pts: 1, text: 'States high lattice energy stabilising the 3D ionic crystal' },
+      { pts: 1, text: 'Describes each C covalently bonded to 3 other C atoms in flat hexagonal layers' },
+      { pts: 1, text: 'Explains weak van der Waals forces between layers allow layers to slide (soft/lubricant)' },
+      { pts: 1, text: 'Explains 1 delocalised (mobile) electron per C atom enables electrical conductivity' }
+    ],
+    tip: 'Graphite conducts electricity ONLY because of delocalised electrons — never write "free ions" for graphite!'
+  },
+
+  /* ===================== CHAPTER 2 ===================== */
+  {
+    id: 'CH2-1',
+    ch: 2,
+    cat: 'Calculation',
+    marks: 5,
+    title: 'Hess’s Law Cycle for Methanol Synthesis: CO(g) + 2H₂(g) → CH₃OH(l)',
+    prompt: 'State Hess’s law. Construct an enthalpy cycle and calculate the standard enthalpy change (ΔH°r) for the synthesis of methanol:\nCO(g) + 2H₂(g) → CH₃OH(l)\nGiven standard enthalpies of combustion: ΔH°c[CO(g)] = −283 kJ mol⁻¹, ΔH°c[H₂(g)] = −286 kJ mol⁻¹, and ΔH°c[CH₃OH(l)] = −726 kJ mol⁻¹.',
+    hint: 'Combustion data ပေးထားလျှင် Hess cycle အောက်ခြေတွင် CO₂(g) + 2H₂O(l) ထားပြီး ΔH°r = ΣΔH°c(reactants) − ΣΔH°c(products) ဖြင့် တွက်ပါ။',
+    answerHtml: `
+      <h4>1. Statement of Hess’s Law</h4>
+      <p>The overall enthalpy change for a chemical reaction is independent of the route taken from reactants to products, provided the initial and final conditions remain the same.</p>
+      <h4>2. Enthalpy Cycle (via Combustion Products)</h4>
+      <div class="chem-block">                   ΔH°r
+  CO(g) + 2H₂(g) ──────────► CH₃OH(l)
+        \                      /
+  +1½ O₂ \                    / +1½ O₂
+   ΔH°c(CO)                  ΔH°c(CH₃OH)
+   + 2ΔH°c(H₂)              /
+          \                /
+           ▼              ▼
+          CO₂(g) + 2H₂O(l)</div>
+      <h4>3. Step-by-Step Calculation</h4>
+      <div class="chem-block">By Hess's Law:
+ΔH°r + ΔH°c[CH₃OH(l)] = ΔH°c[CO(g)] + 2 × ΔH°c[H₂(g)]
+
+ΔH°r = ΔH°c[CO(g)] + 2 × ΔH°c[H₂(g)] − ΔH°c[CH₃OH(l)]
+     = (−283) + 2(−286) − (−726)
+     = −283 − 572 + 726
+     = −855 + 726
+     = −129 kJ mol⁻¹   (Exothermic)</div>
+    `,
+    rubric: [
+      { pts: 1, text: 'Accurately states Hess’s law (enthalpy change independent of pathway)' },
+      { pts: 1, text: 'Draws a labelled Hess cycle pointing both sides downward to CO₂(g) + 2H₂O(l)' },
+      { pts: 1, text: 'Writes correct formula ΔH°r = ΔH°c(CO) + 2ΔH°c(H₂) − ΔH°c(CH₃OH)' },
+      { pts: 1, text: 'Correctly substitutes −283 + 2(−286) − (−726) = −855 + 726' },
+      { pts: 1, text: 'Gives final answer −129 kJ mol⁻¹ with correct minus sign and unit' }
+    ],
+    tip: 'Watch the double negative carefully: subtracting ΔH°c(CH₃OH) = −726 means ADDING +726 kJ mol⁻¹!'
+  },
+  {
+    id: 'CH2-2',
+    ch: 2,
+    cat: 'Calculation',
+    marks: 5,
+    title: 'Standard Enthalpy of Formation of Ethanoic Acid (CH₃COOH) via Hess’s Law',
+    prompt: 'Write the balanced thermochemical equation representing the standard enthalpy of formation of liquid ethanoic acid, CH₃COOH(l). Using the combustion data below, construct a Hess cycle and calculate ΔH°f[CH₃COOH(l)]:\nΔH°c[C(s)] = −393.5 kJ mol⁻¹, ΔH°c[H₂(g)] = −285.8 kJ mol⁻¹, ΔH°c[CH₃COOH(l)] = −874.2 kJ mol⁻¹.',
+    hint: 'ΔH°f ညီမျှခြင်းတွင် ထွက်ပစ္စည်း CH₃COOH(l) 1 mole ကို ၎င်း၏ standard state ဒြပ်စင်များဖြစ်သော 2C(s) + 2H₂(g) + O₂(g) မှ ဖွဲ့စည်းရမည်။',
+    answerHtml: `
+      <h4>1. Formation Equation (1 mol of CH₃COOH from elements in standard states)</h4>
+      <div class="chem-block">2C(s) + 2H₂(g) + O₂(g) → CH₃COOH(l)    ΔH°f = ?</div>
+      <h4>2. Hess’s Law Enthalpy Cycle</h4>
+      <div class="chem-block">                        ΔH°f
+  2C(s) + 2H₂(g) + O₂(g) ─────────► CH₃COOH(l)
+           \                           /
+    +2 O₂   \                         / +2 O₂
+   2ΔH°c(C)  \                       / ΔH°c(CH₃COOH)
+  + 2ΔH°c(H₂) ▼                     ▼
+              2CO₂(g) + 2H₂O(l)</div>
+      <h4>3. Step-by-Step Calculation</h4>
+      <div class="chem-block">ΔH°f[CH₃COOH(l)] = 2ΔH°c[C(s)] + 2ΔH°c[H₂(g)] − ΔH°c[CH₃COOH(l)]
+                 = 2(−393.5) + 2(−285.8) − (−874.2)
+                 = −787.0 − 571.6 + 874.2
+                 = −1358.6 + 874.2
+                 = −484.4 kJ mol⁻¹</div>
+    `,
+    rubric: [
+      { pts: 1, text: 'Writes balanced formation equation: 2C(s) + 2H₂(g) + O₂(g) → CH₃COOH(l)' },
+      { pts: 1, text: 'Constructs accurate Hess cycle via combustion products 2CO₂(g) + 2H₂O(l)' },
+      { pts: 1, text: 'Sets up ΔH°f = 2ΔH°c(C) + 2ΔH°c(H₂) − ΔH°c(CH₃COOH)' },
+      { pts: 1, text: 'Correctly evaluates 2(−393.5) + 2(−285.8) − (−874.2) = −1358.6 + 874.2' },
+      { pts: 1, text: 'Reports final answer −484.4 kJ mol⁻¹ with correct sign and units' }
+    ],
+    tip: 'Note that O₂(g) already has ΔH°c = 0, so it never adds a separate term to the combustion sum.'
+  },
+  {
+    id: 'CH2-3',
+    ch: 2,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'Bomb Calorimeter: Principle, Components, and Measurement',
+    prompt: 'What is a bomb calorimeter used to measure? Describe its key components and explain how the heat released by a sample is calculated from the temperature rise.',
+    hint: 'Bomb calorimeter သည် constant volume တွင် combustion heat (ΔHc) ကို တိကျစွာ တိုင်းတာသည့် ကိရိယာဖြစ်သည်။ Excess O₂၊ electrical ignition၊ water jacket နှင့် q = (m·c + Ccal)ΔT ကို ဖော်ပြပါ။',
+    answerHtml: `
+      <ul>
+        <li><strong>Purpose:</strong> A bomb calorimeter accurately measures the <strong>heat (enthalpy) of combustion</strong> of solid or liquid fuels and foods at <strong>constant volume</strong>.</li>
+        <li><strong>Key Design &amp; Operation:</strong> A weighed sample is placed inside a sealed, heavy-walled stainless-steel vessel ("bomb") pressurised with <strong>excess oxygen gas</strong>. The bomb is submerged in a known mass of water inside a well-insulated container equipped with a stirrer and high-precision thermometer. An electrical ignition wire ignites the sample so combustion goes to completion.</li>
+        <li><strong>Heat Calculation:</strong> Heat released by combustion is absorbed by both the surrounding water and the calorimeter hardware:
+          <div class="chem-block">q_released = q_water + q_calorimeter = m_w c_w ΔT + C_cal ΔT</div>
+          Dividing <code>−q_released</code> by moles of sample burned yields the molar heat of combustion (in <code>kJ mol⁻¹</code>). Minimal heat escapes because of the insulated jacket.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'States bomb calorimeter measures heat/enthalpy of combustion at constant volume' },
+      { pts: 1, text: 'Describes sealed steel bomb with excess O₂, electrical ignition, water bath, stirrer, thermometer & insulation' },
+      { pts: 1, text: 'Gives heat equation q = m·c·ΔT + C_cal·ΔT and notes division by moles gives molar heat of combustion' }
+    ],
+    tip: 'Unlike a simple coffee-cup calorimeter (constant pressure), a bomb calorimeter operates at constant volume with excess O₂ to ensure complete combustion.'
+  },
+  {
+    id: 'CH2-4',
+    ch: 2,
+    cat: 'Comparison',
+    marks: 4,
+    title: 'Endothermic vs Exothermic Dissolution & Instant Cold/Hot Packs',
+    prompt: 'Explain why dissolving an ionic salt in water can be either endothermic or exothermic. Compare instant cold packs and instant hot packs by giving a suitable chemical salt and energy direction for each.',
+    hint: 'Lattice breaking သည် endothermic ဖြစ်ပြီး ion hydration သည် exothermic ဖြစ်သည်။ Cold pack တွင် NH₄NO₃ (ΔH > 0) နှင့် Hot pack တွင် anhydrous CaCl₂ သို့မဟုတ် MgSO₄ (ΔH < 0) ကို သုံးသည်။',
+    answerHtml: `
+      <h4>1. Why Dissolution Can Be Endothermic or Exothermic</h4>
+      <p>Dissolving an ionic salt involves two opposing energy steps: (i) breaking the ionic crystal lattice into gaseous ions (<strong>endothermic</strong>, absorbs lattice energy) and (ii) hydrating those ions with water molecules (<strong>exothermic</strong>, releases hydration energy).</p>
+      <ul>
+        <li>If energy absorbed to break the lattice <strong>exceeds</strong> hydration energy released → overall <strong>endothermic (ΔH_sol &gt; 0)</strong>; solution temperature drops.</li>
+        <li>If hydration energy released <strong>exceeds</strong> lattice energy absorbed → overall <strong>exothermic (ΔH_sol &lt; 0)</strong>; solution temperature rises.</li>
+      </ul>
+      <h4>2. Instant Cold Packs vs Instant Hot Packs</h4>
+      <table class="mini-table">
+        <thead><tr><th>Feature</th><th>Instant Cold Pack</th><th>Instant Hot Pack</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Typical Salt</strong></td><td>Ammonium nitrate (<code>NH₄NO₃</code>) or <code>NH₄Cl</code></td><td>Anhydrous calcium chloride (<code>CaCl₂</code>) or <code>MgSO₄</code></td></tr>
+          <tr><td><strong>Process Type</strong></td><td>Endothermic dissolution (<code>ΔH &gt; 0</code>)</td><td>Exothermic dissolution (<code>ΔH &lt; 0</code>)</td></tr>
+          <tr><td><strong>Heat Flow</strong></td><td>Absorbs heat from surroundings/skin → cooling effect</td><td>Releases heat to surroundings/skin → warming effect</td></tr>
+        </tbody>
+      </table>
+    `,
+    rubric: [
+      { pts: 1, text: 'Explains lattice breaking is endothermic while hydration of ions is exothermic' },
+      { pts: 1, text: 'Links net ΔH > 0 (endothermic) vs ΔH < 0 (exothermic) to relative magnitudes of both steps' },
+      { pts: 1, text: 'Identifies instant cold pack salt (NH₄NO₃ / NH₄Cl), endothermic (ΔH > 0), absorbs heat' },
+      { pts: 1, text: 'Identifies instant hot pack salt (anhydrous CaCl₂ / MgSO₄), exothermic (ΔH < 0), releases heat' }
+    ],
+    tip: 'Always remember the classic first-aid pair: NH₄NO₃ cools (endothermic); anhydrous CaCl₂ warms (exothermic).'
+  },
+  {
+    id: 'CH2-5',
+    ch: 2,
+    cat: 'Calculation',
+    marks: 6,
+    title: 'Bond Energy Calculation for Complete Combustion of Methane',
+    prompt: 'Using the average bond energies below, calculate the enthalpy change (ΔH) for the complete combustion of gaseous methane:\nCH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g)\nAverage bond energies (kJ mol⁻¹): C–H = 413, O=O = 498, C=O = 805, O–H = 464.\nState whether the reaction is exothermic or endothermic and explain why in terms of bond energies.',
+    hint: 'ΔH = Σ(Bonds broken in reactants) − Σ(Bonds formed in products) ဖြစ်သည်။ CO₂ တွင် C=O နှစ်ခု၊ 2H₂O တွင် O–H လေးခု ပါဝင်သည်ကို သတိထားရေတွက်ပါ။',
+    answerHtml: `
+      <h4>1. Count Bonds Broken (Reactants — Energy Absorbed)</h4>
+      <ul>
+        <li>1 mol <code>CH₄</code> contains <strong>4 × (C–H)</strong> bonds = 4 × 413 = <strong>1652 kJ</strong></li>
+        <li>2 mol <code>O₂</code> contain <strong>2 × (O=O)</strong> bonds = 2 × 498 = <strong>996 kJ</strong></li>
+        <li>Total energy absorbed (bonds broken) = 1652 + 996 = <strong>2648 kJ</strong></li>
+      </ul>
+      <h4>2. Count Bonds Formed (Products — Energy Released)</h4>
+      <ul>
+        <li>1 mol <code>CO₂</code> (<code>O=C=O</code>) contains <strong>2 × (C=O)</strong> bonds = 2 × 805 = <strong>1610 kJ</strong></li>
+        <li>2 mol <code>H₂O</code> (<code>H–O–H</code>) contain <strong>4 × (O–H)</strong> bonds = 4 × 464 = <strong>1856 kJ</strong></li>
+        <li>Total energy released (bonds formed) = 1610 + 1856 = <strong>3466 kJ</strong></li>
+      </ul>
+      <h4>3. Overall Enthalpy Change &amp; Interpretation</h4>
+      <div class="chem-block">ΔH = Σ(Bond energies broken) − Σ(Bond energies formed)
+   = 2648 − 3466
+   = −818 kJ mol⁻¹</div>
+      <p>Because <code>ΔH</code> is negative (<code>−818 kJ mol⁻¹</code>), the reaction is <strong>exothermic</strong>: more energy is released when forming the strong <code>C=O</code> and <code>O–H</code> product bonds than is absorbed to break the reactant <code>C–H</code> and <code>O=O</code> bonds.</p>
+    `,
+    rubric: [
+      { pts: 1, text: 'Correctly counts reactant bonds broken: 4(C–H) + 2(O=O)' },
+      { pts: 1, text: 'Calculates total energy absorbed = 4(413) + 2(498) = 2648 kJ' },
+      { pts: 1, text: 'Correctly counts product bonds formed: 2(C=O) + 4(O–H)' },
+      { pts: 1, text: 'Calculates total energy released = 2(805) + 4(464) = 3466 kJ' },
+      { pts: 1, text: 'Computes ΔH = 2648 − 3466 = −818 kJ mol⁻¹ with correct sign and unit' },
+      { pts: 1, text: 'Concludes exothermic because energy released in bond formation exceeds energy absorbed in bond breaking' }
+    ],
+    tip: 'Never invert the bond-energy formula! For bond energies it is Reactants − Products (opposite of ΔH°f which is Products − Reactants).'
+  },
+
+  /* ===================== CHAPTER 3 ===================== */
+  {
+    id: 'CH3-1',
+    ch: 3,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'Effect of Light on Reaction Rate (H₂ + Cl₂ Photochemical Reaction)',
+    prompt: 'Explain how light affects the rate of a photochemical reaction, using the reaction between hydrogen gas (H₂) and chlorine gas (Cl₂) as an example.',
+    hint: 'Photochemical reaction တွင် အလင်းစွမ်းအင် (UV/sunlight) သည် activation energy ကို ထောက်ပံ့ပေးပြီး Cl–Cl နှောင်ကြိုးကို ဖြတ်တောက်ပေးသည်။',
+    answerHtml: `
+      <ul>
+        <li><strong>Role of Light Energy:</strong> In a <strong>photochemical reaction</strong>, reactant molecules absorb light energy (photons of UV or sunlight) to overcome the <strong>activation energy (E_a)</strong> barrier and initiate bond breaking.</li>
+        <li><strong>H₂ + Cl₂ Example:</strong>
+          <div class="chem-block">H₂(g) + Cl₂(g) ──(UV / bright sunlight)──► 2HCl(g)</div>
+          In complete darkness, a mixture of <code>H₂</code> and <code>Cl₂</code> reacts negligibly slowly because molecules lack enough energy to break the <code>Cl–Cl</code> bond. In diffused daylight, the reaction proceeds steadily; in bright sunlight or UV light, <code>Cl₂</code> molecules absorb photons and dissociate into highly reactive chlorine radicals (<code>Cl•</code>), triggering an <strong>explosively fast chain reaction</strong>.</li>
+        <li><strong>Effect of Intensity:</strong> Increasing light intensity supplies more photons per second, generating more activated particles and therefore increasing the reaction rate.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Explains that light photons supply activation energy (Ea) to initiate photochemical reactions' },
+      { pts: 1, text: 'Writes equation H₂(g) + Cl₂(g) → 2HCl(g) and contrasts dark (no/slow reaction) vs bright sunlight/UV (explosive)' },
+      { pts: 1, text: 'States higher light intensity increases photons absorbed per second, increasing reaction rate' }
+    ],
+    tip: 'Other high-yield photochemical examples in Grade 12 Chemistry include photosynthesis and decomposition of silver halides (AgBr) in photography.'
+  },
+  {
+    id: 'CH3-2',
+    ch: 3,
+    cat: 'Long 5m',
+    marks: 5,
+    title: 'Collision Theory: Effects of Concentration, Temperature, and Surface Area',
+    prompt: 'State the two conditions necessary for a collision to be effective according to collision theory. Then use collision theory to explain how increasing (a) reactant concentration, (b) temperature, and (c) surface area of a solid increases the rate of a chemical reaction.',
+    hint: 'Effective collision ဖြစ်ရန် (1) E ≥ Ea နှင့် (2) မှန်ကန်သော ဦးတည်ချက် (proper orientation) လိုအပ်သည်။ အပူချိန်မြှင့်ခြင်းသည် collision frequency တိုးစေရုံသာမက E ≥ Ea ရှိသော မော်လီကျူးအချိုးအစားကို သိသိသာသာ တိုးစေသည်။',
+    answerHtml: `
+      <h4>Conditions for an Effective (Successful) Collision</h4>
+      <ol>
+        <li>Reacting particles must collide with kinetic energy equal to or greater than the <strong>activation energy (E ≥ E_a)</strong>.</li>
+        <li>Reacting particles must collide in the <strong>correct spatial orientation</strong> so that bonds can break and form.</li>
+      </ol>
+      <h4>Explaining the Three Factors via Collision Theory</h4>
+      <ul>
+        <li><strong>(a) Higher Concentration:</strong> More reactant particles are packed into the same unit volume. Particles encounter one another more frequently, increasing the <strong>frequency of collisions</strong> and therefore the number of effective collisions per second → rate increases.</li>
+        <li><strong>(b) Higher Temperature:</strong> Increasing temperature raises the average kinetic energy of particles. Particles move faster (slightly higher collision frequency) AND, most importantly, a <strong>much larger fraction of molecules possess energy ≥ E_a</strong>. This sharply increases the frequency of effective collisions → rate increases rapidly.</li>
+        <li><strong>(c) Larger Surface Area (e.g., Powder vs Lump):</strong> Crushing a solid exposes many more reactant particles at the surface to the other reactant. More exposed collision sites lead to a higher <strong>collision frequency</strong> and more effective collisions per unit time → rate increases.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'States requirement 1: kinetic energy ≥ activation energy (Ea)' },
+      { pts: 1, text: 'States requirement 2: proper/correct orientation upon collision' },
+      { pts: 1, text: 'Concentration: more particles per unit volume → higher collision frequency → faster rate' },
+      { pts: 1, text: 'Temperature: higher average KE → greater fraction of particles with E ≥ Ea + more collisions' },
+      { pts: 1, text: 'Surface area: smaller solid pieces expose more surface particles → higher collision frequency' }
+    ],
+    tip: 'Always use the exact phrase "frequency of effective collisions" (collisions per unit time), not just "more collisions"!'
+  },
+  {
+    id: 'CH3-3',
+    ch: 3,
+    cat: 'Calculation',
+    marks: 4,
+    title: 'Average Rate of Reaction Calculation (2.00 → 1.76 mol dm⁻³ in 120 s)',
+    prompt: 'In a chemical reaction A → 2B, the concentration of reactant A decreases from 2.00 mol dm⁻³ to 1.76 mol dm⁻³ in 120 s.\n(a) Calculate the average rate of disappearance of reactant A in mol dm⁻³ s⁻¹.\n(b) Calculate the average rate of appearance of product B during the same time interval.',
+    hint: 'Reactant ပြင်းအား လျော့နည်းနှုန်းအတွက် Rate = −Δ[A]/Δt ကိုသုံးပါ (အပေါင်းတန်ဖိုးရရန် အနုတ်လက္ခဏာထည့်သည်)။ A → 2B ဖြစ်၍ B ထွက်နှုန်းသည် A ကုန်နှုန်း၏ 2 ဆ ဖြစ်သည်။',
+    answerHtml: `
+      <h4>(a) Average Rate of Disappearance of A</h4>
+      <div class="chem-block">Change in concentration, Δ[A] = [A]_final − [A]_initial
+                              = 1.76 − 2.00 = −0.24 mol dm⁻³
+Time interval, Δt             = 120 s
+
+Average rate of disappearance of A = − Δ[A] / Δt
+                                   = − (−0.24 mol dm⁻³) / 120 s
+                                   = 0.24 / 120
+                                   = 0.00200 mol dm⁻³ s⁻¹  (or 2.00 × 10⁻³ mol dm⁻³ s⁻¹)</div>
+      <h4>(b) Average Rate of Appearance of Product B</h4>
+      <p>From the stoichiometry <code>A → 2B</code>, 2 moles of B are produced for every 1 mole of A consumed:</p>
+      <div class="chem-block">Rate = − Δ[A]/Δt = + (1/2) Δ[B]/Δt
+
+Rate of appearance of B = 2 × (0.00200 mol dm⁻³ s⁻¹)
+                        = 0.00400 mol dm⁻³ s⁻¹  (or 4.00 × 10⁻³ mol dm⁻³ s⁻¹)</div>
+    `,
+    rubric: [
+      { pts: 1, text: 'Writes formula Rate = −Δ[A]/Δt and finds Δ[A] = −0.24 mol dm⁻³' },
+      { pts: 1, text: 'Divides 0.24 / 120 to obtain 0.00200 mol dm⁻³ s⁻¹ (2.00 × 10⁻³)' },
+      { pts: 1, text: 'Includes exact unit mol dm⁻³ s⁻¹ (or M s⁻¹) with positive rate value' },
+      { pts: 1, text: 'Uses stoichiometry (1:2) to calculate rate of appearance of B = 0.00400 mol dm⁻³ s⁻¹' }
+    ],
+    tip: 'Reaction rate is ALWAYS reported as a positive quantity; the negative sign in −Δ[reactant]/Δt converts the concentration decrease into a positive rate.'
+  },
+  {
+    id: 'CH3-4',
+    ch: 3,
+    cat: 'Comparison',
+    marks: 5,
+    title: 'Heterogeneous vs Homogeneous Catalysts & Role of Ni in Alkene Hydrogenation',
+    prompt: '(a) Distinguish between a homogeneous catalyst and a heterogeneous catalyst, giving one clear example of each. (b) Explain how finely divided nickel (Ni) acts as a heterogeneous catalyst in the hydrogenation of ethene (C₂H₄) and how a catalyst increases reaction rate.',
+    hint: 'Homogeneous သည် ဓာတ်ပြုပစ္စည်းနှင့် phase တူပြီး Heterogeneous သည် phase မတူပါ။ C₂H₄(g) + H₂(g) တွင် solid Ni မျက်နှာပြင်၌ adsorption ဖြစ်ပြီး Ea နိမ့်သော လမ်းကြောင်းအသစ် ဖန်တီးပေးသည်။',
+    answerHtml: `
+      <h4>(a) Homogeneous vs Heterogeneous Catalysts</h4>
+      <table class="mini-table">
+        <thead><tr><th>Feature</th><th>Homogeneous Catalyst</th><th>Heterogeneous Catalyst</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Phase</strong></td><td>Same phase as reactants (e.g., all aqueous or all gas)</td><td>Different phase from reactants (typically solid catalyst with gas/liquid reactants)</td></tr>
+          <tr><td><strong>Mechanism</strong></td><td>Forms soluble reactive intermediate with reactants</td><td>Adsorbs reactant molecules onto active sites on its solid surface</td></tr>
+          <tr><td><strong>Separation</strong></td><td>Harder to separate from product mixture</td><td>Easily separated by filtration</td></tr>
+          <tr><td><strong>Example</strong></td><td>Aqueous <code>H⁺</code> (dilute H₂SO₄) in ester hydrolysis, or <code>NO(g)</code> in SO₂ oxidation</td><td>Solid <code>Ni(s)</code> in hydrogenation of alkenes, or <code>Fe(s)</code> in Haber process</td></tr>
+        </tbody>
+      </table>
+      <h4>(b) Role of Nickel (Ni) in Alkene Hydrogenation</h4>
+      <div class="chem-block">C₂H₄(g) + H₂(g) ──(Ni(s), 150 °C)──► C₂H₆(g)</div>
+      <p>Solid nickel is in a different phase from gaseous ethene and hydrogen, making it a <strong>heterogeneous catalyst</strong>. Ethene and H₂ molecules adsorb onto active sites on the finely divided Ni surface, weakening the <code>C=C</code> and <code>H–H</code> bonds. This provides an <strong>alternative reaction pathway with a lower activation energy (E_a)</strong> so a greater fraction of collisions succeed, while Ni remains chemically unchanged at the end.</p>
+    `,
+    rubric: [
+      { pts: 1, text: 'Defines homogeneous catalyst (same phase as reactants) with a valid example' },
+      { pts: 1, text: 'Defines heterogeneous catalyst (different phase from reactants) with a valid example' },
+      { pts: 1, text: 'Writes balanced hydrogenation equation C₂H₄(g) + H₂(g) → C₂H₆(g) over solid Ni' },
+      { pts: 1, text: 'Explains surface adsorption on Ni active sites weakens reactant bonds' },
+      { pts: 1, text: 'States catalyst provides an alternative pathway of lower activation energy (Ea) without being consumed' }
+    ],
+    tip: 'Never say a catalyst "gives energy to reactants"—it lowers the activation energy barrier by providing an alternative pathway!'
+  },
+  {
+    id: 'CH3-5',
+    ch: 3,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'Activated Complex (Transition State) & Catalysed Energy Profile',
+    prompt: 'Define (i) activation energy and (ii) activated complex (transition state). Explain what happens to the activation energy (E_a) and the overall enthalpy change (ΔH) of a reaction when a positive catalyst is added.',
+    hint: 'Activated complex သည် energy အမြင့်ဆုံးထိပ်ရှိ ယာယီမတည်ငြိမ်ဖွဲ့စည်းပုံ ဖြစ်သည်။ Catalyst ထည့်လျှင် Ea ကျဆင်းသော်လည်း ΔH မပြောင်းလဲပါ။',
+    answerHtml: `
+      <ul>
+        <li><strong>Activation energy (E_a):</strong> The minimum kinetic energy colliding reactant particles must possess to form the activated complex and convert into products.</li>
+        <li><strong>Activated complex (transition state):</strong> A temporary, unstable, high-energy arrangement of atoms formed at the peak of the energy barrier where old bonds are partially broken and new bonds are partially formed; it can collapse into products or revert to reactants.</li>
+        <li><strong>Effect of a Positive Catalyst:</strong>
+          <div class="chem-block">Energy
+  ▲      /‾‾‾\  Uncatalysed (higher Ea)
+  │     / /‾\ \ Catalysed (lower Ea_cat)
+  │  R ──/   \ \
+  │           \ \___ P      (ΔH = H_P − H_R is UNCHANGED)
+  └──────────────────────► Reaction Coordinate</div>
+          A positive catalyst <strong>lowers the activation energy (E_a)</strong> for both forward and reverse reactions equally, while leaving the <strong>overall enthalpy change (ΔH) completely unchanged</strong>.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Accurately defines activation energy (minimum energy needed to form activated complex / react)' },
+      { pts: 1, text: 'Accurately defines activated complex (temporary unstable high-energy arrangement at barrier peak)' },
+      { pts: 1, text: 'States positive catalyst lowers Ea (for both forward & reverse) while leaving ΔH unchanged' }
+    ],
+    tip: 'Remember that negative catalysts (inhibitors) slow reactions down, whereas enzymes are highly specific biological catalysts.'
+  },
+
+  /* ===================== CHAPTER 4 ===================== */
+  {
+    id: 'CH4-1',
+    ch: 4,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'Dynamic & Heterogeneous Equilibrium: I₂(s) ⇌ I₂(g)',
+    prompt: 'When solid iodine is sealed in a closed glass flask at constant temperature, the equilibrium I₂(s) ⇌ I₂(g) is established. Explain why this system is described as both (a) a dynamic equilibrium and (b) a heterogeneous equilibrium. Write its Kc and Kp expressions.',
+    hint: 'Closed system တွင် sublimation နှုန်းနှင့် deposition နှုန်း တူညီ၍ dynamic ဖြစ်ပြီး solid နှင့် gas နှစ်မျိုးပါ၍ heterogeneous ဖြစ်သည်။ Pure solid I₂(s) ကို Kc, Kp တွင် မထည့်ပါ။',
+    answerHtml: `
+      <ul>
+        <li><strong>(a) Dynamic Equilibrium:</strong> Inside the closed flask, solid iodine continuously sublimes into purple vapour (<code>I₂(s) → I₂(g)</code>) while iodine vapour simultaneously deposits back onto the solid (<code>I₂(g) → I₂(s)</code>). At equilibrium, the <strong>forward and reverse rates are equal</strong>, so the intensity of the violet vapour remains constant even though both opposing processes continue microscopically.</li>
+        <li><strong>(b) Heterogeneous Equilibrium:</strong> The reactant <code>I₂(s)</code> (solid phase) and product <code>I₂(g)</code> (gaseous phase) exist in <strong>more than one physical phase</strong>.</li>
+        <li><strong>Equilibrium Constant Expressions:</strong> Pure solids have constant concentration/activity and are omitted from <code>K</code> expressions:
+          <div class="chem-block">Kc = [I₂(g)]          Kp = P(I₂)</div>
+        </li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Explains dynamic equilibrium: forward (sublimation) rate = reverse (deposition) rate; macroscopic properties constant while processes continue' },
+      { pts: 1, text: 'Explains heterogeneous equilibrium: species are present in more than one phase (solid and gas)' },
+      { pts: 1, text: 'Writes Kc = [I₂(g)] and Kp = P(I₂), correctly omitting pure solid I₂(s)' }
+    ],
+    tip: 'In any heterogeneous equilibrium (like CaCO₃(s) ⇌ CaO(s) + CO₂(g) or I₂(s) ⇌ I₂(g)), ALWAYS omit pure solids (s) and pure liquids (l) from Kc and Kp.'
+  },
+  {
+    id: 'CH4-2',
+    ch: 4,
+    cat: 'Long 5m',
+    marks: 5,
+    title: 'Le Chatelier’s Principle Shifts for 2H₂S(g) ⇌ 2H₂(g) + S₂(g)',
+    prompt: 'Consider the endothermic reversible reaction at equilibrium in a closed vessel:\n2H₂S(g) ⇌ 2H₂(g) + S₂(g)   (ΔH > 0)\nUsing Le Chatelier’s principle, predict and explain the direction of equilibrium shift when:\n(a) temperature is increased, (b) pressure is increased, (c) more H₂S(g) is added, (d) S₂(g) is removed, and (e) a catalyst is added.',
+    hint: 'Gas mole ရေတွက်ပါ — ဘယ်ဘက် 2 mol (2H₂S)၊ ညာဘက် 3 mol (2H₂ + 1S₂)။ Endothermic (ΔH > 0) ဖြစ်၍ အပူတိုးလျှင် ညာဘက်ရွေ့မည်။ Catalyst သည် equilibrium position ကို မရွေ့စေပါ။',
+    answerHtml: `
+      <p><strong>Gas mole count:</strong> Left side = <code>2 mol</code> gas (2H₂S); Right side = <code>2 + 1 = 3 mol</code> gas (2H₂ + S₂). Forward reaction is <strong>endothermic (ΔH &gt; 0)</strong>.</p>
+      <ol>
+        <li><strong>(a) Increasing temperature → Shifts RIGHT (forward):</strong> The system opposes the added heat by favouring the endothermic forward reaction, increasing yields of <code>H₂</code> and <code>S₂</code> (and increasing <code>K_eq</code>).</li>
+        <li><strong>(b) Increasing pressure (decreasing volume) → Shifts LEFT (reverse):</strong> The system relieves higher pressure by shifting toward the side with <strong>fewer moles of gas</strong> (3 mol → 2 mol), forming more <code>H₂S</code>.</li>
+        <li><strong>(c) Adding more H₂S(g) → Shifts RIGHT (forward):</strong> The system opposes the higher reactant concentration by consuming excess <code>H₂S</code> to produce more <code>H₂</code> and <code>S₂</code>.</li>
+        <li><strong>(d) Removing S₂(g) → Shifts RIGHT (forward):</strong> The system replaces the removed product by decomposing more <code>H₂S</code> into <code>H₂</code> and <code>S₂</code>.</li>
+        <li><strong>(e) Adding a catalyst → NO SHIFT in equilibrium position:</strong> A catalyst speeds up forward and reverse reactions equally, allowing equilibrium to be reached faster without changing equilibrium concentrations or <code>K_eq</code>.</li>
+      </ol>
+    `,
+    rubric: [
+      { pts: 1, text: '(a) Shifts RIGHT because forward reaction is endothermic (absorbs added heat)' },
+      { pts: 1, text: '(b) Shifts LEFT because reactant side has fewer moles of gas (2 mol vs 3 mol)' },
+      { pts: 1, text: '(c) Shifts RIGHT to consume added H₂S reactant' },
+      { pts: 1, text: '(d) Shifts RIGHT to replenish removed S₂ product' },
+      { pts: 1, text: '(e) NO shift — catalyst increases forward and reverse rates equally' }
+    ],
+    tip: 'Only a change in TEMPERATURE alters the numerical value of Keq; concentration, pressure, and catalysts leave Keq unchanged!'
+  },
+  {
+    id: 'CH4-3',
+    ch: 4,
+    cat: 'Calculation',
+    marks: 5,
+    title: 'Writing Kc & Kp Expressions and Calculating Kc with Units',
+    prompt: '(a) Write the Kc and Kp expressions for (i) N₂(g) + 3H₂(g) ⇌ 2NH₃(g) and (ii) CaCO₃(s) ⇌ CaO(s) + CO₂(g).\n(b) At a certain temperature, an equilibrium mixture for N₂(g) + 3H₂(g) ⇌ 2NH₃(g) contains [N₂] = 0.50 mol dm⁻³, [H₂] = 1.00 mol dm⁻³, and [NH₃] = 0.40 mol dm⁻³. Calculate Kc and determine its units.',
+    hint: 'Kc = [products]^coeff / [reactants]^coeff ဖြစ်သည်။ Pure solid CaCO₃ နှင့် CaO ကို ချန်ထားပါ။ Unit တွက်ရာတွင် (mol dm⁻³)² / (mol dm⁻³)⁴ = dm⁶ mol⁻² ရမည်။',
+    answerHtml: `
+      <h4>(a) Kc and Kp Expressions</h4>
+      <div class="chem-block">(i)  N₂(g) + 3H₂(g) ⇌ 2NH₃(g)
+     Kc = [NH₃]² / ([N₂][H₂]³)
+     Kp = (P_NH₃)² / (P_N₂ × (P_H₂)³)
+
+(ii) CaCO₃(s) ⇌ CaO(s) + CO₂(g)   (omit pure solids)
+     Kc = [CO₂]
+     Kp = P_CO₂</div>
+      <h4>(b) Calculation of Kc and Units</h4>
+      <div class="chem-block">Kc = [NH₃]² / ([N₂][H₂]³)
+   = (0.40)² / (0.50 × (1.00)³)
+   = 0.16 / 0.50
+   = 0.32
+
+Units of Kc = (mol dm⁻³)² / [(mol dm⁻³)(mol dm⁻³)³]
+            = (mol dm⁻³)² / (mol dm⁻³)⁴
+            = (mol dm⁻³)⁻²
+            = mol⁻² dm⁶   (or dm⁶ mol⁻²)</div>
+    `,
+    rubric: [
+      { pts: 1, text: 'Correct Kc and Kp expressions for N₂ + 3H₂ ⇌ 2NH₃' },
+      { pts: 1, text: 'Correct Kc = [CO₂] and Kp = P_CO₂ for CaCO₃ decomposition (solids omitted)' },
+      { pts: 1, text: 'Substitutes (0.40)² / (0.50 × 1.00³) accurately' },
+      { pts: 1, text: 'Computes exact numerical value Kc = 0.32' },
+      { pts: 1, text: 'Derives correct units dm⁶ mol⁻² (or mol⁻² dm⁶)' }
+    ],
+    tip: 'Use square brackets [ ] strictly for molar concentrations (Kc) and P_X (never square brackets!) for partial pressures (Kp).'
+  },
+  {
+    id: 'CH4-4',
+    ch: 4,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'Interpreting the Magnitude of the Equilibrium Constant (Keq)',
+    prompt: 'What information does the magnitude of an equilibrium constant (Keq) provide about a reversible reaction? Distinguish clearly between Keq ≫ 1, Keq ≈ 1, and Keq ≪ 1, and note what Keq does NOT tell us.',
+    hint: 'Keq ကြီးလျှင် ထွက်ပစ္စည်းများ (products) အများစုဖြစ်ပြီး၊ Keq သေးလျှင် ဓာတ်ပြုပစ္စည်းများ (reactants) အများစုကျန်မည်။ Keq သည် ဓာတ်ပြုနှုန်း (speed) ကို မပြောပြပါ။',
+    answerHtml: `
+      <p>The magnitude of <code>K_eq</code> indicates the <strong>extent to which a reversible reaction proceeds</strong> toward products at equilibrium (at a fixed temperature):</p>
+      <ul>
+        <li><strong>K_eq ≫ 1 (e.g., &gt; 10³):</strong> Equilibrium lies far to the <strong>right</strong>; products strongly predominate and the reaction goes nearly to completion.</li>
+        <li><strong>K_eq ≈ 1 (between ~10⁻³ and 10³):</strong> Significant, comparable concentrations of <strong>both reactants and products</strong> coexist at equilibrium.</li>
+        <li><strong>K_eq ≪ 1 (e.g., &lt; 10⁻³):</strong> Equilibrium lies far to the <strong>left</strong>; reactants strongly predominate and very little product forms.</li>
+      </ul>
+      <p><strong>What K_eq does NOT indicate:</strong> <code>K_eq</code> tells us nothing about the <strong>rate (speed)</strong> at which equilibrium is reached — a reaction with huge <code>K_eq</code> can still be extremely slow if its activation energy is high.</p>
+    `,
+    rubric: [
+      { pts: 1, text: 'Explains Keq ≫ 1 means equilibrium lies far right (products predominate)' },
+      { pts: 1, text: 'Explains Keq ≈ 1 (both present appreciably) and Keq ≪ 1 (lies far left, reactants predominate)' },
+      { pts: 1, text: 'Notes Keq depends only on temperature and does NOT tell us the reaction rate/speed' }
+    ],
+    tip: 'Equilibrium thermodynamics (Keq) measures "how far"; kinetics (rate constant k) measures "how fast".'
+  },
+  {
+    id: 'CH4-5',
+    ch: 4,
+    cat: 'Comparison',
+    marks: 6,
+    title: 'Industrial Compromise Conditions in the Haber Process',
+    prompt: 'Ammonia is manufactured industrially via the Haber process:\nN₂(g) + 3H₂(g) ⇌ 2NH₃(g)   (ΔH = −92 kJ mol⁻¹)\nExplain why the industrial plant operates at a compromise temperature (~450 °C), high pressure (~200 atm), and uses a finely divided iron (Fe) catalyst, rather than using very low temperature or ultra-high pressure.',
+    hint: 'Exothermic ဖြစ်၍ အပူနိမ့်လျှင် yield များသော်လည်း နှုန်းနှေးသည်။ 4 mol → 2 mol ဖြစ်၍ ဖိအားမြင့်လျှင် yield များသော်လည်း စက်ရုံကုန်ကျစရိတ်နှင့် အန္တရာယ်များသည်။ ထို့ကြောင့် 450 °C, 200 atm, Fe catalyst ကို ညှိနှိုင်းသုံးသည်။',
+    answerHtml: `
+      <ol>
+        <li><strong>Compromise Temperature (~450 °C):</strong> Since the forward synthesis is <strong>exothermic (ΔH = −92 kJ mol⁻¹)</strong>, Le Chatelier’s principle predicts higher equilibrium yield at lower temperatures. However, at very low temperatures the reaction rate is far too slow to be economical. Therefore, ~450 °C is chosen as a compromise giving a reasonable yield at a fast industrial rate.</li>
+        <li><strong>Compromise High Pressure (~200 atm):</strong> There are <strong>4 moles of gas on the left</strong> versus <strong>2 moles of gas on the right</strong>. Increasing pressure shifts equilibrium right (higher NH₃ yield) AND increases collision frequency (faster rate). Pressures much higher than ~200 atm are avoided because thick-walled vessels and compressors are extremely expensive and hazardous.</li>
+        <li><strong>Finely Divided Iron (Fe) Catalyst (with promoters):</strong> Lowers activation energy so equilibrium is reached much faster at 450 °C, even though it does not change equilibrium yield. Finely divided form maximises surface area.</li>
+        <li><strong>Continuous Removal of NH₃:</strong> Cooling condenses <code>NH₃(l)</code> out of the mixture, shifting equilibrium continuously to the right while unreacted <code>N₂</code> and <code>H₂</code> are recycled.</li>
+      </ol>
+    `,
+    rubric: [
+      { pts: 1, text: 'States low temp favours exothermic yield (Le Chatelier) but makes rate too slow' },
+      { pts: 1, text: 'Justifies ~450 °C as an economic compromise between yield and rate' },
+      { pts: 1, text: 'Explains high pressure favours 4 mol → 2 mol gas (higher yield + faster rate)' },
+      { pts: 1, text: 'Explains why pressure is capped around ~200 atm (high plant cost & safety hazards)' },
+      { pts: 1, text: 'Explains role of finely divided Fe catalyst (speeds equilibrium without altering yield)' },
+      { pts: 1, text: 'Mentions liquefaction/removal of NH₃ and recycling unreacted N₂/H₂ to boost efficiency' }
+    ],
+    tip: 'This same "yield vs rate vs cost" framework also applies directly to the Contact process (2SO₂ + O₂ ⇌ 2SO₃ over V₂O₅ at 450 °C).'
+  },
+
+  /* ===================== CHAPTER 5 ===================== */
+  {
+    id: 'CH5-1',
+    ch: 5,
+    cat: 'Calculation',
+    marks: 4,
+    title: 'Acidity, Autoionisation of Water & Neutral Solution (pH = 7 at 25 °C)',
+    prompt: 'Write the equation for the autoionisation of water and its ionic product expression (Kw). Show mathematically why a neutral aqueous solution has pH = 7.00 at 25 °C (Kw = 1.0 × 10⁻¹⁴ mol² dm⁻⁶), and define acidic and alkaline solutions in terms of [H₃O⁺], [OH⁻], and pH.',
+    hint: '2H₂O ⇌ H₃O⁺ + OH⁻ ဖြစ်ပြီး 25 °C တွင် Kw = 1.0 × 10⁻¹⁴ ဖြစ်သည်။ Neutral တွင် [H₃O⁺] = [OH⁻] = √Kw = 1.0 × 10⁻⁷ mol dm⁻³ ဖြစ်၍ pH = 7 ဖြစ်သည်။',
+    answerHtml: `
+      <h4>1. Autoionisation of Water &amp; Kw</h4>
+      <div class="chem-block">2H₂O(l) ⇌ H₃O⁺(aq) + OH⁻(aq)
+Kw = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ mol² dm⁻⁶  (at 25 °C)</div>
+      <h4>2. Proof that Neutral Aqueous Solution Has pH = 7.00 at 25 °C</h4>
+      <div class="chem-block">In a neutral solution:  [H₃O⁺] = [OH⁻]
+Therefore:              [H₃O⁺]² = Kw = 1.0 × 10⁻¹⁴
+                        [H₃O⁺]  = √(1.0 × 10⁻¹⁴) = 1.0 × 10⁻⁷ mol dm⁻³
+                        pH      = −log₁₀[H₃O⁺] = −log₁₀(1.0 × 10⁻⁷) = 7.00</div>
+      <h4>3. Acidity vs Neutrality vs Alkalinity (at 25 °C)</h4>
+      <ul>
+        <li><strong>Acidic solution:</strong> <code>[H₃O⁺] &gt; [OH⁻]</code>, <code>[H₃O⁺] &gt; 1.0 × 10⁻⁷ M</code>, <strong>pH &lt; 7</strong>.</li>
+        <li><strong>Neutral solution:</strong> <code>[H₃O⁺] = [OH⁻] = 1.0 × 10⁻⁷ M</code>, <strong>pH = 7</strong>.</li>
+        <li><strong>Alkaline (basic) solution:</strong> <code>[H₃O⁺] &lt; [OH⁻]</code>, <code>[H₃O⁺] &lt; 1.0 × 10⁻⁷ M</code>, <strong>pH &gt; 7</strong>.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Writes 2H₂O(l) ⇌ H₃O⁺(aq) + OH⁻(aq) and Kw = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 25 °C' },
+      { pts: 1, text: 'Sets [H₃O⁺] = [OH⁻] and computes [H₃O⁺] = 1.0 × 10⁻⁷ mol dm⁻³' },
+      { pts: 1, text: 'Computes pH = −log₁₀(1.0 × 10⁻⁷) = 7.00' },
+      { pts: 1, text: 'Correctly classifies acidic (pH < 7, [H₃O⁺] > [OH⁻]) and alkaline (pH > 7, [H₃O⁺] < [OH⁻]) solutions' }
+    ],
+    tip: 'Always specify "at 25 °C" when stating neutral pH = 7, because Kw increases with temperature!'
+  },
+  {
+    id: 'CH5-2',
+    ch: 5,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'Brønsted–Lowry Conjugate Acid–Base Pairs & Amphiprotic Water',
+    prompt: 'Identify the Brønsted–Lowry acid, base, conjugate acid, and conjugate base in each reaction below, and explain why H₂O is described as amphiprotic:\n(i) NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)\n(ii) CH₃COOH(aq) + H₂O(l) ⇌ CH₃COO⁻(aq) + H₃O⁺(aq)',
+    hint: 'Proton (H⁺) ပေးသူသည် acid၊ လက်ခံသူသည် base ဖြစ်သည်။ H₂O သည် (i) တွင် acid အဖြစ် H⁺ ပေးပြီး (ii) တွင် base အဖြစ် H⁺ လက်ခံ၍ amphiprotic ဖြစ်သည်။',
+    answerHtml: `
+      <ul>
+        <li><strong>Reaction (i):</strong> <code>NH₃(base) + H₂O(acid) ⇌ NH₄⁺(conjugate acid) + OH⁻(conjugate base)</code>
+          <br>Conjugate pairs: <code>(H₂O / OH⁻)</code> and <code>(NH₄⁺ / NH₃)</code>.</li>
+        <li><strong>Reaction (ii):</strong> <code>CH₃COOH(acid) + H₂O(base) ⇌ CH₃COO⁻(conjugate base) + H₃O⁺(conjugate acid)</code>
+          <br>Conjugate pairs: <code>(CH₃COOH / CH₃COO⁻)</code> and <code>(H₃O⁺ / H₂O)</code>.</li>
+        <li><strong>Why H₂O is Amphiprotic:</strong> An amphiprotic species can both donate and accept a proton (<code>H⁺</code>). Water donates a proton (acts as an acid) when reacting with <code>NH₃</code>, and accepts a proton (acts as a base) when reacting with <code>CH₃COOH</code>.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Correctly labels acid, base, conjugate acid & conjugate base in reaction (i)' },
+      { pts: 1, text: 'Correctly labels acid, base, conjugate acid & conjugate base in reaction (ii)' },
+      { pts: 1, text: 'Defines amphiprotic and explains H₂O acts as both proton donor (in i) and proton acceptor (in ii)' }
+    ],
+    tip: 'Every conjugate acid–base pair differs by EXACTLY ONE proton (H⁺) and one unit of charge.'
+  },
+  {
+    id: 'CH5-3',
+    ch: 5,
+    cat: 'Calculation',
+    marks: 5,
+    title: 'Basicity of Diprotic H₂SO₄, Stepwise Ionisation & pH Calculation',
+    prompt: '(a) Define "basicity of an acid" and state the basicity of HCl, H₂SO₄, and H₃PO₄.\n(b) Write the two stepwise ionisation equations of sulphuric acid (H₂SO₄) in water.\n(c) Assuming complete ionisation, calculate the [H⁺] and pH of a 0.005 mol dm⁻³ H₂SO₄ solution.',
+    hint: 'H₂SO₄ သည် dibasic (diprotic) acid ဖြစ်၍ 1 molecule မှ H⁺ 2 ခု ထွက်နိုင်သည်။ Complete ionisation ယူဆလျှင် [H⁺] = 2 × 0.005 = 0.010 mol dm⁻³ ဖြစ်ပြီး pH = −log(0.010) = 2.00 ရမည်။',
+    answerHtml: `
+      <h4>(a) Basicity of an Acid</h4>
+      <p>The <strong>basicity of an acid</strong> is the number of ionisable hydrogen ions (<code>H⁺</code>) that one molecule of the acid can produce in aqueous solution.</p>
+      <ul>
+        <li><code>HCl</code>: basicity = <strong>1</strong> (monobasic / monoprotic)</li>
+        <li><code>H₂SO₄</code>: basicity = <strong>2</strong> (dibasic / diprotic)</li>
+        <li><code>H₃PO₄</code>: basicity = <strong>3</strong> (tribasic / triprotic)</li>
+      </ul>
+      <h4>(b) Two-Step Ionisation of H₂SO₄</h4>
+      <div class="chem-block">Step 1 (complete):  H₂SO₄(aq) + H₂O(l) → H₃O⁺(aq) + HSO₄⁻(aq)
+Step 2 (partial):   HSO₄⁻(aq) + H₂O(l) ⇌ H₃O⁺(aq) + SO₄²⁻(aq)
+(Simplified: H₂SO₄ → H⁺ + HSO₄⁻  and  HSO₄⁻ ⇌ H⁺ + SO₄²⁻)</div>
+      <h4>(c) pH Calculation for 0.005 mol dm⁻³ H₂SO₄ (Complete Ionisation)</h4>
+      <div class="chem-block">H₂SO₄(aq) → 2H⁺(aq) + SO₄²⁻(aq)
+
+[H⁺] = 2 × [H₂SO₄] = 2 × 0.005 = 0.010 mol dm⁻³ = 1.0 × 10⁻² mol dm⁻³
+pH   = −log₁₀[H⁺] = −log₁₀(1.0 × 10⁻²) = 2.00</div>
+    `,
+    rubric: [
+      { pts: 1, text: 'Defines basicity of an acid accurately' },
+      { pts: 1, text: 'States correct basicities: HCl (1), H₂SO₄ (2, diprotic), H₃PO₄ (3)' },
+      { pts: 1, text: 'Writes both stepwise ionisation equations of H₂SO₄ correctly' },
+      { pts: 1, text: 'Multiplies by 2 for diprotic acid to get [H⁺] = 0.010 mol dm⁻³' },
+      { pts: 1, text: 'Calculates pH = −log₁₀(0.010) = 2.00' }
+    ],
+    tip: 'Forgetting the factor of 2 for diprotic H₂SO₄ is the #1 pH calculation mistake in Section B!'
+  },
+  {
+    id: 'CH5-4',
+    ch: 5,
+    cat: 'Long 5m',
+    marks: 5,
+    title: 'Buffer Solutions: Mechanism of Action of Acidic & Alkaline Buffers',
+    prompt: '(a) Define a buffer solution and state the composition of an acidic buffer (CH₃COOH / CH₃COONa).\n(b) Using ionic equations, explain how this acidic buffer resists pH changes when a small amount of (i) strong acid (H⁺) and (ii) strong base (OH⁻) is added.\n(c) Give one example of an alkaline buffer and one biological importance of buffers.',
+    hint: 'CH₃COOH/CH₃COONa buffer တွင် CH₃COOH (weak acid) နှင့် CH₃COO⁻ (conjugate base) ပမာဏများစွာ ရှိသည်။ H⁺ ထည့်လျှင် CH₃COO⁻ က ဖမ်းပြီး၊ OH⁻ ထည့်လျှင် CH₃COOH က ဓာတ်ပြယ်စေသည်။',
+    answerHtml: `
+      <h4>(a) Definition &amp; Composition</h4>
+      <p>A <strong>buffer solution</strong> is a solution that resists significant changes in pH upon dilution or addition of small quantities of strong acid or strong base. An acidic buffer made from <strong>ethanoic acid (<code>CH₃COOH</code>, weak acid)</strong> and <strong>sodium ethanoate (<code>CH₃COONa</code>, salt supplying conjugate base <code>CH₃COO⁻</code>)</strong> maintains a large reservoir of both <code>CH₃COOH</code> and <code>CH₃COO⁻</code>:</p>
+      <div class="chem-block">CH₃COOH(aq) ⇌ H⁺(aq) + CH₃COO⁻(aq)   (partially ionised)
+CH₃COONa(aq) → Na⁺(aq) + CH₃COO⁻(aq)  (completely ionised)</div>
+      <h4>(b) Mechanism of Buffer Action</h4>
+      <ul>
+        <li><strong>(i) Addition of small amount of strong acid (H⁺):</strong> The large reservoir of conjugate base <code>CH₃COO⁻</code> reacts with the added <code>H⁺</code> to form weakly ionised <code>CH₃COOH</code>, removing excess <code>H⁺</code> so pH remains almost constant:
+          <div class="chem-block">CH₃COO⁻(aq) + H⁺(aq) → CH₃COOH(aq)</div>
+        </li>
+        <li><strong>(ii) Addition of small amount of strong base (OH⁻):</strong> The reservoir of weak acid <code>CH₃COOH</code> neutralises the added <code>OH⁻</code> to form <code>CH₃COO⁻</code> and water, removing excess <code>OH⁻</code> so pH remains almost constant:
+          <div class="chem-block">CH₃COOH(aq) + OH⁻(aq) → CH₃COO⁻(aq) + H₂O(l)</div>
+        </li>
+      </ul>
+      <h4>(c) Alkaline Buffer &amp; Biological Role</h4>
+      <p><strong>Alkaline buffer:</strong> Aqueous ammonia (<code>NH₃</code>) + ammonium chloride (<code>NH₄Cl</code>).<br>
+      <strong>Biological importance:</strong> Human blood contains the carbonic acid / hydrogencarbonate buffer system (<code>H₂CO₃ / HCO₃⁻</code>), keeping blood pH tightly regulated near <strong>7.4</strong> for enzyme survival.</p>
+    `,
+    rubric: [
+      { pts: 1, text: 'Defines buffer solution and explains reservoirs of CH₃COOH and CH₃COO⁻' },
+      { pts: 1, text: 'Explains + writes equation for adding acid: CH₃COO⁻ + H⁺ → CH₃COOH' },
+      { pts: 1, text: 'Explains + writes equation for adding base: CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O' },
+      { pts: 1, text: 'Gives valid alkaline buffer example (NH₃ / NH₄Cl)' },
+      { pts: 1, text: 'States biological example (human blood H₂CO₃/HCO₃⁻ maintaining pH ~7.4)' }
+    ],
+    tip: 'Always show the two clear ionic neutralisation equations—they carry the core 2 marks in every buffer question.'
+  },
+  {
+    id: 'CH5-5',
+    ch: 5,
+    cat: 'Comparison',
+    marks: 6,
+    title: 'Salt Hydrolysis & Predicting the pH of Four Classes of Salt Solutions',
+    prompt: 'Define salt hydrolysis. Predict whether aqueous solutions of (a) NaCl, (b) CH₃COONa, (c) NH₄Cl, and (d) CH₃COONH₄ are acidic, neutral, or alkaline, explaining each with parent acid/base strength and ionic hydrolysis equations where applicable.',
+    hint: 'Strong acid + Strong base ဆား (NaCl) သည် hydrolysis မဖြစ်၍ neutral။ Weak acid + Strong base (CH₃COONa) သည် OH⁻ ထွက်၍ alkaline။ Strong acid + Weak base (NH₄Cl) သည် H₃O⁺ ထွက်၍ acidic ဖြစ်သည်။',
+    answerHtml: `
+      <h4>Definition</h4>
+      <p><strong>Salt hydrolysis</strong> is the reaction of the cation, anion, or both ions of a dissolved salt with water molecules, altering the relative concentrations of <code>H₃O⁺</code> and <code>OH⁻</code>.</p>
+      <table class="mini-table">
+        <thead><tr><th>Salt</th><th>Parent Acid &amp; Base</th><th>Hydrolysis Reaction</th><th>Solution Nature</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>(a) NaCl</strong></td>
+            <td>Strong acid (HCl) + Strong base (NaOH)</td>
+            <td>Neither <code>Na⁺</code> nor <code>Cl⁻</code> hydrolyses significantly.</td>
+            <td><strong>Neutral (pH = 7)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>(b) CH₃COONa</strong></td>
+            <td>Weak acid (CH₃COOH) + Strong base (NaOH)</td>
+            <td>Anion hydrolysis:<br><code>CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻</code></td>
+            <td><strong>Alkaline (pH &gt; 7)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>(c) NH₄Cl</strong></td>
+            <td>Strong acid (HCl) + Weak base (NH₃)</td>
+            <td>Cation hydrolysis:<br><code>NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺</code></td>
+            <td><strong>Acidic (pH &lt; 7)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>(d) CH₃COONH₄</strong></td>
+            <td>Weak acid (CH₃COOH) + Weak base (NH₃)</td>
+            <td>Both <code>CH₃COO⁻</code> and <code>NH₄⁺</code> hydrolyse; pH depends on relative <code>K_a</code> vs <code>K_b</code>.</td>
+            <td><strong>Nearly neutral</strong> (since <code>K_a ≈ K_b</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    `,
+    rubric: [
+      { pts: 1, text: 'Accurately defines salt hydrolysis (reaction of salt cation/anion with water)' },
+      { pts: 1, text: 'NaCl: strong acid + strong base → no hydrolysis → neutral (pH = 7)' },
+      { pts: 1, text: 'CH₃COONa: weak acid + strong base → alkaline (pH > 7)' },
+      { pts: 1, text: 'Writes anion hydrolysis equation: CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻' },
+      { pts: 1, text: 'NH₄Cl: strong acid + weak base → acidic (pH < 7) with NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺' },
+      { pts: 1, text: 'CH₃COONH₄: weak acid + weak base → both ions hydrolyse, pH depends on Ka vs Kb (≈ neutral)' }
+    ],
+    tip: 'Quick memory rule: "The STRONG parent wins the pH!" Strong base → alkaline; strong acid → acidic.'
+  },
+
+  /* ===================== CHAPTER 6 ===================== */
+  {
+    id: 'CH6-1',
+    ch: 6,
+    cat: 'Long 5m',
+    marks: 5,
+    title: 'Electronic Configurations of 3d Elements & Ions (²¹Sc, ²³V, ²⁴Cr³⁺, ²⁵Mn²⁺, ²⁷Co²⁺)',
+    prompt: 'Write the essential (noble-gas core) electronic configurations of the following 3d transition atoms and ions: (a) ²¹Sc, (b) ²³V, (c) ²⁴Cr³⁺, (d) ²⁵Mn²⁺, and (e) ²⁷Co²⁺. State clearly which subshell loses electrons first when transition metal cations form.',
+    hint: 'အရေးကြီးစည်းမျဉ်း — Neutral atom တွင် 4s ကို အရင်ဖြည့်သော်လည်း cation ဖြစ်သောအခါ 4s အီလက်ထရွန်များကို အရင်ဆုံး ဆုံးရှုံးသည်။ Cr (Z=24) သည် [Ar] 3d⁵ 4s¹ ဖြစ်သည်ကို သတိပြုပါ။',
+    answerHtml: `
+      <p><strong>Crucial Ionisation Rule:</strong> When 3d transition metals form positive ions, electrons are <strong>always removed from the outermost <code>4s</code> subshell first</strong> before any electrons are removed from the <code>3d</code> subshell.</p>
+      <div class="chem-block">Neutral Argon core: [Ar] = 1s² 2s² 2p⁶ 3s² 3p⁶  (18 electrons)
+
+(a) ²¹Sc   (21 e⁻):  [Ar] 3d¹ 4s²         (1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹ 4s²)
+(b) ²³V    (23 e⁻):  [Ar] 3d³ 4s²         (1s² 2s² 2p⁶ 3s² 3p⁶ 3d³ 4s²)
+(c) ²⁴Cr³⁺ (21 e⁻):  Neutral Cr = [Ar] 3d⁵ 4s¹  → lose one 4s + two 3d → [Ar] 3d³
+(d) ²⁵Mn²⁺ (23 e⁻):  Neutral Mn = [Ar] 3d⁵ 4s²  → lose two 4s          → [Ar] 3d⁵
+(e) ²⁷Co²⁺ (25 e⁻):  Neutral Co = [Ar] 3d⁷ 4s²  → lose two 4s          → [Ar] 3d⁷</div>
+      <p><em>Note:</em> <code>²⁵Mn²⁺</code> has a particularly stable half-filled <code>3d⁵</code> configuration (5 unpaired electrons).</p>
+    `,
+    rubric: [
+      { pts: 1, text: 'States explicitly that 4s electrons are always lost before 3d electrons when forming cations' },
+      { pts: 1, text: 'Correct configurations of neutral atoms: ²¹Sc = [Ar] 3d¹ 4s² and ²³V = [Ar] 3d³ 4s²' },
+      { pts: 1, text: 'Correct configuration of ²⁴Cr³⁺ = [Ar] 3d³ (removing 4s¹ and two 3d electrons)' },
+      { pts: 1, text: 'Correct configuration of ²⁵Mn²⁺ = [Ar] 3d⁵' },
+      { pts: 1, text: 'Correct configuration of ²⁷Co²⁺ = [Ar] 3d⁷' }
+    ],
+    tip: 'Never write [Ar] 3d⁵ 4s⁰ as [Ar] 3d³ 4s² for Mn²⁺! Double-check that EVERY 3d transition metal M²⁺ or M³⁺ ion has ZERO 4s electrons.'
+  },
+  {
+    id: 'CH6-2',
+    ch: 6,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'Why Co²⁺, Ni²⁺, Cu²⁺, and Zn²⁺ Are Poor Reducing Agents',
+    prompt: 'Explain why the divalent ions Co²⁺, Ni²⁺, Cu²⁺, and Zn²⁺ are poor reducing agents compared with earlier 3d ions such as Ti²⁺, V²⁺, or Cr²⁺.',
+    hint: 'Reducing agent ကောင်းဖြစ်ရန် M²⁺ → M³⁺ + e⁻ ဖြစ်လွယ်ရမည်။ 3d အတန်းတစ်လျှောက် ညာဘက်သို့ effective nuclear charge တိုးလာပြီး တတိယ ionisation energy (IE₃) အလွန်မြင့်လာသောကြောင့် အီလက်ထရွန် ထပ်ပေးရန် ခက်ခဲသည်။',
+    answerHtml: `
+      <ul>
+        <li><strong>What a reducing agent must do:</strong> For a divalent ion <code>M²⁺</code> to act as a reducing agent, it must readily lose another electron and be oxidised to <code>M³⁺</code> (<code>M²⁺ → M³⁺ + e⁻</code>).</li>
+        <li><strong>Trend across the 3d series:</strong> Moving from left to right across the first transition series toward Co, Ni, Cu, and Zn, nuclear charge increases while shielding by 3d electrons is imperfect. Consequently, the <strong>effective nuclear charge increases</strong> and the <strong>third ionisation energy (IE₃) becomes very high</strong>.</li>
+        <li><strong>Result:</strong> Removing a third electron from <code>Co²⁺</code>, <code>Ni²⁺</code>, <code>Cu²⁺</code>, or <code>Zn²⁺</code> (especially <code>Zn²⁺</code> with a completely filled, ultra-stable <code>3d¹⁰</code> subshell) is energetically unfavourable. Thus their +2 states are stable and they act as <strong>poor reducing agents</strong>.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'States acting as a reducing agent requires M²⁺ to lose an electron (M²⁺ → M³⁺ + e⁻)' },
+      { pts: 1, text: 'Explains effective nuclear charge increases across the 3d series, making IE₃ very high' },
+      { pts: 1, text: 'Concludes oxidation to +3 is unfavourable (and Zn²⁺ has stable 3d¹⁰), so they are poor reducing agents' }
+    ],
+    tip: 'By contrast, earlier M²⁺ ions like V²⁺ and Cr²⁺ have much lower IE₃ and are strong reducing agents.'
+  },
+  {
+    id: 'CH6-3',
+    ch: 6,
+    cat: 'Comparison',
+    marks: 5,
+    title: 'Ferromagnetic (Fe, Co, Ni) vs Paramagnetic vs Diamagnetic Substances',
+    prompt: 'Compare paramagnetic, diamagnetic, and ferromagnetic substances in terms of electron pairing, behaviour in an external magnetic field, and retention of magnetism. Name the three ferromagnetic elements in the 3d transition series and classify Zn²⁺ and Mn²⁺.',
+    hint: 'Paramagnetic = unpaired e⁻ (အနည်းငယ် ဆွဲငင်)၊ Diamagnetic = all paired (အနည်းငယ် တွန်းကန်)၊ Ferromagnetic = Fe, Co, Ni (ပြင်းစွာဆွဲငင် + permanent magnet ဖြစ်နိုင်)။',
+    answerHtml: `
+      <table class="mini-table">
+        <thead><tr><th>Property</th><th>Paramagnetic</th><th>Diamagnetic</th><th>Ferromagnetic</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Electron Configuration</strong></td><td>Contains one or more <strong>unpaired electrons</strong></td><td>All electrons are <strong>paired</strong> (zero unpaired e⁻)</td><td>Unpaired electrons aligned in large <strong>magnetic domains</strong></td></tr>
+          <tr><td><strong>In External Field</strong></td><td>Weakly attracted into magnetic field</td><td>Weakly repelled by magnetic field</td><td><strong>Strongly attracted</strong> by magnetic field</td></tr>
+          <tr><td><strong>After Field Removed</strong></td><td>Loses magnetism immediately</td><td>No magnetism retained</td><td><strong>Retains magnetism</strong> (can form permanent magnets)</td></tr>
+          <tr><td><strong>Examples</strong></td><td><code>Ti³⁺</code> (3d¹), <code>Mn²⁺</code> (3d⁵), <code>Cu²⁺</code> (3d⁹)</td><td><code>Sc³⁺</code> (3d⁰), <code>Zn²⁺</code> (3d¹⁰), <code>Cu⁺</code> (3d¹⁰)</td><td><strong>Iron (Fe), Cobalt (Co), Nickel (Ni)</strong></td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Classification:</strong> <code>Zn²⁺</code> (<code>[Ar] 3d¹⁰</code>, 0 unpaired e⁻) is <strong>diamagnetic</strong>; <code>Mn²⁺</code> (<code>[Ar] 3d⁵</code>, 5 unpaired e⁻) is strongly <strong>paramagnetic</strong>.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Defines paramagnetic (unpaired electrons, weakly attracted, temporary)' },
+      { pts: 1, text: 'Defines diamagnetic (all electrons paired, weakly repelled)' },
+      { pts: 1, text: 'Defines ferromagnetic (strongly attracted, retains permanent magnetism after field removal)' },
+      { pts: 1, text: 'Names the three ferromagnetic 3d elements: Fe, Co, and Ni' },
+      { pts: 1, text: 'Correctly classifies Zn²⁺ (3d¹⁰) as diamagnetic and Mn²⁺ (3d⁵) as paramagnetic' }
+    ],
+    tip: 'Memorise the magnetic trio "Fe–Co–Ni" (atomic numbers 26, 27, 28) — it appears on almost every Myanmar G12 Chemistry paper!'
+  },
+  {
+    id: 'CH6-4',
+    ch: 6,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'Medical & Biological Roles of Iron (Anaemia) and Copper (Wilson’s & Menkes Disease)',
+    prompt: 'Describe the essential biological and medical significance of (a) iron (Fe) and (b) copper (Cu) in the human body, including specific diseases linked to their deficiency or metabolic imbalance.',
+    hint: 'Iron သည် haemoglobin တွင် O₂ သယ်ဆောင်ပြီး ချို့တဲ့လျှင် anaemia ဖြစ်သည်။ Copper ဇီဝဖြစ်စဉ် ချို့ယွင်းမှုကြောင့် Wilson’s disease (Cu များလွန်း) နှင့် Menkes disease (Cu ချို့တဲ့) ဖြစ်သည်။',
+    answerHtml: `
+      <ul>
+        <li><strong>(a) Iron (Fe):</strong> Iron (<code>Fe²⁺</code>) is the central metal ion in the haem group of <strong>haemoglobin</strong> (transporting oxygen in red blood cells) and <strong>myoglobin</strong> (storing oxygen in muscles). Insufficient iron reduces haemoglobin synthesis, causing <strong>iron-deficiency anaemia</strong> (fatigue, pallor), which is medically treated using iron supplements such as iron(II) sulphate (<code>FeSO₄</code>).</li>
+        <li><strong>(b) Copper (Cu):</strong> Copper is an essential trace element acting as a cofactor in vital enzymes (such as cytochrome c oxidase for cellular respiration, collagen cross-linking, and nervous system function). Two notable genetic disorders of copper metabolism are:
+          <ul>
+            <li><strong>Wilson’s disease:</strong> Excess copper accumulates toxically in the liver, brain, and eyes due to defective biliary excretion.</li>
+            <li><strong>Menkes disease:</strong> Impaired intestinal copper absorption and transport causes severe systemic copper deficiency, affecting brain and connective-tissue development.</li>
+          </ul>
+        </li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Explains iron’s role in haemoglobin/myoglobin O₂ transport and links deficiency to anaemia' },
+      { pts: 1, text: 'Explains copper’s essential trace-element / enzymatic role in metabolism and nervous system' },
+      { pts: 1, text: 'Accurately names and distinguishes Wilson’s disease (Cu overload) and Menkes disease (Cu deficiency)' }
+    ],
+    tip: 'Quick distinction: Wilson’s = excess Cu buildup; Menkes = missing/deficient Cu transport.'
+  },
+  {
+    id: 'CH6-5',
+    ch: 6,
+    cat: 'Long 5m',
+    marks: 5,
+    title: 'Coloured Ions, Variable Oxidation States & Catalytic Activity of Transition Elements',
+    prompt: 'Explain why first-row (3d) transition elements typically (a) show variable oxidation states, (b) form coloured aqueous ions (while Sc³⁺ and Zn²⁺ are colourless), and (c) act as effective industrial catalysts (give two examples).',
+    hint: '4s နှင့် 3d စွမ်းအင်ကွာခြားမှု နည်း၍ variable oxidation states ဖြစ်သည်။ မပြည့်သေးသော 3d orbital များကြောင့် d–d transition ဖြစ်ပြီး အရောင်ပေါ်သည် (3d⁰ နှင့် 3d¹⁰ သည် အရောင်မဲ့)။',
+    answerHtml: `
+      <ul>
+        <li><strong>(a) Variable Oxidation States:</strong> The <code>4s</code> and <code>3d</code> subshells are very close in energy. After losing <code>4s</code> electrons, transition atoms can also lose varying numbers of <code>3d</code> electrons with relatively small additional energy cost, yielding multiple stable oxidation states (e.g., <code>Fe²⁺/Fe³⁺</code>, <code>Mn²⁺</code> to <code>Mn⁷⁺</code>).</li>
+        <li><strong>(b) Coloured Ions:</strong> In aqueous solution, ligands split the partially filled <code>3d</code> orbitals into slightly different energy levels. Electrons absorb specific wavelengths of visible light to jump between lower and higher <code>d</code> orbitals (<strong>d–d transitions</strong>); the complementary colour is transmitted/observed (e.g., <code>Cu²⁺</code> blue, <code>Fe²⁺</code> pale green). By contrast, <code>Sc³⁺</code> (<code>3d⁰</code>, no d-electrons) and <code>Zn²⁺</code> (<code>3d¹⁰</code>, completely full) cannot undergo d–d transitions, so they are <strong>colourless</strong>.</li>
+        <li><strong>(c) Catalytic Activity:</strong> Transition metals and their compounds act as catalysts by (i) using variable oxidation states to form low-energy intermediates and (ii) providing active surfaces with partially filled 3d orbitals to adsorb reactants and lower activation energy.
+          <br><strong>Examples:</strong> Finely divided <code>Fe</code> in the Haber process (<code>NH₃</code>); <code>V₂O₅</code> in the Contact process (<code>SO₂ → SO₃</code>); <code>MnO₂</code> in <code>H₂O₂</code> decomposition; <code>Ni</code> in alkene hydrogenation.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Explains variable oxidation states via small energy gap between 4s and 3d subshells' },
+      { pts: 1, text: 'Explains coloured ions via partially filled 3d orbitals & absorption of visible light (d–d transitions)' },
+      { pts: 1, text: 'Explains why Sc³⁺ (3d⁰) and Zn²⁺ (3d¹⁰) are colourless (no d–d transitions possible)' },
+      { pts: 1, text: 'Explains catalytic mechanism (variable oxidation states / surface adsorption lowering Ea)' },
+      { pts: 1, text: 'Gives two accurate industrial catalyst examples (e.g., Fe/Haber, V₂O₅/Contact, Ni/hydrogenation)' }
+    ],
+    tip: 'Note why Zn is NOT strictly classified as a transition element by IUPAC: neither Zn (3d¹⁰ 4s²) nor Zn²⁺ (3d¹⁰) has an incomplete d subshell!'
+  },
+
+  /* ===================== CHAPTER 7 ===================== */
+  {
+    id: 'CH7-1',
+    ch: 7,
+    cat: 'Long 5m',
+    marks: 5,
+    title: 'Four Biogeochemical Cycles & Chemistry of Ocean Acidification',
+    prompt: '(a) Name the four major biogeochemical cycles and identify which cycle does NOT involve an atmospheric (gaseous) phase, explaining how that element circulates.\n(b) Define ocean acidification, write the chemical equations showing how atmospheric CO₂ lowers ocean pH, and state one ecological consequence for marine life.',
+    hint: 'Biogeochemical cycles ၄ ခုမှာ Carbon, Nitrogen, Phosphorus, Sulphur cycles ဖြစ်သည်။ Phosphorus cycle တစ်ခုတည်းသာ လေထု (atmosphere) မပါဝင်ပါ။',
+    answerHtml: `
+      <h4>(a) Four Major Biogeochemical Cycles</h4>
+      <ol>
+        <li><strong>Carbon cycle</strong> (involves atmospheric <code>CO₂</code>)</li>
+        <li><strong>Nitrogen cycle</strong> (involves atmospheric <code>N₂</code>)</li>
+        <li><strong>Sulphur cycle</strong> (involves atmospheric <code>SO₂</code> / <code>H₂S</code>)</li>
+        <li><strong>Phosphorus cycle</strong> — <strong>does NOT have a significant atmospheric/gaseous phase!</strong></li>
+      </ol>
+      <p><strong>How phosphorus circulates:</strong> Phosphorus is a sedimentary cycle; weathering of phosphate rocks releases phosphate ions (<code>PO₄³⁻</code>) into soil and water, which plants absorb, animals consume, and decomposers return to soil and marine sediments.</p>
+      <h4>(b) Ocean Acidification</h4>
+      <p><strong>Definition:</strong> Ocean acidification is the ongoing, long-term decrease in seawater pH caused primarily by absorption of excess atmospheric carbon dioxide (<code>CO₂</code>) from fossil-fuel combustion.</p>
+      <div class="chem-block">CO₂(g) + H₂O(l) ⇌ H₂CO₃(aq)   (carbonic acid)
+H₂CO₃(aq) ⇌ H⁺(aq) + HCO₃⁻(aq)
+H⁺(aq) + CO₃²⁻(aq) ⇌ HCO₃⁻(aq)  (depletes carbonate ions)</div>
+      <p><strong>Ecological consequence:</strong> Rising <code>[H⁺]</code> lowers seawater pH and consumes free carbonate ions (<code>CO₃²⁻</code>), weakening the ability of corals, molluscs, and plankton to build and maintain calcium carbonate (<code>CaCO₃</code>) shells and coral reefs.</p>
+    `,
+    rubric: [
+      { pts: 1, text: 'Names all 4 biogeochemical cycles: Carbon, Nitrogen, Phosphorus, and Sulphur' },
+      { pts: 1, text: 'Explicitly identifies the Phosphorus cycle as NOT involving the atmosphere (sedimentary rock/soil/water cycle)' },
+      { pts: 1, text: 'Defines ocean acidification (long-term drop in ocean pH due to atmospheric CO₂ uptake)' },
+      { pts: 1, text: 'Writes chemical equations: CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻' },
+      { pts: 1, text: 'Explains ecological impact: depletion of CO₃²⁻ harms CaCO₃ shells/corals and marine food webs' }
+    ],
+    tip: 'The fact that the Phosphorus cycle has NO atmospheric phase is one of the highest-frequency questions in both Section A and Section B!'
+  },
+  {
+    id: 'CH7-2',
+    ch: 7,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'Green Technology & Advantages of Green Synthesis',
+    prompt: 'Define green technology and green chemistry. State three major advantages of green synthesis over conventional chemical manufacturing.',
+    hint: 'Green technology သည် သဘာဝအရင်းအမြစ် ထိန်းသိမ်းပြီး ညစ်ညမ်းမှုနည်းသော နည်းပညာဖြစ်သည်။ Green synthesis ၏ အားသာချက်များ — အဆိပ်မရှိသော solvent၊ စွမ်းအင်ချွေတာမှု၊ အမှိုက်နည်းပါးမှု၊ renewable feedstocks။',
+    answerHtml: `
+      <ul>
+        <li><strong>Green Technology:</strong> Environmentally sustainable technology whose application conserves natural resources and energy while reducing or eliminating negative environmental impacts (e.g., solar/wind power, water purification, green manufacturing).</li>
+        <li><strong>Green Chemistry:</strong> The design of chemical products and processes that reduce or eliminate the use and generation of hazardous substances.</li>
+        <li><strong>Three Key Advantages of Green Synthesis:</strong>
+          <ol>
+            <li><strong>Safer solvents &amp; raw materials:</strong> Replaces toxic organic solvents with benign media (water, supercritical <code>CO₂</code>) and uses renewable plant/bio-based feedstocks rather than depleting fossil reserves.</li>
+            <li><strong>Higher atom economy &amp; less waste:</strong> Maximises incorporation of starting materials into the desired product, dramatically cutting hazardous by-products and waste-disposal costs.</li>
+            <li><strong>Lower energy consumption &amp; enhanced safety:</strong> Runs under milder (ambient) temperature/pressure using efficient catalysts, reducing greenhouse emissions and chemical accident risks.</li>
+          </ol>
+        </li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Defines green technology clearly (eco-friendly technology conserving resources and minimising pollution)' },
+      { pts: 1, text: 'Defines green chemistry (designing products/processes to reduce or eliminate hazardous substances)' },
+      { pts: 1, text: 'Lists at least three concrete advantages of green synthesis (safer solvents/renewable feedstocks, less waste/high atom economy, lower energy/safer conditions)' }
+    ],
+    tip: 'Mentioning "prevention of waste rather than treating waste afterwards" is a core green-chemistry principle examiners love.'
+  },
+  {
+    id: 'CH7-3',
+    ch: 7,
+    cat: 'Comparison',
+    marks: 6,
+    title: 'Harmful Effects of PCBs & POPs and Sources of Arsenic Groundwater Contamination',
+    prompt: '(a) What are PCBs (polychlorinated biphenyls) and why are they classified as Persistent Organic Pollutants (POPs)? Describe their past uses and major environmental/health hazards.\n(b) Identify both natural and human-made (anthropogenic) sources of arsenic contamination in groundwater and state one health hazard of chronic arsenic exposure.',
+    hint: 'PCBs သည် transformer coolant များတွင် သုံးခဲ့သော POPs ဖြစ်ပြီး မပြိုကွဲဘဲ အဆီတစ်ရှူးတွင် စုပုံ (bioaccumulate) သည်။ Arsenic သည် သဘာဝကျောက်လွှာမှ စိမ့်ထွက်ခြင်း + သတ္တုတူးဖော်ခြင်း/ပိုးသတ်ဆေးတို့မှ လာသည်။',
+    answerHtml: `
+      <h4>(a) PCBs (Polychlorinated Biphenyls) &amp; POPs</h4>
+      <ul>
+        <li><strong>What they are &amp; past uses:</strong> PCBs are synthetic chlorinated aromatic hydrocarbons formerly used as non-flammable dielectric insulating fluids and coolants in electrical transformers, capacitors, and hydraulic systems.</li>
+        <li><strong>Why classified as POPs:</strong> Their strong carbon–chlorine bonds make them chemically stable and resistant to environmental breakdown; they persist for decades, travel long distances, and dissolve in fats.</li>
+        <li><strong>Environmental &amp; Health Harm:</strong> PCBs <strong>bioaccumulate</strong> in fatty tissues of organisms and <strong>biomagnify</strong> up aquatic and terrestrial food chains, causing immune suppression, liver damage, reproductive/developmental defects, endocrine disruption, and increased cancer risk.</li>
+      </ul>
+      <h4>(b) Arsenic Groundwater Contamination</h4>
+      <ul>
+        <li><strong>Natural sources:</strong> Weathering and geochemical leaching of naturally occurring arsenic-bearing minerals and rocks (such as arsenopyrite) into deep alluvial aquifers.</li>
+        <li><strong>Anthropogenic (human) sources:</strong> Mining and metal smelting waste, arsenic-based pesticides/herbicides, wood preservatives (chromated copper arsenate), and untreated industrial effluents.</li>
+        <li><strong>Health hazard:</strong> Chronic drinking of arsenic-contaminated groundwater causes skin lesions/hyperpigmentation, peripheral neuropathy, cardiovascular disease, and elevated risk of skin, bladder, and lung cancers.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Identifies PCBs as polychlorinated biphenyls formerly used in electrical transformers/capacitors' },
+      { pts: 1, text: 'Explains POPs status: chemically stable, long-lasting, resist degradation in the environment' },
+      { pts: 1, text: 'Describes bioaccumulation/biomagnification in fatty tissues and health harms (cancer, liver/immune/reproductive damage)' },
+      { pts: 1, text: 'States natural source of groundwater arsenic (leaching/weathering from arsenic-rich rocks/minerals)' },
+      { pts: 1, text: 'States anthropogenic sources of arsenic (mining/smelting, pesticides, wood preservatives, industrial waste)' },
+      { pts: 1, text: 'States chronic health hazard (skin lesions, organ/cancer risks from contaminated drinking water)' }
+    ],
+    tip: 'Always pair the two biological key words for PCBs/POPs: "bioaccumulate" (in one organism) and "biomagnify" (up the food chain).'
+  },
+  {
+    id: 'CH7-4',
+    ch: 7,
+    cat: 'Long 5m',
+    marks: 5,
+    title: 'Radionuclide Applications (²³⁵U, ¹³⁷Cs) & Radon Gas (²²²Rn) Hazard',
+    prompt: '(a) State the principal peaceful applications of the radionuclides Uranium-235 (²³⁵U) and Caesium-137 (¹³⁷Cs).\n(b) Explain the origin of indoor radon gas (²²²Rn), why it accumulates in basements, and why inhaling it poses a serious health hazard.',
+    hint: '²³⁵U = nuclear power plant fuel (fission)။ ¹³⁷Cs = gamma source (cancer radiotherapy, thickness gauge, sterilisation)။ ²²²Rn = မြေဆီ/ကျောက်ရှိ uranium ပြိုကွဲမှုမှထွက်သော လေးလံသည့် radioactive gas ဖြစ်ပြီး အဆုတ်ကင်ဆာ ဖြစ်စေနိုင်သည်။',
+    answerHtml: `
+      <h4>(a) Uses of Radionuclides</h4>
+      <ul>
+        <li><strong>Uranium-235 (<code>²³⁵U</code>):</strong> Used as the primary fissile <strong>nuclear fuel in nuclear power reactors</strong>; neutron-induced fission of <code>²³⁵U</code> releases vast thermal energy to generate electricity.</li>
+        <li><strong>Caesium-137 (<code>¹³⁷Cs</code>):</strong> A strong gamma-ray emitter used in <strong>medical cancer radiotherapy</strong> (destroying tumour cells), <strong>industrial thickness/density gauges</strong>, and <strong>sterilisation</strong> of medical instruments and food preservation.</li>
+      </ul>
+      <h4>(b) Radon Gas (²²²Rn) Environmental &amp; Health Hazard</h4>
+      <ul>
+        <li><strong>Origin:</strong> Radon-222 is a naturally occurring, colourless, odourless radioactive noble gas produced during the radioactive decay chain of uranium and radium in soil, granite rocks, and groundwater.</li>
+        <li><strong>Why it accumulates indoors:</strong> Radon gas seeps upward through cracks in building foundations, drains, and basements. Because radon is much <strong>denser than air</strong>, it collects in poorly ventilated ground floors and basements.</li>
+        <li><strong>Health hazard:</strong> When inhaled, radon and its short-lived solid radioactive decay products lodge in lung linings and emit high-energy <strong>alpha particles</strong>, damaging bronchial DNA and making radon a leading environmental cause of <strong>lung cancer</strong>.</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'States ²³⁵U is used as fissile fuel in nuclear power reactors to generate electricity' },
+      { pts: 1, text: 'States ¹³⁷Cs gamma-ray uses (cancer radiotherapy, industrial gauges, or medical/food sterilisation)' },
+      { pts: 1, text: 'Explains origin of radon gas (natural radioactive decay of uranium/radium in rocks and soil)' },
+      { pts: 1, text: 'Explains basement accumulation (dense colourless/odourless gas seeping through cracks in poorly ventilated rooms)' },
+      { pts: 1, text: 'Explains health hazard (inhaled alpha radiation damages lung tissue → lung cancer risk)' }
+    ],
+    tip: 'Note why radon is especially dangerous: being colourless and odourless, occupants cannot detect it without a radon detector, and proper ventilation mitigates it.'
+  },
+  {
+    id: 'CH7-5',
+    ch: 7,
+    cat: 'Short 2–3m',
+    marks: 3,
+    title: 'TiO₂/ZnO Photocatalytic Nanoparticles & Plant-Based Insecticidal Soaps',
+    prompt: '(a) Explain how TiO₂ or ZnO photocatalytic nanoparticles purify polluted water and air.\n(b) State two green-chemistry advantages of using plant-based insecticidal soaps instead of synthetic chemical pesticides.',
+    hint: 'TiO₂/ZnO nanoparticles များသည် UV အလင်းစုပ်ယူပြီး organic ညစ်ညမ်းပစ္စည်းများကို CO₂ နှင့် H₂O အဖြစ် ဖြိုခွဲပေးသည်။ Plant-based soap သည် biodegradable ဖြစ်ပြီး လူနှင့် အကျိုးပြုအင်းဆက်များအတွက် အန္တရာယ်နည်းသည်။',
+    answerHtml: `
+      <h4>(a) TiO₂ / ZnO Photocatalytic Nanoparticles</h4>
+      <p>Titanium dioxide (<code>TiO₂</code>) and zinc oxide (<code>ZnO</code>) nanoparticles have huge surface-area-to-volume ratios. When illuminated by UV/sunlight, they act as <strong>photocatalysts</strong>, generating reactive oxidising species (electron–hole pairs and hydroxyl radicals <code>•OH</code>) that mineralise toxic organic pollutants, industrial dyes, and bacteria into harmless <strong>carbon dioxide (<code>CO₂</code>) and water (<code>H₂O</code>)</strong>. They are applied in wastewater treatment, air purifiers, and self-cleaning glass coatings.</p>
+      <h4>(b) Advantages of Plant-Based Insecticidal Soaps</h4>
+      <p>Made from potassium salts of natural plant fatty acids (controlling soft-bodied pests like aphids and mites by disrupting their cell membranes), their key green advantages include:</p>
+      <ol>
+        <li><strong>Rapidly biodegradable &amp; non-persistent:</strong> Break down quickly in soil and water, leaving no toxic chemical residues on crops or in groundwater.</li>
+        <li><strong>Low toxicity to non-target life:</strong> Safe around humans, pets, birds, and beneficial pollinating insects (like bees) compared with broad-spectrum synthetic organophosphate or chlorinated pesticides.</li>
+      </ol>
+    `,
+    rubric: [
+      { pts: 1, text: 'Explains TiO₂/ZnO nanoparticles absorb UV/light to oxidise organic pollutants/microbes into harmless CO₂ and H₂O' },
+      { pts: 1, text: 'States advantage 1 of plant-based insecticidal soap: biodegradable / leaves no persistent toxic residues' },
+      { pts: 1, text: 'States advantage 2: low toxicity to humans, pets, and beneficial insects while targeting soft-bodied pests' }
+    ],
+    tip: 'Both TiO₂/ZnO photocatalysts and plant-based insecticidal soaps illustrate Green Chemistry in action (preventing persistent toxic pollution).'
+  },
+
+  /* ===================== CHAPTER 8 ===================== */
+  {
+    id: 'CH8-1',
+    ch: 8,
+    cat: 'Reaction/IR',
+    marks: 6,
+    title: 'Carboxylic Acid + NH₃, Unknown Q + Mg Deduction & Propan-2-ol → Propanone',
+    prompt: '(a) Write balanced equations showing what happens when a carboxylic acid (RCOOH) reacts with ammonia (NH₃) at room temperature and then upon strong heating.\n(b) Unknown organic compound Q reacts with magnesium ribbon to form magnesium methanoate and a flammable gas R. Identify Q and R and write the balanced equation.\n(c) Write the equation for oxidising propan-2-ol to propanone (acetone), stating reagents/conditions, and give two uses of acetone.',
+    hint: '(a) RCOOH + NH₃ → RCOO⁻NH₄⁺ (salt) →(heat)→ RCONH₂ (amide) + H₂O။ (b) Magnesium methanoate ထွက်သောကြောင့် Q = HCOOH (methanoic acid), R = H₂။ (c) Propan-2-ol (2° alcohol) ကို K₂Cr₂O₇/H₂SO₄ ဖြင့် oxidise လျှင် propanone ရသည်။',
+    answerHtml: `
+      <h4>(a) Carboxylic Acid + Ammonia (Salt → Amide)</h4>
+      <div class="chem-block">Room temp (acid–base neutralisation):
+  RCOOH + NH₃ → RCOO⁻NH₄⁺   (ammonium carboxylate salt)
+
+Strong heating (dehydration):
+  RCOO⁻NH₄⁺ ──(heat)──► RCONH₂ + H₂O   (primary amide + water)</div>
+      <h4>(b) Identifying Unknown Q and Gas R</h4>
+      <ul>
+        <li>Because the salt formed is <strong>magnesium methanoate</strong>, <code>(HCOO)₂Mg</code>, the carboxylic acid <strong>Q is methanoic acid (<code>HCOOH</code>)</strong> and the flammable gas <strong>R is hydrogen gas (<code>H₂</code>)</strong> (which burns with a squeaky "pop").</li>
+      </ul>
+      <div class="chem-block">2HCOOH(aq) + Mg(s) → (HCOO)₂Mg(aq) + H₂(g)</div>
+      <h4>(c) Oxidation of Propan-2-ol to Propanone (Acetone) &amp; Uses</h4>
+      <div class="chem-block">CH₃CH(OH)CH₃ + [O] ──(K₂Cr₂O₇ / dil. H₂SO₄, heat)──► CH₃COCH₃ + H₂O
+  propan-2-ol                                          propanone (acetone)
+  (Observation: orange Cr₂O₇²⁻ solution turns green Cr³⁺)</div>
+      <p><strong>Uses of acetone (propanone):</strong> (1) Widely used solvent for nail-polish remover, paints, varnishes, and laboratory glassware cleaning; (2) industrial feedstock for manufacturing plastics such as Perspex (PMMA) and synthetic fibres.</p>
+    `,
+    rubric: [
+      { pts: 1, text: 'Writes RCOOH + NH₃ → RCOO⁻NH₄⁺ (ammonium carboxylate salt at room temp)' },
+      { pts: 1, text: 'Writes heating step RCOO⁻NH₄⁺ → RCONH₂ (amide) + H₂O' },
+      { pts: 1, text: 'Identifies Q = methanoic acid (HCOOH) and R = hydrogen gas (H₂)' },
+      { pts: 1, text: 'Writes balanced equation 2HCOOH + Mg → (HCOO)₂Mg + H₂' },
+      { pts: 1, text: 'Writes propan-2-ol oxidation to propanone with acidified K₂Cr₂O₇ + heat' },
+      { pts: 1, text: 'States two valid uses of acetone (solvent/nail-polish remover, plastics/Perspex synthesis)' }
+    ],
+    tip: 'Never balance HCOOH + Mg as 1:1 — Mg²⁺ has a +2 charge, so it requires TWO methanoate ions: (HCOO)₂Mg!'
+  },
+  {
+    id: 'CH8-2',
+    ch: 8,
+    cat: 'Reaction/IR',
+    marks: 5,
+    title: 'IR Distinction (Carboxylic Acid vs Amide) & Chemical Tests for Alcohols vs Ethers',
+    prompt: '(a) Explain how infrared (IR) spectroscopy distinguishes propanoic acid (CH₃CH₂COOH) from propanamide (CH₃CH₂CONH₂), citing specific diagnostic wavenumber ranges.\n(b) Describe two simple chemical tests to distinguish an alcohol (e.g., ethanol, CH₃CH₂OH) from its isomeric ether (methoxymethane, CH₃OCH₃).',
+    hint: 'Carboxylic acid တွင် 2500–3300 cm⁻¹ ၌ အလွန်ကျယ်သော (very broad) O–H peak ရှိသည်။ Amide (CH₃CH₂CONH₂) တွင် ထို O–H peak မရှိဘဲ 3100–3500 cm⁻¹ ၌ N–H peak ၂ ခု ရှိသည်။ Alcohol သည် Na သတ္တုနှင့် H₂ ထွက်ပြီး ether မတုံ့ပြန်ပါ။',
+    answerHtml: `
+      <h4>(a) IR Spectroscopy: Propanoic Acid vs Propanamide</h4>
+      <table class="mini-table">
+        <thead><tr><th>Bond / Feature</th><th>Propanoic Acid (<code>CH₃CH₂COOH</code>)</th><th>Propanamide (<code>CH₃CH₂CONH₂</code>)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>O–H stretch</strong></td><td><strong>Very broad, strong band at 2500–3300 cm⁻¹</strong> (hydrogen-bonded acid O–H)</td><td><strong>Absent</strong> in 2500–3300 cm⁻¹ region</td></tr>
+          <tr><td><strong>N–H stretch</strong></td><td>Absent</td><td><strong>Two medium-strong N–H peaks at 3100–3500 cm⁻¹</strong> (primary –NH₂)</td></tr>
+          <tr><td><strong>C=O stretch</strong></td><td>Strong sharp peak around <strong>1700–1725 cm⁻¹</strong></td><td>Strong amide C=O peak lower, around <strong>1630–1690 cm⁻¹</strong></td></tr>
+        </tbody>
+      </table>
+      <h4>(b) Chemical Tests Distinguishing Alcohols from Ethers</h4>
+      <ol>
+        <li><strong>Sodium metal (Na) test:</strong> Adding a small piece of dry sodium metal to an <strong>alcohol</strong> causes brisk effervescence of hydrogen gas (<code>2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂↑</code>, burns with a "pop"). An <strong>ether</strong> has no –OH group and shows <strong>no reaction</strong>.</li>
+        <li><strong>Acidified potassium dichromate (K₂Cr₂O₇ / H₂SO₄, warm) test</strong> (for 1°/2° alcohols) OR <strong>PCl₅ test</strong>: Ethanol reduces orange <code>Cr₂O₇²⁻</code> to <strong>green <code>Cr³⁺</code></strong> (or gives steamy white fumes of <code>HCl</code> with <code>PCl₅</code>), whereas an ether shows <strong>no colour change / no reaction</strong>.</li>
+      </ol>
+    `,
+    rubric: [
+      { pts: 1, text: 'Cites very broad strong O–H peak at 2500–3300 cm⁻¹ diagnostic of carboxylic acid (CH₃CH₂COOH)' },
+      { pts: 1, text: 'Notes absence of broad 2500–3300 cm⁻¹ O–H in amide CH₃CH₂CONH₂, replaced by N–H bands (~3100–3500 cm⁻¹)' },
+      { pts: 1, text: 'Compares C=O stretching shift (~1700–1725 cm⁻¹ for acid vs ~1630–1690 cm⁻¹ for amide)' },
+      { pts: 1, text: 'Test 1 (Na metal): alcohol evolves H₂ effervescence (with equation); ether gives no reaction' },
+      { pts: 1, text: 'Test 2 (acidified K₂Cr₂O₇ orange→green or PCl₅ white HCl fumes for alcohol; ether unreactive)' }
+    ],
+    tip: 'The 2500–3300 cm⁻¹ broad O–H band is the single fastest fingerprint of a carboxylic acid in Grade 12 IR problems!'
+  },
+  {
+    id: 'CH8-3',
+    ch: 8,
+    cat: 'Comparison',
+    marks: 6,
+    title: 'Polymer Contrasts: Teflon vs Styrofoam, HDPE vs LDPE & PVC Combustion Gas',
+    prompt: '(a) Compare the properties and uses of Teflon (PTFE) and Styrofoam (expanded polystyrene).\n(b) Explain the structural reason for the differences in density, strength, and uses between HDPE and LDPE.\n(c) Name the toxic corrosive gas produced when polyvinyl chloride (PVC) is burned and explain its environmental hazard.',
+    hint: 'Teflon = C–F bond အားကောင်း၍ အပူခံ/non-stick။ Styrofoam = လေပူဖောင်းပါ၍ ပေါ့ပါး/အပူကာ။ HDPE = linear chains (သိပ်သည်းဆမြင့်/မာ)၊ LDPE = branched chains (ပျော့ပျောင်း)။ PVC မီးရှို့လျှင် HCl gas ထွက်သည်။',
+    answerHtml: `
+      <h4>(a) Teflon (PTFE) vs Styrofoam (Expanded Polystyrene)</h4>
+      <table class="mini-table">
+        <thead><tr><th>Feature</th><th>Teflon (Polytetrafluoroethene, PTFE)</th><th>Styrofoam (Expanded Polystyrene)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Monomer</strong></td><td>Tetrafluoroethene (<code>CF₂=CF₂</code>)</td><td>Styrene / phenylethene (<code>C₆H₅CH=CH₂</code>)</td></tr>
+          <tr><td><strong>Key Properties</strong></td><td>Very strong C–F bonds → high heat resistance, chemically inert, ultra-low friction (non-stick)</td><td>Ultralight rigid foam trapping air pockets → excellent thermal insulator &amp; shock absorber; melts easily / soluble in organic solvents</td></tr>
+          <tr><td><strong>Common Uses</strong></td><td>Non-stick cookware coatings, chemical seals &amp; gaskets</td><td>Hot-drink cups, cool boxes, fragile-goods packaging</td></tr>
+        </tbody>
+      </table>
+      <h4>(b) HDPE vs LDPE (Polyethene Structure &amp; Properties)</h4>
+      <ul>
+        <li><strong>HDPE (High-Density Polyethene):</strong> Consists of <strong>linear, unbranched chains</strong> that pack tightly together with stronger intermolecular forces → <strong>higher density, higher melting point, stronger, more rigid</strong> (used for milk crates, water pipes, detergent bottles).</li>
+        <li><strong>LDPE (Low-Density Polyethene):</strong> Contains <strong>many side branches</strong> that prevent close packing → <strong>lower density, lower melting point, softer, more flexible</strong> (used for shopping bags, cling wrap, squeeze bottles).</li>
+      </ul>
+      <h4>(c) Combustion of PVC (Polyvinyl Chloride)</h4>
+      <p>Burning PVC (<code>–[CH₂–CHCl]ₙ–</code>) releases toxic, corrosive <strong>hydrogen chloride gas (<code>HCl</code>)</strong> (as well as carcinogenic dioxins). <code>HCl(g)</code> causes severe respiratory irritation and dissolves in atmospheric moisture to form <strong>acid rain</strong> (hydrochloric acid).</p>
+    `,
+    rubric: [
+      { pts: 1, text: 'Describes Teflon (PTFE): heat-resistant, chemically inert, non-stick cookware/seals' },
+      { pts: 1, text: 'Describes Styrofoam: lightweight foam with trapped air, thermal insulator/packaging' },
+      { pts: 1, text: 'Explains HDPE: linear unbranched chains pack closely → dense, rigid, stronger (pipes/crates)' },
+      { pts: 1, text: 'Explains LDPE: branched chains cannot pack tightly → lower density, flexible (bags/film)' },
+      { pts: 1, text: 'Correctly names toxic combustion gas from PVC as hydrogen chloride (HCl)' },
+      { pts: 1, text: 'Explains hazard of HCl gas (corrosive respiratory toxicant + contributes to acid rain)' }
+    ],
+    tip: 'Always connect HDPE vs LDPE properties directly to chain packing: linear = close packing; branched = loose packing.'
+  },
+  {
+    id: 'CH8-4',
+    ch: 8,
+    cat: 'Comparison',
+    marks: 4,
+    title: 'Photodegradable vs Biodegradable Plastics & Homopolymer vs Copolymer',
+    prompt: '(a) Distinguish between photodegradable plastics and biodegradable plastics, noting one limitation of photodegradable plastics in landfills.\n(b) Distinguish between a homopolymer and a copolymer, giving one named example of each.',
+    hint: 'Photodegradable သည် UV နေရောင်ခြည်ကြောင့် ပြိုကွဲ (မြေမြှုပ် landfill တွင် အလင်းမရ၍ မပြိုကွဲနိုင်)။ Biodegradable သည် အဏုဇီဝပိုးမွှားများကြောင့် ပြိုကွဲ။ Homopolymer = monomer 1 မျိုးတည်း၊ Copolymer = monomer 2 မျိုးနှင့်အထက်။',
+    answerHtml: `
+      <h4>(a) Photodegradable vs Biodegradable Plastics</h4>
+      <ul>
+        <li><strong>Photodegradable plastics:</strong> Plastics engineered with light-sensitive functional groups (such as carbonyl <code>C=O</code> groups) along the polymer chain that absorb <strong>UV sunlight</strong> and break down the chains into smaller fragments. <em>Limitation:</em> Once buried underground in dark landfills, they receive no sunlight and <strong>fail to degrade</strong>.</li>
+        <li><strong>Biodegradable plastics:</strong> Plastics designed to be broken down naturally by <strong>microorganisms</strong> (bacteria and fungi) via enzymatic action into harmless <code>CO₂</code>, <code>H₂O</code>, and biomass (e.g., polylactic acid PLA, starch-blended plastics); effective in compost environments.</li>
+      </ul>
+      <h4>(b) Homopolymer vs Copolymer</h4>
+      <ul>
+        <li><strong>Homopolymer:</strong> A polymer formed by linking only <strong>one single type of monomer</strong> (e.g., <strong>polyethene</strong> from ethene, <strong>PVC</strong> from chloroethene, or <strong>polystyrene</strong> from styrene).</li>
+        <li><strong>Copolymer:</strong> A polymer formed from <strong>two or more different kinds of monomers</strong> (e.g., <strong>Nylon-6,6</strong> from adipic acid + 1,6-diaminohexane, or <strong>Terylene/PET</strong> from terephthalic acid + ethane-1,2-diol).</li>
+      </ul>
+    `,
+    rubric: [
+      { pts: 1, text: 'Defines photodegradable plastics (broken down by UV/light via light-sensitive groups) + landfill darkness limitation' },
+      { pts: 1, text: 'Defines biodegradable plastics (broken down by microorganisms/enzymes into CO₂, H₂O & biomass)' },
+      { pts: 1, text: 'Defines homopolymer (single monomer type) with a correct example (e.g., polyethene / PVC)' },
+      { pts: 1, text: 'Defines copolymer (two or more different monomers) with a correct example (e.g., Nylon-6,6 / Terylene)' }
+    ],
+    tip: 'Remember: Addition polymers are commonly homopolymers (1 alkene monomer), whereas condensation polymers like Nylon-6,6 and Terylene are copolymers (2 monomers).'
+  },
+  {
+    id: 'CH8-5',
+    ch: 8,
+    cat: 'Reaction/IR',
+    marks: 5,
+    title: 'Condensation Polymerisation: Adipic Acid & Nylon-6,6 Formation',
+    prompt: 'Nylon-6,6 is an important synthetic polyamide formed by condensation polymerisation.\n(a) Name and give the structural formulae of the two monomers used to manufacture Nylon-6,6, and explain what the numbers "6,6" represent.\n(b) Write the balanced polymerisation equation showing the repeating unit and name the linkage formed.\n(c) State two uses of Nylon-6,6 linked to its properties.',
+    hint: 'Nylon-6,6 ၏ monomer ၂ ခုမှာ adipic acid HOOC–(CH₂)₄–COOH (C 6 လုံး) နှင့် 1,6-diaminohexane H₂N–(CH₂)₆–NH₂ (C 6 လုံး) ဖြစ်သည်။ ရေ (H₂O) ထွက်ပြီး amide linkage (–CONH–) ဖွဲ့စည်းသည်။',
+    answerHtml: `
+      <h4>(a) Monomers &amp; Meaning of "6,6"</h4>
+      <ul>
+        <li><strong>Monomer 1:</strong> Hexanedioic acid (<strong>adipic acid</strong>): <code>HOOC–(CH₂)₄–COOH</code> (contains <strong>6 carbon atoms</strong>).</li>
+        <li><strong>Monomer 2:</strong> 1,6-diaminohexane (<strong>hexamethylenediamine</strong>): <code>H₂N–(CH₂)₆–NH₂</code> (contains <strong>6 carbon atoms</strong>).</li>
+        <li><strong>Why "6,6":</strong> Each of the two monomers contains <strong>6 carbon atoms</strong> in its chain.</li>
+      </ul>
+      <h4>(b) Condensation Polymerisation Equation &amp; Linkage</h4>
+      <div class="chem-block">n HOOC–(CH₂)₄–COOH  +  n H₂N–(CH₂)₆–NH₂
+        │
+        ▼  (condensation polymerisation)
+–[–OC–(CH₂)₄–CO–NH–(CH₂)₆–NH–]ₙ–  +  2n H₂O</div>
+      <p><strong>Linkage formed:</strong> <strong>Amide (peptide) linkage</strong> (<code>–CO–NH–</code>), formed with elimination of small water (<code>H₂O</code>) molecules.</p>
+      <h4>(c) Properties &amp; Uses</h4>
+      <p>Hydrogen bonding between adjacent polyamide chains gives Nylon-6,6 high tensile strength, abrasion resistance, and elasticity. Used in <strong>ropes, carpets, fishing nets, parachutes, tyre cords, and synthetic textile fibres</strong>.</p>
+    `,
+    rubric: [
+      { pts: 1, text: 'Names adipic acid (hexanedioic acid) with formula HOOC–(CH₂)₄–COOH' },
+      { pts: 1, text: 'Names 1,6-diaminohexane with formula H₂N–(CH₂)₆–NH₂ and explains "6,6" (6 carbons each)' },
+      { pts: 1, text: 'Writes accurate repeating unit –[OC–(CH₂)₄–CO–NH–(CH₂)₆–NH]ₙ– with H₂O eliminated' },
+      { pts: 1, text: 'Names the amide (peptide) linkage (–CONH–)' },
+      { pts: 1, text: 'Gives two uses (e.g., ropes, carpets, parachutes, fibres) tied to strength/H-bonding' }
+    ],
+    tip: 'Count the carbons in adipic acid carefully: 4 inside (CH₂)₄ PLUS 2 in the two –COOH groups = 6 carbons total!'
+  }
+];
+
+/* ===================== STATE & PERSISTENCE ===================== */
+const STORAGE_KEY = 'chem-secb-state-v1';
+const MINI_BEST_KEY = 'chem-secb-mini-best-v1';
+
+let state = {
+  checked: {},     // { 'CH1-1': [0, 2, ...] }
+  revealed: {},    // { 'CH1-1': true }
+  hintsOpen: {},   // { 'CH1-1': true }
+  drafts: {},      // { 'CH1-1': '...' }
+  chFilter: 0,
+  catFilter: 'All',
+  search: '',
+  unmasteredOnly: false,
+  allAnswersShown: false,
+  allHintsShown: false
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  if (saved && typeof saved === 'object') {
+    state.checked = saved.checked || {};
+    state.drafts = saved.drafts || {};
+  }
+} catch (e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      checked: state.checked,
+      drafts: state.drafts
+    }));
+  } catch (e) {}
+}
+
+function getCheckedPoints(q) {
+  const arr = state.checked[q.id] || [];
+  let sum = 0;
+  arr.forEach(idx => {
+    if (q.rubric[idx]) sum += q.rubric[idx].pts;
+  });
+  return sum;
+}
+
+function isMastered(q) {
+  return getCheckedPoints(q) >= q.marks;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* ===================== RENDER STUDY BANK ===================== */
+const $ = id => document.getElementById(id);
+
+function renderFilterPills() {
+  const chWrap = $('chapterPills');
+  chWrap.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.className = 'pill' + (state.chFilter === 0 ? ' active' : '');
+  allBtn.textContent = 'All Chapters (40)';
+  allBtn.onclick = () => { state.chFilter = 0; renderAll(); };
+  chWrap.appendChild(allBtn);
+
+  for (let c = 1; c <= 8; c++) {
+    const cnt = QUESTIONS.filter(q => q.ch === c).length;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill' + (state.chFilter === c ? ' active' : '');
+    b.textContent = `Ch ${c} (${cnt})`;
+    b.title = CHAPTER_NAMES[c];
+    b.onclick = () => { state.chFilter = c; renderAll(); };
+    chWrap.appendChild(b);
+  }
+
+  const catWrap = $('categoryPills');
+  catWrap.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const cnt = cat === 'All' ? QUESTIONS.length : QUESTIONS.filter(q => q.cat === cat).length;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill' + (state.catFilter === cat ? ' active' : '');
+    b.textContent = `${cat === 'All' ? 'All Categories' : cat} (${cnt})`;
+    b.onclick = () => { state.catFilter = cat; renderAll(); };
+    catWrap.appendChild(b);
+  });
+}
+
+function updateProgressUI() {
+  let masteredCount = 0;
+  let checkedPts = 0;
+  let totalPts = 0;
+  QUESTIONS.forEach(q => {
+    totalPts += q.marks;
+    checkedPts += getCheckedPoints(q);
+    if (isMastered(q)) masteredCount++;
+  });
+  $('progressLabel').textContent = `${masteredCount} / ${QUESTIONS.length} Questions Mastered (${checkedPts} / ${totalPts} Marking Points Checked)`;
+  $('progressBarFill').style.width = `${Math.round((checkedPts / totalPts) * 100)}%`;
+  $('topMasteredChip').textContent = `${masteredCount} / ${QUESTIONS.length} Mastered`;
+
+  try {
+    const best = localStorage.getItem(MINI_BEST_KEY);
+    if (best !== null) $('topMiniChip').textContent = `Mini-Exam Best: ${best}/25`;
+  } catch (e) {}
+}
+
+function getFilteredQuestions() {
+  const query = state.search.trim().toLowerCase();
+  return QUESTIONS.filter(q => {
+    if (state.chFilter && q.ch !== state.chFilter) return false;
+    if (state.catFilter !== 'All' && q.cat !== state.catFilter) return false;
+    if (state.unmasteredOnly && isMastered(q)) return false;
+    if (query) {
+      const hay = [
+        q.id, CHAPTER_NAMES[q.ch], q.cat, q.title, q.prompt, q.hint, q.tip,
+        q.answerHtml.replace(/<[^>]+>/g, ' '),
+        q.rubric.map(r => r.text).join(' ')
+      ].join(' ').toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  });
+}
+
+function renderQuestionBank() {
+  const list = getFilteredQuestions();
+  $('matchCountChip').textContent = `Showing ${list.length} of ${QUESTIONS.length}`;
+  const container = $('questionList');
+  container.innerHTML = '';
+
+  if (!list.length) {
+    container.innerHTML = `<div class="card empty-state"><strong>No questions match your current filters.</strong><br>Try clearing your search box or switching chapter/category filters.</div>`;
+    return;
+  }
+
+  list.forEach(q => {
+    const mastered = isMastered(q);
+    const earned = getCheckedPoints(q);
+    const isRev = Boolean(state.revealed[q.id]);
+    const isHint = Boolean(state.hintsOpen[q.id]);
+    const checkedSet = new Set(state.checked[q.id] || []);
+
+    const card = document.createElement('article');
+    card.className = 'q-card' + (mastered ? ' mastered' : '');
+    card.id = `card-${q.id}`;
+
+    const promptHtml = escapeHtml(q.prompt).replace(/\n/g, '<br>');
+
+    card.innerHTML = `
+      <div class="q-head">
+        <div class="q-badges">
+          <span class="badge badge-ch">${escapeHtml(CHAPTER_NAMES[q.ch])}</span>
+          <span class="badge badge-cat">${escapeHtml(q.cat)}</span>
+          <span class="badge badge-marks">${q.marks} Marks</span>
+          ${mastered ? '<span class="badge badge-done">✓ Mastered</span>' : ''}
+        </div>
+        <span style="font-size:12.5px;font-weight:700;color:var(--muted);">${q.id} · Self-Score: ${earned}/${q.marks}</span>
+      </div>
+      <h3 class="q-title">${escapeHtml(q.title)}</h3>
+      <div class="q-prompt"><p>${promptHtml}</p></div>
+      <div class="hint-slot"></div>
+      <div class="draft-slot"></div>
+      <div class="q-actions">
+        <button type="button" class="btn btn-sm ${isRev ? 'btn-outline' : 'btn-lime'}" data-act="toggle-ans">
+          ${isRev ? 'Hide Model Answer' : 'Reveal Model Answer & Marking Scheme'}
+        </button>
+        <button type="button" class="btn btn-sm btn-outline" data-act="toggle-hint">
+          ${isHint ? 'Hide Myanmar Hint' : 'Myanmar Hint (မြန်မာလို အကြံပြုချက်)'}
+        </button>
+        <button type="button" class="btn btn-sm btn-outline" data-act="toggle-draft">
+          ${state.drafts[q.id] !== undefined && state.drafts[q.id] !== null ? 'Hide Draft Box' : 'Write Draft Answer'}
+        </button>
+        <button type="button" class="btn btn-sm btn-outline" data-act="toggle-master">
+          ${mastered ? 'Clear Marks' : 'Mark Full Credit'}
+        </button>
+      </div>
+      <div class="answer-slot"></div>
+    `;
+
+    if (isHint) {
+      const hBox = document.createElement('div');
+      hBox.className = 'hint-box mm';
+      hBox.innerHTML = `<strong>မြန်မာလို အကြံပြုချက် (Exam Hint):</strong> ${escapeHtml(q.hint)}`;
+      card.querySelector('.hint-slot').appendChild(hBox);
+    }
+
+    if (state.drafts[q.id] !== undefined && state.drafts[q.id] !== null) {
+      const ta = document.createElement('textarea');
+      ta.className = 'draft-area';
+      ta.placeholder = 'Write your own active-recall Section B answer here before revealing the model answer...';
+      ta.value = state.drafts[q.id];
+      ta.addEventListener('input', () => {
+        state.drafts[q.id] = ta.value;
+        saveState();
+      });
+      card.querySelector('.draft-slot').appendChild(ta);
+    }
+
+    if (isRev) {
+      const ansDiv = document.createElement('div');
+      ansDiv.className = 'answer-panel';
+      ansDiv.innerHTML = `
+        <div class="answer-body">${q.answerHtml}</div>
+        <div class="rubric-box">
+          <div class="rubric-header">
+            <span>Interactive Marking-Point Rubric (Check each point you wrote accurately)</span>
+            <span>Self-Score: ${earned} / ${q.marks} marks</span>
+          </div>
+          <div class="rubric-list"></div>
+        </div>
+        <div class="tip-box"><strong>Examiner Tip:</strong> ${escapeHtml(q.tip)}</div>
+      `;
+
+      const rList = ansDiv.querySelector('.rubric-list');
+      q.rubric.forEach((pt, idx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'rubric-item';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = checkedSet.has(idx);
+        cb.addEventListener('change', () => {
+          const cur = new Set(state.checked[q.id] || []);
+          if (cb.checked) cur.add(idx); else cur.delete(idx);
+          state.checked[q.id] = [...cur];
+          saveState();
+          updateProgressUI();
+          renderQuestionBank();
+        });
+        const span = document.createElement('span');
+        span.textContent = pt.text;
+        const tag = document.createElement('span');
+        tag.className = 'pt-tag';
+        tag.textContent = `+${pt.pts}m`;
+        lbl.append(cb, span, tag);
+        rList.appendChild(lbl);
+      });
+
+      card.querySelector('.answer-slot').appendChild(ansDiv);
+    }
+
+    card.querySelector('[data-act="toggle-ans"]').onclick = () => {
+      state.revealed[q.id] = !state.revealed[q.id];
+      renderQuestionBank();
+    };
+    card.querySelector('[data-act="toggle-hint"]').onclick = () => {
+      state.hintsOpen[q.id] = !state.hintsOpen[q.id];
+      renderQuestionBank();
+    };
+    card.querySelector('[data-act="toggle-draft"]').onclick = () => {
+      if (state.drafts[q.id] === undefined || state.drafts[q.id] === null) {
+        state.drafts[q.id] = '';
+      } else {
+        delete state.drafts[q.id];
+      }
+      saveState();
+      renderQuestionBank();
+    };
+    card.querySelector('[data-act="toggle-master"]').onclick = () => {
+      if (mastered) {
+        state.checked[q.id] = [];
+      } else {
+        state.checked[q.id] = q.rubric.map((_, i) => i);
+      }
+      saveState();
+      updateProgressUI();
+      renderQuestionBank();
+    };
+
+    container.appendChild(card);
+  });
+}
+
+function renderAll() {
+  renderFilterPills();
+  updateProgressUI();
+  renderQuestionBank();
+}
+
+/* ===================== TOOLBAR HANDLERS ===================== */
+$('searchInput').addEventListener('input', e => {
+  state.search = e.target.value;
+  renderQuestionBank();
+});
+
+$('btnToggleAllAns').addEventListener('click', () => {
+  state.allAnswersShown = !state.allAnswersShown;
+  QUESTIONS.forEach(q => { state.revealed[q.id] = state.allAnswersShown; });
+  $('btnToggleAllAns').textContent = state.allAnswersShown ? 'Hide All Answers (Active Recall)' : 'Reveal All Answers';
+  renderQuestionBank();
+});
+
+$('btnToggleHints').addEventListener('click', () => {
+  state.allHintsShown = !state.allHintsShown;
+  QUESTIONS.forEach(q => { state.hintsOpen[q.id] = state.allHintsShown; });
+  $('btnToggleHints').textContent = state.allHintsShown ? 'Hide All Myanmar Hints' : 'Show All Myanmar Hints';
+  renderQuestionBank();
+});
+
+$('btnUnmastered').addEventListener('click', () => {
+  state.unmasteredOnly = !state.unmasteredOnly;
+  $('btnUnmastered').textContent = state.unmasteredOnly ? 'Show All Questions' : 'Unmastered Only';
+  $('btnUnmastered').className = state.unmasteredOnly ? 'btn btn-sm btn-lime' : 'btn btn-sm btn-outline';
+  renderQuestionBank();
+});
+
+$('btnResetProgress').addEventListener('click', () => {
+  if (!confirm('Reset all self-marked rubric checkboxes and drafts?')) return;
+  state.checked = {};
+  state.drafts = {};
+  saveState();
+  renderAll();
+});
+
+/* ===================== TAB SWITCHING ===================== */
+function switchTab(mode) {
+  const isBank = mode === 'bank';
+  $('tabBank').classList.toggle('active', isBank);
+  $('tabBank').setAttribute('aria-selected', String(isBank));
+  $('tabExam').classList.toggle('active', !isBank);
+  $('tabExam').setAttribute('aria-selected', String(!isBank));
+  $('panelBank').classList.toggle('active', isBank);
+  $('panelExam').classList.toggle('active', !isBank);
+}
+$('tabBank').onclick = () => switchTab('bank');
+$('tabExam').onclick = () => switchTab('exam');
+
+/* ===================== TIMED 25-MARK MINI-EXAM GENERATOR ===================== */
+let examState = {
+  questions: [],
+  answers: {},
+  checked: {},
+  submitted: false,
+  secondsLeft: 45 * 60,
+  running: false,
+  timerId: null
+};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickFiveFor25Marks(focus) {
+  let pool = QUESTIONS.slice();
+  let requireDistinctCh = true;
+  if (focus === 'physical') {
+    pool = QUESTIONS.filter(q => q.ch <= 5);
+    requireDistinctCh = true;
+  } else if (focus === 'inorg_org') {
+    pool = QUESTIONS.filter(q => q.ch >= 6);
+    requireDistinctCh = false;
+  }
+
+  const shuffled = shuffle(pool);
+  const chosen = [];
+  const usedCh = new Set();
+
+  function backtrack(start, count, sum) {
+    if (count === 5) {
+      if (sum !== 25) return false;
+      if (focus === 'inorg_org') {
+        const chs = new Set(chosen.map(q => q.ch));
+        return chs.size === 3;
+      }
+      return true;
+    }
+    const rem = 5 - count;
+    if (sum + rem * 3 > 25 || sum + rem * 6 < 25) return false;
+    for (let i = start; i < shuffled.length; i++) {
+      const q = shuffled[i];
+      if (requireDistinctCh && usedCh.has(q.ch)) continue;
+      if (sum + q.marks > 25) continue;
+      chosen.push(q);
+      usedCh.add(q.ch);
+      if (backtrack(i + 1, count + 1, sum + q.marks)) return true;
+      chosen.pop();
+      usedCh.delete(q.ch);
+    }
+    return false;
+  }
+
+  backtrack(0, 0, 0);
+  return chosen.sort((a, b) => a.ch - b.ch);
+}
+
+function formatClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function stopTimer() {
+  if (examState.timerId) {
+    clearInterval(examState.timerId);
+    examState.timerId = null;
+  }
+  examState.running = false;
+}
+
+function startTimer() {
+  if (examState.running || examState.submitted) return;
+  examState.running = true;
+  examState.timerId = setInterval(() => {
+    if (examState.secondsLeft > 0) {
+      examState.secondsLeft--;
+      const clk = document.getElementById('examClock');
+      if (clk) clk.textContent = formatClock(examState.secondsLeft);
+    } else {
+      stopTimer();
+      examState.submitted = true;
+      renderExamArea();
+    }
+  }, 1000);
+}
+
+function getExamTotalScore() {
+  let total = 0;
+  examState.questions.forEach(q => {
+    const set = new Set(examState.checked[q.id] || []);
+    q.rubric.forEach((r, idx) => {
+      if (set.has(idx)) total += r.pts;
+    });
+  });
+  return total;
+}
+
+function getGradeBand(score) {
+  const pct = Math.round((score / 25) * 100);
+  if (pct >= 80) return { label: `Distinction (${pct}%)`, note: 'Outstanding Section B mastery!' };
+  if (pct >= 65) return { label: `Credit (${pct}%)`, note: 'Solid written precision — polish missed rubric details.' };
+  if (pct >= 40) return { label: `Pass (${pct}%)`, note: 'Review unchecked marking points and retry.' };
+  return { label: `Needs Review (${pct}%)`, note: 'Study the model answers and practice active recall.' };
+}
+
+function generateNewMiniExam() {
+  stopTimer();
+  const focus = $('examFocus').value;
+  const mins = parseInt($('examDuration').value, 10) || 45;
+  const picked = pickFiveFor25Marks(focus);
+  examState = {
+    questions: picked,
+    answers: {},
+    checked: {},
+    submitted: false,
+    secondsLeft: mins * 60,
+    running: false,
+    timerId: null
+  };
+  startTimer();
+  renderExamArea();
+}
+
+function renderExamArea() {
+  const area = $('examArea');
+  if (!examState.questions.length) {
+    area.innerHTML = `<div class="card empty-state">Click <strong>"Generate New 25-Mark Mini-Exam"</strong> above to launch a timed 5-question Section B written paper.</div>`;
+    return;
+  }
+
+  const totalMarks = examState.questions.reduce((s, q) => s + q.marks, 0);
+  area.innerHTML = '';
+
+  if (!examState.submitted) {
+    const bar = document.createElement('div');
+    bar.className = 'timer-bar';
+    bar.innerHTML = `
+      <div>
+        <strong style="font-size:17px;">Active Mini-Exam · 5 Questions · ${totalMarks} Marks</strong>
+        <div style="font-size:13px;opacity:0.9;">Write full equations, units, and clear reasoning below before unlocking the marking scheme.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="timer-clock" id="examClock">${formatClock(examState.secondsLeft)}</span>
+        <button type="button" class="btn btn-sm btn-outline" id="btnPauseResume">${examState.running ? 'Pause' : 'Resume'}</button>
+        <button type="button" class="btn btn-sm btn-lime" id="btnSubmitExam">Submit Paper &amp; Grade</button>
+      </div>
+    `;
+    area.appendChild(bar);
+
+    bar.querySelector('#btnPauseResume').onclick = () => {
+      if (examState.running) stopTimer(); else startTimer();
+      renderExamArea();
+    };
+    bar.querySelector('#btnSubmitExam').onclick = () => {
+      stopTimer();
+      examState.submitted = true;
+      renderExamArea();
+    };
+  } else {
+    const score = getExamTotalScore();
+    const band = getGradeBand(score);
+    try {
+      const prev = parseInt(localStorage.getItem(MINI_BEST_KEY) || '-1', 10);
+      if (score > prev) localStorage.setItem(MINI_BEST_KEY, String(score));
+      updateProgressUI();
+    } catch (e) {}
+
+    const banner = document.createElement('div');
+    banner.className = 'exam-score-banner';
+    banner.innerHTML = `
+      <div>
+        <div style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.88;">Self-Marked Section B Mini-Exam Result</div>
+        <div style="font-size:26px;font-weight:800;margin:2px 0;">Score: ${score} / ${totalMarks} Marks</div>
+        <div style="font-size:13.5px;opacity:0.92;">${escapeHtml(band.note)} Check every marking point you earned below.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="grade-pill">${escapeHtml(band.label)}</span>
+        <button type="button" class="btn btn-sm btn-outline" id="btnRetakeNew">Generate Another 25m Paper</button>
+      </div>
+    `;
+    area.appendChild(banner);
+    banner.querySelector('#btnRetakeNew').onclick = generateNewMiniExam;
+  }
+
+  examState.questions.forEach((q, idx) => {
+    const card = document.createElement('article');
+    card.className = 'q-card';
+    const promptHtml = escapeHtml(q.prompt).replace(/\n/g, '<br>');
+
+    card.innerHTML = `
+      <div class="q-head">
+        <div class="q-badges">
+          <span class="badge badge-ch">Question ${idx + 1} · ${escapeHtml(CHAPTER_NAMES[q.ch])}</span>
+          <span class="badge badge-cat">${escapeHtml(q.cat)}</span>
+          <span class="badge badge-marks">${q.marks} Marks</span>
+        </div>
+      </div>
+      <h3 class="q-title">${escapeHtml(q.title)}</h3>
+      <div class="q-prompt"><p>${promptHtml}</p></div>
+      <div class="exam-input-slot"></div>
+      <div class="exam-grade-slot"></div>
+    `;
+
+    const inputSlot = card.querySelector('.exam-input-slot');
+    if (!examState.submitted) {
+      const ta = document.createElement('textarea');
+      ta.className = 'draft-area';
+      ta.style.minHeight = '120px';
+      ta.placeholder = `Write your complete Section B answer for Question ${idx + 1} (${q.marks} marks)...`;
+      ta.value = examState.answers[q.id] || '';
+      ta.addEventListener('input', () => {
+        examState.answers[q.id] = ta.value;
+      });
+      inputSlot.appendChild(ta);
+    } else {
+      const stu = (examState.answers[q.id] || '').trim();
+      const box = document.createElement('div');
+      box.style.cssText = 'background:#F6FAF7;border:1px solid var(--border);border-radius:10px;padding:10px 13px;margin:8px 0;font-size:14px;';
+      box.innerHTML = `<strong>Your Written Response:</strong><div style="white-space:pre-wrap;margin-top:4px;color:${stu ? 'var(--text)' : 'var(--muted)'};">${stu ? escapeHtml(stu) : '(No written response typed — you may still self-mark from paper notes below.)'}</div>`;
+      inputSlot.appendChild(box);
+
+      const checkedSet = new Set(examState.checked[q.id] || []);
+      let qScore = 0;
+      q.rubric.forEach((r, i) => { if (checkedSet.has(i)) qScore += r.pts; });
+
+      const gradeSlot = card.querySelector('.exam-grade-slot');
+      gradeSlot.innerHTML = `
+        <div class="answer-panel">
+          <div class="answer-body">${q.answerHtml}</div>
+          <div class="rubric-box">
+            <div class="rubric-header">
+              <span>Marking Scheme — Question ${idx + 1}</span>
+              <span>Earned: ${qScore} / ${q.marks} marks</span>
+            </div>
+            <div class="exam-rubric-list"></div>
+          </div>
+        </div>
+      `;
+
+      const rList = gradeSlot.querySelector('.exam-rubric-list');
+      q.rubric.forEach((pt, rIdx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'rubric-item';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = checkedSet.has(rIdx);
+        cb.addEventListener('change', () => {
+          const cur = new Set(examState.checked[q.id] || []);
+          if (cb.checked) cur.add(rIdx); else cur.delete(rIdx);
+          examState.checked[q.id] = [...cur];
+          renderExamArea();
+        });
+        const span = document.createElement('span');
+        span.textContent = pt.text;
+        const tag = document.createElement('span');
+        tag.className = 'pt-tag';
+        tag.textContent = `+${pt.pts}m`;
+        lbl.append(cb, span, tag);
+        rList.appendChild(lbl);
+      });
+    }
+
+    area.appendChild(card);
+  });
+}
+
+$('btnGenerateExam').onclick = generateNewMiniExam;
+
+/* ===================== INITIALISE ===================== */
+renderAll();
+renderExamArea();
+</script>
+</body>
+</html>

@@ -28,9 +28,10 @@ export const SUBJECTS = [
     ],
     centers: [
       { id: "phy-c1", code: "CENTER 01", title: "Formula & SI Units Center", subtitle: "82 formulas across Ch 1–13, 18 constants & 30-item SI unit quiz", url: "/PHYSICS/Centers/Physics_Formula_Units_Center.html" },
-      { id: "phy-c2", code: "CENTER 02", title: "Definitions, Laws & Comparisons Center", subtitle: "82 exact definitions/laws, 14 Section B comparison tables & 25-item quiz", url: "/PHYSICS/Centers/Physics_Definition_Laws_Center.html" },
-      { id: "phy-c3", code: "CENTER 03", title: "Numerical Problem Drill Center", subtitle: "65 step-by-step verified calculations (5 per chapter, Ch 1–13)", url: "/PHYSICS/Centers/Physics_Numerical_Center.html" },
+      { id: "phy-c2", code: "CENTER 02", title: "Definitions, Laws & Comparisons Center", subtitle: "86 exact definitions/laws, 15 Section B comparison tables & 25-item quiz", url: "/PHYSICS/Centers/Physics_Definition_Laws_Center.html" },
+      { id: "phy-c3", code: "CENTER 03", title: "Numerical Problem Drill Center", subtitle: "75 step-by-step verified calculations across Ch 1–13 (2025–2026 exam set)", url: "/PHYSICS/Centers/Physics_Numerical_Center.html" },
       { id: "phy-c4", code: "CENTER 04", title: "Section A 40-Mark Speed Arena", subtitle: "420 T/F, Fill & MCQ questions (Ch 1–13 sections) + 40-mark timed simulator", url: "/PHYSICS/Centers/Physics_SectionA_Arena.html" },
+      { id: "phy-c5", code: "CENTER 05", title: "Section B 60-Mark Written & Diagram Center", subtitle: "30 model Q&As (Ch 1–13), 8 interactive SVG exam diagrams & 15-mark self-test", url: "/PHYSICS/Centers/Physics_SectionB_Written_Center.html" },
     ],
     exams: [
       { id: "phy-2024", code: "2024 PAST PAPER", title: "2024 Official Matriculation Paper", subtitle: "100 Marks · 3 Hours · Section A & B", level: "Official Past Paper", url: "/PHYSICS/EXAM/2024_Official_Past_Paper/index.html" },
@@ -64,7 +65,7 @@ export const SUBJECTS = [
       { id: "chm-ch8", code: "CH 08", title: "Organic Compounds and Macromolecules", subtitle: "Foundation · Mastery · Distinction", url: "/CHEMISTRY/Chapters/Chemistry_Chapter8.html" },
     ],
     centers: [
-      { id: "chm-c1", code: "CENTER 01", title: "Definition Center", subtitle: "Learn and recall key chemistry terminology", url: "/CHEMISTRY/Centers/Definition_Center.html" },
+      { id: "chm-c1", code: "CENTER 01", title: "Definition Center", subtitle: "97 essential G12 chemistry definitions (incl. 2025–2026 terms)", url: "/CHEMISTRY/Centers/Definition_Center.html" },
       { id: "chm-c2", code: "CENTER 02", title: "Formula Center", subtitle: "Formulas, units, and worked examples", url: "/CHEMISTRY/Centers/Formula_Center.html" },
       { id: "chm-c3", code: "CENTER 03", title: "Chemical Equation & Reaction Center", subtitle: "Balance equations and predict reaction products", url: "/CHEMISTRY/Centers/Chemical_Reaction_Center.html" },
       { id: "chm-c4", code: "CENTER 04", title: "Periodic Table Center", subtitle: "Explore all 118 elements interactively", url: "/CHEMISTRY/Centers/Periodic_Table_Center.html" },
@@ -72,6 +73,7 @@ export const SUBJECTS = [
       { id: "chm-c6", code: "CENTER 06", title: "Revision & Memorization Center", subtitle: "Flashcards and mixed revision quizzes", url: "/CHEMISTRY/Centers/Revision_and_Memorization_Center.html" },
       { id: "chm-c7", code: "CENTER 07", title: "Section A 30-Mark Speed Arena", subtitle: "270 T/F, Fill & MCQ drills (Ch 1–8 sections) + 30-mark timed simulator", url: "/CHEMISTRY/Centers/Chemistry_SectionA_Arena.html" },
       { id: "chm-c8", code: "CENTER 08", title: "Organic, IR Spectroscopy & Polymers Center", subtitle: "Reaction maps, interactive IR peak lab, polymers & 30-q quiz", url: "/CHEMISTRY/Centers/Organic_IR_Polymers_Center.html" },
+      { id: "chm-c9", code: "CENTER 09", title: "Section B 70-Mark Written Model Q&A Center", subtitle: "40 model Q&As (Ch 1–8), 180 marking points & 25-mark timed mini-exam", url: "/CHEMISTRY/Centers/Chemistry_SectionB_Written_Center.html" },
     ],
     exams: [
       { id: "chm-m1", code: "MOCK 001", title: "Chemistry Mock Examination 001", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Foundation", url: "/CHEMISTRY/EXAM/Mock_001/index.html" },
@@ -108,7 +110,7 @@ export const SUBJECTS = [
     ],
     centers: [
       { id: "mth-c1", code: "CENTER 01", title: "Formula Center", subtitle: "Complete G12 mathematics formula reference", url: "/MATHEMATICS/Centers/Mathematics_Formula_Center.html" },
-      { id: "mth-c2", code: "CENTER 02", title: "Worked Example Center", subtitle: "Clear step-by-step model solutions", url: "/MATHEMATICS/Centers/Mathematics_Worked_Example_Center.html" },
+      { id: "mth-c2", code: "CENTER 02", title: "Worked Example Center", subtitle: "85 verified step-by-step solutions (incl. 2025–2026 Section C & D)", url: "/MATHEMATICS/Centers/Mathematics_Worked_Example_Center.html" },
       { id: "mth-c3", code: "CENTER 03", title: "Exercise Center", subtitle: "Structured chapter-by-chapter exercises", url: "/MATHEMATICS/Centers/Mathematics_Exercise_Center.html" },
       { id: "mth-c4", code: "CENTER 04", title: "Practice Center", subtitle: "100 Section A MCQs + 80 Section B drills + timed speed simulator", url: "/MATHEMATICS/Centers/Mathematics_Practice_Center.html" },
       { id: "mth-c5", code: "CENTER 05", title: "Graph Center", subtitle: "Visualizing curves, conics, and functions", url: "/MATHEMATICS/Centers/Mathematics_Graph_Center.html" },
@@ -150,9 +152,9 @@ export const SUBJECTS = [
       { id: "bio-c4", code: "CENTER 04", title: "Process Center", subtitle: "Step-by-step biological mechanisms", url: "/BIOLOGY/Centers/Biology_Process_Center.html" },
       { id: "bio-c5", code: "CENTER 05", title: "Flashcard Center", subtitle: "Active recall cards for quick daily review", url: "/BIOLOGY/Centers/Biology_Flashcard_Center.html" },
       { id: "bio-c6", code: "CENTER 06", title: "Practice Center", subtitle: "Objective questions and self-checks", url: "/BIOLOGY/Centers/Biology_Practice_Center.html" },
-      { id: "bio-c7", code: "CENTER 07", title: "Written Answer Center", subtitle: "Long-answer structure and marking points", url: "/BIOLOGY/Centers/Biology_Written_Answer_Center.html" },
+      { id: "bio-c7", code: "CENTER 07", title: "Written Answer Center", subtitle: "71 model answers (incl. 16 official 2025–2026 Section B rubrics)", url: "/BIOLOGY/Centers/Biology_Written_Answer_Center.html" },
       { id: "bio-c8", code: "CENTER 08", title: "Revision Center", subtitle: "Comprehensive pre-exam chapter summaries", url: "/BIOLOGY/Centers/Biology_Revision_Center.html" },
-      { id: "bio-c9", code: "CENTER 09", title: "Section A 30-Mark Speed Arena", subtitle: "270 T/F, Fill & MCQ drills (Ch 1–6 sections) + 30-mark timed simulator", url: "/BIOLOGY/Centers/Biology_SectionA_Arena.html" },
+      { id: "bio-c9", code: "CENTER 09", title: "Section A 30-Mark Speed Arena", subtitle: "300 T/F, Fill & MCQ drills (50/chapter, 2026 traps) + 30-mark simulator", url: "/BIOLOGY/Centers/Biology_SectionA_Arena.html" },
     ],
     exams: [
       { id: "bio-m1", code: "MOCK 001", title: "Biology Mock Examination 001", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Foundation", url: "/BIOLOGY/EXAM/Mock_001/index.html" },
@@ -192,11 +194,11 @@ export const SUBJECTS = [
       { id: "eng-c1", code: "CENTER 01", title: "Vocabulary Center", subtitle: "218 G12 words + 150 Section I Initial-Letter drills", url: "/ENGLISH/Centers/Vocabulary_Center/index.html" },
       { id: "eng-c2", code: "CENTER 02", title: "Verb Forms Center", subtitle: "Tenses, voice, and verb transformations", url: "/ENGLISH/Centers/Verb_Forms_Center/index.html" },
       { id: "eng-c3", code: "CENTER 03", title: "Word Forms Center", subtitle: "Nouns, adjectives, adverbs & suffixes", url: "/ENGLISH/Centers/Word_Forms_Center/index.html" },
-      { id: "eng-c4", code: "CENTER 04", title: "Grammar Center", subtitle: "28 grammar topics + 60-item Section III rewrite simulator", url: "/ENGLISH/Centers/Grammar_Center/index.html" },
+      { id: "eng-c4", code: "CENTER 04", title: "Grammar Center", subtitle: "28 grammar topics + 70-item Section III simulator (incl. Reported→Direct)", url: "/ENGLISH/Centers/Grammar_Center/index.html" },
       { id: "eng-c5", code: "CENTER 05", title: "Poetry Center", subtitle: "Prescribed poems, meanings & exam questions", url: "/ENGLISH/Centers/Poetry_Center/index.html" },
       { id: "eng-c6", code: "CENTER 06", title: "Reading Comprehension Center", subtitle: "Textbook passage questions and answers", url: "/ENGLISH/Centers/Reading_Comprehension_Center/index.html" },
-      { id: "eng-c7", code: "CENTER 07", title: "Unseen Passage Center", subtitle: "Timed comprehension practice on unseen texts", url: "/ENGLISH/Centers/Unseen_Passage_Center/index.html" },
-      { id: "eng-c8", code: "CENTER 08", title: "Dialogue & Exchanges Center", subtitle: "Situational responses and conversation skills", url: "/ENGLISH/Centers/Dialogue_and_Exchanges_Center/index.html" },
+      { id: "eng-c7", code: "CENTER 07", title: "Unseen Passage Center", subtitle: "17 unseen passages (incl. 2025–2026 critical-thinking inference sets)", url: "/ENGLISH/Centers/Unseen_Passage_Center/index.html" },
+      { id: "eng-c8", code: "CENTER 08", title: "Dialogue & Exchanges Center", subtitle: "20 everyday dialogue sets (100 turns) & 24 situational MCQs", url: "/ENGLISH/Centers/Dialogue_and_Exchanges_Center/index.html" },
       { id: "eng-c9", code: "CENTER 09", title: "Writing Center", subtitle: "Letter writing and matriculation essays", url: "/ENGLISH/Centers/Writing_Center/index.html" },
     ],
     exams: [
@@ -240,7 +242,7 @@ export const SUBJECTS = [
       { id: "mya-po6", code: "ကဗျာ ၆", group: "Poems", title: "ကမ္ဘောဇသို့", subtitle: "ဇော်ဂျီ · အချိုးတွဲ", url: "/MYANMAR/Chapters/Myanmar_Poem06.html" },
       { id: "mya-po7", code: "ကဗျာ ၇", group: "Poems", title: "လက်ဖက်ရည်ကြမ်းဝိုင်း", subtitle: "ဗန်းမော်ညိုနွဲ့ · လင်္ကာ", url: "/MYANMAR/Chapters/Myanmar_Poem07.html" },
       { id: "mya-po8", code: "ကဗျာ ၈", group: "Poems", title: "ပဒေသာလက်ရာ", subtitle: "တက္ကသိုလ်တောသား · သံပေါက်", url: "/MYANMAR/Chapters/Myanmar_Poem08.html" },
-      { id: "mya-dr1", code: "ပြဇာတ် ၁", group: "Drama", title: "ရေသည်ပြဇာတ်", subtitle: "စလေဦးပုည · စင်တင်ပြဇာတ်", url: "/MYANMAR/Chapters/Myanmar_Drama01.html" },
+      { id: "mya-dr1", code: "ပြဇာတ် ၁", group: "Drama", title: "ရေသည်ပြဇာတ်", subtitle: "စလေဦးပုည · ၅-မှတ်တန် စကားစပ် (၁၃) ပုဒ် လေ့ကျင့်ခန်း", url: "/MYANMAR/Chapters/Myanmar_Drama01.html" },
       { id: "mya-wr1", code: "အရေး ၁", group: "Writing", title: "စာရေးသားရန် အကြောင်းအရာရွေးချယ်မှု", subtitle: "မောင်ခင်မင် (ဓနုဖြူ) · အရေးသင်ခန်းစာ", url: "/MYANMAR/Chapters/Myanmar_Writing01.html" },
       { id: "mya-wr2", code: "အရေး ၂", group: "Writing", title: "စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း", subtitle: "မောင်ခင်မင် (ဓနုဖြူ) · အရေးသင်ခန်းစာ", url: "/MYANMAR/Chapters/Myanmar_Writing02.html" },
       { id: "mya-wr3", code: "အရေး ၃", group: "Writing", title: "ရေးဟန်အမျိုးမျိုးကို အသုံးပြုခြင်း", subtitle: "မောင်ခင်မင် (ဓနုဖြူ) · အရေးသင်ခန်းစာ", url: "/MYANMAR/Chapters/Myanmar_Writing03.html" },
@@ -259,6 +261,8 @@ export const SUBJECTS = [
       { id: "mya-m3", code: "အစမ်း (၃)", title: "အစမ်းစာမေးပွဲ (၃) — ကျွမ်းကျင်အဆင့်", subtitle: "100 Marks · 3 Hours · Mastery", level: "Mastery", url: "/MYANMAR/EXAM/Mock_003/index.html" },
       { id: "mya-m4", code: "အစမ်း (၄)", title: "အစမ်းစာမေးပွဲ (၄) — ကျွမ်းကျင်မှ ဂုဏ်ထူး", subtitle: "100 Marks · 3 Hours · Mastery–Distinction", level: "Mastery–Distinction", url: "/MYANMAR/EXAM/Mock_004/index.html" },
       { id: "mya-m5", code: "အစမ်း (၅)", title: "အစမ်းစာမေးပွဲ (၅) — ဂုဏ်ထူးအဆင့်", subtitle: "100 Marks · 3 Hours · Distinction", level: "Distinction", url: "/MYANMAR/EXAM/Mock_005/index.html" },
+      { id: "mya-m6", code: "အစမ်း (၆)", title: "အစမ်းစာမေးပွဲ (၆) — ၂၀၂၅–၂၀၂၆ ခန့်မှန်း (က)", subtitle: "100 Marks · 3 Hours · 2025–2026 National Prediction A", level: "Mastery–Distinction", url: "/MYANMAR/EXAM/Mock_006/index.html" },
+      { id: "mya-m7", code: "အစမ်း (၇)", title: "အစမ်းစာမေးပွဲ (၇) — ၂၀၂၅–၂၀၂၆ ခန့်မှန်း (ခ)", subtitle: "100 Marks · 3 Hours · 2025–2026 National Prediction B", level: "Distinction", url: "/MYANMAR/EXAM/Mock_007/index.html" },
     ],
   },
 ];

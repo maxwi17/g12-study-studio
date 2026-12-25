@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ဒွါဒသမတန်း မြန်မာစာ အစမ်းစာမေးပွဲ (၆) — 2025–2026 National Prediction Paper A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F1F8F3;
+  --surface: #FFFFFF;
+  --surface-alt: #E7F3EC;
+  --ink: #16251F;
+  --muted: #476258;
+  --brand: #064E3B;
+  --brand-dark: #04382A;
+  --brand-soft: #E5F5EC;
+  --lime: #C9F445;
+  --lime-ink: #16251F;
+  --accent: #047857;
+  --navy: #064E3B;
+  --border: #CEE0D5;
+  --good: #15803d;
+  --good-bg: #ecfdf5;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', 'Noto Sans Myanmar', 'Pyidaungsu', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.exam-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.exam-nav a.cur { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.hero {
+  background: linear-gradient(135deg, #04382A 0%, #064E3B 62%, #0B6B51 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(6, 78, 59, 0.16);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--lime);
+  color: var(--lime-ink);
+  padding: 3px 13px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.42rem, 3vw, 2.02rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.94);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.exam-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(6, 78, 59, 0.08);
+}
+.clock-badge {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--lime-ink);
+  background: var(--lime);
+  border: 1px solid #A8D424;
+  padding: 5px 14px;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.clock-badge.warn {
+  background: #FEF2F2;
+  color: #991B1B;
+  border-color: #FECACA;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(6, 78, 59, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.22rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover:not(:disabled) { opacity: 0.92; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover:not(:disabled) { background: var(--brand-soft); }
+.btn-lime {
+  background: var(--lime);
+  color: var(--lime-ink);
+  border-color: #A8D424;
+}
+
+.sec-banner {
+  background: linear-gradient(90deg, #04382A, #064E3B, #0B6B51);
+  color: #fff;
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin: 24px 0 14px;
+}
+.sec-banner h2 { margin: 0; font-size: 1.15rem; color: #fff; border: 0; padding: 0; }
+.sec-banner p { margin: 4px 0 0; font-size: 14px; opacity: 0.94; }
+
+.mark-pill {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--lime);
+  color: var(--lime-ink);
+  border: 1px solid #A8D424;
+  padding: 2px 10px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 13px;
+  margin: 6px 0;
+  border: 1px solid #D3E4DA;
+  border-radius: 10px;
+  background: #FAFDFA;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.check-item:hover { border-color: var(--brand); background: var(--brand-soft); }
+.check-item input[type=radio] { margin-top: 6px; accent-color: var(--brand); flex-shrink: 0; }
+
+.written-q {
+  white-space: pre-line;
+  background: #F6FBF8;
+  border-left: 4px solid var(--brand);
+  padding: 13px 16px;
+  border-radius: 0 12px 12px 0;
+  margin: 10px 0;
+  font-weight: 500;
+}
+textarea.ans-box {
+  width: 100%;
+  min-height: 145px;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-top: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+textarea.ans-box:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+
+.q-fb {
+  margin-top: 9px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.model-details {
+  border: 1px solid #86EFAC;
+  border-radius: 12px;
+  background: #F0FDF4;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.model-details summary {
+  padding: 10px 14px;
+  font-weight: 700;
+  color: var(--brand);
+  cursor: pointer;
+  background: #E2F8EC;
+  list-style: none;
+}
+.model-details summary::-webkit-details-marker { display: none; }
+.model-details summary::before { content: "▸ "; font-weight: 800; }
+.model-details[open] summary::before { content: "▾ "; }
+.model-body {
+  padding: 13px 15px;
+  border-top: 1px solid #BBF7D0;
+  white-space: pre-line;
+}
+.rubric-box {
+  background: #FFFFFF;
+  border: 1px dashed #6EE7B7;
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin-top: 10px;
+  font-size: 14.5px;
+}
+.rubric-box strong { color: var(--brand); }
+
+.student-echo {
+  background: #F8FBF9;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+.score-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-weight: 700;
+}
+.score-row input[type=number] {
+  width: 90px;
+  font: inherit;
+  padding: 6px 10px;
+  border: 2px solid var(--brand);
+  border-radius: 8px;
+}
+.summary-hero {
+  background: linear-gradient(135deg, #04382A 0%, #064E3B 70%, #0B6B51 100%);
+  color: #fff;
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+.summary-hero h2 { margin: 0 0 8px; color: #fff; border: 0; padding: 0; }
+.summary-pill {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-weight: 800;
+  padding: 4px 13px;
+  border-radius: 999px;
+  font-size: 14.5px;
+}
+.inline-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <a href="../../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="exam-nav">
+      <a href="../Mock_001/index.html">အစမ်း (1)</a>
+      <a href="../Mock_002/index.html">အစမ်း (2)</a>
+      <a href="../Mock_003/index.html">အစမ်း (3)</a>
+      <a href="../Mock_004/index.html">အစမ်း (4)</a>
+      <a href="../Mock_005/index.html">အစမ်း (5)</a>
+      <a href="../Mock_006/index.html" class="cur">အစမ်း (6) A</a>
+      <a href="../Mock_007/index.html">အစမ်း (7) B</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">2025–2026 NATIONAL PREDICTION PAPER A · MOCK 006</div>
+    <h1>ဒွါဒသမတန်း မြန်မာစာ — ၂၀၂၅–၂၀၂၆ ခန့်မှန်းမေးခွန်းလွှာ (က)</h1>
+    <div class="hero-meta">
+      <span>အဆင့် — ၂၀၂၅–၂၀၂၆ နိုင်ငံတော်အဆင့် ခန့်မှန်းမေးခွန်း (Paper A)</span>
+      <span>စုစုပေါင်း — ၁၀၀ မှတ်</span>
+      <span>ခွင့်ပြုချိန် — ၃ နာရီ (၁၈၀ မိနစ်)</span>
+    </div>
+  </header>
+
+  <div class="exam-bar">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-lime" id="startBtn">စာမေးပွဲ စတင်ဖြေဆိုမည်</button>
+      <button type="button" class="btn btn-outline" id="pauseBtn" hidden>ခေတ္တရပ်မည်</button>
+      <button type="button" class="btn btn-outline" id="peekBtn">မေးခွန်းလွှာနှင့် နမူနာအဖြေ တိုက်ရိုက်ကြည့်မည်</button>
+    </div>
+    <div class="clock-badge" id="clock">180:00</div>
+  </div>
+
+  <section id="introCard" class="card">
+    <h2>မေးခွန်းလွှာ ဖွဲ့စည်းပုံ (တရားဝင် ဒွါဒသမတန်း ၁၀၀ မှတ် စနစ်)</h2>
+    <ul>
+      <li><strong>အပိုင်း (က) ဓမ္မဓိဋ္ဌာန်မေးခွန်းများ (၂၀ မှတ် — အလိုအလျောက် အမှတ်ပေး)</strong> — မေးခွန်း (၁) သတ်ပုံ (၅ မှတ်)၊ မေးခွန်း (၂) ခက်ဆစ် (၅ မှတ်)၊ မေးခွန်း (၃) အပြော/အရေး/ရေးဟန် နှင့် စာပေဗဟုသုတ (၁၀ မှတ်)။</li>
+      <li><strong>အပိုင်း (ခ) ရေးသားဖြေဆိုရန် မေးခွန်းများ (၈၀ မှတ် — ဖွင့်/ပိတ်ကြည့်နိုင်သော နမူနာအဖြေနှင့် အမှတ်ပေးစည်းမျဉ်းစုံ)</strong> — မေးခွန်း (၄) အပြောနှင့် အရေး (၁၀ မှတ်)၊ မေးခွန်း (၅) မြန်မာစကားပြေ — ခေတ် (၁၅ မှတ်)၊ မေးခွန်း (၆) မြန်မာကဗျာ — ဩဝါဒထူးပျို့ (၁၅ မှတ်)၊ မေးခွန်း (၇) စကားပြေပြန် — အညာမင်္ဂလာဆောင် (၁၀ မှတ်)၊ မေးခွန်း (၈) ရေသည်ပြဇာတ် ၅-မှတ်တန် စကားစပ် ၂ ပုဒ် (၁၀ မှတ်)၊ မေးခွန်း (၉) စာစီစာကုံး (၂၀ မှတ်)။</li>
+    </ul>
+    <p style="color:var(--muted);">“စာမေးပွဲ စတင်ဖြေဆိုမည်” ခလုတ်ကို နှိပ်၍ ၃ နာရီအချိန်မှတ်ဖြင့် စတင်ဖြေဆိုနိုင်ပါသည်။ အဖြေလွှာအပ်ပြီးလျှင် အပိုင်း (က) ၂၀ မှတ်ကို အလိုအလျောက် စစ်ဆေးပေးပြီး အပိုင်း (ခ) ၈၀ မှတ်အတွက် မေးခွန်းတစ်ပုဒ်ချင်းစီအလိုက် နမူနာအဖြေနှင့် အမှတ်ပေးစည်းမျဉ်း (Rubric) များကို ဖွင့်/ပိတ်ကြည့်ရှု၍ ရမှတ်ပေါင်းစစ်ဆေးနိုင်ပါသည်။</p>
+  </section>
+
+  <form id="paper" hidden>
+    <div id="questionsBox"></div>
+    <div class="card" style="text-align:center;">
+      <button type="submit" class="btn btn-lime" style="padding:12px 28px;font-size:16.5px;">အဖြေလွှာအပ်၍ ရမှတ်စစ်ဆေးမည်</button>
+    </div>
+  </form>
+
+  <section id="resultBox" hidden aria-live="polite"></section>
+</div>
+
+<script>
+const OBJ = [
+  /* မေးခွန်း (၁) သတ်ပုံ — ၅ မှတ် (Myanmar_Spelling_Center.html မှ အတည်ပြုထားသည်) */
+  ["သတ်ပုံ", "မှန်ကန်သော သတ်ပုံကို ရွေးပါ။", ["ဝသုန္ဓရေ", "ဝသုန်ဓရေ", "ဝသုန္ဒရေ"], 0, "မြေကြီးကို နငယ်+ဓအောက်ခြိုက်ဆင့် ‘န္ဓ’ ဖြင့် ‘ဝသုန္ဓရေ’ ဟု ပေါင်းသည်။"],
+  ["သတ်ပုံ", "မှန်ကန်သော သတ်ပုံကို ရွေးပါ။", ["မဟာဒံ", "မဟာဒါန်", "မဟာဒန်"], 1, "ကြီးမြတ်သောအလှူကို ဒါ+နသတ် ‘ဒါန်’ ဖြင့် ‘မဟာဒါန်’ ဟု ပေါင်းသည်။"],
+  ["သတ်ပုံ", "မှန်ကန်သော သတ်ပုံကို ရွေးပါ။", ["သံဘာ", "သမ်ဘာ", "သမ္ဘာ"], 2, "ဘုန်းကံပါရမီကို မ+ဘကုန်းဆင့် ‘မ္ဘာ’ ဖြင့် ‘သမ္ဘာ’ ဟု ပေါင်းသည်။"],
+  ["သတ်ပုံ", "မှန်ကန်သော သတ်ပုံကို ရွေးပါ။", ["နိပါတ်တော်", "နိပတ်တော်", "နိပဒ်တော်"], 0, "ငါးရာ့ငါးဆယ်ဇာတ်ဝတ္ထုကို ‘ပါတ်’ (ရေးချ+တသတ်) ဖြင့် ‘နိပါတ်တော်’ ဟု ပေါင်းသည်။"],
+  ["သတ်ပုံ", "မှန်ကန်သော သတ်ပုံကို ရွေးပါ။", ["သုကုမ", "သုခုမ", "သုခူမ"], 1, "သိမ်မွေ့သောအနုပညာကို ခခွေး ‘ခု’ ဖြင့် ‘သုခုမ’ ဟု ပေါင်းသည်။"],
+
+  /* မေးခွန်း (၂) ခက်ဆစ် — ၅ မှတ် (Myanmar_Vocabulary_Center.html မှ အတည်ပြုထားသည်) */
+  ["ခက်ဆစ်", "‘တပ်ရာမဲ့’ (ညောင်ရမ်းကြီးသမီး) ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", ["တပ်မက်ခြင်းကင်းစွာ။ စွဲလမ်းငြိတွယ်ခြင်းကင်းစွာ။", "ရွာနှင့်ဝေးသော တောကျောင်း။", "လှူဒါန်းပေးကမ်းခြင်း။"], 0, "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘တပ်ရာမဲ့’ : တပ်မက်ခြင်းကင်းစွာ။ စွဲလမ်းငြိတွယ်ခြင်းကင်းစွာ။"],
+  ["ခက်ဆစ်", "‘ပကာသန’ (ခေတ်) ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", ["နယ်ပယ်အပိုင်းအခြား။", "ပေါ်လွင်ထင်ရှားအောင် ဂုဏ်ဖော်ပြသမှု။", "ဘုန်းကြီးကျောင်းသင်ရိုးကို ပစ်ပယ်သူ။"], 1, "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ပကာသန’ : ပေါ်လွင်ထင်ရှားအောင် ဂုဏ်ဖော်ပြသမှု။"],
+  ["ခက်ဆစ်", "‘ကဗိပျုငှာ’ (ဩဝါဒထူးပျို့) ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", ["အသိအမြင်ကြွယ်ဝသူ။", "တည်ကြည်ဖြောင့်မတ်သည်။", "ချိုသာစွာဖွဲ့တတ်သော စာဆို။"], 2, "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ကဗိပျုငှာ’ : ချိုသာစွာဖွဲ့တတ်သော စာဆို။"],
+  ["ခက်ဆစ်", "‘ကွန်းထောက်ခိုရာ’ (လက်ဖက်ရည်ကြမ်းဝိုင်း) ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", ["ရွာသားတို့စုဝေးအပန်းဖြေရာနေရာ။", "အိုးအောက်ခံ အခွေ။", "စပါး၊ ပဲစသည် သိုလှောင်ရာ အဆောက်အအုံ။"], 0, "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ကွန်းထောက်ခိုရာ’ : ရွာသားတို့စုဝေးအပန်းဖြေရာနေရာ။"],
+  ["ခက်ဆစ်", "‘ကျုတ်တွင်း’ (ရေသည်ပြဇာတ်) ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", ["ဝက်များအစာထည့်ကျွေးသော သစ်သားခွက်ရှည်။", "တောတွင်းတိရစ္ဆာန်များ ဆားအလို့ငှာ လျက်ရသောက်ရသော ဆားတွင်း ဆားကျင်း။", "ရာဇဝတ်မှုစစ်ဆေးဆဲ ချုပ်ထားသောနေရာ။"], 1, "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ကျုတ်တွင်း’ : တောတွင်းတိရစ္ဆာန်များ ဆားအလို့ငှာ လျက်ရသောက်ရသော ဆားတွင်း ဆားကျင်း။"],
+
+  /* မေးခွန်း (၃) အပြော/အရေး/ရေးဟန် နှင့် စာပေဗဟုသုတ — ၁၀ မှတ် */
+  ["အပြော/သဒ္ဒါ", "အမျိုးသားများ၏ အသံကြိုးသည် အမျိုးသမီးများထက် ပိုရှည်သဖြင့် အမျိုးသားများ၏ အသံသည် မည်သို့ဖြစ်လေ့ရှိသနည်း။", ["ပို၍ နိမ့်သည် (အသံနိမ့်သည်)", "ပို၍ မြင့်သည် (အသံစူးသည်)", "တုန်ခါမှုကြိမ်နှုန်း ပိုမြန်သည်"], 0, "အသံကြိုးပိုရှည်လေ တုန်ခါမှုကြိမ်နှုန်းနည်း၍ အသံပိုနိမ့်လေ ဖြစ်သည်။"],
+  ["အပြော/သဒ္ဒါ", "ဦးနု ဘာသာပြန်ဆိုသော ‘စကားပြောကောင်းဖြစ်ရန် နည်းတို’ ကို မည်သည့်ကျမ်းစာအုပ်မှ ကောက်နုတ်ပြဋ္ဌာန်းထားသနည်း။", ["လက်တွေ့အတ္ထဗေဒနိဒါန်း", "မိတ္တဗလဋီကာ", "ဗိုလ်ဋီကာ"], 1, "အခန်း (၂) ပါ ‘စကားပြောကောင်းဖြစ်ရန် နည်းတို’ သည် ဦးနုဘာသာပြန်သော ‘မိတ္တဗလဋီကာ’ မှ ကောက်နုတ်ထားခြင်းဖြစ်သည်။"],
+  ["အပြော/သဒ္ဒါ", "“မင်းက စာတော်ပြီးသားပဲ၊ ကြိုးစားလိုက်ရင် ဂုဏ်ထူးထွက်မှာပါ” ဟု တစ်ဖက်သား၏ ကောင်းကွက်ကို ချီးကျူးပြောဆိုခြင်းသည် လိချ်၏ မည်သည့်လမ်းညွှန်နည်း။", ["ရက်ရောမှုလမ်းညွှန်", "ချီးမွမ်းမှုလမ်းညွှန်", "မိမိကိုယ်ကို နှိမ့်ချမှုလမ်းညွှန်"], 1, "တစ်ဖက်သားအပေါ် အကဲ့ရဲ့နည်း၍ အချီးမွမ်းများစေခြင်းသည် ချီးမွမ်းမှုလမ်းညွှန် ဖြစ်သည်။"],
+  ["စာပေဗဟုသုတ", "‘ခေတ်’ သုတစာပေအရ စကြဝဠာကုဋေတစ်သိန်းကို ကျမ်းဂန်လာအရ မည်သည့်ခေတ်ဟု ခေါ်သနည်း။", ["ဇာတိခေတ်", "အာဏာခေတ်", "ဝိသယခေတ်"], 1, "ဇာတိခေတ် (စကြဝဠာတစ်သောင်း)၊ အာဏာခေတ် (စကြဝဠာကုဋေတစ်သိန်း)၊ ဝိသယခေတ် (စကြဝဠာအနန္တ) ဖြစ်သည်။"],
+  ["စာပေဗဟုသုတ", "‘ဩဝါဒထူးပျို့’ စာဆို စိန္တကျော်သူဦးဩသည် အသက် ၁၅ နှစ်အရွယ်ကပင် မည်သည့်သတ်ပုံကျမ်းကို ပြုစုခဲ့သနည်း။", ["ကဝိလက္ခဏာသတ်ပုံ", "ဝေါဟာရလီနတ္ထဒီပနီ", "ပျို့အဘိဓာန်"], 0, "စိန္တကျော်သူဦးဩသည် အသက် ၁၅ နှစ်အရွယ်ကပင် ‘ကဝိလက္ခဏာသတ်ပုံ’ သံပေါက်ကျမ်းကြီးကို ပြုစုခဲ့သည်။"],
+  ["စာပေဗဟုသုတ", "‘ရေသည်ပြဇာတ်’ သည် မည်သည့်ဇာတ်တော်ကို မှီငြမ်းရေးဖွဲ့ထားသော ပြဇာတ်ဖြစ်သနည်း။", ["ဝေဿန္တရာဇာတ်", "ဂင်္ဂါမာလဇာတ်", "မဟောသဓာဇာတ်"], 1, "ကျောင်းသုံးစာအုပ်တွင် ‘ဂင်္ဂါမာလဇာတ်ခေါ် ရေသည်ပြဇာတ်’ ဟု အတိအလင်း ဖော်ပြထားသည်။"],
+  ["စာပေဗဟုသုတ", "‘ပဒေသာလက်ရာ’ သံပေါက်ကဗျာစာဆို တက္ကသိုလ်တောသား၏ အမည်ရင်းမှာ မည်သူနည်း။", ["ဦးသိန်းဟန်", "ဦးပုထွေး", "ဦးအောင်သောင်း"], 2, "တက္ကသိုလ်တောသား၏ အမည်ရင်းမှာ ရန်ကုန်တက္ကသိုလ် မြန်မာစာပါမောက္ခငြိမ်း ဦးအောင်သောင်း ဖြစ်သည်။"],
+  ["စာပေဗဟုသုတ", "‘ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ’ သံချိုကဗျာကို စပ်ဆိုခဲ့သော မောင်းထောင်ဦးကျော်လှသည် မည်သည့်အနုပညာရှင်ကြီး ဖြစ်သနည်း။", ["နန်းသုံးသံချိုကိုင် ရုပ်သေးပညာရှင်ကြီး", "တောင်ငူခေတ် ရတုဘုရင်", "ခေတ်စမ်းစာပေ ဦးဆောင်သူ"], 0, "မောင်းထောင်ဦးကျော်လှသည် မင်းတုန်းမင်းနှင့် သီပေါမင်းလက်ထက် နန်းသုံးသံချိုကိုင် ရုပ်သေးပညာရှင်ကြီး ဖြစ်သည်။"],
+  ["အရေး/ရေးဟန်", "စာတစ်ပုဒ်တွင် အဓိကအချက်ကို ပေါ်လွင်စေရန် အစ သို့မဟုတ် အဆုံး၌ စနစ်တကျထားရှိခြင်းသည် အစီအစဉ်ကောင်း၏ မည်သည့်သဘောလက္ခဏာနည်း။", ["စည်းလုံးညီညွတ်မှုသဘော", "အဆက်အစပ်ပြေပြစ်မှုသဘော", "အနေအထားမှန်ကန်မှုသဘော"], 2, "အရေးကြီးသောအချက်ကို အစ သို့မဟုတ် အဆုံး၌ နေရာမှန်ထားရှိခြင်းသည် အနေအထားမှန်ကန်မှုသဘော ဖြစ်သည်။"],
+  ["အရေး/ရေးဟန်", "ရေးဟန်သွင်ပြင် (၃) ရပ်အနက် ပုဂံခေတ်စကားပြေဟန်၊ အင်းဝခေတ်စကားပြေဟန် စသည်ဖြင့် ခေတ်ကာလအလိုက် တွေ့ရသောဟန်မှာ မည်သည့်သွင်ပြင်နည်း။", ["ခေတ်၏သွင်ပြင်", "စာရေးသူ၏ ပင်ကိုစရိုက်သွင်ပြင်", "စာရေးသူ၏ စေတနာသွင်ပြင်"], 0, "ခေတ်ကာလအလိုက် ယေဘုယျတွေ့ရသော စကားသုံးနှင့် ဝါကျဖွဲ့ဟန်ကို ‘ခေတ်၏သွင်ပြင်’ ဟု ခေါ်သည်။"]
+];
+
+const WRITTEN = [
+  [
+    "မေးခွန်း (၄) — အပြောနှင့် အရေးသင်ခန်းစာ",
+    10,
+    "(က) စကားပြောရာတွင် ပါဝင်သော မွမ်းမံသံ (၃) ရပ်အနက် ‘အသံအနိမ့်အမြင့်’ နှင့် ‘အသံအနှေးအမြန်’ တို့၏ အရေးပါပုံကို ရှင်းပြပါ။ (၅ မှတ်)\n(ခ) စာရေးသားရာတွင် အကြောင်းအရာရွေးချယ်မှုနှင့် နယ်နိမိတ်ကန့်သတ်မှု အရေးပါပုံကို ဆရာကြီးဦးဉာဏ၏ အဆိုအမိန့်နှင့်တကွ ရှင်းပြပါ။ (၅ မှတ်)",
+    "(က) အသံအနိမ့်အမြင့်နှင့် ဝါကျနိမ့်မြင့်သံများသည် အပြောစကား၏ လေယူလေသိမ်းနှင့် အနက်အဓိပ္ပာယ်ကို တိကျစွာ ဖော်ဆောင်ပေးသည်။ အသံအနိမ့်အမြင့် တိမ်းစောင်းလွဲချော်ပါက မလိုလားအပ်သော အဓိပ္ပာယ်အမှားများ ထွက်ပေါ်လာနိုင်ပြီး နာသူတွင် ရှုပ်ထွေးငြီးငွေ့မှု ဖြစ်စေသည်။ အသံအနှေးအမြန်ကိုလည်း ဒေသပြောင်းရွှေ့ပြောဆိုသည့်အခါ၊ ပရိသတ်အခြေအနေနှင့် အကြောင်းအရာအရေးကြီးမှုအလိုက် ချိန်ညှိပြောဆိုမှသာ နာသူက ရှင်းလင်းစွာ နားလည်သဘောပေါက်နိုင်သည်။\n\n(ခ) ဆရာကြီးဦးဉာဏက “ရေးစရာရှိမှသာ၊ ရေးရမည့်အကြောင်း ခိုင်လုံစွာရှိမှသာ ထိုအကြောင်းကို မိမိနိုင်နင်းသော စာရေးနည်းဖြင့်ရေး၍ သရုပ်ပေါ်အောင်၊ လိုရင်းရောက်အောင် ဖော်ထုတ်ရေးသားနိုင်ပေလိမ့်မည်။ ထို့ကြောင့် စာရေးတတ်ခြင်းပညာထက် စာရေးရန်အကြောင်းမျိုးစုံကို ကုံလုံကြွယ်ဝအောင် စုဆောင်းတတ်သောပညာက ပိုမိုခဲယဉ်းလေသည်” ဟု မိန့်ဆိုထားသည်။ ထို့ပြင် ရွေးချယ်ပြီးသော အကြောင်းအရာကို နယ်နိမိတ်ကန့်သတ်၍ ဦးတည်ချက်တိကျအောင် စိစစ်ရေးသားမှသာ စာပေသည် ဘေးမထွက်ဘဲ လိုရင်းထိမိစွာ ပေါ်လွင်မည်ဖြစ်သည်။",
+    "အမှတ်ပေးစည်းမျဉ်း (၁၀ မှတ်) — (က) အသံအနိမ့်အမြင့် အရေးပါပုံ ၂.၅ မှတ် + အသံအနှေးအမြန် ချိန်ညှိပုံ ၂.၅ မှတ် = ၅ မှတ်။ (ခ) ဆရာကြီးဦးဉာဏ၏ အဆိုအမိန့် ၂.၅ မှတ် + အကြောင်းအရာရွေးချယ်မှုနှင့် နယ်နိမိတ်ကန့်သတ်မှု ရှင်းလင်းချက် ၂.၅ မှတ် = ၅ မှတ်။"
+  ],
+  [
+    "မေးခွန်း (၅) — မြန်မာစကားပြေ",
+    15,
+    "တင်မောင်မြင့် (သိပ္ပံမောင်ဝ) ၏ ‘ခေတ်’ သုတစာပေမှ ‘ခေတ်’၊ ‘ခေတ်စားသည်’ နှင့် ‘ခေတ်ဆန်သည်’ ဟူသော သဘောတရားများ၊ ‘ကောင်းသောခေတ်ဆန်ခြင်း’ နှင့် ‘ဆိုးသောခေတ်ဆန်ခြင်း’ ကွာခြားပုံနှင့် ‘တန်လျှင်ဆေး၊ လွန်လျှင်ဘေး’ ဆုံးမချက်တို့ကို သာဓကစုံလင်စွာ ရှင်းလင်းတင်ပြပါ။",
+    "‘ခေတ်’ သုတစာပေကို ခေတ်စမ်းစာပေဦးဆောင်သူ တင်မောင်မြင့် (သိပ္ပံမောင်ဝ — ဦးစိန်တင်) က ရေးသားခဲ့သည်။\n\n၁။ ‘ခေတ်’၊ ‘ခေတ်စားသည်’ နှင့် ‘ခေတ်ဆန်သည်’ ဖွင့်ဆိုချက် — ‘ခေတ်’ သည် မူလကျမ်းဂန်လာအနက်အရ နယ်ပယ်အပိုင်းအခြား (ဇာတိခေတ် — စကြဝဠာတစ်သောင်း၊ အာဏာခေတ် — စကြဝဠာကုဋေတစ်သိန်း၊ ဝိသယခေတ် — စကြဝဠာအနန္တ) ကို ဆိုလိုရာမှ မျက်မှောက်ကာလတွင် အချိန်ကာလအပိုင်းအခြားအဖြစ် ကျယ်ပြန့်လာသည်။ ‘ခေတ်စားသည်’ ဆိုသည်မှာ တစ်စုံတစ်ခုသောအရာသည် ယခုခဏကလေးတွင် ထင်ပေါ်၍ လူကြိုက်များခြင်းဖြစ်သည်။ ‘ခေတ်ဆန်သည်’ ဆိုသည်မှာ ယခုကာလနှင့်ဆိုင်သော အရာအမျိုးမျိုးကို နှစ်သက်လိုက်နာခြင်း ဖြစ်သည်။\n\n၂။ ကောင်းသောခေတ်ဆန်ခြင်းနှင့် ဆိုးသောခေတ်ဆန်ခြင်း — ကောင်းသောခေတ်ဆန်ခြင်းသည် ခေတ်နှင့်အညီ တိုးတက်ကောင်းမွန်ပြီး အများအကျိုးရှိစေသော အသစ်အဆန်းများကို သင့်တင့်လျောက်ပတ်စွာ တီထွင်လိုက်နာခြင်း ဖြစ်သည်။ ဆိုးသောခေတ်ဆန်ခြင်းမှာ မိမိယဉ်ကျေးမှုနှင့် မလျော်ညီဘဲ အပေါ်ယံပကာသနလိုက်၍ ခေတ်ကျွန်ဖြစ်ခြင်း၊ အဝတ်အစားနှင့် စာပေအရေးအသားတို့တွင် အလွန်အကျွံ ခေတ်ဆန်လွန်းခြင်း ဖြစ်သည်။ ဥပမာအားဖြင့် စာပေအရေးအသားတွင် ကြေးနန်းစာထက်ပင် တိုတောင်းအောင် ရေးသားခြင်းက အဓိပ္ပာယ်ပေါ်လွင်မှုကို နှောင့်ယှက်ကြောင်း စာရေးသူက ဝေဖန်ထောက်ပြထားသည်။\n\n၃။ ‘တန်လျှင်ဆေး၊ လွန်လျှင်ဘေး’ ဆုံးမချက် — “လောကမှာ မည်သည့်အရာမှာမဆို တန်လျှင်ဆေးဖြစ်၏။ လွန်လျှင်ဘေးဖြစ်လေသည်။ ခေတ်ဆန်ခြင်းကား ကောင်းပါ၏။ ခေတ်ဆန်လွန်းခြင်းကား မကောင်း” ဟု ဝါကျတိုကျစ်လျစ်ဟန်ဖြင့် သတိပေးကာ ကောင်းသောခေတ်ဆန်ခြင်းကိုသာ ရွေးချယ်တီထွင်ကြရန် ဆုံးမထားသည်။",
+    "အမှတ်ပေးစည်းမျဉ်း (၁၅ မှတ်) — စာရေးသူနှင့် နိဒါန်း ၂ မှတ်၊ ခေတ် ၃ မျိုးနှင့် ခေတ်စား/ခေတ်ဆန် ဖွင့်ဆိုချက် ၅ မှတ်၊ ကောင်း/ဆိုး ခေတ်ဆန်ခြင်းနှင့် ကြေးနန်းစာသာဓက ၄ မှတ်၊ ‘တန်လျှင်ဆေး လွန်လျှင်ဘေး’ ဆုံးမချက်နှင့် ခေတ်စမ်းရေးဟန် ၄ မှတ်။"
+  ],
+  [
+    "မေးခွန်း (၆) — မြန်မာကဗျာ",
+    15,
+    "စိန္တကျော်သူဦးဩ၏ ‘ဩဝါဒထူးပျို့’ ကဗျာတွင် ဘုရင်မင်းမြတ်မှအစ နှလုံးသားအဆုံး လူတန်းစားအသီးသီးနှင့် အင်္ဂါအစိတ်အပိုင်းအလိုက် တင့်တယ်စေသော ‘တန်ဆာဆင်’ ဂုဏ်ရည်များကို မည်သို့ဖွဲ့ဆိုဆုံးမထားသနည်း။ ထိုကဗျာမှ ရရှိသော ဘဝအသိအမြင်နှင့် အရေးအဖွဲ့ကောင်းများကိုပါ သုံးသပ်တင်ပြပါ။",
+    "‘ဩဝါဒထူးပျို့’ သည် ကုန်းဘောင်ခေတ် ပညာရှိစာဆိုတော် စိန္တကျော်သူဦးဩ ရေးဖွဲ့ခဲ့သော လောကဓမ္မအဆုံးအမ လေးလုံးစပ်ပျို့ကဗျာ ဖြစ်သည်။\n\n၁။ ဩဝါဒထူးပျို့ပါ တန်ဆာ (၁၀) ပါး — (၁) ဘုရင်မင်းမြတ်၏တန်ဆာမှာ လမ်းညွှန်အဆုံးအမ ‘နီတိကျမ်း’၊ (၂) ဂုဏ်အင်အထူးရှိသူ၏တန်ဆာမှာ ဒေါသမပြူ မာန်မထဘဲ ‘နှိမ့်ချခြင်း’၊ (၃) မိန်းမပျို၏တန်ဆာမှာ တည်ကြားစောင့်ရှောက်သော ‘အရှက်အကြောက်’၊ (၄) လင်နှင့်မယားတို့၏တန်ဆာမှာ အမုန်းမထားဘဲ ချစ်ကြည်ညီညွတ်သော ‘သစ္စာခိုင်ကျည် တည်ကြည်ခြင်း’၊ (၅) သာယာကျယ်ဝန်းသော အိမ်၏တန်ဆာမှာ ‘သူငယ် (သားငယ်သမီးငယ်)’၊ (၆) ပညာရှိ၏တန်ဆာမှာ ‘ဆန်းဂါထာနှင့် ကဗျာသံချို ဖွဲ့ဆိုခြင်း’၊ (၇) နှုတ်မင်္ဂလာ စကား၏တန်ဆာမှာ သူနာလိုအောင် ‘အသာအချို မိန့်ဆိုခြင်း’၊ (၈) သန့်စင်ကြည်ဖြူသော ကိုယ်၏တန်ဆာမှာ ဆံမြူခြမ်းမျှ ဒေါသမသင့်ဘဲ ‘အကျင့်သီတင်းကောင်းခြင်း’၊ (၉) အရွယ်လွန်အမျိုးသမီး၏တန်ဆာမှာ ‘မူစူငြိမ်ဆိပ် မွေ့သိမ်ခြင်း’၊ (၁၀) နှလုံးသား၏တန်ဆာမှာ ‘ကုသိုလ်ကောင်းမှု၌ မွေ့လျော်ခြင်း’ တို့ ဖြစ်သည်။\n\n၂။ ဘဝအသိအမြင်နှင့် အရေးအဖွဲ့ကောင်း — လူတစ်ဦး၏ ဂုဏ်ကျက်သရေသည် အပေါ်ယံရွှေငွေအဝတ်တန်ဆာကြောင့်မဟုတ်ဘဲ ကိုယ်ကျင့်သီလ၊ နှိမ့်ချမှု၊ သစ္စာတရား၊ ချိုသာသောစကားနှင့် ပညာတို့ကြောင့်သာ အစစ်အမှန် တင့်တယ်ကြောင်း အသိအမြင်ရရှိသည်။ စာဆိုသည် လေးလုံးစပ်ပျို့စည်းကမ်းဖြင့် ကျစ်လျစ်စွာဖွဲ့ဆိုပြီး အပိုဒ်တိုင်းကို ‘တန်ဆာဆင်၏’ ဟု ထပ်တလဲလဲ ပိတ်ထားသဖြင့် လေးနက်မှတ်မိလွယ်ကာ ‘ဆံမြူခြမ်းမျှ ဒေါသမသင့်’ ဟူသော ခိုင်းနှိုင်းအဖွဲ့မှာ အလွန်ပြောင်မြောက်လှသည်။",
+    "အမှတ်ပေးစည်းမျဉ်း (၁၅ မှတ်) — စာဆိုနှင့် နိဒါန်း ၂ မှတ်၊ တန်ဆာ (၁၀) ပါး စုံလင်တိကျစွာ ဖော်ပြနိုင်မှု ၈ မှတ်၊ ဘဝအသိအမြင် ၃ မှတ်၊ ကဗျာအရေးအဖွဲ့နှင့် သာဓက ၂ မှတ်။"
+  ],
+  [
+    "မေးခွန်း (၇) — စကားပြေပြန်",
+    10,
+    "အောက်ပါကဗျာကောက်နုတ်ချက်ကို ပြေပြစ်ရှင်းလင်းသော စကားပြေသို့ ပြန်ဆိုပါ။\n\n“အညာမြေ ဌာနေဟောင်းဆီက၊ အကြွေးတစ်ရာကို ခွေးခါကလဲ တောင်းပြန်ပေါ့တဲ့၊\n(အမယ်မင်း) မောင်းစရာရယ်လို့များ တပ်လိုက်မှဖြင့်၊ ခေါင်းတခါခါနှင့် ဆတ်လှစွာသော၊\nလှလှစွေ့စွေ့ရယ်နှင့် ဝဝပြည့်ပြည့် နွားပြာတစ်ရှဉ်းကိုလ၊ ကျောင်းတကာကိုသာ အပ်လိုက်ပေရော့၊\nရသရွေ့ ဘာဘာညာညာရယ်လို့ မငြင်းလေနှင့်၊ (မလေးရယ်) ရောင်းကာသာ ဆပ်လိုက်ပေတော့ ရွာရှေ့ယာတစ်ခင်း။”\n(အညာမင်္ဂလာဆောင် — သခင်ကိုယ်တော်မှိုင်း)",
+    "ဇာတိရပ်ရွာဟောင်းဖြစ်သော အညာမြေဆီကနေ တင်ရှိနေသည့် အကြွေးငွေတစ်ရာကို ခွေးခါကလည်း ပြန်လည်တောင်းခံနေပြန်ပြီတဲ့။ အမယ်မင်း၊ လှည်းမောင်းစရာ ထမ်းပိုးတပ်လိုက်သည့်အခါတိုင်း ခေါင်းတခါခါဖြင့် သွက်လက်ဖျတ်လတ်လှပြီး ကြွကြွရွရွ လှပဝဖြိုးပြည့်တင်းလှသော မိမိတို့၏ နွားပြာတစ်ရှဉ်းကိုလည်း ကျောင်းတကာထံသို့သာ အပ်နှံလိုက်ပေတော့။ ထို့ပြင် မလေးရယ်၊ ဈေးမည်မျှပင်ရရ ဘာညာဟူ၍ ငြင်းဆန်မနေတော့ဘဲ ရွာရှေ့ရှိ ယာတစ်ခင်းကိုပါ ရောင်းချကာ ထိုအကြွေးကို ကျေအောင်ဆပ်လိုက်ပေတော့ဟု စိတ်မကောင်းစွာ ပြောဆိုမှာကြားလိုက်ခြင်း ဖြစ်သည်။",
+    "အမှတ်ပေးစည်းမျဉ်း (၁၀ မှတ်) — မူရင်းကဗျာပါ အနက်အားလုံး (အညာမြေအကြွေးတစ်ရာ၊ နွားပြာတစ်ရှဉ်း၏ သွက်လက်ဝဖြိုးပုံ၊ ကျောင်းတကာထံအပ်ရန်၊ ရွာရှေ့ယာတစ်ခင်း ရောင်းဆပ်ရန်) မကျန်ရစ်စေဘဲ ၆ မှတ်၊ ကဗျာအသုံးအနှုန်း (‘စွေ့စွေ့’၊ ‘ဆတ်လှစွာ’) ကို ပြေပြစ်ရှင်းလင်းသော စကားပြေသို့ ပြန်ဆိုနိုင်မှု ၄ မှတ်။"
+  ],
+  [
+    "မေးခွန်း (၈) — ရေသည်ပြဇာတ် စကားစပ်",
+    10,
+    "အောက်ပါ ရေသည်ပြဇာတ် ကောက်နုတ်ချက် (၂) ခုလုံးကို မည်သည့်အခန်း၊ မည်သူက မည်သူ့အား မည်သည့်နေရာနှင့်အချိန်၌ မည်သို့သောအကြောင်းကြောင့် ပြောဆိုကြောင်း စကားစပ်အကျယ် ဖြေဆိုပါ။ (တစ်ပုဒ် ၅ မှတ် × ၂ = ၁၀ မှတ်)\n\n(က) “ဇမ္ဗူလုံးနတ်၊ တို့မင်းမြတ်မှာလဲ၊ ပြာသာဒ်ဘုံပျံ၊ နန်းသိမ်းပွဲမတဲ့၊ ပန်းမန်နံ့သာ၊ လိမ်းကျံကာနှင့်၊ ကြင်ရာမကွဲ၊ အချိုဝယ်လို့၊ ပွဲလယ်မှာတဲရအောင်၊ ပဲဝက်သပြာ၊ လေးရွေးဟာကို၊ မြန်စွာသာ ယူချေတော့ မောင်ကြီးရယ်။” (၅ မှတ်)\n\n(ခ) “အနန္တကျေးဇူးရှင်ကို၊ သို့စင်ရက်စက်၊ ခင်ပွန်းဖျက်လို့၊ ဝက်စားကျင်းကော်၊ ပြုချေသော်၊ တော်နိုင်မယ် မထင်ပါဘူး လေတယ် ။” (၅ မှတ်)",
+    "(က) ဤစကားသည် စလေဦးပုည၏ ‘ရေသည်ပြဇာတ်’ အခန်း (၂) ရေသည်ယောက်ျားနှင့် ရေသည်မိန်းမ တွေ့ဆုံစကားပြောခန်းမှ ဖြစ်သည်။ ပြောသူမှာ ရေသည်မိန်းမဖြစ်ပြီး နားထောင်သူမှာ ရေသည်ယောက်ျား ဖြစ်သည်။ နေရာနှင့်အချိန်မှာ ဥဒယမင်းကြီး နန်းသိမ်းပွဲကျင်းပနေချိန် ဗာရာဏသီမြို့တွင်း လမ်းပေါ်၌ ဖြစ်သည်။ စကားစပ်အကျယ်မှာ ရေသည်လင်မယားနှစ်ဦး တွေ့ဆုံကြပြီး တစ်ဦးစီတွင် ငွေလေးရွေး (ပဲဝက်) စီရှိကြောင်း သိရှိ၍ လက်ထပ်ရန်သဘောတူကြရာ ရေသည်မိန်းမက မင်းကြီး၏ နန်းသိမ်းပွဲကြီး၌ ပန်းနံ့သာလိမ်းကျံပြီး နှစ်ဦးအတူ အချိုဝယ်စား ပျော်ပွဲဝင်နိုင်ရန် မြောက်မြို့ရိုးကြား၌ ဝှက်ထားသော ငွေပဲဝက်ကို မြန်မြန်သွားယူချေဟု ရင်းနှီးစွာ စေခိုင်းပြောဆိုခြင်း ဖြစ်သည်။ ဤစကားကြောင့် ရေသည်ယောက်ျား နေပူထဲကခုန်ပြေးသွားကာ ဥဒယမင်းကြီးနှင့် ဆုံတွေ့မည့် ဇာတ်လမ်းအလှည့်အပြောင်း ဖြစ်ပေါ်လာသည်။ (၅ မှတ်)\n\n(ခ) ဤစကားသည် စလေဦးပုည၏ ‘ရေသည်ပြဇာတ်’ အခန်း (၄) ဥယျာဉ်တော်၌ လုပ်ကြံရန်ကြံစည်ခန်းမှ ဖြစ်သည်။ ပြောသူမှာ အိမ်ရှေ့မင်း (ယခင် ရေသည်ယောက်ျား) ဖြစ်ပြီး နားထောင်သူမှာ မိမိကိုယ်ကို စိတ်တွင်းဆင်ခြင်ပြောဆိုခြင်း ဖြစ်သည်။ နေရာနှင့်အချိန်မှာ ဗာရာဏသီ ဥယျာဉ်တော်အတွင်း မှူးမတ်ဗိုလ်ပါများ ဆိတ်ငြိမ်နေခိုက် ဥဒယမင်းကြီးက မိမိပေါင်ထက်၌ စက်တော်ခေါ်နေချိန် ဖြစ်သည်။ စကားစပ်အကျယ်မှာ အိမ်ရှေ့မင်းသည် တစ်ပြည်လုံးကို တစ်ပါးတည်းအုပ်စိုးလိုသော လောဘဇောတက်ကာ မင်းကြီးအား သန်လျက်ဖြင့် လုပ်ကြံရန် ကြံစည်မိသော်လည်း မွဲတေလှသော မိမိအား အိမ်ရှေ့မင်းအရာနှင့် ပြည်တစ်ဝက်ပေးသနားခဲ့သည့် အနန္တကျေးဇူးရှင်ကို ကျေးဇူးကန်းခြင်း (‘ဝက်စားကျင်းကော်’) ပြုလျှင် မသင့်တော်ကြောင်း ကျေးဇူးတရားကို ပြန်လည်ဆင်ခြင်၍ တွန့်ဆုတ်နေခြင်း ဖြစ်သည်။ ‘ဝက်စားကျင်းကော်’ ဟူသော တင်စားအလင်္ကာနှင့် ဇာတ်ကောင်၏ စိတ်ပဋိပက္ခကို ပေါ်လွင်စေသည်။ (၅ မှတ်)",
+    "အမှတ်ပေးစည်းမျဉ်း (၁၀ မှတ် = ၅ မှတ် × ၂ ပုဒ်) — တစ်ပုဒ်ချင်းစီအတွက်: ကျမ်းကိုးနှင့် အခန်း ၁ မှတ် + ပြောသူ/နားထောင်သူ ၁ မှတ် + နေရာနှင့်အချိန် ၁ မှတ် + စကားစပ်အကျယ် ၁ မှတ် + စာပေအနုပညာ/ဇာတ်ကောင်သုံးသပ်ချက် ၁ မှတ်။"
+  ],
+  [
+    "မေးခွန်း (၉) — စာစီစာကုံး",
+    20,
+    "‘စည်းကမ်းရှိသော ကျောင်းသားလူငယ်နှင့် နိုင်ငံတော်ဖွံ့ဖြိုးတိုးတက်ရေး’ ဟူသော ခေါင်းစဉ်ဖြင့် စာစီစာကုံးတစ်ပုဒ် ရေးသားပါ။\n(ပေးထားချက် — နိဒါန်း၊ စည်းကမ်း၏ အဓိပ္ပာယ်နှင့် အရေးပါပုံ၊ ကျောင်းသားလူငယ်တို့ လိုက်နာအပ်သော စည်းကမ်းများ [စာသင်ခန်း၊ အချိန်၊ ပတ်ဝန်းကျင်]၊ စည်းကမ်းရှိသော လူငယ်များက နိုင်ငံတော်ဖွံ့ဖြိုးရေးကို အထောက်အကူပြုပုံ၊ နိဂုံး)",
+    "နမူနာ စာစီစာကုံး လမ်းညွှန်အချက်အလက်များ —\n• နိဒါန်း — “စည်းကမ်းသည် လူ၏တန်ဖိုး” ဟူသော ဆိုရိုးစကားနှင့်အညီ လူ့အဖွဲ့အစည်းနှင့် နိုင်ငံတော် ငြိမ်းချမ်းဖွံ့ဖြိုးရန် စည်းကမ်းသည် အခြေခံအုတ်မြစ်ဖြစ်ပြီး ယနေ့ကျောင်းသားလူငယ်များသည် အနာဂတ်နိုင်ငံတော်၏ ခေါင်းဆောင်ကောင်းများ ဖြစ်ကြသည်။\n• စာကိုယ် (၁) စည်းကမ်း၏သဘော — စည်းကမ်းဟူသည် မိမိကိုယ်တိုင် အသိစိတ်ဖြင့် လိုက်နာထိန်းသိမ်းအပ်သော ကိုယ်ကျင့်တရားနှင့် စနစ်တကျနေထိုင်မှုဖြစ်သည်။ ဒေါက်တာကျော်စိန်၏ ‘စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း’ တွင် ဖော်ပြသကဲ့သို့ ကိုယ့်ကိုယ်ကိုယ် ထိန်းချုပ်နိုင်မှုနှင့် တာဝန်ယူတတ်မှုသည် စည်းကမ်းရှိသူ၏ အဓိကလက္ခဏာဖြစ်သည်။\n• စာကိုယ် (၂) ကျောင်းသားလူငယ်တို့ လိုက်နာရမည့်စည်းကမ်းများ — အချိန်ကိုလေးစား၍ နေ့စဉ်စာကျက်ချိန်စနစ်တကျထားခြင်း၊ ကျောင်းစည်းကမ်းနှင့် ဆရာမိဘတို့၏ ဆုံးမဩဝါဒကို ရိုသေလိုက်နာခြင်း၊ အမှိုက်စနစ်တကျစွန့်ပစ်၍ ပတ်ဝန်းကျင်သန့်ရှင်းရေးထိန်းသိမ်းခြင်း၊ ယာဉ်စည်းကမ်း လမ်းစည်းကမ်းနှင့် ဒစ်ဂျစ်တယ်နည်းပညာသုံးစွဲမှုစည်းကမ်းများကို လိုက်နာခြင်း။\n• စာကိုယ် (၃) နိုင်ငံတော်ဖွံ့ဖြိုးရေးနှင့် ဆက်စပ်မှု — စည်းကမ်းရှိသော လူငယ်များ ပေါများလာသည့်အခါ အချိန်နှင့်အရင်းအမြစ် လေလွင့်မှုနည်းပါးပြီး ပညာရေး၊ စီးပွားရေးနှင့် လူမှုရေးနယ်ပယ်အသီးသီးတွင် ယုံကြည်စိတ်ချရသော စွမ်းဆောင်ရည်မြင့်မားသည့် နိုင်ငံသားကောင်းများ ပေါ်ထွန်းလာမည်ဖြစ်သည်။\n• နိဂုံး — ထို့ကြောင့် ကျောင်းသားလူငယ်တိုင်း ယနေ့မှစ၍ မိမိကိုယ်တိုင် စည်းကမ်းလိုက်နာကျင့်သုံးကြခြင်းဖြင့် မိမိဘဝတိုးတက်ရုံသာမက ခေတ်မီဖွံ့ဖြိုးတိုးတက်သော နိုင်ငံတော်ကြီးကို အတူတကွ တည်ဆောက်ကြပါစို့။",
+    "အမှတ်ပေးစည်းမျဉ်း (၂၀ မှတ်) — နိဒါန်း ၃ မှတ် (ခေါင်းစဉ်နှင့် ချိတ်ဆက်ဖွင့်ဆိုပုံ)၊ စာကိုယ်အချက်အလက်ပြည့်စုံမှု ၈ မှတ် (စည်းကမ်းအဓိပ္ပာယ်၊ ကျောင်းသားစည်းကမ်းများ၊ နိုင်ငံဖွံ့ဖြိုးရေးအကျိုးပြုပုံ)၊ အစီအစဉ်နှင့် အဆက်အစပ် ၄ မှတ် (စည်းလုံးညီညွတ်မှု + အဆက်အစပ်ပြေပြစ်မှု)၊ ရေးဟန်နှင့် သတ်ပုံမှန်ကန်မှု ၃ မှတ်၊ နိဂုံး ၂ မှတ်။"
+  ]
+];
+
+let started = false, paused = false, finished = false;
+let remainingSec = 180 * 60;
+let timerId = null;
+
+const clockEl = document.getElementById('clock');
+const startBtn = document.getElementById('startBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const peekBtn = document.getElementById('peekBtn');
+const introCard = document.getElementById('introCard');
+const paperForm = document.getElementById('paper');
+const questionsBox = document.getElementById('questionsBox');
+const resultBox = document.getElementById('resultBox');
+
+function formatClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function buildPaper() {
+  questionsBox.replaceChildren();
+
+  const banA = document.createElement('div');
+  banA.className = 'sec-banner';
+  banA.innerHTML = '<h2>အပိုင်း (က) — ဓမ္မဓိဋ္ဌာန်မေးခွန်းများ (၂၀ မှတ်)</h2><p>မေးခွန်း (၁) သတ်ပုံ (၅ မှတ်) · မေးခွန်း (၂) ခက်ဆစ် (၅ မှတ်) · မေးခွန်း (၃) အပြော/အရေး/ရေးဟန် နှင့် စာပေဗဟုသုတ (၁၀ မှတ်)</p>';
+  questionsBox.append(banA);
+
+  const groups = [
+    { title: 'မေးခွန်း (၁) သတ်ပုံ — ၅ မှတ်', start: 0, end: 5 },
+    { title: 'မေးခွန်း (၂) ခက်ဆစ် — ၅ မှတ်', start: 5, end: 10 },
+    { title: 'မေးခွန်း (၃) အပြော/အရေး/ရေးဟန် နှင့် စာပေဗဟုသုတ — ၁၀ မှတ်', start: 10, end: 20 }
+  ];
+
+  groups.forEach(g => {
+    const sec = document.createElement('section');
+    sec.className = 'card';
+    const h = document.createElement('h2');
+    h.textContent = g.title;
+    sec.append(h);
+    for (let i = g.start; i < g.end; i++) {
+      const [cat, q, opts] = OBJ[i];
+      const blk = document.createElement('div');
+      blk.className = 'q-block';
+      const qt = document.createElement('div');
+      qt.className = 'q-title';
+      qt.textContent = (i + 1) + '။ ' + q;
+      blk.append(qt);
+      opts.forEach((opt, j) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'check-item';
+        const r = document.createElement('input');
+        r.type = 'radio';
+        r.name = 'obj_' + i;
+        r.value = String(j);
+        lbl.append(r, document.createTextNode(opt));
+        blk.append(lbl);
+      });
+      sec.append(blk);
+    }
+    questionsBox.append(sec);
+  });
+
+  const banB = document.createElement('div');
+  banB.className = 'sec-banner';
+  banB.innerHTML = '<h2>အပိုင်း (ခ) — ရေးသားဖြေဆိုရန် မေးခွန်းများ (၈၀ မှတ်)</h2><p>မေးခွန်းအားလုံးကို ပြည့်စုံရှင်းလင်းစွာ ဖြေဆိုပါ။ အဖြေလွှာအပ်ပြီးလျှင် နမူနာအဖြေနှင့် အမှတ်ပေးစည်းမျဉ်းအပြည့်အစုံဖြင့် တိုက်ဆိုင်စစ်ဆေးနိုင်ပါသည်။</p>';
+  questionsBox.append(banB);
+
+  WRITTEN.forEach(([title, marks, prompt, model, rubric], idx) => {
+    const sec = document.createElement('section');
+    sec.className = 'card';
+    const h = document.createElement('h2');
+    h.textContent = title + ' ';
+    const pill = document.createElement('span');
+    pill.className = 'mark-pill';
+    pill.textContent = marks + ' မှတ်';
+    h.append(pill);
+    const p = document.createElement('div');
+    p.className = 'written-q';
+    p.textContent = prompt;
+    const ta = document.createElement('textarea');
+    ta.className = 'ans-box';
+    ta.id = 'wr_' + idx;
+    ta.placeholder = 'ဤနေရာတွင် ဖြေဆိုရေးသားပါ...';
+    ta.setAttribute('aria-label', title);
+
+    const det = document.createElement('details');
+    det.className = 'model-details';
+    const sum = document.createElement('summary');
+    sum.textContent = 'နမူနာအဖြေနှင့် အမှတ်ပေးစည်းမျဉ်း ဖွင့်ကြည့်ရန် (လေ့လာရန်)';
+    const body = document.createElement('div');
+    body.className = 'model-body';
+    body.textContent = model;
+    const rbox = document.createElement('div');
+    rbox.className = 'rubric-box';
+    const rs = document.createElement('strong');
+    rs.textContent = '★ ';
+    rbox.append(rs, document.createTextNode(rubric));
+    body.append(rbox);
+    det.append(sum, body);
+
+    sec.append(h, p, ta, det);
+    questionsBox.append(sec);
+  });
+}
+
+function startExam() {
+  if (started) return;
+  started = true;
+  introCard.hidden = true;
+  paperForm.hidden = false;
+  startBtn.disabled = true;
+  pauseBtn.hidden = false;
+  peekBtn.hidden = true;
+  buildPaper();
+  timerId = setInterval(() => {
+    if (paused || finished) return;
+    remainingSec = Math.max(0, remainingSec - 1);
+    clockEl.textContent = formatClock(remainingSec);
+    if (remainingSec <= 600) clockEl.classList.add('warn');
+    if (remainingSec === 0) finishExam();
+  }, 1000);
+}
+
+function finishExam() {
+  if (finished) return;
+  finished = true;
+  clearInterval(timerId);
+  pauseBtn.disabled = true;
+
+  let objScore = 0;
+  const objResults = OBJ.map(([cat, q, opts, ans, exp], i) => {
+    const sel = document.querySelector('input[name="obj_' + i + '"]:checked');
+    const chosen = sel ? Number(sel.value) : -1;
+    const ok = chosen === ans;
+    if (ok) objScore++;
+    return { i, q, opts, ans, chosen, ok, exp };
+  });
+
+  paperForm.querySelectorAll('input, textarea, button').forEach(el => { el.disabled = true; });
+
+  resultBox.hidden = false;
+  resultBox.replaceChildren();
+
+  const hero = document.createElement('div');
+  hero.className = 'summary-hero';
+  const h2 = document.createElement('h2');
+  h2.textContent = '၂၀၂၅–၂၀၂၆ ခန့်မှန်းမေးခွန်းလွှာ (က) — အဖြေစစ်ဆေးချက်နှင့် နမူနာအဖြေလွှာ';
+  const totalLine = document.createElement('p');
+  totalLine.id = 'grandTotal';
+  totalLine.style.cssText = 'font-size:1.2rem;font-weight:800;margin:6px 0;';
+  const gradeLine = document.createElement('div');
+  gradeLine.id = 'gradeBand';
+  gradeLine.className = 'summary-pill';
+  hero.append(h2, totalLine, gradeLine);
+  resultBox.append(hero);
+
+  // Section A review
+  const cardA = document.createElement('section');
+  cardA.className = 'card';
+  const hA = document.createElement('h2');
+  hA.textContent = 'အပိုင်း (က) အလိုအလျောက် စစ်ဆေးချက် — ' + objScore + ' / 20 မှတ်';
+  cardA.append(hA);
+  objResults.forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'q-fb ' + (r.ok ? 'good' : 'bad');
+    div.style.marginBottom = '8px';
+    const userTxt = r.chosen >= 0 ? r.opts[r.chosen] : 'မဖြေဆိုပါ';
+    div.textContent = (r.i + 1) + '။ ' + (r.ok ? '✓ ' : '✕ ') + r.q + ' — မိမိအဖြေ: ' + userTxt + ' | အဖြေမှန်: ' + r.opts[r.ans] + ' (' + r.exp + ')';
+    cardA.append(div);
+  });
+  resultBox.append(cardA);
+
+  // Section B review with toggleable model answers & rubrics
+  const cardB = document.createElement('section');
+  cardB.className = 'card';
+  const hB = document.createElement('h2');
+  hB.textContent = 'အပိုင်း (ခ) နမူနာအဖြေ၊ အမှတ်ပေးစည်းမျဉ်းနှင့် မိမိကိုယ်ကို အမှတ်ပေးစစ်ဆေးရန် (၈၀ မှတ်)';
+  const toggleAllRow = document.createElement('div');
+  toggleAllRow.style.marginBottom = '12px';
+  const toggleAllBtn = document.createElement('button');
+  toggleAllBtn.type = 'button';
+  toggleAllBtn.className = 'btn btn-outline';
+  let allOpen = true;
+  toggleAllBtn.textContent = 'နမူနာအဖြေအားလုံး ပိတ်မည်';
+  toggleAllBtn.onclick = () => {
+    allOpen = !allOpen;
+    cardB.querySelectorAll('details.model-details').forEach(d => { d.open = allOpen; });
+    toggleAllBtn.textContent = allOpen ? 'နမူနာအဖြေအားလုံး ပိတ်မည်' : 'နမူနာအဖြေအားလုံး ဖွင့်ကြည့်မည်';
+  };
+  toggleAllRow.append(toggleAllBtn);
+  cardB.append(hB, toggleAllRow);
+
+  const scoreInputs = [];
+  WRITTEN.forEach(([title, marks, prompt, model, rubric], idx) => {
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const t = document.createElement('div');
+    t.className = 'q-title';
+    t.textContent = title + ' (' + marks + ' မှတ်)';
+    const userVal = (document.getElementById('wr_' + idx)?.value || '').trim();
+    const echo = document.createElement('div');
+    echo.className = 'student-echo';
+    echo.textContent = 'မိမိဖြေဆိုချက် — ' + (userVal || '(ရေးသားဖြေဆိုထားခြင်း မရှိပါ)');
+
+    const det = document.createElement('details');
+    det.className = 'model-details';
+    det.open = true;
+    const sum = document.createElement('summary');
+    sum.textContent = 'နမူနာအဖြေနှင့် အမှတ်ပေးစည်းမျဉ်း ဖွင့်/ပိတ်မည်';
+    const body = document.createElement('div');
+    body.className = 'model-body';
+    body.textContent = model;
+    const rbox = document.createElement('div');
+    rbox.className = 'rubric-box';
+    const rs = document.createElement('strong');
+    rs.textContent = '★ ';
+    rbox.append(rs, document.createTextNode(rubric));
+    body.append(rbox);
+    det.append(sum, body);
+
+    const srow = document.createElement('div');
+    srow.className = 'score-row';
+    const slbl = document.createElement('label');
+    slbl.textContent = 'မိမိအဖြေကို နမူနာအဖြေနှင့် တိုက်ဆိုင်၍ ရမှတ်ထည့်ပါ (၀ မှ ' + marks + ' မှတ်) — ';
+    const inp = document.createElement('input');
+    inp.type = 'number';
+    inp.min = '0';
+    inp.max = String(marks);
+    inp.step = '1';
+    inp.value = '0';
+    inp.oninput = updateTotal;
+    scoreInputs.push({ inp, max: marks });
+    srow.append(slbl, inp);
+
+    blk.append(t, echo, det, srow);
+    cardB.append(blk);
+  });
+  resultBox.append(cardB);
+
+  function updateTotal() {
+    const wSum = scoreInputs.reduce((acc, item) => {
+      const v = Math.max(0, Math.min(item.max, Math.floor(Number(item.inp.value) || 0)));
+      return acc + v;
+    }, 0);
+    const total = objScore + wSum;
+    totalLine.textContent = 'စုစုပေါင်းရမှတ် — ' + total + ' / 100 မှတ် (အပိုင်း က: ' + objScore + '/20 + အပိုင်း ခ: ' + wSum + '/80)';
+    let band = 'ထပ်မံလေ့ကျင့်ရန် (< ၄၀ မှတ်)';
+    if (total >= 80) band = '★ ဂုဏ်ထူးအဆင့် (၈၀ မှတ်နှင့်အထက်) — အထူးကောင်းမွန်ပါသည်!';
+    else if (total >= 60) band = '✓ ကျွမ်းကျင်အဆင့် (၆၀–၇၉ မှတ်) — ကောင်းမွန်ပါသည်!';
+    else if (total >= 40) band = '✓ အောင်မြင်အဆင့် (၄၀–၅၉ မှတ်)';
+    gradeLine.textContent = 'အဆင့်သတ်မှတ်ချက် — ' + band;
+  }
+
+  updateTotal();
+  resultBox.scrollIntoView({ behavior: 'smooth' });
+}
+
+startBtn.onclick = startExam;
+pauseBtn.onclick = () => {
+  paused = !paused;
+  pauseBtn.textContent = paused ? 'ဆက်လက်ဖြေဆိုမည်' : 'ခေတ္တရပ်မည်';
+};
+peekBtn.onclick = () => {
+  startExam();
+  finishExam();
+};
+paperForm.onsubmit = e => {
+  e.preventDefault();
+  finishExam();
+};
+</script>
+</body>
+</html>

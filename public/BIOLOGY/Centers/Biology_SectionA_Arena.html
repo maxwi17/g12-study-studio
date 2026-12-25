@@ -482,7 +482,7 @@
     <div class="topbar-inner">
       <a class="back-link" href="../index.html">← Biology Home</a>
       <div class="top-stats">
-        <span class="stat-chip" id="hdrSolved">Practice: 0 / 270</span>
+        <span class="stat-chip" id="hdrSolved">Practice: 0 / 300</span>
         <span class="stat-chip" id="hdrAcc">Accuracy: 0%</span>
         <span class="stat-chip" id="hdrBest">Sim Best: — / 30</span>
       </div>
@@ -491,17 +491,17 @@
 
   <header>
     <div class="wrap">
-      <span class="eyebrow">Myanmar Grade 12 Biology • Chapters 1–6 • 45 Qs per Chapter</span>
+      <span class="eyebrow">Myanmar Grade 12 Biology • Chapters 1–6 • 50 Qs per Chapter</span>
       <h1>Section A 30-Mark Speed Arena</h1>
-      <p>270 exam-grade True/False, Fill-in-the-Blank &amp; Multiple-Choice drills (90 each) targeting real 2024–2025 DME facts and traps + 30-Mark Timed Simulator.</p>
-      <p class="mm-sub">အခန်း (၁) မှ (၆) အထိ DME စာမေးပွဲပုံစံ Section A မေးခွန်း ၂၇၀ (T/F ၉၀ + Fill ၉၀ + MCQ ၉၀) နှင့် ၃၅ မိနစ် အမှတ် ၃၀ စမ်းသပ်စာမေးပွဲ။</p>
+      <p>300 exam-grade True/False, Fill-in-the-Blank &amp; Multiple-Choice drills (100 each) targeting real 2024–2026 DME facts and traps + 30-Mark Timed Simulator.</p>
+      <p class="mm-sub">အခန်း (၁) မှ (၆) အထိ DME စာမေးပွဲပုံစံ Section A မေးခွန်း ၃၀၀ (T/F ၁၀၀ + Fill ၁၀၀ + MCQ ၁၀၀) နှင့် ၃၅ မိနစ် အမှတ် ၃၀ စမ်းသပ်စာမေးပွဲ။</p>
     </div>
   </header>
 
   <main>
     <div class="mode-switch" role="tablist" aria-label="Arena modes">
       <button type="button" class="mode-btn active" data-mode="practice" role="tab" aria-selected="true">
-        Practice Mode (270 Qs)
+        Practice Mode (300 Qs)
         <span class="mode-sub">Filter by Chapter, Type &amp; Status • Instant EN/MM Explanations</span>
       </button>
       <button type="button" class="mode-btn" data-mode="sim" role="tab" aria-selected="false">
@@ -515,8 +515,8 @@
       <div class="card">
         <div class="summary-bar">
           <div>
-            <div class="score-big" id="pracScoreText">0 / 270 Checked (0 Correct)</div>
-            <div class="muted" id="pracSubText">Showing 270 questions • Click an option or type your answer to check immediately.</div>
+            <div class="score-big" id="pracScoreText">0 / 300 Checked (0 Correct)</div>
+            <div class="muted" id="pracSubText">Showing 300 questions • Click an option or type your answer to check immediately.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn btn-ghost" id="revealAllExpBtn">Show/Hide Explanations</button>
@@ -527,20 +527,20 @@
         <div class="filter-block" style="margin-top:14px">
           <div class="filter-row" id="typeFilters">
             <span class="filter-label">Type</span>
-            <button type="button" class="pill active" data-type="ALL">All (270)</button>
-            <button type="button" class="pill" data-type="tf">True / False (90)</button>
-            <button type="button" class="pill" data-type="fill">Fill-in-the-Blank (90)</button>
-            <button type="button" class="pill" data-type="mcq">MCQ (90)</button>
+            <button type="button" class="pill active" data-type="ALL">All (300)</button>
+            <button type="button" class="pill" data-type="tf">True / False (100)</button>
+            <button type="button" class="pill" data-type="fill">Fill-in-the-Blank (100)</button>
+            <button type="button" class="pill" data-type="mcq">MCQ (100)</button>
           </div>
           <div class="filter-row" id="chFilters">
             <span class="filter-label">Chapter</span>
             <button type="button" class="pill active" data-ch="ALL">All Ch 1–6</button>
-            <button type="button" class="pill" data-ch="1">Ch 1 (45)</button>
-            <button type="button" class="pill" data-ch="2">Ch 2 (45)</button>
-            <button type="button" class="pill" data-ch="3">Ch 3 (45)</button>
-            <button type="button" class="pill" data-ch="4">Ch 4 (45)</button>
-            <button type="button" class="pill" data-ch="5">Ch 5 (45)</button>
-            <button type="button" class="pill" data-ch="6">Ch 6 (45)</button>
+            <button type="button" class="pill" data-ch="1">Ch 1 (50)</button>
+            <button type="button" class="pill" data-ch="2">Ch 2 (50)</button>
+            <button type="button" class="pill" data-ch="3">Ch 3 (50)</button>
+            <button type="button" class="pill" data-ch="4">Ch 4 (50)</button>
+            <button type="button" class="pill" data-ch="5">Ch 5 (50)</button>
+            <button type="button" class="pill" data-ch="6">Ch 6 (50)</button>
           </div>
           <div class="filter-row" id="statusFilters">
             <span class="filter-label">Status</span>
@@ -604,7 +604,7 @@
       6: 'Ch 6: Biodiversity & Conservation'
     };
 
-    // ==================== 90 TRUE / FALSE QUESTIONS (15 per chapter) ====================
+    // ==================== 100 TRUE / FALSE QUESTIONS ====================
     const TF_BANK = [
       // Ch 1 (9)
       { id: 'TF01', ch: 1, q: 'Olericulture is the branch of horticulture concerned with growing and harvesting grapes.', ans: false,
@@ -899,10 +899,42 @@
         mm: 'ခါကာဘိုရာဇီနှင့် အလောင်းတော်ကဿပ အမျိုးသားဥယျာဉ်များသည် သဘာဝနေရင်းဒေသအတိုင်း ထိန်းသိမ်းသော In-situ conservation နေရာများဖြစ်သည်။' },
       { id: 'TF90', ch: 6, sec: '6.4', q: 'On the IUCN Red List, a species listed as Vulnerable faces a higher immediate risk of global extinction than one listed as Critically Endangered.', ans: false,
         exp: 'Critically Endangered (CR) represents the highest extinction risk among threatened categories, above Endangered (EN) and Vulnerable (VU).',
-        mm: 'IUCN Red List တွင် Critically Endangered သည် Vulnerable ထက် မျိုးသုဉ်းရန် အန္တရာယ်အမြင့်မားဆုံးအဆင့် ဖြစ်သည်။' }
+        mm: 'IUCN Red List တွင် Critically Endangered သည် Vulnerable ထက် မျိုးသုဉ်းရန် အန္တရာယ်အမြင့်မားဆုံးအဆင့် ဖြစ်သည်။' },
+
+      // 2026 Mandalay/Yangon High-Trap Pack (+10 TF: Ch 1 x2, Ch 2 x2, Ch 3 x1, Ch 4 x2, Ch 5 x1, Ch 6 x2)
+      { id: 'TF91', ch: 1, sec: '1.2', q: 'Wool is a natural plant fibre harvested primarily to weave light, breathable summer garments in tropical climates.', ans: false,
+        exp: '2026 Exam Trap! Wool is an ANIMAL fibre (protein fleece from sheep), NOT a plant fibre, and its heat-trapping air spaces make it suited for warm winter clothing rather than light summer wear.',
+        mm: '၂၀၂၆ စာမေးပွဲထောင်ချောက်! သိုးမွှေး (Wool) သည် အပင်အမျှင်မဟုတ်ဘဲ တိရစ္ဆာန်အမျှင် (Animal fibre) ဖြစ်ပြီး နွေရာသီအဝတ်မဟုတ်ဘဲ ဆောင်းရာသီအနွေးထည်များအတွက် အဓိကအသုံးပြုသည်။' },
+      { id: 'TF92', ch: 1, sec: '1.2', q: 'Algaculture encompasses the controlled cultivation of both microscopic microalgae and multicellular macroalgae (seaweeds).', ans: true,
+        exp: 'Algaculture is the branch of aquaculture that farms both microalgae (e.g., Spirulina, Chlorella) and macroalgae (seaweeds) for food, bio-products, and feed.',
+        mm: 'Algaculture သည် ရေညှိအသေးစား (Microalgae) နှင့် ရေမှော်ကြီးများ (Macroalgae/Seaweeds) နှစ်မျိုးစလုံးကို စနစ်တကျမွေးမြူစိုက်ပျိုးခြင်းဖြစ်သည်။' },
+      { id: 'TF93', ch: 2, sec: '2.1', q: 'During DNA replication, topoisomerase breaks hydrogen bonds to unzip the double helix while helicase relieves supercoiling tension ahead of the replication fork.', ans: false,
+        exp: '2026 Exam Trap! The roles are swapped: DNA helicase unwinds/unzips the double helix by breaking hydrogen bonds, whereas topoisomerase relieves supercoiling tension ahead of the fork.',
+        mm: '၂၀၂၆ စာမေးပွဲထောင်ချောက်! DNA Helicase က ဟိုက်ဒရိုဂျင်နှောင်ကြိုးများကိုဖြတ်၍ DNA ကြိုးကိုဖြေပေးပြီး Topoisomerase က Replication fork ရှေ့ဘက်ရှိ လိမ်ကျစ်တင်းအား (Supercoiling) ကို လျှော့ချပေးသည်။' },
+      { id: 'TF94', ch: 2, sec: '2.4', q: 'Golden Rice was genetically engineered to accumulate beta-carotene only in its green leaves, leaving the edible grain endosperm free of provitamin A.', ans: false,
+        exp: '2026 Exam Trap! Conventional rice already produces beta-carotene in green leaves; Golden Rice was specifically modified so the edible grain ENDOSPERM accumulates beta-carotene (provitamin A).',
+        mm: 'သာမန်စပါးပင်၏ အရွက်တွင် beta-carotene ရှိပြီးဖြစ်သော်လည်း Golden Rice ကို စားသုံးရသော ဆန်စေ့အတွင်းသား (Endosperm) ၌ beta-carotene ထုတ်လုပ်နိုင်ရန် မျိုးဗီဇပြုပြင်ထားခြင်းဖြစ်သည်။' },
+      { id: 'TF95', ch: 3, sec: '3.1', q: 'Mature xylem vessels consist of dead, hollow, lignified cells that lack transverse end walls so water flows through unbroken tubes.', ans: true,
+        exp: 'At maturity, xylem vessel elements lose their living cytoplasm and end walls, leaving hollow lignin-reinforced pipes that resist collapse under transpiration pull.',
+        mm: 'ရင့်မှည့်သော Xylem ရေကြောပြွန်များသည် အတွင်းပိုင်းဟောင်းလောင်းပေါက်ဖြစ်ပြီး ထိပ်ပိတ်နံရံ (End walls) မရှိသော ဆဲလ်အသေများဖြင့် တည်ဆောက်ထားသည်။' },
+      { id: 'TF96', ch: 4, sec: '4.1', q: 'In plant disease diagnosis, leaf wilting, chlorosis, and necrotic spots are classified as signs, whereas visible fungal mycelium or bacterial ooze are classified as symptoms.', ans: false,
+        exp: '2026 Exam Trap! The terms are reversed: host plant reactions (wilting, chlorosis, leaf spots, galls) are SYMPTOMS, while direct visible evidence of the pathogen itself (fungal mycelium/spores, bacterial ooze) are SIGNS.',
+        mm: '၂၀၂၆ စာမေးပွဲထောင်ချောက်! အပင်ညှိုးနွမ်းခြင်း၊ ရွက်ဝါခြင်းနှင့် အကွက်ဖြစ်ခြင်းတို့သည် Symptoms ဖြစ်ပြီး မှိုမျှင် သို့မဟုတ် ဘက်တီးရီးယားအရည်စိမ့်ထွက်မှုကဲ့သို့ ရောဂါပိုးကိုယ်တိုင်မြင်ရခြင်းမှာ Signs ဖြစ်သည်။' },
+      { id: 'TF97', ch: 4, sec: '4.2', q: 'Quinine extracted from Cinchona sp. bark is an antimalarial medicine used against Plasmodium infection rather than a treatment for encephalitis.', ans: true,
+        exp: '2026 Exam Trap! Quinine from Cinchona bark specifically treats malaria (caused by Plasmodium transmitted by female Anopheles mosquitoes), NOT encephalitis.',
+        mm: 'Cinchona အပင်အခေါက်မှ ထုတ်ယူရရှိသော Quinine သည် ဦးနှောက်ရောင်ရောဂါ (Encephalitis) အတွက်မဟုတ်ဘဲ ငှက်ဖျားရောဂါ (Malaria) ကုသဆေးဖြစ်သည်။' },
+      { id: 'TF98', ch: 5, sec: '5.1', q: 'Among the five classical plant growth regulators, ethylene is the only phytohormone that exists naturally as a gas.', ans: true,
+        exp: 'Unlike auxins, gibberellins, cytokinins, and abscisic acid, ethylene (C₂H₄) is the ONLY gaseous plant hormone, diffusing through air spaces to coordinate fruit ripening and abscission.',
+        mm: 'အဓိကအပင်ဟော်မုန်း (၅) မျိုးအနက် Ethylene သည် သဘာဝအတိုင်း ဓာတ်ငွေ့အသွင်ဖြင့်တည်ရှိသော တစ်ခုတည်းသော အပင်ဟော်မုန်း (Gaseous phytohormone) ဖြစ်သည်။' },
+      { id: 'TF99', ch: 6, sec: '6.2', q: 'Pangolins hold a unique place in vertebrate conservation because they are the only completely scaleless mammals on Earth.', ans: false,
+        exp: '2026 Exam Trap! Read "scaleless" vs "scaly" carefully: pangolins are the ONLY SCALY mammals on Earth, protected by overlapping keratin scales that make them heavily targeted by illegal wildlife trade.',
+        mm: '၂၀၂၆ စာမေးပွဲထောင်ချောက်! Scaleless (အကြေးခွံမဲ့) မဟုတ်ပါ—သင်းခွေချပ် (Pangolins) များသည် ကမ္ဘာပေါ်တွင် အကြေးခွံပါရှိသော တစ်ခုတည်းသော နို့တိုက်သတ္တဝါ (Only scaly mammals) ဖြစ်သည်။' },
+      { id: 'TF100', ch: 6, sec: '6.2', q: 'Geochelone platynota, the endemic Burmese star tortoise native to Myanmar’s dry zone, is classified as Critically Endangered.', ans: true,
+        exp: 'Geochelone platynota (Burmese star tortoise) is endemic to Myanmar’s central dry zone (e.g., Minzontaung Wildlife Sanctuary) and is listed as Critically Endangered (CR) due to habitat loss and illegal trade.',
+        mm: 'မြန်မာနိုင်ငံအလယ်ပိုင်း အပူပိုင်းဒေသဌာနေရင်း မြန်မာ့ကြယ်လိပ် (Geochelone platynota) သည် မျိုးသုဉ်းလုနီးပါးအန္တရာယ်ရှိသော (Critically Endangered) မျိုးစိတ်ဖြစ်သည်။' }
     ];
 
-    // ==================== 90 FILL-IN-THE-BLANK QUESTIONS (15 per chapter) ====================
+    // ==================== 100 FILL-IN-THE-BLANK QUESTIONS ====================
     const FILL_BANK = [
       // Ch 1 (8)
       { id: 'FB01', ch: 1, q: 'The scientific cultivation and harvesting of grapes is called ________.',
@@ -1287,10 +1319,52 @@
       { id: 'FB90', ch: 6, sec: '6.4', q: 'The global conservation body whose acronym is ________ publishes the authoritative Red List of Threatened Species.',
         display: 'IUCN', accept: ['iucn'],
         exp: 'The International Union for Conservation of Nature (IUCN) tracks global extinction risk across plants, fungi, and animals.',
-        mm: 'ကမ္ဘာ့မျိုးသုဉ်းအန္တရာယ်ရှိမျိုးစိတ်စာရင်း (Red List) ကို ထုတ်ပြန်သောအဖွဲ့အစည်းအတိုကောက်မှာ IUCN ဖြစ်သည်။' }
+        mm: 'ကမ္ဘာ့မျိုးသုဉ်းအန္တရာယ်ရှိမျိုးစိတ်စာရင်း (Red List) ကို ထုတ်ပြန်သောအဖွဲ့အစည်းအတိုကောက်မှာ IUCN ဖြစ်သည်။' },
+
+      // 2026 Mandalay/Yangon High-Trap Pack (+10 Fill: Ch 1 x2, Ch 2 x1, Ch 3 x2, Ch 4 x1, Ch 5 x2, Ch 6 x2)
+      { id: 'FB91', ch: 1, sec: '1.2', q: 'Organic agricultural fertilizer made from livestock processing by-products of dried animal blood and ground bones is commonly called ________.',
+        display: 'blood and bone', accept: ['blood and bone', 'blood & bone', 'blood and bone meal', 'blood and bone fertilizer'],
+        exp: 'Blood and bone is a natural organic fertilizer from livestock by-products supplying soil nitrogen (from blood) and phosphorus/calcium (from bone).',
+        mm: 'တိရစ္ဆာန်သွေးခြောက်နှင့် အရိုးမှုန့်တို့မှ ပြုလုပ်သော သဘာဝမြေဩဇာကို Blood and bone ဟုခေါ်ပြီး နိုက်ထရိုဂျင်နှင့် ဖော့စဖရပ် ကြွယ်ဝသည်။' },
+      { id: 'FB92', ch: 1, sec: '1.2', q: 'The cardiac heart-regulating medicine digitalin (digoxin) is extracted specifically from the ________ of the foxglove plant (Digitalis purpurea).',
+        display: 'leaves', accept: ['leaves', 'leaf', 'dried leaves'],
+        exp: '2026 Exam Trap! Digitalis cardiac drugs come from the LEAVES of Digitalis purpurea (foxglove), whereas quinine comes from Cinchona tree bark.',
+        mm: 'နှလုံးရောဂါကုသဆေး Digitalin ကို Digitalis purpurea (Foxglove) အပင်၏ အရွက် (Leaves) များမှ ထုတ်ယူရရှိသည်။' },
+      { id: 'FB93', ch: 2, sec: '2.2', q: 'At translation initiation, the initiator tRNA carrying methionine recognizes the mRNA start codon AUG via the complementary anticodon ________.',
+        display: 'UAC', accept: ['UAC', '3-UAC-5', "3'-UAC-5'", '3′-UAC-5′', '3′–UAC–5′'],
+        exp: 'In RNA base-pairing (A pairs with U, U with A, G with C), the complementary tRNA anticodon for 5′-AUG-3′ is 3′-UAC-5′ (not TAC).',
+        mm: 'RNA တွင် T မပါဘဲ U ပါဝင်သောကြောင့် Start codon ဖြစ်သော AUG နှင့် တွဲဖက်မည့် tRNA anticodon မှာ UAC ဖြစ်သည် (TAC မဟုတ်ပါ)။' },
+      { id: 'FB94', ch: 3, sec: '3.2', q: 'The root water-transport pathway in which water moves from cell to cell through living cytoplasm interconnected by plasmodesmata is the ________ pathway.',
+        display: 'symplast', accept: ['symplast', 'symplastic', 'symplastic pathway'],
+        exp: 'Water crosses root cortex via the non-living cell-wall apoplast pathway, the living cytoplasmic symplast pathway (through plasmodesmata), or the transmembrane pathway.',
+        mm: 'Plasmodesmata များဖြင့် ဆက်သွယ်နေသော သက်ရှိဆဲလ်ဆိုက်တိုပလာဇမ်အတွင်းမှတစ်ဆင့် ရေရွေ့လျားသောလမ်းကြောင်းကို Symplast pathway ဟုခေါ်သည်။' },
+      { id: 'FB95', ch: 3, sec: '3.7', q: 'Located in the wall of the right atrium, the natural pacemaker that initiates myogenic heartbeats without external nerve input is the ________.',
+        display: 'sinoatrial node', accept: ['sinoatrial node', 'sa node', 'san', 'pacemaker', 'sino-atrial node'],
+        exp: 'Cardiac muscle is myogenic because the sinoatrial (SA) node spontaneously generates rhythmic electrical impulses that spread across both atria.',
+        mm: 'ညာဘက်အပေါ်ခန်းနံရံတွင်ရှိပြီး အပြင်အာရုံကြောလှုံ့ဆော်မှုမလိုဘဲ နှလုံးခုန်နှုန်းကို စတင်ပေးသော သဘာဝ Pacemaker မှာ Sinoatrial node (SA node) ဖြစ်သည်။' },
+      { id: 'FB96', ch: 4, sec: '4.1', q: 'Plant-parasitic nematodes pierce host root cell walls and extract cell sap using a hollow, needle-like mouthpart called a ________.',
+        display: 'stylet', accept: ['stylet', 'mouth stylet', 'spear'],
+        exp: 'Root-knot and other plant-parasitic nematodes inject secretions and withdraw nutrients from plant cells via a specialized hollow stylet.',
+        mm: 'အပင်ကပ်ပါးသန်ကောင်ငယ် (Nematodes) များသည် အပင်ဆဲလ်နံရံကို ဖောက်ထွင်း၍ ဆဲလ်ရည်စုပ်ယူရန် အပ်ပုံသဏ္ဌာန် ပါးစပ်အင်္ဂါ (Stylet) ကို အသုံးပြုသည်။' },
+      { id: 'FB97', ch: 5, sec: '5.2', q: 'In seeds such as pea and maize, elongation of the epicotyl keeps the cotyledons below the soil surface during ________ germination.',
+        display: 'hypogeal', accept: ['hypogeal', 'hypogeal germination'],
+        exp: '2026 Exam Trap! Hypogeal germination keeps cotyledons BELOW ground (e.g., pea, maize), whereas epigeal germination pushes cotyledons ABOVE ground (e.g., bean).',
+        mm: 'ပဲစေ့နှင့် ပြောင်းဖူးစေ့များကဲ့သို့ စေ့ရွက် (Cotyledons) များ မြေကြီးအောက်တွင် ကျန်နေခဲ့သော အညှောက်ပေါက်ခြင်းကို Hypogeal germination ဟုခေါ်သည်။' },
+      { id: 'FB98', ch: 5, sec: '5.4', q: 'While parasympathetic postganglionic fibres release acetylcholine during rest-and-digest states, most sympathetic postganglionic fibres release ________ during fight-or-flight responses.',
+        display: 'noradrenaline', accept: ['noradrenaline', 'norepinephrine'],
+        exp: '2026 Exam Trap! Sympathetic postganglionic nerves release noradrenaline (norepinephrine) to raise heart rate and alertness, opposing parasympathetic acetylcholine.',
+        mm: 'Parasympathetic အာရုံကြောများက Acetylcholine ထုတ်လွှတ်သော်လည်း Sympathetic အာရုံကြောအများစုက Noradrenaline (Norepinephrine) ကို ထုတ်လွှတ်သည်။' },
+      { id: 'FB99', ch: 6, sec: '6.2', q: 'The scientific name of Myanmar’s critically endangered endemic Burmese star tortoise, conserved in dry-zone sanctuaries such as Minzontaung, is ________.',
+        display: 'Geochelone platynota', accept: ['Geochelone platynota', 'G. platynota'],
+        exp: 'Geochelone platynota (Burmese star tortoise) is endemic to Myanmar’s central dry zone and faces severe poaching pressure for the illegal exotic pet and food trade.',
+        mm: 'မင်းစုံတောင်ဘေးမဲ့တောကဲ့သို့ မြန်မာ့အပူပိုင်းဒေသတွင် ထိန်းသိမ်းထားသော မျိုးသုဉ်းလုနီးပါး မြန်မာ့ကြယ်လိပ်၏ သိပ္ပံအမည်မှာ Geochelone platynota ဖြစ်သည်။' },
+      { id: 'FB100', ch: 6, sec: '6.2', q: 'Protected by overlapping keratin scales, ________ are the world’s only truly scaly mammals and are heavily poached in illegal wildlife trade.',
+        display: 'pangolins', accept: ['pangolins', 'pangolin', 'Manis', 'Manis spp.', 'Manis spp'],
+        exp: 'Pangolins (Manis spp.) are the ONLY scaly mammals on Earth (NOT scaleless) and are listed as Critically Endangered due to trafficking for their scales and meat.',
+        mm: 'ထပ်နေသော Keratin အကြေးခွံများဖုံးအုပ်ထားသည့် သင်းခွေချပ် (Pangolins) များသည် ကမ္ဘာပေါ်တွင် အကြေးခွံပါသော တစ်ခုတည်းသော နို့တိုက်သတ္တဝါဖြစ်သည်။' }
     ];
 
-    // ==================== 90 MULTIPLE CHOICE QUESTIONS (15 per chapter) ====================
+    // ==================== 100 MULTIPLE CHOICE QUESTIONS ====================
     const MCQ_BANK = [
       // Ch 1 (8)
       { id: 'MC01', ch: 1, q: 'Which branch of horticulture focuses specifically on growing vegetables for human consumption?',
@@ -1675,7 +1749,94 @@
       { id: 'MC90', ch: 6, sec: '6.4', q: 'Which Myanmar Wildlife Sanctuary is renowned for conserving Ayeyarwady Delta mangrove forests and estuarine crocodiles?',
         opts: ['Hkakaborazi National Park', 'Nat Ma Taung National Park', 'Indawgyi Lake Wildlife Sanctuary', 'Meinmahla Kyun Wildlife Sanctuary'], ans: 3,
         exp: 'Meinmahla Kyun Wildlife Sanctuary in the Ayeyarwady Delta protects vital coastal mangroves, estuarine crocodiles, and migratory waterbirds.',
-        mm: 'ဧရာဝတီမြစ်ဝကျွန်းပေါ်ရှိ မိန်းမလှကျွန်းဘေးမဲ့တော (Meinmahla Kyun Wildlife Sanctuary) သည် ဒီရေတောများနှင့် ရေငန်မိကျောင်းများကို ထိန်းသိမ်းရာနေရာဖြစ်သည်။' }
+        mm: 'ဧရာဝတီမြစ်ဝကျွန်းပေါ်ရှိ မိန်းမလှကျွန်းဘေးမဲ့တော (Meinmahla Kyun Wildlife Sanctuary) သည် ဒီရေတောများနှင့် ရေငန်မိကျောင်းများကို ထိန်းသိမ်းရာနေရာဖြစ်သည်။' },
+
+      // 2026 Mandalay/Yangon High-Trap Pack (+10 MCQ: Ch 1 x1, Ch 2 x2, Ch 3 x2, Ch 4 x2, Ch 5 x2, Ch 6 x1)
+      { id: 'MC91', ch: 1, sec: '1.2', q: 'Which horticulture classification accurately pairs each branch with its specific crop focus?',
+        opts: [
+          'Olericulture = grapes; Viticulture = vegetables; Fruiticulture = cut flowers',
+          'Fruiticulture (Pomology) = fruit crops; Olericulture = vegetable crops; Viticulture = grape cultivation',
+          'Viticulture = timber trees; Olericulture = aquatic algae; Fruiticulture = cereal grains',
+          'Olericulture = cotton fibres; Fruiticulture = livestock feed; Viticulture = medicinal bark'
+        ], ans: 1,
+        exp: '2026 Exam Trap! Fruiticulture (pomology) grows fruits, olericulture grows vegetables, and viticulture grows grapes—avoid swapping olericulture and viticulture.',
+        mm: 'Fruiticulture (Pomology) သည် သစ်သီးဝလံ၊ Olericulture သည် ဟင်းသီးဟင်းရွက်နှင့် Viticulture သည် စပျစ်စိုက်ပျိုးခြင်းဖြစ်သည်။' },
+      { id: 'MC92', ch: 2, sec: '2.1', q: 'Ahead of the advancing DNA replication fork, which enzyme relieves supercoiling tension by transiently cutting and rejoining the DNA backbone?',
+        opts: ['DNA topoisomerase', 'DNA helicase', 'RNA primase', 'Peptidyl transferase'], ans: 0,
+        exp: '2026 Exam Trap! DNA topoisomerase relieves supercoiling strain ahead of the fork, whereas DNA helicase unwinds the double helix by breaking hydrogen bonds.',
+        mm: 'DNA Topoisomerase သည် Replication fork ရှေ့ဘက်ရှိ DNA ကြိုးများ လိမ်ကျစ်တင်းမာမှု (Supercoiling) ကို လျှော့ချပေးပြီး Helicase က ကြိုးနှစ်ကြိုးကို ခွဲပေးသည်။' },
+      { id: 'MC93', ch: 2, sec: '2.1', q: 'If a wrongly paired nucleotide escapes DNA polymerase proofreading during replication, how does the cellular mismatch repair mechanism fix it?',
+        opts: [
+          'Ribosomes splice out the entire chromosome and replace it with mRNA',
+          'RNA primase converts thymine bases directly into uracil to restore pairing',
+          'Repair enzymes detect helix distortion on the new strand, excise the error segment, DNA polymerase fills the gap, and DNA ligase seals the nick',
+          'Topoisomerase reverses the replication fork back to the original centromere'
+        ], ans: 2,
+        exp: 'Post-replication DNA mismatch repair detects the mispaired distortion on the newly synthesized strand, excises the flawed segment, resynthesizes the correct bases via DNA polymerase, and seals the backbone with DNA ligase.',
+        mm: 'Mismatch repair သည် မှားယွင်းတွဲဖက်မိသော ကြိုးအသစ်အပိုင်းကို ရှာဖွေဖြတ်ထုတ်ပြီး DNA polymerase ဖြင့် ပြန်ဖြည့်ကာ DNA ligase ဖြင့် ပြန်ဆက်ပေးသည်။' },
+      { id: 'MC94', ch: 3, sec: '3.7', q: 'Which statement correctly combines the myogenic property of mammalian cardiac muscle with the structure of the left ventricle?',
+        opts: [
+          'Cardiac muscle contracts only on conscious brain commands, and both ventricles have identical wall thickness',
+          'Cardiac muscle fatigues rapidly after each systole, and the right ventricle pumps blood to the entire body',
+          'Cardiac muscle consists of voluntary skeletal fibres, and the left ventricle sends blood solely to the lungs',
+          'Cardiac muscle initiates its own rhythmic impulses via the SA node, and the left ventricle has a thicker muscular wall than the right to pump blood around the entire systemic circulation'
+        ], ans: 3,
+        exp: 'Cardiac muscle is myogenic (self-exciting via the SA node) and fatigue-resistant, while the left ventricle has a much thicker myocardium than the right ventricle to generate high systemic pressure.',
+        mm: 'နှလုံးကြွက်သားသည် SA node မှ ကိုယ်တိုင်ခုန်နှုန်းစတင်သော Myogenic ဖြစ်ပြီး ဘယ်ဘက်အောက်ခန်း (Left ventricle) သည် တစ်ကိုယ်လုံးသို့ သွေးညှစ်ပို့ရန် ညာဘက်ထက် နံရံပိုထူသည်။' },
+      { id: 'MC95', ch: 3, sec: '3.1', q: 'Which combination of structural features makes mature xylem vessels highly effective conduits for upward water transport?',
+        opts: [
+          'Living cytoplasm packed with chloroplasts and adjacent companion cells',
+          'Perforated sieve plates across every end wall with thin non-lignified sides',
+          'Dead hollow lumens with completely lost end walls and strong lignin-thickened walls',
+          'Contractile smooth muscle layers with internal pocket valves'
+        ], ans: 2,
+        exp: 'Mature xylem vessels are dead, hollow cells with no end walls (forming continuous tubes) and waterproof lignin reinforcement to withstand negative transpiration tension.',
+        mm: 'ရင့်မှည့်သော Xylem ပြွန်များသည် ထိပ်ပိတ်နံရံ (End walls) မရှိသော ဟောင်းလောင်းပေါက် ဆဲလ်အသေများဖြစ်ပြီး Lignin ဖြင့် ခိုင်ခံ့အောင် တည်ဆောက်ထားသည်။' },
+      { id: 'MC96', ch: 4, sec: '4.1', q: 'A farmer examining infected crop leaves sees white powdery fungal mycelium on the surface alongside severe wilting and leaf yellowing. How are these two findings correctly classified?',
+        opts: [
+          'White fungal mycelium = symptom; wilting and yellowing = sign',
+          'White fungal mycelium = sign; wilting and yellowing = symptom',
+          'Both white fungal mycelium and leaf yellowing are abiotic signs',
+          'Both white fungal mycelium and leaf wilting are purely genetic symptoms'
+        ], ans: 1,
+        exp: '2026 Exam Trap! Direct physical evidence of the pathogen itself (fungal mycelium/spores, bacterial ooze) is a SIGN, whereas the host plant’s visible reaction (wilting, chlorosis, necrosis) is a SYMPTOM.',
+        mm: 'အရွက်ပေါ်ရှိ အဖြူရောင်မှိုမျှင် (ရောဂါပိုးကိုယ်တိုင်မြင်ရခြင်း) သည် Sign ဖြစ်ပြီး အပင်ညှိုးနွမ်းခြင်းနှင့် ရွက်ဝါခြင်း (အပင်၏တုံ့ပြန်လက္ခဏာ) မှာ Symptom ဖြစ်သည်။' },
+      { id: 'MC97', ch: 4, sec: '4.2', q: 'Which disease–treatment/cause statement is scientifically accurate according to the Grade 12 Biology textbook?',
+        opts: [
+          'Quinine from Cinchona sp. bark treats malaria (not encephalitis), while angina is chest pain caused by narrowed coronary arteries',
+          'Quinine from Cinchona sp. bark is the primary cure for viral encephalitis rather than malaria',
+          'Malaria is caused by plant-parasitic nematodes feeding through a hollow stylet',
+          'Angina is caused by excess ethylene gas building up in the human lungs'
+        ], ans: 0,
+        exp: 'Quinine extracted from Cinchona bark is an antimalarial medicine against Plasmodium (not encephalitis), and angina results from restricted oxygenated blood flow to heart muscle due to coronary atherosclerosis.',
+        mm: 'Cinchona အခေါက်မှရသော Quinine သည် ဦးနှောက်ရောင်ရောဂါမဟုတ်ဘဲ ငှက်ဖျားရောဂါ (Malaria) ကုသဆေးဖြစ်ပြီး Angina မှာ နှလုံးသွေးကြောကျဉ်းခြင်းကြောင့် ရင်ဘတ်အောင့်ခြင်းဖြစ်သည်။' },
+      { id: 'MC98', ch: 5, sec: '5.1', q: 'Why is coconut milk (liquid endosperm) frequently added to laboratory plant tissue culture media?',
+        opts: [
+          'It releases gaseous ethylene to trigger immediate leaf abscission',
+          'It contains concentrated abscisic acid to enforce permanent seed dormancy',
+          'It supplies animal noradrenaline to accelerate root nerve impulses',
+          'It is naturally rich in cytokinins that stimulate rapid cell division (cytokinesis) and shoot growth'
+        ], ans: 3,
+        exp: '2026 Exam Trap! Coconut milk is famously rich in cytokinin, the plant growth regulator that promotes cell division (cytokinesis) and delays leaf senescence.',
+        mm: 'အုန်းရည်နု (Coconut milk) တွင် ဆဲလ်ပွားများမှု (Cytokinesis) ကို လှုံ့ဆော်ပေးသော Cytokinin အပင်ဟော်မုန်း ကြွယ်ဝစွာပါဝင်သည်။' },
+      { id: 'MC99', ch: 5, sec: '5.4', q: 'Which contrast accurately compares the sympathetic and parasympathetic divisions of the autonomic nervous system?',
+        opts: [
+          'Sympathetic releases acetylcholine to slow the heart; Parasympathetic releases noradrenaline to dilate pupils',
+          'Sympathetic releases noradrenaline to raise heart rate and dilate pupils; Parasympathetic releases acetylcholine to slow heart rate and stimulate digestion',
+          'Sympathetic controls voluntary skeletal limbs; Parasympathetic controls voluntary speech muscles',
+          'Both divisions release insulin exclusively to keep blood pressure permanently zero'
+        ], ans: 1,
+        exp: 'Sympathetic postganglionic fibres release noradrenaline ("fight-or-flight": ↑ heart rate, pupil dilation), whereas parasympathetic fibres release acetylcholine ("rest-and-digest": ↓ heart rate, ↑ digestion).',
+        mm: 'Sympathetic စနစ်က Noradrenaline ထုတ်လွှတ်၍ နှလုံးခုန်မြန်စေပြီး သူငယ်အိမ်ကျယ်စေကာ Parasympathetic စနစ်က Acetylcholine ထုတ်လွှတ်၍ နှလုံးခုန်နှေးစေကာ အစာချေမှုကို အားပေးသည်။' },
+      { id: 'MC100', ch: 6, sec: '6.2', q: 'Which statement accurately describes two flagship threatened animals in Myanmar biodiversity conservation?',
+        opts: [
+          'Geochelone platynota is a marine dolphin of the Andaman Sea, and pangolins are scaleless reptiles',
+          'Both Geochelone platynota and pangolins are invasive alien species introduced for agriculture',
+          'Geochelone platynota is Myanmar’s critically endangered endemic Burmese star tortoise, and pangolins are the world’s only scaly mammals',
+          'Pangolins are the only scaleless mammals in Asia, and Burmese star tortoises live solely in polar ice caps'
+        ], ans: 2,
+        exp: '2026 Exam Trap! Geochelone platynota is Myanmar’s Critically Endangered endemic Burmese star tortoise, and pangolins are the ONLY SCALY mammals on Earth (NOT scaleless).',
+        mm: 'Geochelone platynota သည် မြန်မာ့ဌာနေရင်း မျိုးသုဉ်းလုနီးပါး မြန်မာ့ကြယ်လိပ်ဖြစ်ပြီး သင်းခွေချပ် (Pangolins) များသည် ကမ္ဘာပေါ်တွင် အကြေးခွံပါသော တစ်ခုတည်းသော နို့တိုက်သတ္တဝါများဖြစ်သည်။' }
     ];
 
     const ALL_QUESTIONS = [

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { SUBJECTS_BY_ID } from "./data/curriculum";
 import { COPY } from "./data/i18n";
 import { loadStudioState, saveStudioState } from "./utils/storage";
+import { getStreakState, recordStudyActivity } from "./utils/streak";
 import { TopNav } from "./components/TopNav";
 import { HomeView } from "./components/HomeView";
 import { SubjectView } from "./components/SubjectView";
@@ -14,6 +15,7 @@ import { OfflineModal } from "./components/OfflineModal";
 
 export default function App() {
   const [state, setState] = useState(() => loadStudioState());
+  const [streakState, setStreakState] = useState(() => getStreakState());
   const [activeTab, setActiveTab] = useState("home");
   const [selectedSubjectId, setSelectedSubjectId] = useState(null);
   const [activeItem, setActiveItem] = useState(null);
@@ -35,6 +37,20 @@ export default function App() {
     document.documentElement.setAttribute("data-theme", state.theme);
     saveStudioState(state);
   }, [state]);
+
+  // Refresh streak state if the user returns on a new local day
+  useEffect(() => {
+    const syncStreak = () => setStreakState(getStreakState());
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") syncStreak();
+    };
+    window.addEventListener("focus", syncStreak);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("focus", syncStreak);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
 
   // Listen for online/offline transitions & native phone install prompt
   useEffect(() => {
@@ -115,6 +131,9 @@ export default function App() {
 
   const handleOpenItem = useCallback((item) => {
     setActiveItem(item);
+    if (item?.kind === "chapter" || item?.kind === "center" || item?.kind === "exam") {
+      setStreakState(recordStudyActivity(item.kind));
+    }
     setState((prev) => ({
       ...prev,
       recentIds: [item.id, ...prev.recentIds.filter((id) => id !== item.id)].slice(0, 12),
@@ -250,6 +269,7 @@ export default function App() {
         {activeTab === "home" && !selectedSubject && (
           <HomeView
             state={state}
+            streakState={streakState}
             onSelectSubject={handleSelectSubject}
             onOpenItem={handleOpenItem}
             onUpdateExamDate={handleUpdateExamDate}

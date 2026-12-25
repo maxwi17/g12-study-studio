@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { ALL_ITEMS, ITEMS_BY_ID, SUBJECTS, getSubjectItems } from "../data/curriculum";
 import { SubjectIcon } from "./SubjectIcon";
+import { DailyMissionCard } from "./DailyMissionCard";
 
 function computeDaysLeft(dateStr) {
   if (!dateStr) return null;
@@ -29,6 +30,7 @@ function formatReadableDate(dateStr) {
 
 export function HomeView({
   state,
+  streakState,
   onSelectSubject,
   onOpenItem,
   onUpdateExamDate,
@@ -194,6 +196,16 @@ export function HomeView({
           </div>
         </button>
       </section>
+
+      {/* Daily Study Streak & 15-Minute Mission */}
+      <DailyMissionCard
+        streakState={streakState}
+        recentIds={state.recentIds}
+        onSelectSubject={onSelectSubject}
+        onOpenItem={onOpenItem}
+        onNavigateTab={onNavigateTab}
+        lang={lang}
+      />
 
       {/* Six Subjects */}
       <section aria-label="Six Grade 12 subjects">
