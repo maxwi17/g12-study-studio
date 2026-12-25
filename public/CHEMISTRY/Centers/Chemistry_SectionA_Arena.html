@@ -247,6 +247,7 @@
     .tag-id { background: var(--teal-deep); color: #ffffff; }
     .tag-type { background: #e1f1f2; color: var(--teal-mid); }
     .tag-ch { background: #edf5f7; color: #245764; border-radius: 999px; border: 1px solid #d1e4e8; }
+    .tag-sec { background: #f3f8f9; color: #3d6975; border-radius: 999px; border: 1px solid #d7e6ea; font-weight: 600; font-size: 11.5px; }
     .tag-res { margin-left: auto; border-radius: 999px; }
     .tag-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
     .tag-err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
@@ -482,7 +483,7 @@
     <div class="topbar-inner">
       <a class="back-link" href="../index.html">← Chemistry Home</a>
       <div class="top-stats">
-        <span class="stat-chip" id="hdrSolved">Practice: 0 / 150</span>
+        <span class="stat-chip" id="hdrSolved">Practice: 0 / 270</span>
         <span class="stat-chip" id="hdrAcc">Accuracy: 0%</span>
         <span class="stat-chip" id="hdrBest">Sim Best: — / 30</span>
       </div>
@@ -493,15 +494,15 @@
     <div class="wrap">
       <span class="eyebrow">Myanmar Grade 12 Chemistry • Chapters 1–8</span>
       <h1>Section A Speed Arena</h1>
-      <p>150 exam-grade True/False, Fill-in-the-Blank &amp; Multiple-Choice drills + 30-Mark Timed National Exam Simulator.</p>
-      <p class="mm-sub">အခန်း (၁) မှ (၈) အထိ DME စာမေးပွဲပုံစံ Section A မေးခွန်း ၁၅၀ နှင့် ၃၅ မိနစ် အမှတ် ၃၀ စမ်းသပ်စာမေးပွဲ။</p>
+      <p>270 exam-grade True/False, Fill-in-the-Blank &amp; Multiple-Choice drills + 30-Mark Timed National Exam Simulator.</p>
+      <p class="mm-sub">အခန်း (၁) မှ (၈) အထိ DME စာမေးပွဲပုံစံ Section A မေးခွန်း ၂၇၀ (၉၀ T/F + ၉၀ Fill + ၉၀ MCQ) နှင့် ၃၅ မိနစ် အမှတ် ၃၀ စမ်းသပ်စာမေးပွဲ။</p>
     </div>
   </header>
 
   <main>
     <div class="mode-switch" role="tablist" aria-label="Arena modes">
       <button type="button" class="mode-btn active" data-mode="practice" role="tab" aria-selected="true">
-        Practice Mode (150 Qs)
+        Practice Mode (270 Qs)
         <span class="mode-sub">Filter by Chapter &amp; Type • Instant Bilingual Explanations</span>
       </button>
       <button type="button" class="mode-btn" data-mode="sim" role="tab" aria-selected="false">
@@ -515,8 +516,8 @@
       <div class="card">
         <div class="summary-bar">
           <div>
-            <div class="score-big" id="pracScoreText">0 / 150 Checked (0 Correct)</div>
-            <div class="muted" id="pracSubText">Showing 150 questions • Click an option or type your answer to check immediately.</div>
+            <div class="score-big" id="pracScoreText">0 / 270 Checked (0 Correct)</div>
+            <div class="muted" id="pracSubText">Showing 270 questions • Click an option or type your answer to check immediately.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn btn-ghost" id="revealAllExpBtn">Show/Hide Explanations</button>
@@ -527,10 +528,10 @@
         <div class="filter-block" style="margin-top:14px">
           <div class="filter-row" id="typeFilters">
             <span class="filter-label">Type</span>
-            <button type="button" class="pill active" data-type="ALL">All (150)</button>
-            <button type="button" class="pill" data-type="tf">True / False (50)</button>
-            <button type="button" class="pill" data-type="fill">Fill-in-the-Blank (50)</button>
-            <button type="button" class="pill" data-type="mcq">MCQ (50)</button>
+            <button type="button" class="pill active" data-type="ALL">All (270)</button>
+            <button type="button" class="pill" data-type="tf">True / False (90)</button>
+            <button type="button" class="pill" data-type="fill">Fill-in-the-Blank (90)</button>
+            <button type="button" class="pill" data-type="mcq">MCQ (90)</button>
           </div>
           <div class="filter-row" id="chFilters">
             <span class="filter-label">Chapter</span>
@@ -608,7 +609,7 @@
       8: 'Ch 8: Organic, IR & Polymers'
     };
 
-    // ==================== 50 TRUE / FALSE QUESTIONS ====================
+    // ==================== 90 TRUE / FALSE QUESTIONS ====================
     const TF_BANK = [
       // Ch 1 (7)
       { id: 'TF01', ch: 1, q: 'An ammonia (NH₃) molecule has a tetrahedral molecular shape.', ans: false,
@@ -774,10 +775,147 @@
         mm: 'Photodegradable ပလတ်စတစ်များသည် နေရောင်ခြည် (အလင်း) ဖြင့် ပြိုကွဲပျက်စီးနိုင်သည်။' },
       { id: 'TF50', ch: 8, q: 'Amino acids are linked together by covalent peptide bonds to form proteins.', ans: true,
         exp: 'Condensation between the −COOH of one amino acid and the −NH₂ of another forms a covalent peptide (−CONH−) bond.',
-        mm: 'Amino acid များသည် covalent peptide bond များဖြင့် ချိတ်ဆက်ကာ ပရိုတင်းများ ဖြစ်ပေါ်သည်။' }
+        mm: 'Amino acid များသည် covalent peptide bond များဖြင့် ချိတ်ဆက်ကာ ပရိုတင်းများ ဖြစ်ပေါ်သည်။' },
+
+      // ==================== EXPANSION: +40 SECTION-TAGGED T/F (+5 PER CHAPTER) ====================
+      // Ch 1 Expansion (+5)
+      { id: 'TF51', ch: 1, sec: '1.3', q: 'The octet rule does not apply to d-block (transition) elements or to electron-deficient molecules such as BF₃.', ans: true,
+        exp: 'Transition metals use d-orbitals beyond an octet, while boron in BF₃ is stable with only 6 valence electrons around the central atom.',
+        mm: 'Octet rule သည် d-block ဒြပ်စင်များနှင့် အီလက်ထရွန် ၆ လုံးသာရှိသော BF₃ ကဲ့သို့မော်လီကျူးများတွင် မသက်ရောက်ပါ။' },
+      { id: 'TF52', ch: 1, sec: '1.2', q: 'Because both contain aluminium and a halogen, AlCl₃ and AlF₃ are equally ionic compounds.', ans: false,
+        exp: 'The electronegativity difference for Al–Cl is 1.5 (< 1.8), making AlCl₃ covalent, whereas Al–F has a difference of 2.5 (> 1.8), making AlF₃ ionic.',
+        mm: 'Al–Cl ၏ electronegativity ခြားနားချက် ၁.၅ (< ၁.၈) ဖြစ်၍ AlCl₃ သည် covalent ဖြစ်ပြီး AlF₃ (ခြားနားချက် ၂.၅) သာ ionic ဖြစ်သည်။' },
+      { id: 'TF53', ch: 1, sec: '1.3', q: 'In PCl₅ and SF₆, the central phosphorus and sulphur atoms strictly obey the octet rule with eight valence electrons.', ans: false,
+        exp: 'Both PCl₅ (10 valence electrons around P) and SF₆ (12 valence electrons around S) are classic expanded-octet exceptions.',
+        mm: 'PCl₅ (၁၀ လုံး) နှင့် SF₆ (၁၂ လုံး) တို့သည် octet ထက်ကျော်လွန်သော expanded octet ခြွင်းချက်များ ဖြစ်ကြသည်။' },
+      { id: 'TF54', ch: 1, sec: '1.5', q: 'Metals are malleable and ductile because layers of positive metal ions can slide past each other without breaking the delocalised sea of electrons.', ans: true,
+        exp: 'Non-directional metallic bonding keeps positive cations bound to the mobile electron sea even when hammered or drawn into wires.',
+        mm: 'သတ္တုအိုင်ယွန်အလွှာများ လျှောရွေ့သွားသော်လည်း delocalised electron များက ဆက်လက်စွဲထားနိုင်၍ ထုနိုင်ဆွဲဆန့်နိုင်သည်။' },
+      { id: 'TF55', ch: 1, sec: '1.3', q: 'According to VSEPR theory, bond pair–bond pair repulsion is stronger than lone pair–lone pair repulsion.', ans: false,
+        exp: 'Repulsion strength decreases in the order: lone pair–lone pair > lone pair–bond pair > bond pair–bond pair.',
+        mm: 'VSEPR သီအိုရီအရ တွန်းကန်အားအစီအစဉ်မှာ lone pair–lone pair > lone pair–bond pair > bond pair–bond pair ဖြစ်သည်။' },
+
+      // Ch 2 Expansion (+5)
+      { id: 'TF56', ch: 2, sec: '2.1', q: 'When heat energy is transferred into a chemical system at constant pressure, the enthalpy of the system decreases.', ans: false,
+        exp: 'Absorbing heat at constant pressure increases the enthalpy of the system (ΔH = q_p > 0).',
+        mm: 'ဖိအားကိန်းသေအောက်တွင် စနစ်အတွင်းသို့ အပူစီးဝင်ပါက enthalpy တန်ဖိုး တိုးလာသည် (ΔH > 0)။' },
+      { id: 'TF57', ch: 2, sec: '2.1', q: 'Photosynthesis is an endothermic process that converts sunlight into chemical energy stored in carbohydrates.', ans: true,
+        exp: 'Green plants absorb solar energy to convert CO₂ and H₂O into glucose (carbohydrates) and O₂, storing energy in chemical bonds.',
+        mm: 'Photosynthesis သည် နေရောင်ခြည်စွမ်းအင်ကို စုပ်ယူကာ ကာဗိုဟိုက်ဒရိတ်အတွင်း ဓာတုစွမ်းအင်အဖြစ် သိုလှောင်သော endothermic ဖြစ်စဉ်ဖြစ်သည်။' },
+      { id: 'TF58', ch: 2, sec: '2.2', q: 'Neutralising any strong monoprotic acid with any strong base in dilute aqueous solution gives approximately −57.3 kJ mol⁻¹ per mole of water formed.', ans: true,
+        exp: 'All strong acid–strong base neutralisations reduce to the same net ionic reaction H⁺(aq) + OH⁻(aq) → H₂O(l) with ΔH°n ≈ −57.3 kJ mol⁻¹.',
+        mm: 'အားကောင်းအက်ဆစ်နှင့် အားကောင်းဘေ့စ် ဓာတ်ပြယ်မှုတိုင်းသည် H⁺ + OH⁻ → H₂O ဖြစ်၍ ΔH°n ≈ −57.3 kJ mol⁻¹ ခန့် တူညီသည်။' },
+      { id: 'TF59', ch: 2, sec: '2.1', q: 'Thermal decomposition of calcium carbonate (CaCO₃(s) → CaO(s) + CO₂(g)) requires continuous heat input and is endothermic.', ans: true,
+        exp: 'Strong heating must be supplied continuously to break bonds in CaCO₃, so ΔH > 0 (endothermic).',
+        mm: 'CaCO₃ ကို အပူဖြင့် ဖြိုခွဲခြင်းသည် အပူစဉ်ဆက်မပြတ်ပေးရသော endothermic ဓာတ်ပြုမှုဖြစ်သည်။' },
+      { id: 'TF60', ch: 2, sec: '2.2', q: 'A simple polystyrene coffee-cup calorimeter measures aqueous reaction heats at constant volume rather than constant pressure.', ans: false,
+        exp: 'A coffee-cup calorimeter is open to atmospheric pressure and measures enthalpy change at constant pressure; a sealed bomb calorimeter operates at constant volume.',
+        mm: 'Coffee-cup calorimeter သည် ဖိအားကိန်းသေ (constant pressure) တွင် တိုင်းတာပြီး bomb calorimeter သာ ထုထည်ကိန်းသေတွင် တိုင်းတာသည်။' },
+
+      // Ch 3 Expansion (+5)
+      { id: 'TF61', ch: 3, sec: '3.2', q: 'The speed of a chemical reaction is determined directly by its enthalpy change (ΔH) rather than its activation energy.', ans: false,
+        exp: 'Reaction rate depends on activation energy (Ea), not on ΔH; even highly exothermic reactions can be extremely slow if Ea is large.',
+        mm: 'ဓာတ်ပြုနှုန်းသည် ΔH အပေါ်မမူတည်ဘဲ activation energy (Ea) အပေါ်သာ အဓိကမူတည်သည်။' },
+      { id: 'TF62', ch: 3, sec: '3.1', q: 'Spontaneous ignition of white phosphorus in air and precipitation of silver chloride are very fast reactions, whereas iron rusting is slow.', ans: true,
+        exp: 'Ionic precipitation and white phosphorus combustion occur within seconds, while rusting of iron proceeds gradually over days or months.',
+        mm: 'ဖော့စဖရပ်အဖြူ မီးလောင်ခြင်းနှင့် AgCl အနည်ကျခြင်းတို့သည် အလွန်မြန်ပြီး သံချေးတက်ခြင်းသည် နှေးကွေးသောဓာတ်ပြုမှုဖြစ်သည်။' },
+      { id: 'TF63', ch: 3, sec: '3.3', q: 'Large lumps of calcium carbonate react faster with dilute hydrochloric acid than an equal mass of finely powdered calcium carbonate.', ans: false,
+        exp: 'Powdered solid exposes a much larger surface area to acid collisions, making the reaction markedly faster than with large lumps.',
+        mm: 'အမှုန့်ကြိတ်ထားသော CaCO₃ သည် မျက်နှာပြင်ဧရိယာပိုကျယ်၍ အတုံးကြီးများထက် ပိုမြန်စွာ ဓာတ်ပြုသည်။' },
+      { id: 'TF64', ch: 3, sec: '3.3', q: 'Increasing external pressure dramatically speeds up chemical reactions that involve only solids and aqueous solutions.', ans: false,
+        exp: 'Solids and liquids are nearly incompressible, so pressure changes significantly affect reaction rates only when gaseous reactants are involved.',
+        mm: 'ဖိအားပြောင်းလဲမှုသည် ဓာတ်ငွေ့ဓာတ်ပြုပစ္စည်းများပါဝင်သော ဓာတ်ပြုမှုများ၏ နှုန်းကိုသာ သိသိသာသာ သက်ရောက်သည်။' },
+      { id: 'TF65', ch: 3, sec: '3.3', q: 'Enzymes are highly specific biological protein catalysts that accelerate biochemical reactions at mild body temperatures.', ans: true,
+        exp: 'Enzymes lower activation energies of specific cellular reactions dramatically without requiring extreme heat or pressure.',
+        mm: 'အင်ဇိုင်းများသည် ခန္ဓာကိုယ်အပူချိန်တွင် ဇီဝဓာတ်ပြုမှုများကို မြန်ဆန်စေသော တိကျသည့် ဇီဝ catalyst များဖြစ်သည်။' },
+
+      // Ch 4 Expansion (+5)
+      { id: 'TF66', ch: 4, sec: '4.1', q: 'The sublimation of solid iodine crystals inside a sealed glass flask (I₂(s) ⇌ I₂(g)) is an example of a solid–vapour heterogeneous equilibrium.', ans: true,
+        exp: 'Solid iodine and violet iodine vapour coexist in two different phases inside a closed vessel at equal sublimation and deposition rates.',
+        mm: 'အလုံပိတ်ပုလင်းထဲရှိ I₂(s) ⇌ I₂(g) သည် အစိုင်အခဲနှင့် အငွေ့အခြေအနေနှစ်မျိုးပါသော heterogeneous equilibrium ဖြစ်သည်။' },
+      { id: 'TF67', ch: 4, sec: '4.1', q: 'In an irreversible reaction such as burning magnesium ribbon in air, the products readily recombine into the original reactants under the same conditions.', ans: false,
+        exp: 'Irreversible reactions proceed essentially in one direction until a reactant is exhausted and cannot easily reverse under the same conditions.',
+        mm: 'မဂ္ဂနီဆီယမ်မီးရှို့ခြင်းကဲ့သို့ irreversible ဓာတ်ပြုမှုသည် တစ်ဖက်တည်းသာသွားပြီး မူလပစ္စည်းအဖြစ် အလွယ်တကူပြန်မပြောင်းနိုင်ပါ။' },
+      { id: 'TF68', ch: 4, sec: '4.2', q: 'Continuously removing a product from an equilibrium mixture shifts the equilibrium position to the right to form more product.', ans: true,
+        exp: 'By Le Chatelier’s principle, lowering product concentration reduces the reverse rate, causing the net reaction to shift forward (right).',
+        mm: 'ထွက်ကုန်ကို စဉ်ဆက်မပြတ်ဖယ်ရှားပေးပါက Le Chatelier ဥပဒေသအရ ထွက်ကုန်ထပ်မံဖြစ်ပေါ်ရန် ညာဘက်သို့ ရွေ့လျားသည်။' },
+      { id: 'TF69', ch: 4, sec: '4.1', q: 'The thermal equilibrium CaCO₃(s) ⇌ CaO(s) + CO₂(g) is a homogeneous equilibrium because all substances share the same vessel.', ans: false,
+        exp: 'Because both solid and gaseous phases are present, this system is a heterogeneous equilibrium.',
+        mm: 'အစိုင်အခဲနှင့် ဓာတ်ငွေ့ အခြေအနေမတူသောကြောင့် CaCO₃(s) ⇌ CaO(s) + CO₂(g) သည် heterogeneous equilibrium ဖြစ်သည်။' },
+      { id: 'TF70', ch: 4, sec: '4.2', q: 'For an exothermic reversible reaction (ΔH < 0), raising the temperature increases both the equilibrium constant Keq and the equilibrium yield of products.', ans: false,
+        exp: 'Raising temperature favours the endothermic reverse direction, which shifts equilibrium left and decreases Keq.',
+        mm: 'Exothermic ဓာတ်ပြုမှုတွင် အပူချိန်တိုးပါက ဘယ်ဘက်သို့ပြန်ရွေ့ပြီး Keq နှင့် ထွက်ကုန်ပမာဏ လျော့ကျသည်။' },
+
+      // Ch 5 Expansion (+5)
+      { id: 'TF71', ch: 5, sec: '5.1', q: 'Arrhenius theory restricts acid–base behaviour to H⁺ and OH⁻ ions in water, whereas Brønsted–Lowry theory explains proton transfers even outside aqueous solutions.', ans: true,
+        exp: 'Brønsted–Lowry acid–base reactions (e.g. HCl(g) + NH₃(g) → NH₄Cl(s)) require only proton transfer, not necessarily water as solvent.',
+        mm: 'Arrhenius သည် ရေပျော်ရည်အတွင်းသာ သတ်မှတ်သော်လည်း Brønsted–Lowry သည် ရေမပါဘဲ ပရိုတွန်လွှဲပြောင်းမှုကိုပါ ရှင်းပြနိုင်သည်။' },
+      { id: 'TF72', ch: 5, sec: '5.3', q: 'Weak acids such as ethanoic acid (CH₃COOH) ionise 100% completely in dilute water and behave as strong electrolytes.', ans: false,
+        exp: 'Weak acids ionise only partially in water (CH₃COOH ⇌ H⁺ + CH₃COO⁻), making them weak electrolytes.',
+        mm: 'CH₃COOH ကဲ့သို့ အားနည်းအက်ဆစ်များသည် ရေတွင် တစ်စိတ်တစ်ပိုင်းသာ အိုင်ယွန်ခွဲ၍ weak electrolyte ဖြစ်သည်။' },
+      { id: 'TF73', ch: 5, sec: '5.5', q: 'The carbonic acid–hydrogencarbonate (H₂CO₃ / HCO₃⁻) buffer system helps keep human blood pH tightly regulated near 7.4.', ans: true,
+        exp: 'Blood buffers neutralise small amounts of metabolic acids or bases so enzymes and oxygen transport function safely near pH 7.4.',
+        mm: 'H₂CO₃ / HCO₃⁻ buffer စနစ်သည် လူ့သွေး၏ pH ကို 7.4 အနီးတွင် တည်ငြိမ်စေရန် ထိန်းသိမ်းပေးသည်။' },
+      { id: 'TF74', ch: 5, sec: '5.1', q: 'Aluminium chloride (AlCl₃) behaves as a Lewis base because its aluminium atom donates a lone pair of electrons.', ans: false,
+        exp: 'Aluminium in AlCl₃ has an incomplete octet (6 valence electrons) and accepts an electron pair, so AlCl₃ is a Lewis acid.',
+        mm: 'AlCl₃ ရှိ Al သည် အီလက်ထရွန်စုံကို လက်ခံနိုင်သောကြောင့် Lewis base မဟုတ်ဘဲ Lewis acid ဖြစ်သည်။' },
+      { id: 'TF75', ch: 5, sec: '5.2', q: 'Pure water heated to 60 °C has pH < 7 and is therefore classified as an acidic solution.', ans: false,
+        exp: 'Although Kw rises with temperature and pH drops below 7, pure water always has [H₃O⁺] = [OH⁻] and remains strictly neutral.',
+        mm: '60 °C တွင် ရေသန့်၏ pH သည် 7 အောက်ရောက်သော်လည်း [H₃O⁺] = [OH⁻] ဖြစ်နေဆဲမို့ ဓာတ်ပြယ် (neutral) သာဖြစ်သည်။' },
+
+      // Ch 6 Expansion (+5)
+      { id: 'TF76', ch: 6, sec: '6.2', q: 'The divalent ions Co²⁺, Ni²⁺, Cu²⁺, and Zn²⁺ are poor reducing agents because removing a third electron requires very high ionisation energy.', ans: true,
+        exp: 'Across the second half of the 3d series, increasing nuclear charge makes oxidation from +2 to +3 energetically unfavourable.',
+        mm: 'Co²⁺, Ni²⁺, Cu²⁺ နှင့် Zn²⁺ တို့သည် တတိယအီလက်ထရွန်ထုတ်ရန် စွမ်းအင်များစွာလိုအပ်၍ အားနည်းသော reducing agent များဖြစ်သည်။' },
+      { id: 'TF77', ch: 6, sec: '6.2', q: 'Vanadium (₂₃V, [Ar] 3d³ 4s²) is paramagnetic because it possesses three unpaired electrons in its 3d subshell.', ans: true,
+        exp: 'According to Hund’s rule, the three 3d electrons occupy separate orbitals with parallel spins, creating a net magnetic moment.',
+        mm: '₂₃V ၏ 3d orbital တွင် unpaired electron ၃ လုံးပါရှိသောကြောင့် paramagnetic ဖြစ်သည်။' },
+      { id: 'TF78', ch: 6, sec: '6.2', q: 'Compared with Group 1 alkali metals, 3d transition metals generally have lower melting points, lower densities, and weaker tensile strength.', ans: false,
+        exp: 'Strong metallic bonding involving both 4s and 3d electrons gives transition metals high melting points, high densities, lustre, and high tensile strength.',
+        mm: '3d transition metal များသည် Group 1 သတ္တုများထက် အရည်ပျော်မှတ်၊ သိပ်သည်းဆနှင့် ခိုင်ခံ့မှု များစွာပိုမြင့်သည်။' },
+      { id: 'TF79', ch: 6, sec: '6.3', q: 'Chromium, nickel, and copper are widely used in electroplating to protect underlying metals from corrosion and give a bright finish.', ans: true,
+        exp: 'Electroplating deposits thin, corrosion-resistant layers of Cr, Ni, or Cu onto steel and other metal parts.',
+        mm: 'Cr, Ni နှင့် Cu တို့ကို သံချေးကာကွယ်ရန်နှင့် တောက်ပစေရန် electroplating တွင် ကျယ်ပြန့်စွာသုံးသည်။' },
+      { id: 'TF80', ch: 6, sec: '6.1', q: 'Zinc (₃₀Zn) exhibits multiple coloured oxidation states (+1, +2, +3, and +4) in aqueous solution.', ans: false,
+        exp: 'Zinc exhibits only the +2 oxidation state (Zn²⁺, 3d¹⁰) in compounds, and its aqueous solutions are colourless.',
+        mm: 'Zn သည် +2 (Zn²⁺, 3d¹⁰) တစ်မျိုးတည်းသာ အဓိကပြပြီး ရေပျော်ရည်တွင် အရောင်မဲ့ဖြစ်သည်။' },
+
+      // Ch 7 Expansion (+5)
+      { id: 'TF81', ch: 7, sec: '7.1', q: 'Sulphur is an essential element in the biogeochemical cycle that forms part of biological proteins and vitamins.', ans: true,
+        exp: 'Sulphur-containing amino acids (such as cysteine and methionine) and key vitamins depend on the global sulphur cycle.',
+        mm: 'ဆာလ်ဖာ (Sulphur) သည် သက်ရှိများ၏ ပရိုတင်းနှင့် ဗီတာမင်များ ဖွဲ့စည်းရာတွင် မရှိမဖြစ်ပါဝင်သော ဒြပ်စင်ဖြစ်သည်။' },
+      { id: 'TF82', ch: 7, sec: '7.1', q: 'Earth’s atmosphere stores a greater total mass of carbon than rocks, geological sediments, and oceans combined.', ans: false,
+        exp: 'Most carbon on Earth is locked inside rocks and sediments; burning fossil fuels rapidly mobilises stored carbon into atmospheric CO₂.',
+        mm: 'ကမ္ဘာပေါ်ရှိ ကာဗွန်အများစုသည် ကျောက်တုံးနှင့် အနည်အနှစ်များအတွင်း သိုလှောင်ထားခြင်းဖြစ်သည်။' },
+      { id: 'TF83', ch: 7, sec: '7.3', q: 'Alpha (α) particles possess greater penetrating power through matter than beta (β) particles and gamma (γ) rays.', ans: false,
+        exp: 'Penetrating power increases in the order α < β < γ; heavy alpha particles are stopped by a sheet of paper or outer skin.',
+        mm: 'ထိုးဖောက်နိုင်စွမ်းအစီအစဉ်မှာ α < β < γ ဖြစ်ပြီး alpha အမှုန်သည် ထိုးဖောက်နိုင်စွမ်း အနည်းဆုံးဖြစ်သည်။' },
+      { id: 'TF84', ch: 7, sec: '7.2', q: 'Direct burning of industrial waste in excess oxygen to produce heat is known as pyrolysis.', ans: false,
+        exp: 'Direct burning with oxygen is incineration; pyrolysis is thermal decomposition of waste in the ABSENCE of oxygen.',
+        mm: 'အောက်ဆီဂျင်ဖြင့် တိုက်ရိုက်မီးရှို့ခြင်းသည် incineration ဖြစ်ပြီး အောက်ဆီဂျင်မပါဘဲ အပူဖြင့်ဖြိုခွဲခြင်းမှသာ pyrolysis ဖြစ်သည်။' },
+      { id: 'TF85', ch: 7, sec: '7.4', q: 'The 7 R’s of green environmental management—Rethink, Refuse, Reduce, Reuse, Repair, Regift, and Recycle—aim to minimise waste and resource depletion.', ans: true,
+        exp: 'Applying the 7 R’s reduces landfill burden, conserves raw materials, and lowers industrial pollution.',
+        mm: '7 R’s (Rethink, Refuse, Reduce, Reuse, Repair, Regift, Recycle) သည် အမှိုက်နှင့် သယံဇာတဖြုန်းတီးမှုကို လျှော့ချရန် ရည်ရွယ်သည်။' },
+
+      // Ch 8 Expansion (+5)
+      { id: 'TF86', ch: 8, sec: '8.1', q: 'Methoxyethane (CH₃OCH₂CH₃) is a colourless gas at room temperature (25 °C) because ether molecules cannot form intermolecular hydrogen bonds.', ans: true,
+        exp: 'Without O–H bonds for intermolecular H-bonding, methoxyethane boils near 7–11 °C and exists as a colourless gas at 25 °C.',
+        mm: 'Methoxyethane သည် မော်လီကျူးအချင်းချင်း H-bond မရှိ၍ ဆူမှတ်နိမ့်ပြီး အခန်းအပူချိန်တွင် အရောင်မဲ့ဓာတ်ငွေ့ဖြစ်သည်။' },
+      { id: 'TF87', ch: 8, sec: '8.1', q: 'Fehling’s solution is an acidic copper(II) reagent that reacts readily with ketones to form a reddish-brown precipitate.', ans: false,
+        exp: 'Fehling’s solution is an ALKALINE copper(II) solution that oxidises aldehydes (not ketones) to give a reddish-brown Cu₂O precipitate.',
+        mm: 'Fehling’s solution သည် အယ်လ်ကာလီပျော်ရည်ဖြစ်ပြီး ketone နှင့်ဓာတ်မပြုဘဲ aldehyde နှင့်သာ နီညိုရောင်အနည်ပေးသည်။' },
+      { id: 'TF88', ch: 8, sec: '8.3', q: 'Condensation polymers typically have higher molecular masses than addition polymers.', ans: false,
+        exp: 'Addition polymers usually grow to very high molecular masses, whereas condensation polymers generally have lower molecular masses.',
+        mm: 'Condensation polymer များသည် addition polymer များထက် မော်လီကျူးဒြပ်ထု ပိုနိမ့်လေ့ရှိသည်။' },
+      { id: 'TF89', ch: 8, sec: '8.2', q: 'In mass spectrometry, the molecular ion peak (M⁺) gives the relative molecular mass (Mr) of an organic compound.', ans: true,
+        exp: 'Removing one electron from a molecule produces the molecular ion M⁺, whose m/z ratio equals the compound’s relative molecular mass.',
+        mm: 'Mass spectrometry ရှိ M⁺ (molecular ion peak) သည် ဒြပ်ပေါင်း၏ relative molecular mass (Mr) ကို ဖော်ပြသည်။' },
+      { id: 'TF90', ch: 8, sec: '8.2', q: 'The very broad carboxylic acid O–H absorption band at 2500–3300 cm⁻¹ is also a prominent feature in the IR spectrum of ethanamide (CH₃CONH₂).', ans: false,
+        exp: 'Primary amides lack an O–H bond and instead display N–H stretching bands around 3300–3500 cm⁻¹, distinguishing them from carboxylic acids.',
+        mm: 'Amide များတွင် O–H စည်းနှောင်မှုမရှိ၍ 2500–3300 cm⁻¹ ကျယ်ပြန့်သော peak မပါဘဲ 3300–3500 cm⁻¹ တွင် N–H peak သာ တွေ့ရသည်။' }
     ];
 
-    // ==================== 50 FILL-IN-THE-BLANK QUESTIONS ====================
+    // ==================== 90 FILL-IN-THE-BLANK QUESTIONS ====================
     const FILL_BANK = [
       // Ch 1 (6)
       { id: 'FB01', ch: 1, q: 'The molecular shape of an ammonia (NH₃) molecule is __________.', display: 'trigonal pyramidal',
@@ -871,7 +1009,7 @@
         exp: 'Kp uses partial pressures (atm or Pa) of gaseous products over gaseous reactants.',
         mm: 'ဓာတ်ငွေ့များ၏ partial pressure ဖြင့် ဖော်ပြသော equilibrium ကိန်းသေမှာ Kp ဖြစ်သည်။' },
       { id: 'FB22', ch: 4, q: 'In N₂(g) + 3H₂(g) ⇌ 2NH₃(g), increasing total pressure shifts equilibrium to the __________ side.', display: 'right (product)',
-        accept: ['right', 'product', 'products', 'forward', 'ammonia'],
+        accept: ['right', 'product', 'products', 'forward', 'ammonia', 'right (product)'],
         exp: 'Left has 4 moles of gas; right has 2 moles of gas. Higher pressure favours fewer gas moles (right).',
         mm: 'ဓာတ်ငွေ့ mole နည်းသော ညာဘက် (ထွက်ကုန်ဘက်) သို့ ရွေ့လျားသည်။' },
       { id: 'FB23', ch: 4, q: 'In heterogeneous equilibrium expressions, pure solids and pure __________ are omitted.', display: 'liquids',
@@ -931,15 +1069,15 @@
         exp: 'All electron spins are paired, giving zero net magnetic moment (diamagnetic).',
         mm: 'အီလက်ထရွန်အားလုံး စုံတွဲနေပြီး သံလိုက်စက်ကွင်းမှ အနည်းငယ်တွန်းကန်ခံရသည်ကို diamagnetic ဟုခေါ်သည်။' },
       { id: 'FB36', ch: 6, q: 'The transition metal used as a catalyst in the hydrogenation of alkenes (e.g. making margarine) is __________.', display: 'nickel (Ni)',
-        accept: ['nickel', 'ni'],
+        accept: ['nickel', 'ni', 'nickel (ni)'],
         exp: 'Finely divided nickel catalyses the addition of H₂ across C=C double bonds.',
         mm: 'Alkene များကို hydrogenation လုပ်ရာတွင် နီကယ် (Ni) ကို catalyst အဖြစ် သုံးသည်။' },
       { id: 'FB37', ch: 6, q: 'Deficiency of the transition metal __________ in human blood leads to anaemia.', display: 'iron (Fe)',
-        accept: ['iron', 'fe'],
+        accept: ['iron', 'fe', 'iron (fe)'],
         exp: 'Iron is the central metal ion in haemoglobin required for oxygen transport.',
         mm: 'သံဓာတ် (Fe) ချို့တဲ့ပါက သွေးအားနည်းရောဂါ (anaemia) ဖြစ်ပွားသည်။' },
       { id: 'FB38', ch: 6, q: 'Wilson’s disease and Menkes disease are human disorders associated with abnormal metabolism of __________.', display: 'copper (Cu)',
-        accept: ['copper', 'cu'],
+        accept: ['copper', 'cu', 'copper (cu)'],
         exp: 'Wilson’s disease involves excess copper accumulation; Menkes disease involves copper deficiency.',
         mm: 'Wilson’s နှင့် Menkes ရောဂါများသည် ကြေးနီ (Cu) ဓာတ် ဇီဝဖြစ်စဉ်မူမမှန်ခြင်းနှင့် သက်ဆိုင်သည်။' },
 
@@ -993,10 +1131,187 @@
       { id: 'FB50', ch: 8, q: 'Aerobic bacterial oxidation (fermentation) of ethanol in air produces __________ acid (vinegar).', display: 'ethanoic',
         accept: ['ethanoic', 'ethanoic acid', 'acetic', 'acetic acid'],
         exp: 'Acetobacter bacteria oxidise C₂H₅OH + O₂ → CH₃COOH + H₂O.',
-        mm: 'လေထဲတွင် ဘက်တီးရီးယားဖြင့် ethanol ကို fermentation လုပ်လျှင် ethanoic acid (ရှာလကာရည်) ရရှိသည်။' }
+        mm: 'လေထဲတွင် ဘက်တီးရီးယားဖြင့် ethanol ကို fermentation လုပ်လျှင် ethanoic acid (ရှာလကာရည်) ရရှိသည်။' },
+
+      // ==================== EXPANSION: +40 SECTION-TAGGED FILL (+5 PER CHAPTER) ====================
+      // Ch 1 Expansion (+5)
+      { id: 'FB51', ch: 1, sec: '1.3', q: 'A covalent bond in which both shared electrons are donated by only one of the bonded atoms (as in NH₄⁺ and H₃O⁺) is called a __________ bond.', display: 'coordinate',
+        accept: ['coordinate', 'dative', 'coordinate covalent', 'dative covalent'],
+        exp: 'In a coordinate (dative) covalent bond, a lone pair from one atom is shared with an electron-deficient atom or ion.',
+        mm: 'အက်တမ်တစ်လုံးတည်းမှ အီလက်ထရွန်စုံတစ်ခုလုံးကို မျှဝေပေးသော covalent bond ကို coordinate (dative) bond ဟုခေါ်သည်။' },
+      { id: 'FB52', ch: 1, sec: '1.2', q: 'In a face-centred cubic (fcc) crystal structure, each particle has a coordination number of __________.', display: '12',
+        accept: ['12', 'twelve'],
+        exp: 'Face-centred cubic packing surrounds every atom with 12 equidistant nearest neighbours (vs 6 for simple cubic and 8 for bcc).',
+        mm: 'Face-centred cubic (fcc) ဖွဲ့စည်းပုံတွင် အမှုန်တစ်ခုစီ၏ coordination number မှာ 12 ဖြစ်သည်။' },
+      { id: 'FB53', ch: 1, sec: '1.3', q: 'Weak __________ forces hold the flat hexagonal carbon layers of graphite together, enabling them to slide smoothly.', display: 'van der Waals',
+        accept: ['van der waals', 'london dispersion', 'dispersion', 'intermolecular', 'weak van der waals'],
+        exp: 'Strong covalent bonds act within each hexagonal sheet, while weak van der Waals (dispersion) forces act between adjacent sheets.',
+        mm: 'ဂရပ်ဖိုက်၏ ခြောက်ထောင့်အလွှာများကြားတွင် အားနည်းသော van der Waals အားများ ရှိသောကြောင့် အလွယ်တကူ လျှောရွေ့နိုင်သည်။' },
+      { id: 'FB54', ch: 1, sec: '1.5', q: 'In metallic bonding, positive metal cations are surrounded by a mobile sea of __________ electrons.', display: 'delocalised',
+        accept: ['delocalised', 'delocalized', 'free', 'mobile', 'valence'],
+        exp: 'Valence electrons detach from individual metal atoms and move freely throughout the entire metal lattice.',
+        mm: 'သတ္တုစည်းနှောင်မှုတွင် အပေါင်းအိုင်ယွန်များကို လွတ်လပ်စွာရွေ့လျားနေသော delocalised electron များက ဝန်းရံထားသည်။' },
+      { id: 'FB55', ch: 1, sec: '1.2', q: 'A body-centred cubic (bcc) unit cell contains 8 corner atoms and 1 centre atom, giving __________ net atoms per unit cell.', display: '2',
+        accept: ['2', 'two'],
+        exp: '(8 × 1/8) + 1 = 2 net atoms per body-centred cubic unit cell.',
+        mm: 'Body-centred cubic (bcc) unit cell တစ်ခုတွင် (8 × 1/8) + 1 = အက်တမ် ၂ လုံး ပါဝင်သည်။' },
+
+      // Ch 2 Expansion (+5)
+      { id: 'FB56', ch: 2, sec: '2.1', q: 'In thermochemistry, the specific chemical reaction under study is called the __________, while everything outside it forms the surroundings.', display: 'system',
+        accept: ['system', 'chemical system'],
+        exp: 'Energy exchange occurs between the system (reactants and products) and the surroundings (container, solvent, air).',
+        mm: 'လေ့လာနေသော ဓာတ်ပြုမှုအစိတ်အပိုင်းကို system ဟုခေါ်ပြီး ကျန်ပတ်ဝန်းကျင်အားလုံးကို surroundings ဟုခေါ်သည်။' },
+      { id: 'FB57', ch: 2, sec: '2.2', q: 'Under standard thermodynamic conditions, all aqueous solutions have a molar concentration of __________ mol dm⁻³.', display: '1',
+        accept: ['1', '1.0', 'one', '1 m'],
+        exp: 'Standard conditions are defined as 298 K (25 °C), 1 atm (101 kPa), and 1 mol dm⁻³ for solutions.',
+        mm: 'စံအခြေအနေ (standard conditions) တွင် ပျော်ရည်ပြင်းအားမှာ 1 mol dm⁻³ ဖြစ်သည်။' },
+      { id: 'FB58', ch: 2, sec: '2.2', q: 'An insulated polystyrene __________ calorimeter is commonly used in school laboratories to measure aqueous enthalpy changes at constant pressure.', display: 'coffee-cup',
+        accept: ['coffee-cup', 'coffee cup', 'styrofoam', 'cup'],
+        exp: 'A nested polystyrene coffee-cup calorimeter minimises heat loss while keeping the reaction at constant atmospheric pressure.',
+        mm: 'ဖိအားကိန်းသေအောက်တွင် ရေပျော်ရည် enthalpy ပြောင်းလဲမှုတိုင်းရန် coffee-cup calorimeter ကို အသုံးပြုသည်။' },
+      { id: 'FB59', ch: 2, sec: '2.3', q: 'Using average bond energies, the reaction enthalpy is calculated as ΔH = Σ(bonds broken) − Σ(bonds __________).', display: 'formed',
+        accept: ['formed', 'made'],
+        exp: 'Breaking reactant bonds absorbs energy (+), while forming product bonds releases energy (−).',
+        mm: 'Bond energy ဖြင့် ΔH တွက်ရာတွင် ဖြတ်တောက်သောစည်းနှောင်မှုစုစုပေါင်းမှ အသစ်ဖြစ်ပေါ်သော (formed) စည်းနှောင်မှုစုစုပေါင်းကို နုတ်ရသည်။' },
+      { id: 'FB60', ch: 2, sec: '2.1', q: 'The heat absorbed or released by a chemical system at constant pressure is equal to its change in __________.', display: 'enthalpy',
+        accept: ['enthalpy', 'enthalpy change', 'h', 'delta h'],
+        exp: 'At constant pressure, ΔH = q_p, so enthalpy change directly equals the heat transferred.',
+        mm: 'ဖိအားကိန်းသေအောက်တွင် စုပ်ယူ သို့မဟုတ် ထုတ်လွှတ်သော အပူပမာဏသည် enthalpy ပြောင်းလဲမှုနှင့် တူညီသည်။' },
+
+      // Ch 3 Expansion (+5)
+      { id: 'FB61', ch: 3, sec: '3.2', q: 'The theoretical model explaining how concentration, temperature, and orientation control reaction rates via particle impacts is __________ theory.', display: 'collision',
+        accept: ['collision', 'collision theory'],
+        exp: 'Collision theory states that reactant particles must collide with sufficient energy (≥ Ea) and proper geometry to react.',
+        mm: 'အမှုန်များတိုက်မိခြင်းဖြင့် ဓာတ်ပြုနှုန်းကို ရှင်းပြသော သီအိုရီမှာ collision theory ဖြစ်သည်။' },
+      { id: 'FB62', ch: 3, sec: '3.3', q: 'Biological protein molecules that act as highly specific catalysts in living cells are called __________.', display: 'enzymes',
+        accept: ['enzymes', 'enzyme'],
+        exp: 'Enzymes dramatically lower activation energies for specific biochemical reactions in organisms.',
+        mm: 'သက်ရှိဆဲလ်များအတွင်း တိကျစွာအလုပ်လုပ်သော ဇီဝ catalyst များကို enzyme ဟုခေါ်သည်။' },
+      { id: 'FB63', ch: 3, sec: '3.3', q: 'Grinding a solid reactant into a fine powder accelerates its reaction by increasing its __________ area.', display: 'surface',
+        accept: ['surface', 'surface area'],
+        exp: 'Greater exposed surface area allows more frequent collisions between solid particles and surrounding fluid molecules.',
+        mm: 'အစိုင်အခဲကို အမှုန့်ကြိတ်ခြင်းဖြင့် မျက်နှာပြင်ဧရိယာ (surface area) ကျယ်လာပြီး ဓာတ်ပြုနှုန်းမြန်လာသည်။' },
+      { id: 'FB64', ch: 3, sec: '3.3', q: 'In the industrial Haber process for synthesising ammonia, finely divided __________ serves as the heterogeneous catalyst.', display: 'iron',
+        accept: ['iron', 'fe', 'iron catalyst'],
+        exp: 'Solid iron (Fe) catalyses N₂(g) + 3H₂(g) ⇌ 2NH₃(g) by adsorbing and weakening the strong N≡N triple bond.',
+        mm: 'Haber နည်းစဉ်တွင် သံမှုန့် (iron, Fe) ကို heterogeneous catalyst အဖြစ် အသုံးပြုသည်။' },
+      { id: 'FB65', ch: 3, sec: '3.2', q: 'Particle collisions that have energy ≥ Ea and the correct spatial orientation to yield products are termed __________ collisions.', display: 'effective',
+        accept: ['effective', 'successful', 'fruitful'],
+        exp: 'Only the fraction of total collisions that are effective actually convert reactants into products.',
+        mm: 'လုံလောက်သောစွမ်းအင်နှင့် မှန်ကန်သောဦးတည်ချက်ပါရှိပြီး ထွက်ကုန်ဖြစ်စေသော တိုက်မိမှုကို effective collision ဟုခေါ်သည်။' },
+
+      // Ch 4 Expansion (+5)
+      { id: 'FB66', ch: 4, sec: '4.1', q: 'A chemical reaction that can proceed simultaneously in both forward and reverse directions is called a __________ reaction.', display: 'reversible',
+        accept: ['reversible', 'reversible reaction'],
+        exp: 'Reversible reactions are written with a double half-arrow (⇌) and can establish equilibrium in a closed system.',
+        mm: 'အရှေ့နှင့်အနောက် နှစ်ဖက်လုံးသွားနိုင်သော ဓာတ်ပြုမှုကို reversible reaction ဟုခေါ်သည်။' },
+      { id: 'FB67', ch: 4, sec: '4.1', q: 'An equilibrium system in which reactants and products exist in more than one physical phase is called a __________ equilibrium.', display: 'heterogeneous',
+        accept: ['heterogeneous', 'heterogeneous equilibrium'],
+        exp: 'Example: CaCO₃(s) ⇌ CaO(s) + CO₂(g) contains both solid and gaseous phases.',
+        mm: 'ဓာတ်ပြုပစ္စည်းနှင့် ထွက်ကုန်များ ရုပ်အခြေအနေမတူသော equilibrium ကို heterogeneous equilibrium ဟုခေါ်သည်။' },
+      { id: 'FB68', ch: 4, sec: '4.3', q: 'The equilibrium constant Kc is written using the equilibrium molar __________ of reactants and products.', display: 'concentrations',
+        accept: ['concentrations', 'concentration', 'molar concentrations', 'molar concentration'],
+        exp: 'Kc relates the equilibrium concentrations (mol dm⁻³) raised to their stoichiometric coefficients.',
+        mm: 'Kc ကို ဓာတ်ပြုပစ္စည်းနှင့် ထွက်ကုန်များ၏ equilibrium ပြင်းအား (concentrations) များဖြင့် ဖော်ပြသည်။' },
+      { id: 'FB69', ch: 4, sec: '4.2', q: 'For an exothermic forward reaction (ΔH < 0), lowering the temperature shifts equilibrium toward the __________ side.', display: 'product',
+        accept: ['product', 'products', 'right', 'forward'],
+        exp: 'Cooling removes heat, so the equilibrium shifts in the heat-releasing (exothermic forward / product) direction.',
+        mm: 'Exothermic ဓာတ်ပြုမှုတွင် အပူချိန်လျှော့ချပါက အပူပြန်ထုတ်ပေးရန် ထွက်ကုန် (product / right) ဘက်သို့ ရွေ့လျားသည်။' },
+      { id: 'FB70', ch: 4, sec: '4.3', q: 'Among concentration, pressure, catalysts, and temperature, the only factor that alters the value of Keq is __________.', display: 'temperature',
+        accept: ['temperature', 'temp'],
+        exp: 'Concentration, pressure, and catalysts leave Keq unchanged; only a change in temperature shifts Keq.',
+        mm: 'Keq တန်ဖိုးကို ပြောင်းလဲစေနိုင်သော တစ်ခုတည်းသော အချက်မှာ အပူချိန် (temperature) ဖြစ်သည်။' },
+
+      // Ch 5 Expansion (+5)
+      { id: 'FB71', ch: 5, sec: '5.1', q: 'According to the Lewis definition, an acid is an electron-pair __________.', display: 'acceptor',
+        accept: ['acceptor', 'electron-pair acceptor', 'electron pair acceptor'],
+        exp: 'Species with vacant low-energy orbitals (such as BF₃, AlCl₃, or H⁺) accept electron pairs and act as Lewis acids.',
+        mm: 'Lewis အယူအဆအရ အက်ဆစ်သည် အီလက်ထရွန်စုံကို လက်ခံသူ (acceptor) ဖြစ်သည်။' },
+      { id: 'FB72', ch: 5, sec: '5.3', q: 'The basicity of sulphuric acid (H₂SO₄) is two because each molecule can provide two __________ ions.', display: 'hydrogen',
+        accept: ['hydrogen', 'h+', 'proton', 'protons', 'hydronium'],
+        exp: 'H₂SO₄ is a diprotic (dibasic) acid capable of donating two H⁺ ions per molecule.',
+        mm: 'H₂SO₄ မော်လီကျူးတစ်ခုသည် ဟိုက်ဒရိုဂျင်အိုင်ယွန် (H⁺) ၂ လုံး ပေးနိုင်သောကြောင့် basicity ၂ ဖြစ်သည်။' },
+      { id: 'FB73', ch: 5, sec: '5.1', q: 'Removing one proton from hydrofluoric acid (HF) leaves its conjugate base, the __________ ion (F⁻).', display: 'fluoride',
+        accept: ['fluoride', 'f-', 'fluoride ion'],
+        exp: 'HF ⇌ H⁺ + F⁻, so F⁻ (fluoride ion) is the conjugate base of HF.',
+        mm: 'HF မှ H⁺ တစ်လုံးထွက်သွားလျှင် ကျန်ရှိသော conjugate base မှာ fluoride (F⁻) အိုင်ယွန်ဖြစ်သည်။' },
+      { id: 'FB74', ch: 5, sec: '5.5', q: 'An aqueous mixture of weak base ammonia (NH₃) and its salt ammonium chloride (NH₄Cl) forms a __________ buffer solution.', display: 'basic',
+        accept: ['basic', 'alkaline', 'basic buffer'],
+        exp: 'A weak base paired with its conjugate acid salt maintains a steady pH above 7 (basic buffer).',
+        mm: 'အားနည်းဘေ့စ် NH₃ နှင့် ၎င်း၏ဆား NH₄Cl အရောသည် basic buffer ဖြစ်သည်။' },
+      { id: 'FB75', ch: 5, sec: '5.3', q: 'Acids, bases, and salts that dissociate completely into ions in water and conduct electricity strongly are called strong __________.', display: 'electrolytes',
+        accept: ['electrolytes', 'electrolyte'],
+        exp: 'Complete ionisation produces a high concentration of mobile ions, resulting in strong electrical conductivity.',
+        mm: 'ရေတွင် အပြည့်အဝအိုင်ယွန်ခွဲပြီး လျှပ်စစ်ကောင်းစွာစီးကူးသော ပစ္စည်းများကို strong electrolyte ဟုခေါ်သည်။' },
+
+      // Ch 6 Expansion (+5)
+      { id: 'FB76', ch: 6, sec: '6.1', q: 'Using the argon core [Ar], the ground-state electronic configuration of scandium (₂₁Sc) is __________.', display: '[Ar] 3d¹ 4s²',
+        accept: ['[ar] 3d1 4s2', '[ar] 4s2 3d1', '3d1 4s2', '4s2 3d1', '[ar]3d14s2'],
+        exp: 'Scandium has 21 electrons: 18 in [Ar], 2 in 4s, and 1 in 3d → [Ar] 3d¹ 4s².',
+        mm: 'Sc (Z=21) ၏ အတိုချုံး အီလက်ထရွန်ဖွဲ့စည်းပုံမှာ [Ar] 3d¹ 4s² ဖြစ်သည်။' },
+      { id: 'FB77', ch: 6, sec: '6.2', q: 'When a coloured transition metal ion absorbs specific wavelengths of visible light, the colour observed is the __________ colour.', display: 'complementary',
+        accept: ['complementary', 'complementary colour', 'complementary color'],
+        exp: 'Unabsorbed visible wavelengths are transmitted to the eye, producing the complementary colour (e.g. absorbing red looks blue-green).',
+        mm: 'စုပ်ယူခံရသောအလင်း၏ ဆန့်ကျင်ဘက်ဖြစ်သော complementary colour ကို မျက်စိဖြင့် မြင်ရသည်။' },
+      { id: 'FB78', ch: 6, sec: '6.3', q: 'Depositing a thin protective layer of chromium, nickel, or copper onto another metal using electric current is called __________.', display: 'electroplating',
+        accept: ['electroplating', 'plating'],
+        exp: 'Electroplating uses electrolysis to coat metal objects with corrosion-resistant, lustrous transition metals.',
+        mm: 'လျှပ်စစ်စီးကြောင်းဖြင့် သတ္တုတစ်ခုပေါ် Cr, Ni, Cu အလွှာပါးအုပ်ခြင်းကို electroplating ဟုခေါ်သည်။' },
+      { id: 'FB79', ch: 6, sec: '6.3', q: 'The black transition metal oxide __________ (MnO₂) catalyses the rapid decomposition of hydrogen peroxide (H₂O₂) into water and oxygen.', display: 'manganese(IV) oxide',
+        accept: ['manganese(iv) oxide', 'manganese dioxide', 'mno2', 'manganese iv oxide'],
+        exp: 'MnO₂ lowers the activation energy of 2H₂O₂ → 2H₂O + O₂ without being consumed.',
+        mm: 'H₂O₂ ဖြိုခွဲမှုကို မြန်ဆန်စေရန် manganese(IV) oxide (MnO₂) ကို catalyst အဖြစ် သုံးသည်။' },
+      { id: 'FB80', ch: 6, sec: '6.1', q: 'The first (3d) transition series comprises ten elements running from scandium (Z = 21) to __________ (Z = 30).', display: 'zinc',
+        accept: ['zinc', 'zn'],
+        exp: 'The 3d series consists of Sc, Ti, V, Cr, Mn, Fe, Co, Ni, Cu, and Zn (Z = 21 to 30).',
+        mm: '3d အုပ်စုသည် scandium (Z = 21) မှ zinc (Z = 30) အထိ ဒြပ်စင် ၁၀ မျိုး ပါဝင်သည်။' },
+
+      // Ch 7 Expansion (+5)
+      { id: 'FB81', ch: 7, sec: '7.1', q: 'In the nitrogen cycle, converting inert atmospheric nitrogen gas (N₂) into ammonia or ammonium compounds is called nitrogen __________.', display: 'fixation',
+        accept: ['fixation', 'nitrogen fixation'],
+        exp: 'Nitrogen-fixing bacteria (such as Rhizobium in legume root nodules) and lightning convert N₂ into usable nitrogen compounds.',
+        mm: 'လေထု N₂ ဓာတ်ငွေ့ကို အမိုးနီးယားဒြပ်ပေါင်းအဖြစ် ပြောင်းလဲခြင်းကို nitrogen fixation ဟုခေါ်သည်။' },
+      { id: 'FB82', ch: 7, sec: '7.2', q: 'The toxic heavy metal __________ (Pb) acts as a neurotoxin that damages the brain and nervous system, particularly in children.', display: 'lead',
+        accept: ['lead', 'pb'],
+        exp: 'Lead exposure from old paints, batteries, or contaminated pipes causes severe neurological and developmental harm.',
+        mm: 'ခဲ (lead, Pb) သည် ကလေးများ၏ ဦးနှောက်နှင့် အာရုံကြောစနစ်ကို ထိခိုက်စေသော အဆိပ်သင့်သတ္တုဖြစ်သည်။' },
+      { id: 'FB83', ch: 7, sec: '7.3', q: 'The radioactive isotope __________ (Cs-137) is employed in cancer radiotherapy and industrial thickness gauges.', display: 'caesium-137',
+        accept: ['caesium-137', 'cesium-137', 'cs-137', 'cs137', 'caesium 137', 'cesium 137'],
+        exp: 'Caesium-137 emits gamma radiation useful in medical therapy and non-contact industrial measurement.',
+        mm: 'Caesium-137 (Cs-137) ရေဒီယိုအိုင်ဆိုတုပ်ကို ကင်ဆာဓာတ်ရောင်ခြည်ကုထုံးနှင့် စက်မှုတိုင်းတာရေးတွင် သုံးသည်။' },
+      { id: 'FB84', ch: 7, sec: '7.2', q: 'The persistent organic industrial pollutants known as PCBs have the full chemical name polychlorinated __________.', display: 'biphenyls',
+        accept: ['biphenyls', 'biphenyl', 'polychlorinated biphenyls'],
+        exp: 'PCBs (polychlorinated biphenyls) persist in ecosystems and bioaccumulate in fatty tissues of organisms.',
+        mm: 'PCBs ၏ အရှည်အမည်မှာ polychlorinated biphenyls ဖြစ်သည်။' },
+      { id: 'FB85', ch: 7, sec: '7.1', q: 'In the nitrogen cycle, the bacterial conversion of soil nitrates (NO₃⁻) back into atmospheric N₂ gas is called __________.', display: 'denitrification',
+        accept: ['denitrification'],
+        exp: 'Denitrifying bacteria complete the nitrogen cycle by returning nitrogen gas to the atmosphere.',
+        mm: 'မြေဆီလွှာရှိ nitrate များကို လေထု N₂ ဓာတ်ငွေ့အဖြစ် ပြန်ပြောင်းပေးသောဖြစ်စဉ်ကို denitrification ဟုခေါ်သည်။' },
+
+      // Ch 8 Expansion (+5)
+      { id: 'FB86', ch: 8, sec: '8.1', q: 'The IUPAC name of ethyl methyl ketone (CH₃COCH₂CH₃) is __________.', display: '2-butanone',
+        accept: ['2-butanone', 'butan-2-one', 'butanone', '2 butanone'],
+        exp: 'A 4-carbon chain with the carbonyl group on C-2 is named 2-butanone (or butan-2-one).',
+        mm: 'Ethyl methyl ketone (CH₃COCH₂CH₃) ၏ IUPAC အမည်မှာ 2-butanone ဖြစ်သည်။' },
+      { id: 'FB87', ch: 8, sec: '8.1', q: 'Warming a carboxylic acid with an alcohol in the presence of concentrated H₂SO₄ to form a fruity-smelling ester is called __________.', display: 'esterification',
+        accept: ['esterification'],
+        exp: 'Esterification is a reversible condensation reaction: RCOOH + R′OH ⇌ RCOOR′ + H₂O.',
+        mm: 'Carboxylic acid နှင့် alcohol တို့ H₂SO₄ ပါဝင်၍ ester ဖြစ်ပေါ်သောဓာတ်ပြုမှုကို esterification ဟုခေါ်သည်။' },
+      { id: 'FB88', ch: 8, sec: '8.3', q: 'A polymer constructed by repeating only a single type of monomer (such as polyethene or polypropene) is called a __________.', display: 'homopolymer',
+        accept: ['homopolymer', 'homo-polymer'],
+        exp: 'A homopolymer contains one kind of repeating monomer unit, whereas a copolymer contains two or more different monomers.',
+        mm: 'Monomer တစ်မျိုးတည်းဖြင့် တည်ဆောက်ထားသော ပိုလီမာကို homopolymer ဟုခေါ်သည်။' },
+      { id: 'FB89', ch: 8, sec: '8.2', q: 'In a mass spectrum, the peak labelled M⁺ that reveals the relative molecular mass (Mr) of the compound is called the __________ ion peak.', display: 'molecular',
+        accept: ['molecular', 'molecular ion', 'parent'],
+        exp: 'The molecular ion (M⁺) forms when one electron is knocked out of an intact sample molecule.',
+        mm: 'Mass spectrum တွင် ဒြပ်ပေါင်း၏ Mr ကို ပြသသော M⁺ peak ကို molecular ion peak ဟုခေါ်သည်။' },
+      { id: 'FB90', ch: 8, sec: '8.3', q: 'The plastic recycling abbreviation HDPE stands for high-density __________.', display: 'polyethene',
+        accept: ['polyethene', 'polyethylene', 'poly(ethene)', 'polythene'],
+        exp: 'HDPE (high-density polyethene) has largely unbranched chains that pack tightly, giving rigidity and strength.',
+        mm: 'HDPE ၏ အရှည်အမည်မှာ high-density polyethene (သို့) high-density polyethylene ဖြစ်သည်။' }
     ];
 
-    // ==================== 50 MULTIPLE CHOICE QUESTIONS ====================
+    // ==================== 90 MULTIPLE CHOICE QUESTIONS ====================
     const MCQ_BANK = [
       // Ch 1 (6)
       { id: 'MC01', ch: 1, q: 'Which molecule is trigonal planar and non-polar?',
@@ -1212,10 +1527,187 @@
       { id: 'MC50', ch: 8, q: 'Which chemical test produces brisk effervescence of CO₂ with propanoic acid but NO reaction with propan-1-ol?',
         opts: ['Adding aqueous NaHCO₃', 'Adding metallic Na', 'Warming with acidified K₂Cr₂O₇', 'Adding bromine water'], ans: 0,
         exp: 'Carboxylic acids are acidic enough to liberate CO₂ from NaHCO₃; alcohols are too weakly acidic to react with NaHCO₃.',
-        mm: 'NaHCO₃ ပျော်ရည်သည် carboxylic acid နှင့်သာ CO₂ အမြှုပ်ထွက်ပြီး alcohol နှင့် ဓာတ်မပြုပါ။' }
+        mm: 'NaHCO₃ ပျော်ရည်သည် carboxylic acid နှင့်သာ CO₂ အမြှုပ်ထွက်ပြီး alcohol နှင့် ဓာတ်မပြုပါ။' },
+
+      // ==================== EXPANSION: +40 SECTION-TAGGED MCQ (+5 PER CHAPTER) ====================
+      // Ch 1 Expansion (+5)
+      { id: 'MC51', ch: 1, sec: '1.3', q: 'Which molecule is an example of an expanded octet where the central atom holds more than eight valence electrons?',
+        opts: ['CH₄', 'NH₃', 'SF₆', 'H₂O'], ans: 2,
+        exp: 'Sulphur in SF₆ forms six single covalent bonds, accommodating 12 valence electrons around the central atom.',
+        mm: 'SF₆ တွင် ဆာလ်ဖာအက်တမ်ပတ်လည်၌ အီလက်ထရွန် ၁၂ လုံးရှိ၍ expanded octet ခြွင်းချက်ဖြစ်သည်။' },
+      { id: 'MC52', ch: 1, sec: '1.2', q: 'Given electronegativities Al = 1.5, Cl = 3.0, and F = 4.0, which bonding classification is correct?',
+        opts: ['AlCl₃ is covalent and AlF₃ is ionic', 'Both AlCl₃ and AlF₃ are purely ionic', 'AlCl₃ is ionic and AlF₃ is covalent', 'Both AlCl₃ and AlF₃ are metallic'], ans: 0,
+        exp: 'ΔEN(Al–Cl) = 1.5 (< 1.8) gives covalent character in AlCl₃, whereas ΔEN(Al–F) = 2.5 (> 1.8) makes AlF₃ ionic.',
+        mm: 'Al–Cl ခြားနားချက် ၁.၅ (< ၁.၈) ဖြစ်၍ AlCl₃ သည် covalent ဖြစ်ပြီး Al–F ခြားနားချက် ၂.၅ ဖြစ်၍ AlF₃ သည် ionic ဖြစ်သည်။' },
+      { id: 'MC53', ch: 1, sec: '1.4', q: 'Which molecule is POLAR because a lone pair on the central atom prevents the bond dipoles from cancelling?',
+        opts: ['CO₂', 'PF₃', 'BF₃', 'CCl₄'], ans: 1,
+        exp: 'PF₃ is trigonal pyramidal (1 lone pair on P), giving a net dipole moment, whereas CO₂, BF₃, and CCl₄ are symmetrical and non-polar.',
+        mm: 'PF₃ တွင် lone pair ပါရှိပြီး trigonal pyramidal ဖြစ်၍ dipole များ မချေဖျက်နိုင်ဘဲ polar မော်လီကျူးဖြစ်သည်။' },
+      { id: 'MC54', ch: 1, sec: '1.3', q: 'What dimer forms when two AlCl₃ molecules join by chlorine lone pairs donating into empty orbitals on aluminium?',
+        opts: ['AlCl₄⁺ held by metallic bonds', 'Al₂Cl₃ held by hydrogen bonds', 'AlCl₂⁻ held by triple bonds', 'Al₂Cl₆ held by coordinate (dative) bonds'], ans: 3,
+        exp: 'Two Cl atoms bridge the two Al atoms via coordinate covalent bonds to form the Al₂Cl₆ dimer, completing each Al octet.',
+        mm: 'AlCl₃ မော်လီကျူး ၂ ခုသည် Cl ၏ lone pair များမှတစ်ဆင့် coordinate bond ဖြင့် ချိတ်ဆက်ကာ Al₂Cl₆ ဖြစ်ပေါ်သည်။' },
+      { id: 'MC55', ch: 1, sec: '1.2', q: 'What are the coordination numbers of simple cubic, body-centred cubic (bcc), and face-centred cubic (fcc) unit cells respectively?',
+        opts: ['4, 6, 8', '6, 8, 12', '8, 12, 16', '6, 10, 12'], ans: 1,
+        exp: 'Each particle touches 6 nearest neighbours in simple cubic, 8 in bcc, and 12 in fcc packing.',
+        mm: 'Simple cubic, bcc နှင့် fcc တို့၏ coordination number များမှာ အစဉ်လိုက် 6, 8, 12 ဖြစ်သည်။' },
+
+      // Ch 2 Expansion (+5)
+      { id: 'MC56', ch: 2, sec: '2.1', q: 'Which natural or chemical process is ENDOTHERMIC (absorbs energy from its surroundings)?',
+        opts: ['Combustion of methane fuel', 'Neutralisation of HCl by NaOH', 'Photosynthesis in green leaves', 'Cellular respiration of glucose'], ans: 2,
+        exp: 'Photosynthesis absorbs light energy to synthesise glucose from CO₂ and H₂O, storing energy as chemical energy.',
+        mm: 'Photosynthesis သည် အလင်းစွမ်းအင်ကို စုပ်ယူ၍ ဂလူးကို့စ်ထုတ်လုပ်သော endothermic ဖြစ်စဉ်ဖြစ်သည်။' },
+      { id: 'MC57', ch: 2, sec: '2.2', q: 'Which set correctly states standard thermodynamic conditions for measuring ΔH°?',
+        opts: ['298 K (25 °C), 1 atm (101 kPa), 1 mol dm⁻³', '273 K (0 °C), 1 atm, 0.1 mol dm⁻³', '373 K (100 °C), 1 atm, 1 mol dm⁻³', '298 K, 10 atm, 2 mol dm⁻³'], ans: 0,
+        exp: 'Standard conditions are 298 K (25 °C), 1 atm (101 kPa) pressure, and 1 mol dm⁻³ for solutions.',
+        mm: 'Standard conditions မှာ 298 K (25 °C)၊ 1 atm (101 kPa) နှင့် 1 mol dm⁻³ ဖြစ်သည်။' },
+      { id: 'MC58', ch: 2, sec: '2.3', q: 'In a Hess’s Law enthalpy cycle, Route I converts reactants directly to products (ΔH₁) while Route II goes via an intermediate (ΔH₂ followed by ΔH₃). Which equation holds?',
+        opts: ['ΔH₁ = ΔH₂ × ΔH₃', 'ΔH₁ = ΔH₂ − ΔH₃', 'ΔH₁ = ΔH₃ / ΔH₂', 'ΔH₁ = ΔH₂ + ΔH₃'], ans: 3,
+        exp: 'By Hess’s Law, Route I = Route II, so the direct enthalpy change ΔH₁ equals the algebraic sum ΔH₂ + ΔH₃.',
+        mm: 'Hess ဥပဒေသအရ Route I = Route II ဖြစ်သောကြောင့် ΔH₁ = ΔH₂ + ΔH₃ ဖြစ်သည်။' },
+      { id: 'MC59', ch: 2, sec: '2.3', q: 'For H₂(g) + Cl₂(g) → 2HCl(g), given average bond energies H–H = 436, Cl–Cl = 243, and H–Cl = 432 kJ mol⁻¹, what is ΔH?',
+        opts: ['+185 kJ mol⁻¹', '−185 kJ mol⁻¹', '−247 kJ mol⁻¹', '+247 kJ mol⁻¹'], ans: 1,
+        exp: 'ΔH = Σ(broken) − Σ(formed) = (436 + 243) − 2(432) = 679 − 864 = −185 kJ mol⁻¹.',
+        mm: 'ΔH = (436 + 243) − 2(432) = 679 − 864 = −185 kJ mol⁻¹ ဖြစ်သည်။' },
+      { id: 'MC60', ch: 2, sec: '2.2', q: 'Why is the standard enthalpy of neutralisation of a weak acid (such as CH₃COOH) with NaOH less exothermic than −57.3 kJ mol⁻¹?',
+        opts: ['Part of the released heat is absorbed to completely ionise the weak acid', 'No water is produced during the reaction', 'NaOH cannot react with weak acids', 'Weak acid neutralisation is always endothermic'], ans: 0,
+        exp: 'Some heat from H⁺ + OH⁻ → H₂O is consumed in dissociating unionised CH₃COOH molecules, making the net ΔH°n less negative.',
+        mm: 'အားနည်းအက်ဆစ်ကို အပြည့်အဝအိုင်ယွန်ခွဲရန် အပူအချို့စုပ်ယူသုံးစွဲရ၍ ထွက်သောအပူ −57.3 kJ mol⁻¹ ထက် လျော့နည်းသည်။' },
+
+      // Ch 3 Expansion (+5)
+      { id: 'MC61', ch: 3, sec: '3.1', q: 'Which pair correctly contrasts a VERY FAST chemical reaction with a SLOW chemical reaction?',
+        opts: ['Fermentation of sugar (fast) vs Dynamite explosion (slow)', 'Weathering of limestone (fast) vs Neutralisation of HCl (slow)', 'Rusting of iron (fast) vs Burning white phosphorus (slow)', 'Precipitation of AgCl (fast) vs Rusting of iron (slow)'], ans: 3,
+        exp: 'Ionic precipitation of AgCl is virtually instantaneous, whereas iron rusting in moist air occurs slowly.',
+        mm: 'AgCl အနည်ကျခြင်းသည် ချက်ချင်းဖြစ်ပေါ်သော အလွန်မြန်ဓာတ်ပြုမှုဖြစ်ပြီး သံချေးတက်ခြင်းသည် နှေးကွေးသည်။' },
+      { id: 'MC62', ch: 3, sec: '3.2', q: 'Three reactions X, Y, and Z at 25 °C have activation energies of 45, 72, and 110 kJ mol⁻¹ respectively. Which proceeds FASTEST?',
+        opts: ['Reaction X (Ea = 45 kJ mol⁻¹)', 'Reaction Y (Ea = 72 kJ mol⁻¹)', 'Reaction Z (Ea = 110 kJ mol⁻¹)', 'All three proceed at identical rates'], ans: 0,
+        exp: 'The lowest activation energy barrier allows the largest fraction of colliding particles to react per second.',
+        mm: 'Activation energy အနည်းဆုံးဖြစ်သော X (45 kJ mol⁻¹) သည် အမြန်ဆုံး ဓာတ်ပြုသည်။' },
+      { id: 'MC63', ch: 3, sec: '3.3', q: 'How does increasing reactant concentration accelerate a reaction in aqueous solution?',
+        opts: ['It lowers the activation energy barrier', 'It increases the kinetic energy of every particle', 'It packs more particles per unit volume, raising collision frequency', 'It converts an endothermic reaction into an exothermic one'], ans: 2,
+        exp: 'Higher concentration means more reactant molecules per unit volume, leading to more frequent effective collisions.',
+        mm: 'ပြင်းအားတိုးလျှင် တစ်ယူနစ်ထုထည်အတွင်း အမှုန်အရေအတွက်များလာပြီး တိုက်မိနှုန်း (collision frequency) မြင့်တက်လာသည်။' },
+      { id: 'MC64', ch: 3, sec: '3.3', q: 'On a Maxwell–Boltzmann kinetic energy distribution curve, raising the temperature causes the curve to:',
+        opts: ['Shift left and become taller', 'Flatten and shift right, increasing the area with E ≥ Ea', 'Remain unchanged while Ea drops to zero', 'Shrink to half its total area'], ans: 1,
+        exp: 'Total area (number of molecules) stays constant, while the peak shifts right and lowers so far more molecules exceed Ea.',
+        mm: 'အပူချိန်တိုးလျှင် မျဉ်းကွေးသည် ညာဘက်သို့ရွေ့ပြီး နိမ့်သွားကာ Ea ထက်များသော မော်လီကျူးဧရိယာ တိုးလာသည်။' },
+      { id: 'MC65', ch: 3, sec: '3.3', q: 'Which industrial heterogeneous catalyst is CORRECTLY matched with its process?',
+        opts: ['V₂O₅ — Haber process', 'Fe — Ostwald process', 'Pt–Rh gauze — Ostwald process', 'Ni — Contact process'], ans: 2,
+        exp: 'Pt–Rh gauze catalyses ammonia oxidation in the Ostwald process (Fe is Haber; V₂O₅ is Contact; Ni is alkene hydrogenation).',
+        mm: 'Ostwald နည်းစဉ်တွင် Pt–Rh gauze ကို catalyst အဖြစ် မှန်ကန်စွာတွဲဖက်အသုံးပြုသည်။' },
+
+      // Ch 4 Expansion (+5)
+      { id: 'MC66', ch: 4, sec: '4.1', q: 'Which reversible reaction represents a HOMOGENEOUS equilibrium?',
+        opts: ['CaCO₃(s) ⇌ CaO(s) + CO₂(g)', 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g)', 'C(s) + H₂O(g) ⇌ CO(g) + H₂(g)', 'I₂(s) ⇌ I₂(g)'], ans: 1,
+        exp: 'In N₂(g) + 3H₂(g) ⇌ 2NH₃(g), all reactants and products are in the same gaseous phase.',
+        mm: 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g) တွင် ပါဝင်ပစ္စည်းအားလုံး ဓာတ်ငွေ့အခြေအနေတစ်မျိုးတည်းဖြစ်၍ homogeneous equilibrium ဖြစ်သည်။' },
+      { id: 'MC67', ch: 4, sec: '4.2', q: 'For the exothermic Haber synthesis N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (ΔH = −92 kJ mol⁻¹), which conditions maximise equilibrium yield of NH₃?',
+        opts: ['Low temperature and high pressure', 'High temperature and low pressure', 'High temperature and high pressure', 'Low temperature and low pressure'], ans: 0,
+        exp: 'Low temperature favours the exothermic forward reaction, and high pressure favours the side with fewer gas moles (4 → 2).',
+        mm: 'Exothermic ဖြစ်၍ အပူချိန်နိမ့်ခြင်းနှင့် ဓာတ်ငွေ့ mole နည်းသောဘက်အတွက် ဖိအားမြင့်ခြင်းက NH₃ အထွက်ကို အများဆုံးဖြစ်စေသည်။' },
+      { id: 'MC68', ch: 4, sec: '4.2', q: 'In PCl₅(g) ⇌ PCl₃(g) + Cl₂(g), what happens to the equilibrium position when total pressure is DECREASED at constant temperature?',
+        opts: ['Shifts left toward PCl₅ (fewer gas moles)', 'Causes no shift because Kp is unchanged', 'Reduces Kp to zero', 'Shifts right toward PCl₃ and Cl₂ (more gas moles)'], ans: 3,
+        exp: 'Left has 1 mol gas; right has 2 mol gas. Decreasing pressure shifts equilibrium toward the side with MORE gas moles (right).',
+        mm: 'ဖိအားလျှော့ချပါက ဓာတ်ငွေ့ mole ပိုများသော ညာဘက် (PCl₃ နှင့် Cl₂) သို့ ရွေ့လျားသည်။' },
+      { id: 'MC69', ch: 4, sec: '4.3', q: 'What is the correct Kc expression for the equilibrium 2SO₂(g) + O₂(g) ⇌ 2SO₃(g)?',
+        opts: ['[SO₃] / ([SO₂][O₂])', '([SO₂]²[O₂]) / [SO₃]²', '[SO₃]² / ([SO₂]²[O₂])', '2[SO₃] / (2[SO₂] + [O₂])'], ans: 2,
+        exp: 'Product concentrations raised to their coefficients go in the numerator, and reactant concentrations in the denominator.',
+        mm: 'ထွက်ကုန် [SO₃]² ကို အပေါ်ထားပြီး ဓာတ်ပြုပစ္စည်း [SO₂]²[O₂] ကို အောက်တွင်ထား၍ Kc ကို ရေးသည်။' },
+      { id: 'MC70', ch: 4, sec: '4.2', q: 'Adding an iron catalyst to N₂(g) + 3H₂(g) ⇌ 2NH₃(g) at constant temperature will:',
+        opts: ['Shift equilibrium permanently to the right', 'Allow equilibrium to be reached faster without changing equilibrium composition', 'Increase the numerical value of Kp', 'Halt the reverse decomposition of NH₃'], ans: 1,
+        exp: 'A catalyst lowers Ea for both forward and reverse directions equally, shortening time to equilibrium with zero shift.',
+        mm: 'Catalyst သည် အရှေ့နှင့်အနောက် နှုန်းကို တူညီစွာမြန်စေပြီး equilibrium တည်နေရာကို မပြောင်းလဲပါ။' },
+
+      // Ch 5 Expansion (+5)
+      { id: 'MC71', ch: 5, sec: '5.2', q: 'What is the pH of a 0.01 mol dm⁻³ NaOH (strong base) solution at 25 °C?',
+        opts: ['2', '10', '12', '13'], ans: 2,
+        exp: '[OH⁻] = 10⁻² M → pOH = 2 → pH = 14 − 2 = 12.',
+        mm: '[OH⁻] = 0.01 M ဖြစ်၍ pOH = 2 ဖြစ်ပြီး pH = 14 − 2 = 12 ဖြစ်သည်။' },
+      { id: 'MC72', ch: 5, sec: '5.1', q: 'Which molecule acts as a Lewis BASE because it has a lone pair of electrons available for donation?',
+        opts: ['BF₃', 'AlCl₃', 'BeCl₂', 'H₂O'], ans: 3,
+        exp: 'Oxygen in H₂O carries two lone pairs that can be donated to form a coordinate bond, making H₂O a Lewis base.',
+        mm: 'H₂O ရှိ အောက်ဆီဂျင်တွင် ပေးနိုင်သော lone pair ပါရှိသောကြောင့် Lewis base ဖြစ်သည်။' },
+      { id: 'MC73', ch: 5, sec: '5.3', q: 'Two weak bases have Kb(P) = 1.8 × 10⁻⁵ and Kb(Q) = 4.3 × 10⁻¹⁰. Which statement is true?',
+        opts: ['Base P is stronger and has a smaller pKb than Base Q', 'Base Q is stronger and has a smaller pKb than Base P', 'Base P has a larger pKb than Base Q', 'Both bases have equal strength'], ans: 0,
+        exp: 'A larger Kb indicates greater ionisation (stronger base), and since pKb = −log₁₀(Kb), stronger bases have smaller pKb.',
+        mm: 'Kb ပိုကြီးသော Base P သည် ပိုအားကောင်းပြီး pKb တန်ဖိုး ပိုငယ်သည်။' },
+      { id: 'MC74', ch: 5, sec: '5.4', q: 'What is the pH classification of an aqueous solution of potassium nitrate (KNO₃), derived from HNO₃ and KOH?',
+        opts: ['Strongly acidic (pH < 4)', 'Weakly acidic (pH ≈ 5.5)', 'Neutral (pH = 7 at 25 °C)', 'Basic (pH > 7)'], ans: 2,
+        exp: 'KNO₃ is the salt of a strong acid (HNO₃) and a strong base (KOH); neither ion hydrolyses, leaving the solution neutral.',
+        mm: 'KNO₃ သည် အားကောင်းအက်ဆစ်နှင့် အားကောင်းဘေ့စ်မှဖြစ်သောဆားဖြစ်၍ ရေတွင် ဓာတ်ပြယ် (pH = 7) ဖြစ်သည်။' },
+      { id: 'MC75', ch: 5, sec: '5.5', q: 'When a small volume of dilute HCl is added to an acidic buffer of CH₃COOH and CH₃COONa, which species neutralises the added H₃O⁺ ions?',
+        opts: ['Na⁺ ions', 'CH₃COO⁻ ions', 'Cl⁻ ions', 'Neutral CH₃COOH molecules'], ans: 1,
+        exp: 'Conjugate base ethanoate ions react with added acid: CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O, preventing a sharp drop in pH.',
+        mm: 'ထပ်ထည့်လိုက်သော H₃O⁺ အိုင်ယွန်များကို buffer အတွင်းရှိ CH₃COO⁻ အိုင်ယွန်များက ချေဖျက်ပေးသည်။' },
+
+      // Ch 6 Expansion (+5)
+      { id: 'MC76', ch: 6, sec: '6.2', q: 'Why are 3d transition elements able to display variable oxidation states in their compounds?',
+        opts: ['Their 1s and 2s orbitals have identical energies', 'Their 3d and 4s subshells are close in energy, allowing both to participate in bonding', 'They have completely empty outer shells', 'They possess only one valence electron'], ans: 1,
+        exp: 'Because 4s and 3d energy levels lie close together, different numbers of 3d electrons can be lost or shared alongside 4s electrons.',
+        mm: '3d နှင့် 4s orbital များ၏ စွမ်းအင်နီးကပ်နေသောကြောင့် နှစ်မျိုးလုံး စည်းနှောင်မှုတွင် ပါဝင်နိုင်ပြီး oxidation state အမျိုးမျိုးပြနိုင်သည်။' },
+      { id: 'MC77', ch: 6, sec: '6.1', q: 'Which 3d transition element has the anomalous ground-state electronic configuration [Ar] 3d¹⁰ 4s¹?',
+        opts: ['Chromium (₂₄Cr)', 'Nickel (₂₈Ni)', 'Copper (₂₉Cu)', 'Zinc (₃₀Zn)'], ans: 2,
+        exp: 'Copper promotes one 4s electron into 3d to achieve the extra stability of a completely filled 3d¹⁰ subshell.',
+        mm: 'ကြေးနီ (₂₉Cu) သည် ပြည့်ဝသော 3d¹⁰ တည်ငြိမ်မှုကြောင့် [Ar] 3d¹⁰ 4s¹ ဖွဲ့စည်းပုံရှိသည်။' },
+      { id: 'MC78', ch: 6, sec: '6.2', q: 'Which 3d metal ion possesses FIVE unpaired d-electrons and shows strong paramagnetism?',
+        opts: ['Sc³⁺ (3d⁰)', 'Zn²⁺ (3d¹⁰)', 'Cu⁺ (3d¹⁰)', 'Mn²⁺ (3d⁵)'], ans: 3,
+        exp: 'Mn²⁺ has configuration [Ar] 3d⁵, placing one unpaired electron in each of the five 3d orbitals.',
+        mm: 'Mn²⁺ (3d⁵) တွင် unpaired electron ၅ လုံးအထိ ပါရှိသောကြောင့် အားကောင်းသော paramagnetic ဖြစ်သည်။' },
+      { id: 'MC79', ch: 6, sec: '6.3', q: 'Which transition metal catalyst–process pairing is INCORRECT?',
+        opts: ['ZnO — oxidation of ammonia in the Ostwald process', 'Fe — synthesis of ammonia in the Haber process', 'V₂O₅ — oxidation of SO₂ to SO₃ in the Contact process', 'Ni — hydrogenation of unsaturated alkenes'], ans: 0,
+        exp: 'The Ostwald process uses a Pt–Rh gauze catalyst, not ZnO.',
+        mm: 'Ostwald နည်းစဉ်တွင် ZnO မဟုတ်ဘဲ Pt–Rh ကိုသာ catalyst အဖြစ် အသုံးပြုသည်။' },
+      { id: 'MC80', ch: 6, sec: '6.2', q: 'Which property is NOT typical of 3d transition metals?',
+        opts: ['High metallic lustre and tensile strength', 'Ability to act as industrial catalysts', 'Formation of coloured aqueous ions', 'Very soft texture with melting point below 100 °C'], ans: 3,
+        exp: 'Soft texture and low melting points (< 100 °C) describe Group 1 alkali metals like Na and K, not transition metals.',
+        mm: 'အလွန်ပျော့ပျောင်းပြီး အရည်ပျော်မှတ် 100 °C အောက်ရှိခြင်းသည် Group 1 သတ္တုများ၏ ဂုဏ်သတ္တိသာဖြစ်သည်။' },
+
+      // Ch 7 Expansion (+5)
+      { id: 'MC81', ch: 7, sec: '7.1', q: 'Which stage of the nitrogen cycle oxidises ammonia (NH₃ / NH₄⁺) into nitrites (NO₂⁻) and nitrates (NO₃⁻)?',
+        opts: ['Nitrification', 'Denitrification', 'Ammonification', 'Assimilation'], ans: 0,
+        exp: 'Nitrifying bacteria perform nitrification, converting ammonium ions via nitrites into plant-usable nitrates.',
+        mm: 'အမိုးနီးယားကို nitrite နှင့် nitrate များအဖြစ် ပြောင်းလဲပေးသောအဆင့်မှာ nitrification ဖြစ်သည်။' },
+      { id: 'MC82', ch: 7, sec: '7.2', q: 'Which list correctly identifies the four common families of chemical pesticides?',
+        opts: ['Alkanes, alkenes, alkynes, and arenes', 'Organochlorines, organophosphates, carbamates, and pyrethroids', 'Chlorides, sulphates, nitrates, and carbonates', 'Polyesters, polyamides, polyalkenes, and proteins'], ans: 1,
+        exp: 'Organochlorines (e.g. DDT), organophosphates, carbamates, and pyrethroids are the four main chemical pesticide families.',
+        mm: 'ပိုးသတ်ဆေးအုပ်စုကြီး ၄ မျိုးမှာ organochlorines, organophosphates, carbamates နှင့် pyrethroids တို့ဖြစ်သည်။' },
+      { id: 'MC83', ch: 7, sec: '7.3', q: 'Which order correctly ranks nuclear radiation from LOWEST to HIGHEST penetrating power?',
+        opts: ['Gamma < Beta < Alpha', 'Beta < Alpha < Gamma', 'Alpha < Beta < Gamma', 'Alpha < Gamma < Beta'], ans: 2,
+        exp: 'Alpha particles are stopped by paper, beta by thin aluminium, while gamma rays require thick lead or concrete shielding.',
+        mm: 'ထိုးဖောက်နိုင်စွမ်း အနည်းဆုံးမှ အများဆုံးအစီအစဉ်မှာ Alpha < Beta < Gamma ဖြစ်သည်။' },
+      { id: 'MC84', ch: 7, sec: '7.4', q: 'Why is the green biocatalytic synthesis of adipic acid from glucose favoured over the traditional petrochemical method?',
+        opts: ['It avoids carcinogenic benzene feedstock and reduces toxic emissions', 'It relies on concentrated mercury salts as catalysts', 'It demands reaction temperatures above 2000 °C', 'It generates large quantities of non-biodegradable heavy metal waste'], ans: 0,
+        exp: 'Green synthesis starts from renewable glucose using biocatalysts under mild conditions, eliminating toxic benzene and nitrous oxide waste.',
+        mm: 'ဂလူးကို့စ်မှ green synthesis ထုတ်လုပ်ခြင်းသည် ကင်ဆာဖြစ်စေသော ဘင်ဇင်းကို ရှောင်ရှားနိုင်ပြီး ညစ်ညမ်းမှုကို လျှော့ချပေးသည်။' },
+      { id: 'MC85', ch: 7, sec: '7.2', q: 'Which group of atmospheric gases is primarily responsible for the enhanced greenhouse effect and global warming?',
+        opts: ['Nitrogen (N₂) and argon (Ar)', 'Helium (He) and neon (Ne)', 'Oxygen (O₂) and hydrogen (H₂)', 'Carbon dioxide (CO₂), methane (CH₄), and nitrous oxide (N₂O)'], ans: 3,
+        exp: 'CO₂, CH₄, and N₂O trap outgoing infrared radiation in the troposphere, driving global warming.',
+        mm: 'CO₂, CH₄ နှင့် N₂O တို့သည် ကမ္ဘာကြီးပူနွေးလာစေသော အဓိက greenhouse gas များဖြစ်သည်။' },
+
+      // Ch 8 Expansion (+5)
+      { id: 'MC86', ch: 8, sec: '8.1', q: 'What organic product is formed when propan-2-ol (a secondary alcohol) is oxidised with acidified potassium dichromate(VI)?',
+        opts: ['Propanal', 'Propanoic acid', 'Methoxyethane', 'Propanone'], ans: 3,
+        exp: 'Oxidation of a secondary alcohol (CH₃CH(OH)CH₃) produces a ketone—in this case, propanone (CH₃COCH₃).',
+        mm: 'Secondary alcohol ဖြစ်သော propan-2-ol ကို oxidation လုပ်လျှင် ketone ဖြစ်သော propanone ရရှိသည်။' },
+      { id: 'MC87', ch: 8, sec: '8.1', q: 'Reducing a ketone such as propanone with LiAlH₄ or NaBH₄ yields which class of organic compound?',
+        opts: ['Secondary alcohol', 'Primary alcohol', 'Carboxylic acid', 'Primary amide'], ans: 0,
+        exp: 'Reduction reverses ketone oxidation: R–CO–R′ + 2[H] → R–CH(OH)–R′ (a secondary alcohol).',
+        mm: 'Ketone ကို reduction လုပ်ပါက secondary alcohol ပြန်လည်ရရှိသည်။' },
+      { id: 'MC88', ch: 8, sec: '8.1', q: 'What is the IUPAC name of the N-substituted amide CH₃CONHCH₃?',
+        opts: ['Ethanamide', 'Ethyl methanoate', 'N-methyl ethanamide', 'Propanamide'], ans: 2,
+        exp: 'The two-carbon acyl chain gives ethanamide, with a methyl substituent attached directly to nitrogen: N-methyl ethanamide.',
+        mm: 'CH₃CONHCH₃ တွင် N ပေါ်၌ methyl အုပ်စုတွဲနေ၍ N-methyl ethanamide ဟု ခေါ်သည်။' },
+      { id: 'MC89', ch: 8, sec: '8.2', q: 'Which IR wavenumber absorption range corresponds to the N–H stretching vibration in amines and amides?',
+        opts: ['1000–1300 cm⁻¹', '1680–1750 cm⁻¹', '2100–2260 cm⁻¹', '3300–3500 cm⁻¹'], ans: 3,
+        exp: 'N–H stretches appear in the high-frequency region at 3300–3500 cm⁻¹ (while C=O is near 1680–1750 cm⁻¹).',
+        mm: 'Amine နှင့် amide များရှိ N–H စည်းနှောင်မှုသည် IR 3300–3500 cm⁻¹ အတွင်း စုပ်ယူသည်။' },
+      { id: 'MC90', ch: 8, sec: '8.3', q: 'Which formula correctly represents the repeating unit of polypropene formed from propene (CH₂=CH–CH₃)?',
+        opts: ['–[CH₂–CH₂]–', '–[CH₂–CH(CH₃)]–', '–[CH₂–CH(Cl)]–', '–[CF₂–CF₂]–'], ans: 1,
+        exp: 'Opening the C=C double bond of CH₂=CH(CH₃) gives the two-carbon backbone repeat unit –[CH₂–CH(CH₃)]–.',
+        mm: 'Propene (CH₂=CH–CH₃) မှ addition polymerisation ဖြစ်သော polypropene ၏ repeating unit မှာ –[CH₂–CH(CH₃)]– ဖြစ်သည်။' }
     ];
 
-    // Combined practice list (150 items)
+    // Combined practice list (270 items)
     const ALL_QUESTIONS = [
       ...TF_BANK.map(q => ({ ...q, type: 'tf' })),
       ...FILL_BANK.map(q => ({ ...q, type: 'fill' })),
@@ -1236,7 +1728,7 @@
                        '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9',
                        '⁻':'-','⁺':'+','−':'-','–':'-','—':'-','×':'x','’':"'",'‘':"'" };
       let out = String(str || '').trim().toLowerCase();
-      out = out.replace(/[₀-₉⁰-⁹⁻⁺−–—×’‘]/g, ch => subMap[ch] || ch);
+      out = out.replace(/[₀-₉⁰¹²³⁴-⁹⁻⁺−–—×’‘]/g, ch => subMap[ch] || ch);
       out = out.replace(/\.$/, '');
       out = out.replace(/\s+/g, ' ').trim();
       return out;
@@ -1261,7 +1753,7 @@
       return a;
     }
 
-    // Chapter-balanced random pick of n questions from a 50-item bank
+    // Chapter-balanced random pick of n questions from a 90-item bank
     function pickBalanced(bank, count) {
       const byCh = {};
       for (let c = 1; c <= 8; c++) byCh[c] = shuffle(bank.filter(q => q.ch === c));
@@ -1403,6 +1895,7 @@
               <span class="tag tag-id">${q.id}</span>
               <span class="tag tag-type">${typeLabels[q.type]}</span>
               <span class="tag tag-ch">${CHAPTER_NAMES[q.ch]}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${resTag}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
@@ -1588,6 +2081,7 @@
             <div class="q-meta">
               <span class="tag tag-id">Q1 (${idx + 1})</span>
               <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${q.ans ? 'TRUE' : 'FALSE'})`}</span>` : ''}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
@@ -1612,6 +2106,7 @@
             <div class="q-meta">
               <span class="tag tag-id">Q2 (${idx + 1})</span>
               <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${escapeHtml(q.display)})`}</span>` : ''}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
@@ -1635,6 +2130,7 @@
             <div class="q-meta">
               <span class="tag tag-id">Q3 (${idx + 1})</span>
               <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${letters[q.ans]})`}</span>` : ''}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>

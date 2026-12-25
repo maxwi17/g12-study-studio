@@ -30,7 +30,7 @@ export const SUBJECTS = [
       { id: "phy-c1", code: "CENTER 01", title: "Formula & SI Units Center", subtitle: "82 formulas across Ch 1–13, 18 constants & 30-item SI unit quiz", url: "/PHYSICS/Centers/Physics_Formula_Units_Center.html" },
       { id: "phy-c2", code: "CENTER 02", title: "Definitions, Laws & Comparisons Center", subtitle: "82 exact definitions/laws, 14 Section B comparison tables & 25-item quiz", url: "/PHYSICS/Centers/Physics_Definition_Laws_Center.html" },
       { id: "phy-c3", code: "CENTER 03", title: "Numerical Problem Drill Center", subtitle: "65 step-by-step verified calculations (5 per chapter, Ch 1–13)", url: "/PHYSICS/Centers/Physics_Numerical_Center.html" },
-      { id: "phy-c4", code: "CENTER 04", title: "Section A 40-Mark Speed Arena", subtitle: "270 T/F, Fill & MCQ questions (Ch 1–5 section-by-section) + 40-mark timed simulator", url: "/PHYSICS/Centers/Physics_SectionA_Arena.html" },
+      { id: "phy-c4", code: "CENTER 04", title: "Section A 40-Mark Speed Arena", subtitle: "420 T/F, Fill & MCQ questions (Ch 1–13 sections) + 40-mark timed simulator", url: "/PHYSICS/Centers/Physics_SectionA_Arena.html" },
     ],
     exams: [
       { id: "phy-2024", code: "2024 PAST PAPER", title: "2024 Official Matriculation Paper", subtitle: "100 Marks · 3 Hours · Section A & B", level: "Official Past Paper", url: "/PHYSICS/EXAM/2024_Official_Past_Paper/index.html" },
@@ -70,7 +70,7 @@ export const SUBJECTS = [
       { id: "chm-c4", code: "CENTER 04", title: "Periodic Table Center", subtitle: "Explore all 118 elements interactively", url: "/CHEMISTRY/Centers/Periodic_Table_Center.html" },
       { id: "chm-c5", code: "CENTER 05", title: "Calculation Practice Center", subtitle: "60 verified numerical problems across Chapters 1–8", url: "/CHEMISTRY/Centers/Calculation_Practice_Center.html" },
       { id: "chm-c6", code: "CENTER 06", title: "Revision & Memorization Center", subtitle: "Flashcards and mixed revision quizzes", url: "/CHEMISTRY/Centers/Revision_and_Memorization_Center.html" },
-      { id: "chm-c7", code: "CENTER 07", title: "Section A 30-Mark Speed Arena", subtitle: "150 T/F, Fill & MCQ drills + 30-mark timed DME simulator", url: "/CHEMISTRY/Centers/Chemistry_SectionA_Arena.html" },
+      { id: "chm-c7", code: "CENTER 07", title: "Section A 30-Mark Speed Arena", subtitle: "270 T/F, Fill & MCQ drills (Ch 1–8 sections) + 30-mark timed simulator", url: "/CHEMISTRY/Centers/Chemistry_SectionA_Arena.html" },
       { id: "chm-c8", code: "CENTER 08", title: "Organic, IR Spectroscopy & Polymers Center", subtitle: "Reaction maps, interactive IR peak lab, polymers & 30-q quiz", url: "/CHEMISTRY/Centers/Organic_IR_Polymers_Center.html" },
     ],
     exams: [
@@ -110,7 +110,7 @@ export const SUBJECTS = [
       { id: "mth-c1", code: "CENTER 01", title: "Formula Center", subtitle: "Complete G12 mathematics formula reference", url: "/MATHEMATICS/Centers/Mathematics_Formula_Center.html" },
       { id: "mth-c2", code: "CENTER 02", title: "Worked Example Center", subtitle: "Clear step-by-step model solutions", url: "/MATHEMATICS/Centers/Mathematics_Worked_Example_Center.html" },
       { id: "mth-c3", code: "CENTER 03", title: "Exercise Center", subtitle: "Structured chapter-by-chapter exercises", url: "/MATHEMATICS/Centers/Mathematics_Exercise_Center.html" },
-      { id: "mth-c4", code: "CENTER 04", title: "Practice Center", subtitle: "Mixed problem drills for speed and accuracy", url: "/MATHEMATICS/Centers/Mathematics_Practice_Center.html" },
+      { id: "mth-c4", code: "CENTER 04", title: "Practice Center", subtitle: "100 Section A MCQs + 80 Section B drills + timed speed simulator", url: "/MATHEMATICS/Centers/Mathematics_Practice_Center.html" },
       { id: "mth-c5", code: "CENTER 05", title: "Graph Center", subtitle: "Visualizing curves, conics, and functions", url: "/MATHEMATICS/Centers/Mathematics_Graph_Center.html" },
       { id: "mth-c6", code: "CENTER 06", title: "Common Mistakes Center", subtitle: "Avoid frequent matriculation exam pitfalls", url: "/MATHEMATICS/Centers/Mathematics_Common_Mistakes_Center.html" },
       { id: "mth-c7", code: "CENTER 07", title: "Revision Center", subtitle: "Rapid pre-exam review and checkpoints", url: "/MATHEMATICS/Centers/Mathematics_Revision_Center.html" },
@@ -152,7 +152,7 @@ export const SUBJECTS = [
       { id: "bio-c6", code: "CENTER 06", title: "Practice Center", subtitle: "Objective questions and self-checks", url: "/BIOLOGY/Centers/Biology_Practice_Center.html" },
       { id: "bio-c7", code: "CENTER 07", title: "Written Answer Center", subtitle: "Long-answer structure and marking points", url: "/BIOLOGY/Centers/Biology_Written_Answer_Center.html" },
       { id: "bio-c8", code: "CENTER 08", title: "Revision Center", subtitle: "Comprehensive pre-exam chapter summaries", url: "/BIOLOGY/Centers/Biology_Revision_Center.html" },
-      { id: "bio-c9", code: "CENTER 09", title: "Section A 30-Mark Speed Arena", subtitle: "150 T/F, Fill & MCQ drills + 30-mark timed DME simulator", url: "/BIOLOGY/Centers/Biology_SectionA_Arena.html" },
+      { id: "bio-c9", code: "CENTER 09", title: "Section A 30-Mark Speed Arena", subtitle: "270 T/F, Fill & MCQ drills (Ch 1–6 sections) + 30-mark timed simulator", url: "/BIOLOGY/Centers/Biology_SectionA_Arena.html" },
     ],
     exams: [
       { id: "bio-m1", code: "MOCK 001", title: "Biology Mock Examination 001", subtitle: "100 Marks · 3 Hours · Full Syllabus", level: "Foundation", url: "/BIOLOGY/EXAM/Mock_001/index.html" },
@@ -189,10 +189,10 @@ export const SUBJECTS = [
       { id: "eng-u12", code: "UNIT 12", title: "Intercultural Communication", subtitle: "Reading, vocabulary & grammar drills", url: "/ENGLISH/Units/Unit_12/index.html" },
     ],
     centers: [
-      { id: "eng-c1", code: "CENTER 01", title: "Vocabulary Center", subtitle: "Essential G12 words, meanings & usage", url: "/ENGLISH/Centers/Vocabulary_Center/index.html" },
+      { id: "eng-c1", code: "CENTER 01", title: "Vocabulary Center", subtitle: "218 G12 words + 150 Section I Initial-Letter drills", url: "/ENGLISH/Centers/Vocabulary_Center/index.html" },
       { id: "eng-c2", code: "CENTER 02", title: "Verb Forms Center", subtitle: "Tenses, voice, and verb transformations", url: "/ENGLISH/Centers/Verb_Forms_Center/index.html" },
       { id: "eng-c3", code: "CENTER 03", title: "Word Forms Center", subtitle: "Nouns, adjectives, adverbs & suffixes", url: "/ENGLISH/Centers/Word_Forms_Center/index.html" },
-      { id: "eng-c4", code: "CENTER 04", title: "Grammar Center", subtitle: "Sentence patterns and matriculation grammar", url: "/ENGLISH/Centers/Grammar_Center/index.html" },
+      { id: "eng-c4", code: "CENTER 04", title: "Grammar Center", subtitle: "28 grammar topics + 60-item Section III rewrite simulator", url: "/ENGLISH/Centers/Grammar_Center/index.html" },
       { id: "eng-c5", code: "CENTER 05", title: "Poetry Center", subtitle: "Prescribed poems, meanings & exam questions", url: "/ENGLISH/Centers/Poetry_Center/index.html" },
       { id: "eng-c6", code: "CENTER 06", title: "Reading Comprehension Center", subtitle: "Textbook passage questions and answers", url: "/ENGLISH/Centers/Reading_Comprehension_Center/index.html" },
       { id: "eng-c7", code: "CENTER 07", title: "Unseen Passage Center", subtitle: "Timed comprehension practice on unseen texts", url: "/ENGLISH/Centers/Unseen_Passage_Center/index.html" },

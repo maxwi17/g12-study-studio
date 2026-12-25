@@ -246,6 +246,7 @@
     .tag-id { background: var(--bio-main); color: #ffffff; }
     .tag-type { background: #e2f3ee; color: var(--bio-mid); }
     .tag-ch { background: #edf7f4; color: #195341; border-radius: 999px; border: 1px solid #cce2da; }
+    .tag-sec { background: #f0f8f5; color: #2b6352; border: 1px solid #c9e1d8; border-radius: 999px; font-weight: 600; }
     .tag-res { margin-left: auto; border-radius: 999px; }
     .tag-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
     .tag-err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
@@ -481,7 +482,7 @@
     <div class="topbar-inner">
       <a class="back-link" href="../index.html">← Biology Home</a>
       <div class="top-stats">
-        <span class="stat-chip" id="hdrSolved">Practice: 0 / 150</span>
+        <span class="stat-chip" id="hdrSolved">Practice: 0 / 270</span>
         <span class="stat-chip" id="hdrAcc">Accuracy: 0%</span>
         <span class="stat-chip" id="hdrBest">Sim Best: — / 30</span>
       </div>
@@ -490,17 +491,17 @@
 
   <header>
     <div class="wrap">
-      <span class="eyebrow">Myanmar Grade 12 Biology • Chapters 1–6 • 25 Qs per Chapter</span>
+      <span class="eyebrow">Myanmar Grade 12 Biology • Chapters 1–6 • 45 Qs per Chapter</span>
       <h1>Section A 30-Mark Speed Arena</h1>
-      <p>150 exam-grade True/False, Fill-in-the-Blank &amp; Multiple-Choice drills targeting real 2024–2025 DME facts and traps + 30-Mark Timed Simulator.</p>
-      <p class="mm-sub">အခန်း (၁) မှ (၆) အထိ DME စာမေးပွဲပုံစံ Section A မေးခွန်း ၁၅၀ နှင့် ၃၅ မိနစ် အမှတ် ၃၀ စမ်းသပ်စာမေးပွဲ။</p>
+      <p>270 exam-grade True/False, Fill-in-the-Blank &amp; Multiple-Choice drills (90 each) targeting real 2024–2025 DME facts and traps + 30-Mark Timed Simulator.</p>
+      <p class="mm-sub">အခန်း (၁) မှ (၆) အထိ DME စာမေးပွဲပုံစံ Section A မေးခွန်း ၂၇၀ (T/F ၉၀ + Fill ၉၀ + MCQ ၉၀) နှင့် ၃၅ မိနစ် အမှတ် ၃၀ စမ်းသပ်စာမေးပွဲ။</p>
     </div>
   </header>
 
   <main>
     <div class="mode-switch" role="tablist" aria-label="Arena modes">
       <button type="button" class="mode-btn active" data-mode="practice" role="tab" aria-selected="true">
-        Practice Mode (150 Qs)
+        Practice Mode (270 Qs)
         <span class="mode-sub">Filter by Chapter, Type &amp; Status • Instant EN/MM Explanations</span>
       </button>
       <button type="button" class="mode-btn" data-mode="sim" role="tab" aria-selected="false">
@@ -514,8 +515,8 @@
       <div class="card">
         <div class="summary-bar">
           <div>
-            <div class="score-big" id="pracScoreText">0 / 150 Checked (0 Correct)</div>
-            <div class="muted" id="pracSubText">Showing 150 questions • Click an option or type your answer to check immediately.</div>
+            <div class="score-big" id="pracScoreText">0 / 270 Checked (0 Correct)</div>
+            <div class="muted" id="pracSubText">Showing 270 questions • Click an option or type your answer to check immediately.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn btn-ghost" id="revealAllExpBtn">Show/Hide Explanations</button>
@@ -526,20 +527,20 @@
         <div class="filter-block" style="margin-top:14px">
           <div class="filter-row" id="typeFilters">
             <span class="filter-label">Type</span>
-            <button type="button" class="pill active" data-type="ALL">All (150)</button>
-            <button type="button" class="pill" data-type="tf">True / False (50)</button>
-            <button type="button" class="pill" data-type="fill">Fill-in-the-Blank (50)</button>
-            <button type="button" class="pill" data-type="mcq">MCQ (50)</button>
+            <button type="button" class="pill active" data-type="ALL">All (270)</button>
+            <button type="button" class="pill" data-type="tf">True / False (90)</button>
+            <button type="button" class="pill" data-type="fill">Fill-in-the-Blank (90)</button>
+            <button type="button" class="pill" data-type="mcq">MCQ (90)</button>
           </div>
           <div class="filter-row" id="chFilters">
             <span class="filter-label">Chapter</span>
             <button type="button" class="pill active" data-ch="ALL">All Ch 1–6</button>
-            <button type="button" class="pill" data-ch="1">Ch 1 (25)</button>
-            <button type="button" class="pill" data-ch="2">Ch 2 (25)</button>
-            <button type="button" class="pill" data-ch="3">Ch 3 (25)</button>
-            <button type="button" class="pill" data-ch="4">Ch 4 (25)</button>
-            <button type="button" class="pill" data-ch="5">Ch 5 (25)</button>
-            <button type="button" class="pill" data-ch="6">Ch 6 (25)</button>
+            <button type="button" class="pill" data-ch="1">Ch 1 (45)</button>
+            <button type="button" class="pill" data-ch="2">Ch 2 (45)</button>
+            <button type="button" class="pill" data-ch="3">Ch 3 (45)</button>
+            <button type="button" class="pill" data-ch="4">Ch 4 (45)</button>
+            <button type="button" class="pill" data-ch="5">Ch 5 (45)</button>
+            <button type="button" class="pill" data-ch="6">Ch 6 (45)</button>
           </div>
           <div class="filter-row" id="statusFilters">
             <span class="filter-label">Status</span>
@@ -603,7 +604,7 @@
       6: 'Ch 6: Biodiversity & Conservation'
     };
 
-    // ==================== 50 TRUE / FALSE QUESTIONS (9,9,8,8,8,8) ====================
+    // ==================== 90 TRUE / FALSE QUESTIONS (15 per chapter) ====================
     const TF_BANK = [
       // Ch 1 (9)
       { id: 'TF01', ch: 1, q: 'Olericulture is the branch of horticulture concerned with growing and harvesting grapes.', ans: false,
@@ -765,10 +766,143 @@
         mm: 'Endemic species ဆိုသည်မှာ ကမ္ဘာအနှံ့မဟုတ်ဘဲ သီးခြားဒေသတစ်ခုတည်းတွင်သာ သဘာဝအတိုင်း တွေ့ရှိရသော ဌာနေရင်းမျိုးစိတ်ဖြစ်သည်။' },
       { id: 'TF50', ch: 6, q: 'The IUCN Red List evaluates and classifies the global conservation status of threatened plant and animal species.', ans: true,
         exp: 'IUCN categories (such as Critically Endangered, Endangered, and Vulnerable) guide global conservation priorities.',
-        mm: 'IUCN Red List သည် ကမ္ဘာတစ်ဝှမ်းရှိ မျိုးသုဉ်းအန္တရာယ်ရှိသော မျိုးစိတ်များ၏ အဆင့်အတန်းကို သတ်မှတ်ဖော်ပြပေးသည်။' }
+        mm: 'IUCN Red List သည် ကမ္ဘာတစ်ဝှမ်းရှိ မျိုးသုဉ်းအန္တရာယ်ရှိသော မျိုးစိတ်များ၏ အဆင့်အတန်းကို သတ်မှတ်ဖော်ပြပေးသည်။' },
+
+      // ==================== NEW SECTION-TAGGED T/F (+40: Ch1 6, Ch2 6, Ch3 7, Ch4 7, Ch5 7, Ch6 7) ====================
+      // Ch 1 (+6 -> 15 total)
+      { id: 'TF51', ch: 1, sec: '1.1', q: 'Emergent properties appear at each successive level of biological organization due to the arrangement and interactions of component parts.', ans: true,
+        exp: 'Biological systems exhibit emergent properties (such as photosynthesis in an intact chloroplast) that do not exist in isolated components.',
+        mm: 'ဇီဝအဆင့်ဆင့်ဖွဲ့စည်းမှုမြင့်တက်လာတိုင်း အစိတ်အပိုင်းများ၏ စီစဉ်မှုနှင့် အပြန်အလှန်ဆက်သွယ်မှုကြောင့် ဂုဏ်သတ္တိအသစ်များ (Emergent properties) ပေါ်ပေါက်လာသည်။' },
+      { id: 'TF52', ch: 1, sec: '1.1', q: 'Within an ecosystem, energy is recycled indefinitely between producers and decomposers, whereas chemical nutrients flow in one direction only.', ans: false,
+        exp: 'Reversed! Energy flows ONE-WAY through ecosystems (entering as sunlight and exiting as heat), while chemical matter cycles repeatedly.',
+        mm: 'ပြောင်းပြန်ဖြစ်နေသည်။ ဂေဟစနစ်တွင် စွမ်းအင်သည် တစ်ဖက်တည်းသာ စီးဆင်းပြီး ဓာတုအာဟာရဒြပ်ပစ္စည်းများသာ သံသရာလည်နေသည်။' },
+      { id: 'TF53', ch: 1, sec: '1.1', q: 'Prokaryotic organisms lacking a membrane-bound nucleus are classified exclusively within the domain Eukarya.', ans: false,
+        exp: 'Prokaryotes belong to the domains Bacteria and Archaea; domain Eukarya consists of eukaryotes with membrane-bound nuclei.',
+        mm: 'နျူကလိယပ်အမြှေးပါးမရှိသော Prokaryotes များသည် Bacteria နှင့် Archaea ဒိုမိန်းများတွင် ပါဝင်ပြီး Eukarya တွင် မပါဝင်ပါ။' },
+      { id: 'TF54', ch: 1, sec: '1.2', q: 'In Myanmar agriculture, wheat is a winter crop that can be cultivated twice a year in the same field.', ans: false,
+        exp: '2025 DME Trap! Wheat is a cool-season (winter) crop grown only ONCE a year in Myanmar, unlike rice which can be grown twice in irrigated areas.',
+        mm: 'ဂျုံသည် ဆောင်းရာသီသီးနှံဖြစ်ပြီး မြန်မာနိုင်ငံတွင် တစ်နှစ်လျှင် နှစ်ကြိမ်မဟုတ်ဘဲ တစ်ကြိမ်သာ စိုက်ပျိုးနိုင်သည်။' },
+      { id: 'TF55', ch: 1, sec: '1.2', q: 'The bacterium Lactobacillus assists in converting milk into curd by fermenting lactose into lactic acid.', ans: true,
+        exp: 'Lactobacillus multiplies in warm milk, producing lactic acid that coagulates milk proteins into curd and yoghurt.',
+        mm: 'Lactobacillus ဘက်တီးရီးယားသည် နို့မှ ဒိန်ချဉ်ဖြစ်ပေါ်လာစေရန် အချဉ်ဖောက်ကူညီပေးသည်။' },
+      { id: 'TF56', ch: 1, sec: '1.2', q: 'The silkworm (Bombyx mori) completes its life cycle in only two developmental stages: egg and adult moth.', ans: false,
+        exp: 'Silkworms undergo complete metamorphosis with FOUR distinct stages: egg, caterpillar (larva), pupa (inside the silk cocoon), and adult moth.',
+        mm: 'ပိုးကောင် (Bombyx mori) ၏ ဘဝစက်ဝန်းတွင် ဥ၊ ပိုးလောင်း၊ ပိုးတုံးလုံး နှင့် အရွယ်ရောက်ပိုးဖလံ ဟူ၍ အဆင့် (၄) ဆင့်ရှိသည်။' },
+
+      // Ch 2 (+6 -> 15 total)
+      { id: 'TF57', ch: 2, sec: '2.1', q: 'In nucleic acids, cytosine and thymine are classified as double-ring purine nitrogenous bases.', ans: false,
+        exp: 'DME Trap! Cytosine, thymine, and uracil are single-ring PYRIMIDINES. The double-ring PURINES are adenine (A) and guanine (G).',
+        mm: 'Cytosine နှင့် Thymine တို့သည် Purine မဟုတ်ဘဲ Pyrimidine အခြေများဖြစ်ပြီး Adenine နှင့် Guanine တို့သာ Purine များဖြစ်သည်။' },
+      { id: 'TF58', ch: 2, sec: '2.1', q: 'In a DNA double helix, adenine pairs with thymine via two hydrogen bonds, while guanine pairs with cytosine via three hydrogen bonds.', ans: true,
+        exp: 'Specific hydrogen bonding (A=T with 2 H-bonds, G≡C with 3 H-bonds) keeps the DNA double helix uniform in width and accurate during copying.',
+        mm: 'DNA တွင် Adenine နှင့် Thymine ကြား ဟိုက်ဒရိုဂျင်စည်း ၂ ခု၊ Guanine နှင့် Cytosine ကြား ဟိုက်ဒရိုဂျင်စည်း ၃ ခု ချိတ်ဆက်ထားသည်။' },
+      { id: 'TF59', ch: 2, sec: '2.1', q: 'DNA polymerase proofreads newly added nucleotides during replication, and mismatch repair enzymes fix errors that slip past proofreading.', ans: true,
+        exp: 'Proofreading and mismatch repair together reduce DNA replication error rates to roughly one mistake per billion nucleotides copied.',
+        mm: 'DNA polymerase သည် မှားယွင်းသောနျူကလီယိုတိုက်များကို စစ်ဆေးပြင်ဆင်ပေးပြီး ကျန်ရှိသောအမှားများကို Mismatch repair အင်ဇိုင်းများက ပြင်ဆင်ပေးသည်။' },
+      { id: 'TF60', ch: 2, sec: '2.2', q: 'Out of the 64 codons in the genetic code, exactly three codons (UAA, UAG, and UGA) do not code for any amino acid.', ans: true,
+        exp: 'Sixty-one codons specify amino acids (sense codons), while UAA, UAG, and UGA act solely as translation stop signals.',
+        mm: 'Genetic code ရှိ codon ၆၄ ခုအနက် UAA, UAG နှင့် UGA ဟူသော codon ၃ ခုတည်းသာ မည်သည့်အမိုင်နိုအက်ဆစ်ကိုမျှ မကိုယ်စားပြုဘဲ Stop codon အဖြစ် လုပ်ဆောင်သည်။' },
+      { id: 'TF61', ch: 2, sec: '2.3', q: 'During eukaryotic pre-mRNA splicing, coding exons are discarded while non-coding introns are joined to form mature mRNA.', ans: false,
+        exp: 'Reversed! Non-coding INTRONS are excised and discarded, whereas coding EXONS are spliced together to form the mature mRNA transcript.',
+        mm: 'Eukaryotic pre-mRNA ပြုပြင်ရာတွင် ကုဒ်မပါသော Introns များကို ဖယ်ရှားပြီး ကုဒ်ပါသော Exons များကို ဆက်ပေးခြင်းဖြစ်သည်။' },
+      { id: 'TF62', ch: 2, sec: '2.3', q: 'During the denaturation step of PCR, the reaction mixture is cooled to around 55°C so Taq polymerase can synthesize new DNA strands.', ans: false,
+        exp: 'Denaturation heats DNA to ~95°C to separate double strands; ~55°C is annealing (primer binding), and ~72°C is extension by Taq polymerase.',
+        mm: 'PCR ၏ Denaturation အဆင့်တွင် DNA ကြိုးနှစ်ချောင်းခွဲရန် ~95°C အထိ အပူပေးရပြီး 55°C မှာ Annealing နှင့် 72°C မှာ Extension အဆင့်ဖြစ်သည်။' },
+
+      // Ch 3 (+7 -> 15 total)
+      { id: 'TF63', ch: 3, sec: '3.1', q: 'Companion cells beside phloem sieve-tube elements retain nuclei and abundant mitochondria to supply ATP for active sucrose loading.', ans: true,
+        exp: 'Mature sieve-tube elements lack a nucleus and rely metabolically on companion cells connected to them via plasmodesmata.',
+        mm: 'Phloem sieve-tube ဘေးရှိ Companion cells များတွင် နျူကလိယပ်နှင့် မိုက်တိုကွန်ဒရီးယားများစွာပါဝင်ပြီး sucrose သယ်တင်ရန် ATP ထောက်ပံ့ပေးသည်။' },
+      { id: 'TF64', ch: 3, sec: '3.2', q: 'In the symplast pathway of root water uptake, water moves exclusively through non-living cell walls without entering living cytoplasm.', ans: false,
+        exp: 'Movement through non-living cell walls is the APOPLAST pathway; the SYMPLAST pathway moves water through living cytoplasm via plasmodesmata.',
+        mm: 'ဆဲလ်နံရံများမှတဆင့် ရေသွားခြင်းသည် Apoplast လမ်းကြောင်းဖြစ်ပြီး Symplast လမ်းကြောင်းမှာ သက်ရှိဆိုက်တိုပလာဇမ်နှင့် Plasmodesmata မှတဆင့် သွားခြင်းဖြစ်သည်။' },
+      { id: 'TF65', ch: 3, sec: '3.3', q: 'Raising the relative humidity of the air surrounding a leaf speeds up transpiration by steepening the water vapour diffusion gradient.', ans: false,
+        exp: 'High atmospheric humidity REDUCES the water vapour concentration gradient between leaf air spaces and outside air, SLOWING transpiration.',
+        mm: 'လေထုစိုထိုင်းဆမြင့်လာသောအခါ ရေငွေ့ပျံနှုန်း ပိုမြန်မလာဘဲ ရေငွေ့ပြန့်နှံ့မှုနှေးကွေးသွားသည်။' },
+      { id: 'TF66', ch: 3, sec: '3.4', q: 'Under the pressure-flow (mass-flow) hypothesis, phloem sap flows from low hydrostatic pressure at a source toward high hydrostatic pressure at a sink.', ans: false,
+        exp: 'Phloem sap always flows down a pressure gradient—from HIGH hydrostatic pressure at the source (e.g., leaves) to LOW pressure at the sink (e.g., roots).',
+        mm: 'Mass-flow သီအိုရီအရ Phloem ရည်သည် ဖိအားမြင့်သော Source မှ ဖိအားနိမ့်သော Sink ဘက်သို့သာ စီးဆင်းသည်။' },
+      { id: 'TF67', ch: 3, sec: '3.5', q: 'Mammals and birds possess a double closed circulatory system in which blood passes through the heart twice per complete circuit.', ans: true,
+        exp: 'Double circulation combines a pulmonary loop (heart–lungs–heart) and a high-pressure systemic loop (heart–body–heart).',
+        mm: 'နို့တိုက်သတ္တဝါနှင့် ငှက်များတွင် သွေးတစ်ပတ်လည်ရာ၌ နှလုံးကို နှစ်ကြိမ်ဖြတ်သော Double closed circulatory system ရှိသည်။' },
+      { id: 'TF68', ch: 3, sec: '3.6', q: 'The vertebrate heart is built from a specialized, myogenic, fatigue-resistant tissue known as cardiac muscle.', ans: true,
+        exp: 'Cardiac muscle contracts rhythmically without conscious nerve commands and resists fatigue thanks to dense mitochondria and rich coronary blood flow.',
+        mm: 'နှလုံးသည် မမောပန်းဘဲ အလိုအလျောက်စည်းချက်ညီညီ ခုန်နိုင်သော Cardiac muscle ဟူသည့် ထူးခြားသောကြွက်သားဖြင့် ဖွဲ့စည်းထားသည်။' },
+      { id: 'TF69', ch: 3, sec: '3.6', q: 'Human arteries generally have thinner muscular walls, wider lumens, and more pocket valves along their length than veins.', ans: false,
+        exp: 'Reversed! Arteries have thick elastic muscular walls and narrow lumens to handle high pressure; VEINS have thinner walls, wider lumens, and pocket valves.',
+        mm: 'သွေးပြန်ကြော (Veins) များတွင်သာ နံရံပါး၍ အပေါက်ကျယ်ပြီး သွေးနောက်ပြန်မစီးစေရန် အဆို့ရှင် (valves) များပါဝင်သည်။' },
+
+      // Ch 4 (+7 -> 15 total)
+      { id: 'TF70', ch: 4, sec: '4.1', q: 'Plant-parasitic nematodes puncture host plant cells to feed using a hollow, needle-like mouthpart called a stylet.', ans: true,
+        exp: 'All plant-parasitic nematodes possess a piercing stylet that penetrates root cells to inject secretions and withdraw nutrients.',
+        mm: 'အပင်ကပ်ပါး Nematodes များတွင် အပင်ဆဲလ်များကို ဖောက်စုပ်ရန် Stylet ခေါ် အပ်ကဲ့သို့ ပါးစပ်အစိတ်အပိုင်း ပါရှိသည်။' },
+      { id: 'TF71', ch: 4, sec: '4.1', q: 'Rotating different crop families across growing seasons helps control soil-borne plant diseases by starving host-specific pathogens.', ans: true,
+        exp: 'Crop rotation interrupts the life cycle of pathogens specialized on one crop species, reducing inoculum in the soil.',
+        mm: 'သီးနှံအလှည့်ကျစိုက်ပျိုးခြင်း (Crop rotation) သည် မြေဆီလွှာရှိ သီးခြားအပင်ရောဂါပိုးများ၏ ဘဝစက်ဝန်းကို ဖြတ်တောက်ထိန်းချုပ်ပေးသည်။' },
+      { id: 'TF72', ch: 4, sec: '4.2', q: 'A stroke results when blood supply to part of the brain is suddenly cut off by a blood clot or a ruptured cerebral blood vessel.', ans: true,
+        exp: 'Without oxygen-rich blood, affected brain neurons die rapidly, leading to stroke symptoms such as paralysis or speech loss.',
+        mm: 'ဦးနှောက်သို့သွားသော သွေးကြောပိတ်ဆို့ခြင်း သို့မဟုတ် ပေါက်ပြဲခြင်းကြောင့် လေဖြတ်ခြင်း (Stroke) ဖြစ်ပွားသည်။' },
+      { id: 'TF73', ch: 4, sec: '4.2', q: 'Coronary artery bypass surgery clears blocked heart vessels by administering oral antibiotics to dissolve cholesterol plaques.', ans: false,
+        exp: 'Bypass surgery grafts a healthy vein or artery around the obstructed coronary segment so oxygenated blood detours to the heart muscle; antibiotics do not dissolve atheromas.',
+        mm: 'Coronary bypass ခွဲစိတ်မှုသည် ပဋိဇီဝဆေးတိုက်ခြင်းမဟုတ်ဘဲ ပိတ်နေသောနှလုံးသွေးကြောကို ရှောင်ကွင်း၍ သွေးကြောအသစ်ဆက်ပေးခြင်းဖြစ်သည်။' },
+      { id: 'TF74', ch: 4, sec: '4.3', q: 'Tuberculosis (TB) is a non-infectious metabolic disorder that cannot spread between people via airborne droplets.', ans: false,
+        exp: 'TB is an INFECTIOUS bacterial disease caused by Mycobacterium tuberculosis and transmitted through airborne droplets when an infected person coughs.',
+        mm: 'တီဘီရောဂါ (TB) သည် Mycobacterium tuberculosis ဘက်တီးရီးယားကြောင့်ဖြစ်ပြီး လေထဲမှတဆင့် ကူးစက်နိုင်သော ကူးစက်ရောဂါဖြစ်သည်။' },
+      { id: 'TF75', ch: 4, sec: '4.3', q: 'Human Immunodeficiency Virus (HIV) progressively weakens the immune system by infecting and destroying helper T-lymphocytes.', ans: true,
+        exp: 'Loss of helper T-cells impairs both B-cell antibody production and cell-mediated immunity, leaving patients vulnerable to opportunistic infections (AIDS).',
+        mm: 'HIV ဗိုင်းရပ်စ်သည် Helper T-lymphocyte ဆဲလ်များကို တိုက်ခိုက်ဖျက်ဆီးခြင်းဖြင့် ခန္ဓာကိုယ်ခုခံအားစနစ်ကို အားနည်းစေသည်။' },
+      { id: 'TF76', ch: 4, sec: '4.4', q: 'Engulfment of invading bacteria by macrophages is classified as specific adaptive immunity because macrophages secrete custom antibodies.', ans: false,
+        exp: 'Phagocytosis by macrophages and neutrophils is NON-SPECIFIC (innate) immunity; specific antibodies are secreted by B-lymphocytes (plasma cells).',
+        mm: 'Macrophages များက ရောဂါပိုးများကို မျိုချဖျက်ဆီးခြင်းသည် Non-specific (innate) ခုခံအားဖြစ်ပြီး ပဋိပစ္စည်းကို B-lymphocytes များကသာ ထုတ်လုပ်သည်။' },
+
+      // Ch 5 (+7 -> 15 total)
+      { id: 'TF77', ch: 5, sec: '5.1', q: 'In plant biology, development refers to qualitative cell differentiation and morphogenesis into specialized tissues and organs.', ans: true,
+        exp: 'While growth is a quantitative, irreversible increase in size or dry mass, development produces structural complexity and specialized organs.',
+        mm: 'အပင်ဖွံ့ဖြိုးမှု (Development) ဆိုသည်မှာ ဆဲလ်များအထူးပြုကွဲပြားလာခြင်း (differentiation) နှင့် အင်္ဂါအစိတ်အပိုင်းများ ပုံဖော်ဖြစ်ပေါ်လာခြင်းဖြစ်သည်။' },
+      { id: 'TF78', ch: 5, sec: '5.1', q: 'Pruning the terminal (apical) bud of a shoot removes apical dominance and stimulates lateral axillary buds to grow into branches.', ans: true,
+        exp: 'The apical bud produces auxin that suppresses nearby lateral buds; removing the apex lowers auxin inhibition and yields bushier growth.',
+        mm: 'အပင်ထိပ်ဖူးကို ဖြတ်ပေးခြင်းဖြင့် ထိပ်ဖူးလွှမ်းမိုးမှု (Apical dominance) လျော့နည်းသွားပြီး ဘေးအကိုင်းအခက်များ ထွက်လာစေသည်။' },
+      { id: 'TF79', ch: 5, sec: '5.1', q: 'Short-day plants initiate flowering only when exposed to a dark period shorter than their critical night length.', ans: false,
+        exp: 'DME Trap! Short-day plants are actually long-night plants—they require an uninterrupted dark period LONGER than their critical night length to flower.',
+        mm: 'Short-day plants များသည် သတ်မှတ်ညတာထက် ပိုရှည်သော အဆက်မပြတ်အမှောင်ချိန် ရရှိမှသာ ပန်းပွင့်ကြသည်။' },
+      { id: 'TF80', ch: 5, sec: '5.2', q: 'Saltatory conduction slows nerve impulse transmission because action potentials must stall at each Node of Ranvier along a myelinated axon.', ans: false,
+        exp: 'Saltatory conduction GREATLY ACCELERATES conduction speed as action potentials leap rapidly from one Node of Ranvier to the next.',
+        mm: 'Saltatory conduction သည် Nodes of Ranvier တစ်ခုမှတစ်ခုသို့ ခုန်ကူးသွားသောကြောင့် အာရုံကြောလှိုင်းသွားနှုန်းကို အလွန်မြန်ဆန်စေသည်။' },
+      { id: 'TF81', ch: 5, sec: '5.3', q: 'Chemical synapses allow nerve impulses to travel equally well in both directions across the synaptic cleft.', ans: false,
+        exp: 'Chemical synapses ensure UNIDIRECTIONAL transmission because neurotransmitter vesicles exist only in the presynaptic knob and receptors only on the postsynaptic membrane.',
+        mm: 'Chemical synapse တွင် အာရုံကြောလှိုင်းသည် Presynaptic မှ Postsynaptic သို့ တစ်ဖက်တည်း (unidirectional) သာ ဖြတ်သန်းနိုင်သည်။' },
+      { id: 'TF82', ch: 5, sec: '5.4', q: 'When the human eye focuses on a nearby object, the ciliary muscles contract, suspensory ligaments slacken, and the lens becomes thicker.', ans: true,
+        exp: 'A thicker, more convex lens refracts diverging light rays from close objects more strongly onto the retina (near accommodation).',
+        mm: 'အနီးရှိအရာဝတ္ထုကို ကြည့်သောအခါ Ciliary muscles ကျုံ့ပြီး Suspensory ligaments လျော့သွားကာ မှန်ဘီလူးပိုထူလာသည်။' },
+      { id: 'TF83', ch: 5, sec: '5.5', q: 'Insulin secreted by the pancreas lowers high blood glucose levels by stimulating liver and muscle cells to store glucose as glycogen.', ans: true,
+        exp: 'Insulin and glucagon act as an antagonistic negative-feedback pair to maintain stable blood glucose homeostasis.',
+        mm: 'ပန်ကရိယမှထုတ်သော Insulin ဟော်မုန်းသည် သွေးတွင်းသကြားဓာတ်များချိန်တွင် အသည်းနှင့်ကြွက်သား၌ Glycogen အဖြစ် သိုလှောင်စေ၍ သကြားဓာတ်ကို လျှော့ချပေးသည်။' },
+
+      // Ch 6 (+7 -> 15 total)
+      { id: 'TF84', ch: 6, sec: '6.1', q: 'Crop pollination by bees and flood control by coastal wetlands are classified as provisioning ecosystem services rather than regulating services.', ans: false,
+        exp: 'Pollination, climate regulation, and flood control are REGULATING services; direct products like food, timber, and freshwater are provisioning services.',
+        mm: 'ဝတ်မှုန်ကူးခြင်းနှင့် ရေကြီးမှုထိန်းချုပ်ခြင်းတို့သည် Provisioning မဟုတ်ဘဲ Regulating ecosystem services များဖြစ်ကြသည်။' },
+      { id: 'TF85', ch: 6, sec: '6.2', q: 'Pangolins are the only known living mammals whose bodies are protected by overlapping keratin scales.', ans: true,
+        exp: 'Pangolins are unique scaly mammals heavily threatened by illegal wildlife trafficking for their scales and meat.',
+        mm: 'သင်းခွေချပ် (Pangolins) များသည် ကမ္ဘာပေါ်တွင် အကြေးခွံဖုံးအုပ်ထားသော တစ်ခုတည်းသော နို့တိုက်သတ္တဝါများ ဖြစ်ကြသည်။' },
+      { id: 'TF86', ch: 6, sec: '6.2', q: 'The freshwater population of the Irrawaddy dolphin inhabits Myanmar’s Ayeyarwady River and is critically endangered due to gillnets and habitat degradation.', ans: true,
+        exp: 'Conservation along protected Ayeyarwady river stretches aims to prevent accidental entanglement and electric fishing threats to Irrawaddy dolphins.',
+        mm: 'ဧရာဝတီလင်းပိုင်များသည် မြန်မာနိုင်ငံ ဧရာဝတီမြစ်အတွင်း နေထိုင်ကြပြီး ပိုက်ကွန်ငြိခြင်းနှင့် နေရင်းဒေသပျက်စီးမှုကြောင့် မျိုးသုဉ်းလုနီးပါး အန္တရာယ်ရှိနေသည်။' },
+      { id: 'TF87', ch: 6, sec: '6.3', q: 'Excessive fertilizer runoff into freshwater lakes can cause eutrophication, triggering algal blooms that deplete dissolved oxygen and kill fish.', ans: true,
+        exp: 'When dense algal blooms die, aerobic decomposer bacteria consume dissolved oxygen rapidly, creating hypoxic dead zones.',
+        mm: 'ဓာတ်မြေဩဇာအလွန်အကျွံစီးဝင်ခြင်းကြောင့် ရေညှိများပေါက်ပွားကာ အောက်ဆီဂျင်လျော့နည်းစေသည့် Eutrophication ဖြစ်ပွားနိုင်သည်။' },
+      { id: 'TF88', ch: 6, sec: '6.3', q: 'Building vegetated wildlife corridors between isolated forest fragments worsens inbreeding by stopping animals from crossing between patches.', ans: false,
+        exp: 'Wildlife corridors RECONNECT fragmented habitats so animals can migrate safely, disperse, and interbreed, INCREASING gene flow.',
+        mm: 'Wildlife corridors များသည် ကွဲနေသောသစ်တောများကို ပြန်လည်ဆက်သွယ်ပေးပြီး တိရစ္ဆာန်များကူးလူးသွားလာနိုင်စေ၍ ဗီဇမျိုးကွဲမှုကို ထိန်းသိမ်းပေးသည်။' },
+      { id: 'TF89', ch: 6, sec: '6.4', q: 'Hkakaborazi National Park and Alaungdaw Kathapa National Park are classified as ex-situ conservation sites in Myanmar.', ans: false,
+        exp: 'National Parks protect wildlife and ecosystems INSIDE their natural habitats, making them IN-SITU conservation sites.',
+        mm: 'ခါကာဘိုရာဇီနှင့် အလောင်းတော်ကဿပ အမျိုးသားဥယျာဉ်များသည် သဘာဝနေရင်းဒေသအတိုင်း ထိန်းသိမ်းသော In-situ conservation နေရာများဖြစ်သည်။' },
+      { id: 'TF90', ch: 6, sec: '6.4', q: 'On the IUCN Red List, a species listed as Vulnerable faces a higher immediate risk of global extinction than one listed as Critically Endangered.', ans: false,
+        exp: 'Critically Endangered (CR) represents the highest extinction risk among threatened categories, above Endangered (EN) and Vulnerable (VU).',
+        mm: 'IUCN Red List တွင် Critically Endangered သည် Vulnerable ထက် မျိုးသုဉ်းရန် အန္တရာယ်အမြင့်မားဆုံးအဆင့် ဖြစ်သည်။' }
     ];
 
-    // ==================== 50 FILL-IN-THE-BLANK QUESTIONS (8,8,9,9,8,8) ====================
+    // ==================== 90 FILL-IN-THE-BLANK QUESTIONS (15 per chapter) ====================
     const FILL_BANK = [
       // Ch 1 (8)
       { id: 'FB01', ch: 1, q: 'The scientific cultivation and harvesting of grapes is called ________.',
@@ -980,10 +1114,183 @@
       { id: 'FB50', ch: 6, q: 'Forests managed sustainably by local villages in Myanmar to balance community livelihoods with forest conservation are called ________ forests.',
         display: 'community', accept: ['community', 'community forests', 'community forest'],
         exp: 'Community forests empower local people to protect biodiversity while meeting sustainable fuelwood and forest-product needs.',
-        mm: 'ဒေသခံကျေးရွာများက ရေရှည်တည်တံ့အောင် ပူးပေါင်းထိန်းသိမ်းစီမံသော သစ်တောများကို Community forests ဟုခေါ်သည်။' }
+        mm: 'ဒေသခံကျေးရွာများက ရေရှည်တည်တံ့အောင် ပူးပေါင်းထိန်းသိမ်းစီမံသော သစ်တောများကို Community forests ဟုခေါ်သည်။' },
+
+      // ==================== NEW SECTION-TAGGED FILL (+40: Ch1 7, Ch2 7, Ch3 6, Ch4 6, Ch5 7, Ch6 7) ====================
+      // Ch 1 (+7 -> 15 total)
+      { id: 'FB51', ch: 1, sec: '1.1', q: 'Novel traits that arise at each higher level of biological organization from the interaction of component parts are called ________ properties.',
+        display: 'emergent', accept: ['emergent', 'emergent properties'],
+        exp: 'Emergent properties (such as life at the cellular level) cannot be observed in isolated molecules alone.',
+        mm: 'ဇီဝအဆင့်ဆင့်ဖွဲ့စည်းမှုမြင့်တက်လာတိုင်း ပေါ်ပေါက်လာသော ဂုဏ်သတ္တိအသစ်များကို Emergent properties ဟုခေါ်သည်။' },
+      { id: 'FB52', ch: 1, sec: '1.2', q: 'The branch of horticulture devoted to growing flowers and ornamental plants is called ________.',
+        display: 'floriculture', accept: ['floriculture'],
+        exp: 'Floriculture covers cut flowers, potted ornamentals, and decorative garden flora.',
+        mm: 'ပန်းမန်နှင့် အလှစိုက်အပင်များ စိုက်ပျိုးခြင်းပညာရပ်ကို Floriculture ဟုခေါ်သည်။' },
+      { id: 'FB53', ch: 1, sec: '1.2', q: 'Growing crops such as lettuce and tomatoes without soil in aerated mineral nutrient solutions is called ________ culture.',
+        display: 'hydroponic', accept: ['hydroponic', 'hydroponics', 'hydroponic culture'],
+        exp: 'Hydroponic culture conserves water and delivers balanced mineral ions directly to plant roots.',
+        mm: 'မြေကြီးမပါဘဲ သတ္တုအာဟာရပျော်ရည်ဖြင့် စိုက်ပျိုးခြင်းကို Hydroponic culture ဟုခေါ်သည်။' },
+      { id: 'FB54', ch: 1, sec: '1.2', q: 'The beneficial dairy bacterium ________ ferments milk lactose into lactic acid to form curd and yoghurt.',
+        display: 'Lactobacillus', accept: ['lactobacillus', 'lactobacillus sp', 'lactobacillus spp'],
+        exp: 'Lactobacillus acidifies milk, causing milk proteins (casein) to curdle into nutrient-rich dairy foods.',
+        mm: 'နို့မှ ဒိန်ချဉ်ဖြစ်ပေါ်စေရန် အချဉ်ဖောက်ပေးသော အကျိုးပြုဘက်တီးရီးယားမှာ Lactobacillus ဖြစ်သည်။' },
+      { id: 'FB55', ch: 1, sec: '1.2', q: 'The potent pain-relieving medicinal alkaloid extracted from the opium poppy (Papaver somniferum) is ________.',
+        display: 'morphine', accept: ['morphine', 'codeine'],
+        exp: 'Morphine derived from Papaver somniferum is widely used in hospitals to relieve severe acute and chronic pain.',
+        mm: 'Papaver somniferum ဘိန်းပင်မှ ထုတ်ယူရရှိသော အပြင်းစားအကိုက်အခဲပျောက်ဆေးမှာ Morphine ဖြစ်သည်။' },
+      { id: 'FB56', ch: 1, sec: '1.2', q: 'The life-saving antibiotic originally discovered from the fungus Penicillium is ________.',
+        display: 'penicillin', accept: ['penicillin'],
+        exp: 'Penicillin inhibits bacterial cell-wall synthesis and revolutionized the treatment of bacterial infections.',
+        mm: 'Penicillium မှိုမှ ရှာဖွေတွေ့ရှိခဲ့သော ပဋိဇီဝဆေးမှာ Penicillin ဖြစ်သည်။' },
+      { id: 'FB57', ch: 1, sec: '1.2', q: 'The branch of medicine that uses animals or animal-derived substances (such as leeches, maggots, and viper venom) to heal human ailments is ________.',
+        display: 'zootherapy', accept: ['zootherapy'],
+        exp: 'Zootherapy harnesses bioactive animal compounds (e.g., captopril from viper venom) and medicinal organisms.',
+        mm: 'တိရစ္ဆာန်များ သို့မဟုတ် တိရစ္ဆာန်ထွက်ပစ္စည်းများဖြင့် ရောဂါကုသခြင်းကို Zootherapy ဟုခေါ်သည်။' },
+
+      // Ch 2 (+7 -> 15 total)
+      { id: 'FB58', ch: 2, sec: '2.1', q: 'The two sugar-phosphate backbones of a DNA double helix run in opposite 5′→3′ and 3′→5′ directions, an arrangement described as ________.',
+        display: 'antiparallel', accept: ['antiparallel', 'anti-parallel'],
+        exp: 'Antiparallel orientation allows complementary nitrogenous bases to align properly for hydrogen bonding.',
+        mm: 'DNA ကြိုးနှစ်ချောင်းသည် 5′→3′ နှင့် 3′→5′ ဆန့်ကျင်ဘက်ဦးတည်နေမှုကို Antiparallel ဟုခေါ်သည်။' },
+      { id: 'FB59', ch: 2, sec: '2.1', q: 'Adjacent nucleotides along one strand of DNA are joined covalently by ________ bonds linking the phosphate group to the pentose sugar.',
+        display: 'phosphodiester', accept: ['phosphodiester', 'phosphodiester bond', 'phosphodiester bonds'],
+        exp: 'Strong covalent phosphodiester bonds form the sugar-phosphate backbone, whereas weaker hydrogen bonds pair the bases across strands.',
+        mm: 'DNA ကြိုးတစ်ချောင်းအတွင်း နျူကလီယိုတိုက်များကို ချိတ်ဆက်ထားသော ဓာတုစည်းနှောင်မှုမှာ Phosphodiester bond ဖြစ်သည်။' },
+      { id: 'FB60', ch: 2, sec: '2.1', q: 'Before DNA polymerase can start building a new strand, the enzyme ________ synthesizes a short RNA starter segment.',
+        display: 'primase', accept: ['primase', 'rna primase'],
+        exp: 'Primase lays down a short complementary RNA primer with a free 3′-OH group so DNA polymerase can add DNA nucleotides.',
+        mm: 'DNA polymerase စတင်အလုပ်လုပ်နိုင်ရန် RNA primer အတိုတစ်ခု ဖွဲ့စည်းပေးသောအင်ဇိုင်းမှာ Primase ဖြစ်သည်။' },
+      { id: 'FB61', ch: 2, sec: '2.2', q: 'A sequence of three consecutive bases on an mRNA strand that specifies a single amino acid or a stop signal is called a ________.',
+        display: 'codon', accept: ['codon', 'triplet codon', 'triplet'],
+        exp: 'Each mRNA codon is read sequentially in a non-overlapping 5′→3′ frame by the ribosome.',
+        mm: 'အမိုင်နိုအက်ဆစ်တစ်မျိုး သို့မဟုတ် ရပ်တန့်အချက်ပြမှုကို ကိုယ်စားပြုသော mRNA အခြေ ၃ ခုတွဲကို Codon ဟုခေါ်သည်။' },
+      { id: 'FB62', ch: 2, sec: '2.3', q: 'Non-coding intervening sequences removed from eukaryotic pre-mRNA during splicing are called ________.',
+        display: 'introns', accept: ['intron', 'introns'],
+        exp: 'Introns are spliced out in the nucleus, while coding exons are joined to form mature mRNA.',
+        mm: 'Eukaryotic pre-mRNA မှ ဖြတ်ထုတ်ဖယ်ရှားပစ်သော ကုဒ်မပါအပိုင်းများကို Introns ဟုခေါ်သည်။' },
+      { id: 'FB63', ch: 2, sec: '2.3', q: 'The enzyme that catalyses the synthesis of a complementary mRNA strand from a DNA template during transcription is ________ polymerase.',
+        display: 'RNA', accept: ['rna', 'rna polymerase'],
+        exp: 'RNA polymerase binds the promoter, unwinds a short DNA region, and assembles RNA nucleotides in the 5′→3′ direction.',
+        mm: 'Transcription ဖြစ်စဉ်တွင် DNA template မှ mRNA ကြိုးကူးယူဖွဲ့စည်းပေးသောအင်ဇိုင်းမှာ RNA polymerase ဖြစ်သည်။' },
+      { id: 'FB64', ch: 2, sec: '2.4', q: 'DNA created artificially by joining genetic sequences from two different biological sources is known as ________ DNA.',
+        display: 'recombinant', accept: ['recombinant', 'recombinant dna', 'rdna'],
+        exp: 'Recombinant DNA technology uses restriction enzymes, plasmid vectors, and DNA ligase to express desired genes in host organisms.',
+        mm: 'သက်ရှိအရင်းအမြစ်နှစ်ခုမှ ဗီဇအပိုင်းများကို ပေါင်းစပ်ဖန်တီးထားသော DNA ကို Recombinant DNA ဟုခေါ်သည်။' },
+
+      // Ch 3 (+6 -> 15 total)
+      { id: 'FB65', ch: 3, sec: '3.1', q: 'The living, nucleated cells closely linked to phloem sieve-tube elements that supply ATP for active sucrose loading are ________ cells.',
+        display: 'companion', accept: ['companion', 'companion cell', 'companion cells'],
+        exp: 'Companion cells contain dense mitochondria and regulate metabolic activity for adjacent enucleate sieve-tube elements.',
+        mm: 'Phloem sieve-tube များအတွက် ATP စွမ်းအင်ထောက်ပံ့ပေးသော နျူကလိယပ်ပါသက်ရှိဆဲလ်များမှာ Companion cells ဖြစ်သည်။' },
+      { id: 'FB66', ch: 3, sec: '3.2', q: 'Tiny cytoplasmic bridges traversing plant cell walls that allow water to travel directly from cell to cell in the symplast pathway are called ________.',
+        display: 'plasmodesmata', accept: ['plasmodesmata', 'plasmodesma'],
+        exp: 'Plasmodesmata form a continuous cytoplasmic network (symplast) across root cortical cells.',
+        mm: 'Symplast လမ်းကြောင်းတွင် ဆဲလ်နံရံများကိုဖြတ်၍ ဆိုက်တိုပလာဇမ်ချင်းဆက်သွယ်ပေးသော အပေါက်ငယ်များကို Plasmodesmata ဟုခေါ်သည်။' },
+      { id: 'FB67', ch: 3, sec: '3.3', q: 'Hydrogen bonding between water molecules that maintains an unbroken water column inside narrow xylem vessels is called ________.',
+        display: 'cohesion', accept: ['cohesion', 'cohesive force'],
+        exp: 'Cohesion among water molecules and adhesion to xylem walls allow transpiration pull to lift sap to treetops.',
+        mm: 'Xylem ပြွန်အတွင်း ရေမော်လီကျူးအချင်းချင်း မပြတ်တောက်အောင် ဆွဲကပ်ထားသောအားကို Cohesion ဟုခေါ်သည်။' },
+      { id: 'FB68', ch: 3, sec: '3.6', q: 'The two-flap valve separating the left atrium from the left ventricle of the human heart is the ________ (or mitral) valve.',
+        display: 'bicuspid', accept: ['bicuspid', 'bicuspid valve', 'mitral', 'mitral valve'],
+        exp: 'The bicuspid (mitral) valve prevents backflow into the left atrium; the tricuspid valve guards the right side.',
+        mm: 'နှလုံးဘယ်ဘက်အပေါ်ခန်းနှင့် အောက်ခန်းကြားရှိ အဆို့ရှင်ကို Bicuspid (သို့မဟုတ် Mitral) valve ဟုခေါ်သည်။' },
+      { id: 'FB69', ch: 3, sec: '3.6', q: 'Because vertebrate cardiac muscle initiates its own rhythmic contractions without requiring nervous impulses from the brain, it is described as ________.',
+        display: 'myogenic', accept: ['myogenic'],
+        exp: 'Myogenic contraction begins spontaneously at the sinoatrial (SA) node in the right atrium.',
+        mm: 'ဦးနှောက်အာရုံကြောလှုံ့ဆော်မှုမလိုဘဲ နှလုံးကြွက်သားကိုယ်တိုင် ခုန်နိုင်သောဂုဏ်သတ္တိကို Myogenic ဟုခေါ်သည်။' },
+      { id: 'FB70', ch: 3, sec: '3.7', q: 'Specialized blind-ended lymphatic capillaries inside the villi of the small intestine that absorb digested fats are called ________.',
+        display: 'lacteals', accept: ['lacteal', 'lacteals'],
+        exp: 'Lacteals transport absorbed fatty acids and glycerol (as milky chyle) into the lymphatic system and eventually the bloodstream.',
+        mm: 'အူသိမ် Villi အတွင်းရှိ အဆီဓာတ်များကို စုပ်ယူပေးသော Lymphatic ဆံချည်မျှင်ပြွန်များကို Lacteals ဟုခေါ်သည်။' },
+
+      // Ch 4 (+6 -> 15 total)
+      { id: 'FB71', ch: 4, sec: '4.1', q: 'The yellowing of normally green plant leaves caused by breakdown or deficiency of chlorophyll is a disease symptom called ________.',
+        display: 'chlorosis', accept: ['chlorosis'],
+        exp: 'Chlorosis can result from mineral deficiencies (such as magnesium or nitrogen) or viral and fungal infections.',
+        mm: 'ကလိုရိုဖီးလ်လျော့နည်းပျက်စီး၍ အပင်အရွက်များ အဝါရောင်ပြောင်းသွားသော လက္ခဏာကို Chlorosis ဟုခေါ်သည်။' },
+      { id: 'FB72', ch: 4, sec: '4.1', q: 'Localized death of plant cells or tissues producing brown or black dead spots and blights is known as ________.',
+        display: 'necrosis', accept: ['necrosis'],
+        exp: 'Necrosis is a classic visible symptom of severe fungal, bacterial, or abiotic injury in plant tissues.',
+        mm: 'အပင်ဆဲလ်နှင့် တစ်ရှူးများ သေဆုံးကာ အညိုအမည်းကွက်များဖြစ်ပေါ်ခြင်းကို Necrosis ဟုခေါ်သည်။' },
+      { id: 'FB73', ch: 4, sec: '4.2', q: 'The progressive narrowing and hardening of arteries due to cholesterol-rich atheroma buildup in their walls is called ________.',
+        display: 'atherosclerosis', accept: ['atherosclerosis'],
+        exp: 'Atherosclerosis restricts blood flow, raises blood pressure, and predisposes arteries to dangerous thrombus formation.',
+        mm: 'သွေးလွှတ်ကြောနံရံတွင် အဆီချပ်စုပုံ၍ သွေးကြောကျဉ်းမာသွားသော အခြေအနေကို Atherosclerosis ဟုခေါ်သည်။' },
+      { id: 'FB74', ch: 4, sec: '4.2', q: 'Prescription drugs that inhibit cholesterol synthesis in the liver to reduce LDL levels and protect against heart disease are called ________.',
+        display: 'statins', accept: ['statin', 'statins'],
+        exp: 'Statins lower blood LDL cholesterol and significantly reduce the risk of myocardial infarction and stroke.',
+        mm: 'သွေးတွင်း LDL ကိုလက်စထရောကို လျှော့ချပေးသော နှလုံးသွေးကြောကာကွယ်ဆေးများကို Statins ဟုခေါ်သည်။' },
+      { id: 'FB75', ch: 4, sec: '4.3', q: 'The acute waterborne diarrhoeal infection caused by ingesting water or food contaminated with Vibrio cholerae is ________.',
+        display: 'cholera', accept: ['cholera'],
+        exp: 'Cholera causes rapid fluid and electrolyte loss and is prevented by clean drinking water, sanitation, and oral rehydration therapy.',
+        mm: 'Vibrio cholerae ဘက်တီးရီးယားပါသော ရေနှင့်အစားအစာမှ ကူးစက်တတ်သော ပြင်းထန်ဝမ်းပျက်ရောဂါမှာ Cholera (ကာလဝမ်းရောဂါ) ဖြစ်သည်။' },
+      { id: 'FB76', ch: 4, sec: '4.4', q: 'Non-specific white blood cells such as macrophages and neutrophils that engulf and digest pathogens by phagocytosis are called ________.',
+        display: 'phagocytes', accept: ['phagocyte', 'phagocytes'],
+        exp: 'Phagocytes provide rapid innate defence before slower, antigen-specific lymphocyte responses reach full strength.',
+        mm: 'ရောဂါပိုးများကို မျိုချချေဖျက်ပေးသော သွေးဖြူဥများ (Macrophages နှင့် Neutrophils) ကို Phagocytes ဟုခေါ်သည်။' },
+
+      // Ch 5 (+7 -> 15 total)
+      { id: 'FB77', ch: 5, sec: '5.1', q: 'The stress-related plant hormone that enforces seed dormancy and triggers stomatal closure during drought is ________ acid (ABA).',
+        display: 'abscisic', accept: ['abscisic', 'abscisic acid', 'aba'],
+        exp: 'Abscisic acid (ABA) acts as a growth inhibitor that helps plants survive drought and unfavourable winter conditions.',
+        mm: 'အစေ့ငြိမ်သက်မှုထိန်းပေးပြီး မိုးခေါင်ချိန်တွင် စတိုမာတာပိတ်စေသော ဟော်မုန်းမှာ Abscisic acid (ABA) ဖြစ်သည်။' },
+      { id: 'FB78', ch: 5, sec: '5.1', q: 'The gaseous plant hormone that accelerates fruit ripening and stimulates leaf abscission is ________.',
+        display: 'ethylene', accept: ['ethylene', 'ethene'],
+        exp: 'Ethylene diffuses as a gas from ripening fruit, triggering nearby fruits to ripen rapidly as well.',
+        mm: 'အသီးမှည့်စေခြင်းနှင့် အရွက်ကြွေစေခြင်းကို လှုံ့ဆော်သော ဓာတ်ငွေ့အပင်ဟော်မုန်းမှာ Ethylene ဖြစ်သည်။' },
+      { id: 'FB79', ch: 5, sec: '5.2', q: 'Regular unmyelinated gaps along a myelinated axon where nerve impulses jump during rapid saltatory conduction are called Nodes of ________.',
+        display: 'Ranvier', accept: ['ranvier', 'nodes of ranvier'],
+        exp: 'Action potentials regenerate only at Nodes of Ranvier, greatly boosting conduction velocity along myelinated neurons.',
+        mm: 'Myelin sheath ကြားရှိ အာရုံကြောလှိုင်းခုန်ကူးရာ အပိုင်းလပ်များကို Nodes of Ranvier ဟုခေါ်သည်။' },
+      { id: 'FB80', ch: 5, sec: '5.3', q: 'The common chemical neurotransmitter released from synaptic vesicles at neuromuscular junctions and many synapses is ________.',
+        display: 'acetylcholine', accept: ['acetylcholine', 'ach'],
+        exp: 'Acetylcholine diffuses across the synaptic cleft, binds postsynaptic receptors, and is rapidly broken down by acetylcholinesterase.',
+        mm: 'Synapse အများစုနှင့် ကြွက်သားဆက်ကြောင်းများတွင် ထုတ်လွှတ်သော အာရုံကြောဓာတုသတင်းပို့ပစ္စည်းမှာ Acetylcholine ဖြစ်သည်။' },
+      { id: 'FB81', ch: 5, sec: '5.4', q: 'The reflex adjustment of the eye’s lens thickness by ciliary muscles to focus clearly on near or distant objects is called ________.',
+        display: 'accommodation', accept: ['accommodation'],
+        exp: 'Accommodation thickens the lens for close viewing and flattens it for distant viewing so images land sharply on the retina.',
+        mm: 'အနီးအဝေးကြည်လင်စွာမြင်နိုင်ရန် မျက်စိမှန်ဘီလူးအထူအပါး ပြောင်းလဲချိန်ညှိခြင်းကို Accommodation ဟုခေါ်သည်။' },
+      { id: 'FB82', ch: 5, sec: '5.4', q: 'The three tiny articulated middle-ear bones (malleus, incus, and stapes) that amplify sound vibrations to the oval window are the ear ________.',
+        display: 'ossicles', accept: ['ossicle', 'ossicles', 'auditory ossicles'],
+        exp: 'The auditory ossicles act as a mechanical lever system amplifying pressure vibrations from the eardrum to the inner ear fluid.',
+        mm: 'နားအလယ်ပိုင်းရှိ အသံတုန်ခါမှုကို ချဲ့ထွင်ပေးသော အရိုးငယ်သုံးချောင်းကို Ear ossicles ဟုခေါ်သည်။' },
+      { id: 'FB83', ch: 5, sec: '5.5', q: 'The iodine-containing hormone secreted by the thyroid gland that regulates basal metabolic rate is ________.',
+        display: 'thyroxine', accept: ['thyroxine', 'thyroxin', 't4'],
+        exp: 'Thyroxine controls cellular respiration rate and normal physical and mental development; iodine deficiency causes goitre.',
+        mm: 'သိုင်းရွိုက်ဂလင်းမှထုတ်လုပ်ပြီး ခန္ဓာကိုယ်ဇီဝကမ္မဖြစ်စဉ်နှုန်းကို ထိန်းညှိပေးသော အိုင်အိုဒင်းပါဟော်မုန်းမှာ Thyroxine ဖြစ်သည်။' },
+
+      // Ch 6 (+7 -> 15 total)
+      { id: 'FB84', ch: 6, sec: '6.1', q: 'The number and relative abundance of different species living within a habitat or region is called ________ diversity.',
+        display: 'species', accept: ['species', 'species diversity'],
+        exp: 'Species diversity combines species richness (number of species) and species evenness (relative abundance).',
+        mm: 'ဒေသတစ်ခုအတွင်းရှိ မျိုးစိတ်အရေအတွက်နှင့် စုံလင်မှုကို Species diversity ဟုခေါ်သည်။' },
+      { id: 'FB85', ch: 6, sec: '6.2', q: 'A native species naturally confined to one specific geographical region—such as the Burmese star tortoise in Myanmar—is described as ________.',
+        display: 'endemic', accept: ['endemic', 'endemic species'],
+        exp: 'Because endemic species exist nowhere else in the wild, local habitat loss can rapidly push them to global extinction.',
+        mm: 'သီးခြားဒေသတစ်ခုတည်းတွင်သာ သဘာဝအတိုင်းတွေ့ရှိရသော ဌာနေရင်းမျိုးစိတ်ကို Endemic ဟုခေါ်သည်။' },
+      { id: 'FB86', ch: 6, sec: '6.3', q: 'Non-native organisms introduced into a new ecosystem that spread aggressively and displace local species are called ________ alien species.',
+        display: 'invasive', accept: ['invasive', 'invasive alien', 'invasive species', 'invasive alien species'],
+        exp: 'Without their native predators or diseases, invasive species such as water hyacinth rapidly outcompete indigenous flora and fauna.',
+        mm: 'ပြင်ပမှဝင်ရောက်ပြီး ဒေသရင်းမျိုးစိတ်များကို ဖိနှိပ်ပျောက်ကွယ်စေသော မျိုးစိတ်များကို Invasive alien species ဟုခေါ်သည်။' },
+      { id: 'FB87', ch: 6, sec: '6.3', q: 'Excessive nutrient enrichment of freshwater lakes by agricultural fertilizers, causing algal blooms and severe oxygen depletion, is called ________.',
+        display: 'eutrophication', accept: ['eutrophication'],
+        exp: 'Eutrophication disrupts freshwater ecosystems when bacterial decomposition of dead algae exhausts dissolved oxygen.',
+        mm: 'မြေဩဇာအာဟာရဓာတ်လွန်ကဲစွာစီးဝင်၍ ရေညှိများပေါက်ပွားပြီး အောက်ဆီဂျင်ပြတ်လပ်စေသောဖြစ်စဉ်ကို Eutrophication ဟုခေါ်သည်။' },
+      { id: 'FB88', ch: 6, sec: '6.4', q: 'Preserving threatened organisms outside their natural ecosystems—such as in zoological parks, botanical gardens, and seed banks—is called ________ conservation.',
+        display: 'ex-situ', accept: ['ex-situ', 'ex situ', 'ex-situ conservation', 'ex situ conservation'],
+        exp: 'Ex-situ conservation backs up endangered species off-site and supports captive breeding for future reintroduction.',
+        mm: 'သဘာဝနေရင်းဒေသပြင်ပ (ဥပမာ- မျိုးစေ့ဘဏ်၊ တိရစ္ဆာန်ဥယျာဉ်) တွင် ထိန်းသိမ်းခြင်းကို Ex-situ conservation ဟုခေါ်သည်။' },
+      { id: 'FB89', ch: 6, sec: '6.4', q: 'Protected strips of natural habitat that reconnect isolated forest fragments to restore animal migration and gene flow are called wildlife ________.',
+        display: 'corridors', accept: ['corridor', 'corridors', 'wildlife corridors', 'habitat corridors'],
+        exp: 'Wildlife corridors counteract habitat fragmentation by allowing individuals to disperse safely between protected reserves.',
+        mm: 'ကွဲပြားနေသောသစ်တောအပိုင်းများကို ဆက်သွယ်ပေးပြီး တိရစ္ဆာန်များကူးလူးသွားလာနိုင်စေသော သဘာဝလမ်းကြောင်းများကို Wildlife corridors ဟုခေါ်သည်။' },
+      { id: 'FB90', ch: 6, sec: '6.4', q: 'The global conservation body whose acronym is ________ publishes the authoritative Red List of Threatened Species.',
+        display: 'IUCN', accept: ['iucn'],
+        exp: 'The International Union for Conservation of Nature (IUCN) tracks global extinction risk across plants, fungi, and animals.',
+        mm: 'ကမ္ဘာ့မျိုးသုဉ်းအန္တရာယ်ရှိမျိုးစိတ်စာရင်း (Red List) ကို ထုတ်ပြန်သောအဖွဲ့အစည်းအတိုကောက်မှာ IUCN ဖြစ်သည်။' }
     ];
 
-    // ==================== 50 MULTIPLE CHOICE QUESTIONS (8,8,8,8,9,9) ====================
+    // ==================== 90 MULTIPLE CHOICE QUESTIONS (15 per chapter) ====================
     const MCQ_BANK = [
       // Ch 1 (8)
       { id: 'MC01', ch: 1, q: 'Which branch of horticulture focuses specifically on growing vegetables for human consumption?',
@@ -1195,7 +1502,180 @@
       { id: 'MC50', ch: 6, q: 'Which protected area category in Myanmar is specifically managed in partnership with local villagers for both conservation and sustainable local use?',
         opts: ['Botanical garden', 'Community forest', 'Zoological park', 'Cryobank'], ans: 1,
         exp: 'Community forests combine local stewardship with sustainable harvesting and forest conservation.',
-        mm: 'ဒေသခံကျေးရွာများနှင့် ပူးပေါင်းထိန်းသိမ်း၍ ရေရှည်တည်တံ့စွာ အသုံးပြုနိုင်သောနေရာမှာ Community forest ဖြစ်သည်။' }
+        mm: 'ဒေသခံကျေးရွာများနှင့် ပူးပေါင်းထိန်းသိမ်း၍ ရေရှည်တည်တံ့စွာ အသုံးပြုနိုင်သောနေရာမှာ Community forest ဖြစ်သည်။' },
+
+      // ==================== NEW SECTION-TAGGED MCQ (+40: Ch1 7, Ch2 7, Ch3 7, Ch4 7, Ch5 6, Ch6 6) ====================
+      // Ch 1 (+7 -> 15 total)
+      { id: 'MC51', ch: 1, sec: '1.1', q: 'Which statement accurately describes the flow of energy versus chemical matter in an ecosystem?',
+        opts: ['Energy flows one-way (entering as sunlight and leaving as heat), whereas chemical nutrients cycle repeatedly', 'Both energy and chemical nutrients cycle endlessly with zero heat loss', 'Chemical matter flows one-way and vanishes while energy is recycled by decomposers', 'Producers create new chemical elements from sunlight'], ans: 0,
+        exp: 'Ecosystems depend on continuous one-way solar energy input (dissipated as heat) and continuous recycling of chemical matter.',
+        mm: 'ဂေဟစနစ်တွင် စွမ်းအင်သည် နေရောင်ခြည်မှ အပူအဖြစ် တစ်ဖက်တည်းစီးဆင်းပြီး ဓာတုအာဟာရဒြပ်ပစ္စည်းများသာ သံသရာလည်နေသည်။' },
+      { id: 'MC52', ch: 1, sec: '1.1', q: 'Which set correctly names the three domains into which all cellular life on Earth is classified?',
+        opts: ['Plantae, Animalia, and Protista', 'Prokaryota, Fungi, and Mammalia', 'Bacteria, Archaea, and Eukarya', 'Monera, Algae, and Bryophyta'], ans: 2,
+        exp: 'Molecular phylogeny groups all organisms into three domains: Bacteria, Archaea (both prokaryotic), and Eukarya (eukaryotic).',
+        mm: 'ကမ္ဘာပေါ်ရှိ သက်ရှိအားလုံးကို Bacteria, Archaea နှင့် Eukarya ဟူ၍ ဒိုမိန်း (၃) ခု ခွဲခြားထားသည်။' },
+      { id: 'MC53', ch: 1, sec: '1.2', q: 'Why is food fundamentally necessary for living organisms?',
+        opts: ['It provides energy for life processes, materials for growth, and nutrients to repair worn-out tissues', 'It converts oxygen directly into cellulose', 'It prevents DNA replication during mitosis', 'It eliminates the need for cellular respiration'], ans: 0,
+        exp: 'Living organisms require nutrients from food for metabolic energy, structural growth, tissue repair, and disease resistance.',
+        mm: 'အစားအစာသည် ဇီဝလုပ်ငန်းများအတွက် စွမ်းအင်၊ ကြီးထွားမှုနှင့် ပျက်စီးသောတစ်ရှူးများ ပြန်လည်ပြုပြင်ရန် မရှိမဖြစ်လိုအပ်သည်။' },
+      { id: 'MC54', ch: 1, sec: '1.2', q: 'Which staple cereal crop in Myanmar is cultivated primarily as a cool-season winter crop harvested once per year?',
+        opts: ['Teak', 'Jute', 'Rubber', 'Wheat'], ans: 3,
+        exp: 'Wheat thrives in cooler winter conditions in upper Myanmar and is grown once annually rather than twice.',
+        mm: 'ဂျုံ (Wheat) သည် မြန်မာနိုင်ငံတွင် ဆောင်းရာသီ၌ တစ်နှစ်တစ်ကြိမ် အဓိကစိုက်ပျိုးသော သီးနှံဖြစ်သည်။' },
+      { id: 'MC55', ch: 1, sec: '1.2', q: 'Which pair correctly matches a medicinal organism with the clinically important drug obtained from it?',
+        opts: ['Penicillium fungus — morphine', 'Papaver somniferum (opium poppy) — morphine', 'Digitalis purpurea — penicillin', 'Willow bark — quinine'], ans: 1,
+        exp: 'Papaver somniferum yields morphine (analgesic); Penicillium yields penicillin; Digitalis yields cardiac glycosides; willow bark yields salicylic acid.',
+        mm: 'Papaver somniferum (ဘိန်းပင်) မှ အကိုက်အခဲပျောက်ဆေး Morphine ကို ထုတ်ယူရရှိသည်။' },
+      { id: 'MC56', ch: 1, sec: '1.2', q: 'Which specialized branch of aquaculture focuses specifically on farming algae and seaweeds?',
+        opts: ['Pomology', 'Viticulture', 'Algaculture', 'Olericulture'], ans: 2,
+        exp: 'Algaculture cultivates macroalgae (seaweeds) and microalgae for food, agar, cosmetics, and biofuel.',
+        mm: 'ရေညှိနှင့် ပင်လယ်ရေမှော်များ စိုက်ပျိုးမွေးမြူသော Aquaculture အမျိုးအစားမှာ Algaculture ဖြစ်သည်။' },
+      { id: 'MC57', ch: 1, sec: '1.2', q: 'Why is cotton fabric especially well suited for clothing during Myanmar’s hot summer months?',
+        opts: ['It traps thick layers of insulating air like winter wool', 'It is a waterproof plastic polymer', 'It is spun by silkworm caterpillars', 'Its soft plant cellulose fibres are breathable and absorb sweat comfortably'], ans: 3,
+        exp: 'Cotton seed fibres allow air circulation and wick away perspiration, keeping the body cool in warm weather.',
+        mm: 'ဝါဂွမ်းအမျှင်များသည် လေဝင်လေထွက်ကောင်းပြီး ချွေးစုပ်ယူနိုင်သောကြောင့် နွေရာသီအဝတ်အစားအတွက် အထူးသင့်လျော်သည်။' },
+
+      // Ch 2 (+7 -> 15 total)
+      { id: 'MC58', ch: 2, sec: '2.1', q: 'By Chargaff’s base-pairing rule, if a double-stranded DNA molecule contains 22% guanine (G), what percentage of thymine (T) does it contain?',
+        opts: ['22%', '28%', '44%', '56%'], ans: 1,
+        exp: 'Since G = C = 22% (44% combined), the remaining 56% is split equally between A and T, giving 28% thymine.',
+        mm: 'G = C = 22% ဖြစ်၍ စုစုပေါင်း 44% ရှိပြီး ကျန် 56% ကို A နှင့် T အညီအမျှခွဲယူသောကြောင့် T = 28% ဖြစ်သည်။' },
+      { id: 'MC59', ch: 2, sec: '2.1', q: 'Which pair consists ONLY of double-ring purine bases present in DNA and RNA?',
+        opts: ['Cytosine and Thymine', 'Uracil and Cytosine', 'Adenine and Guanine', 'Thymine and Uracil'], ans: 2,
+        exp: 'Adenine (A) and Guanine (G) are double-ring purines; Cytosine (C), Thymine (T), and Uracil (U) are single-ring pyrimidines.',
+        mm: 'Adenine (A) နှင့် Guanine (G) တို့သည် နှစ်ထပ်ကွင်းပါ Purine အခြေများ ဖြစ်ကြသည်။' },
+      { id: 'MC60', ch: 2, sec: '2.1', q: 'What is the vital function of DNA proofreading and mismatch repair during genome duplication?',
+        opts: ['Detecting and replacing mispaired nucleotides to maintain extremely high replication accuracy', 'Unwinding parental strands at the replication fork', 'Converting deoxyribose sugars into ribose sugars', 'Digesting plasmids into sticky-ended fragments'], ans: 0,
+        exp: 'DNA polymerase proofreads as it synthesizes, and mismatch repair enzymes fix remaining pairing errors to prevent harmful mutations.',
+        mm: 'Proofreading နှင့် Mismatch repair တို့သည် မှားယွင်းတွဲဆက်မိသော နျူကလီယိုတိုက်များကို ပြန်လည်ပြင်ဆင်၍ ဗီဇပြောင်းလဲမှုအမှားနည်းစေသည်။' },
+      { id: 'MC61', ch: 2, sec: '2.2', q: 'What is meant by describing the genetic code as “universal”?',
+        opts: ['One codon simultaneously encodes multiple different amino acids', 'Adjacent codons overlap by two nucleotides', 'No organism uses stop codons', 'Nearly all living organisms—from bacteria to humans—use the same codons for the same amino acids'], ans: 3,
+        exp: 'Universality allows human genes (such as insulin) to be expressed accurately inside bacterial or animal hosts in genetic engineering.',
+        mm: 'Genetic code သည် universal ဖြစ်သည်ဆိုသည်မှာ ဘက်တီးရီးယားမှ လူသားအထိ သက်ရှိအားလုံးနီးပါး တူညီသော codon များဖြင့် တူညီသောအမိုင်နိုအက်ဆစ်ကို ကိုယ်စားပြုခြင်းဖြစ်သည်။' },
+      { id: 'MC62', ch: 2, sec: '2.3', q: 'Which sequence shows the correct order and approximate temperatures of the three steps in one PCR cycle?',
+        opts: ['Extension (~55°C) → Annealing (~72°C) → Denaturation (~95°C)', 'Annealing (~95°C) → Extension (~55°C) → Denaturation (~37°C)', 'Denaturation (~95°C) → Annealing (~55°C) → Extension (~72°C)', 'Denaturation (~37°C) → Annealing (~95°C) → Extension (~55°C)'], ans: 2,
+        exp: 'Each PCR cycle heats to ~95°C (denaturation), cools to ~55°C (primer annealing), and warms to ~72°C (Taq polymerase extension).',
+        mm: 'PCR တစ်ပတ်၏ အဆင့်မှန်မှာ Denaturation (~95°C) → Annealing (~55°C) → Extension (~72°C) ဖြစ်သည်။' },
+      { id: 'MC63', ch: 2, sec: '2.3', q: 'How is eukaryotic pre-mRNA processed in the nucleus before exiting to the cytoplasm for translation?',
+        opts: ['Exons are discarded and introns are translated into polypeptides', 'Introns are spliced out and coding exons are joined together', 'DNA ligase attaches tRNA directly to the promoter', 'Ribosomes enter the nucleus to remove the 5′ cap'], ans: 1,
+        exp: 'Splicing removes non-coding introns and ligates exons, while a 5′ cap and poly-A tail protect the mature mRNA.',
+        mm: 'နျူကလိယပ်အတွင်း pre-mRNA မှ Introns များကို ဖယ်ရှားပြီး Exons များကို ပြန်လည်ဆက်ပေးခြင်းဖြင့် ရင့်ကျက်သော mRNA ဖြစ်လာသည်။' },
+      { id: 'MC64', ch: 2, sec: '2.3', q: 'Which three functional tRNA binding sites exist on a ribosome during polypeptide elongation?',
+        opts: ['A (aminoacyl), P (peptidyl), and E (exit) sites', 'X, Y, and Z sites', '5′, 3′, and Okazaki sites', 'Promoter, intron, and exon sites'], ans: 0,
+        exp: 'Incoming aminoacyl-tRNA enters the A site, the growing peptide chain is held in the P site, and empty tRNA leaves via the E site.',
+        mm: 'Translation ဖြစ်စဉ်တွင် Ribosome ပေါ်ရှိ tRNA နေရာ (၃) ခုမှာ A, P နှင့် E sites များဖြစ်သည်။' },
+
+      // Ch 3 (+7 -> 15 total)
+      { id: 'MC65', ch: 3, sec: '3.2', q: 'How do root hair cells maximize the absorption of water and mineral ions from the soil?',
+        opts: ['They contain thick waxy cuticles that block osmosis', 'They trap sunlight for root photosynthesis', 'They form long, thin tubular extensions that greatly increase surface area in contact with soil water', 'They convert xylem vessels into phloem sieve tubes'], ans: 2,
+        exp: 'Root hairs create an enormous absorptive surface area, taking in water by osmosis and mineral salts largely by active transport.',
+        mm: 'အမြစ်မွှေး (Root hair) ဆဲလ်များသည် ရှည်လျားပါးလွှာသောအမြှေးများဖြင့် မြေဆီလွှာနှင့် ထိတွေ့မျက်နှာပြင်ကို ကြီးမားစေကာ ရေနှင့်သတ္တုဓာတ်များ စုပ်ယူသည်။' },
+      { id: 'MC66', ch: 3, sec: '3.3', q: 'Which combination of environmental conditions causes the FASTEST rate of transpiration in a well-watered plant?',
+        opts: ['Darkness, low temperature, still air, and 95% relative humidity', 'Bright light, warm temperature, windy air movement, and low relative humidity', 'Complete darkness and saturated moist air', 'Freezing temperature with tightly closed stomata'], ans: 1,
+        exp: 'Light opens stomata, warmth increases evaporation, and wind plus dry air maintain a steep water vapour diffusion gradient.',
+        mm: 'အလင်းရောင်ကောင်းခြင်း၊ အပူချိန်နွေးခြင်း၊ လေတိုက်ခြင်းနှင့် စိုထိုင်းဆနိမ့်ခြင်းတို့သည် ရေငွေ့ပျံနှုန်းကို အမြန်ဆုံးဖြစ်စေသည်။' },
+      { id: 'MC67', ch: 3, sec: '3.4', q: 'In the pressure-flow hypothesis of phloem translocation, what causes water to move from adjacent xylem into a sieve tube at a leaf source?',
+        opts: ['Active loading of sucrose lowers the sieve tube’s water potential, drawing water in by osmosis', 'Companion cells pump oxygen bubbles into the phloem', 'Xylem lignin dissolves into glucose', 'Stomata pull phloem sap upward into the sky'], ans: 0,
+        exp: 'Osmotic entry of water at the sucrose-loaded source builds high hydrostatic (turgor) pressure that drives mass flow toward sinks.',
+        mm: 'Source နေရာတွင် sucrose များတင်သွင်းခြင်းကြောင့် Water potential ကျဆင်းပြီး Xylem မှ ရေများ Osmosis ဖြင့် ဝင်ရောက်ကာ ဖိအားမြင့်လာစေသည်။' },
+      { id: 'MC68', ch: 3, sec: '3.6', q: 'Which pathway correctly traces the normal spread of electrical impulses during a single human heartbeat?',
+        opts: ['Purkinje fibres → Bundle of His → AV node → SA node', 'AV node → SA node → Bicuspid valve → Aorta', 'Vena cava → Pulmonary artery → SA node → AV node', 'SA node → AV node → Bundle of His → Purkinje fibres'], ans: 3,
+        exp: 'Impulses start at the SA node (pacemaker), pause briefly at the AV node, travel down the Bundle of His, and spread through Purkinje fibres to contract the ventricles.',
+        mm: 'နှလုံးလျှပ်စစ်လှိုင်းလမ်းကြောင်းမှန်မှာ SA node → AV node → Bundle of His → Purkinje fibres ဖြစ်သည်။' },
+      { id: 'MC69', ch: 3, sec: '3.6', q: 'Which comparison accurately distinguishes human arteries, veins, and capillaries?',
+        opts: ['Capillaries have the thickest muscular walls; arteries are one cell thick', 'Arteries have thick elastic walls for high pressure; veins have thinner walls with pocket valves; capillaries are one cell thick for exchange', 'Veins carry blood under higher pressure than the aorta and have no valves', 'Arteries and capillaries both contain pocket valves along their entire length'], ans: 1,
+        exp: 'Each blood vessel type is structurally adapted to its pressure and transport role.',
+        mm: 'Arteries တွင် နံရံထူပြီးဖိအားမြင့်သည်၊ Veins တွင် နံရံပါး၍ valves ပါသည်၊ Capillaries တွင် ဆဲလ်တစ်လွှာတည်းပါး၍ ဓာတ်ပစ္စည်းဖလှယ်ရန် သင့်လျော်သည်။' },
+      { id: 'MC70', ch: 3, sec: '3.6', q: 'Which heart valve prevents oxygenated blood from flowing backward from the left ventricle into the left atrium during ventricular systole?',
+        opts: ['Tricuspid valve', 'Pulmonary semilunar valve', 'Bicuspid (mitral) valve', 'Aortic semilunar valve'], ans: 2,
+        exp: 'The left atrioventricular (bicuspid/mitral) valve snaps shut as the left ventricle contracts, directing blood into the aorta.',
+        mm: 'ဘယ်ဘက်အောက်ခန်းညှစ်ချိန်တွင် သွေးများ ဘယ်ဘက်အပေါ်ခန်းသို့ နောက်ပြန်မစီးစေရန် Bicuspid (mitral) valve က ပိတ်တားပေးသည်။' },
+      { id: 'MC71', ch: 3, sec: '3.7', q: 'How are absorbed dietary fats transported away from the small intestine via the human lymphatic system?',
+        opts: ['Through pulmonary capillaries', 'Through coronary veins', 'Through red blood cell haemoglobin', 'Through lacteals inside intestinal villi into lymph vessels and the thoracic duct'], ans: 3,
+        exp: 'Lacteals absorb digested lipids from intestinal villi and carry them through lymphatic vessels to the bloodstream.',
+        mm: 'အူသိမ် Villi အတွင်းရှိ Lacteals များမှတဆင့် အဆီများကို Lymph ပြွန်များနှင့် Thoracic duct မှ သွေးကြောထဲသို့ သယ်ဆောင်သည်။' },
+
+      // Ch 4 (+7 -> 15 total)
+      { id: 'MC72', ch: 4, sec: '4.1', q: 'Which sustainable plant disease control approach uses natural predators, parasitoids, or antagonistic microbes to suppress crop pathogens?',
+        opts: ['Biological control', 'Excessive fungicide spraying', 'Continuous monoculture', 'Over-fertilization'], ans: 0,
+        exp: 'Biological control reduces reliance on synthetic chemicals by deploying beneficial organisms against pests and pathogens.',
+        mm: 'သဘာဝရန်သူ သို့မဟုတ် အကျိုးပြုအဏုဇီဝပိုးများဖြင့် အပင်ရောဂါပိုးများကို ထိန်းချုပ်ခြင်းကို Biological control ဟုခေါ်သည်။' },
+      { id: 'MC73', ch: 4, sec: '4.1', q: 'A crop field shows widespread leaf yellowing from chlorophyll loss alongside dead brown patches on leaves. Which two plant symptoms are present?',
+        opts: ['Fungal spores and bacterial ooze', 'Chlorosis and necrosis', 'Transpiration and translocation', 'Atheroma and angina'], ans: 1,
+        exp: 'Chlorosis = yellowing due to chlorophyll loss; necrosis = localized tissue death (brown/black dead patches).',
+        mm: 'ကလိုရိုဖီးလ်လျော့၍ အရွက်ဝါခြင်းမှာ Chlorosis ဖြစ်ပြီး တစ်ရှူးသေအညိုကွက်များမှာ Necrosis ဖြစ်သည်။' },
+      { id: 'MC74', ch: 4, sec: '4.2', q: 'Which surgical intervention uses a grafted healthy blood vessel from the leg or chest to reroute blood around a blocked coronary artery?',
+        opts: ['Angiography', 'Vaccination', 'Coronary artery bypass surgery', 'Dialysis'], ans: 2,
+        exp: 'Coronary bypass surgery creates an alternative pathway restoring oxygenated blood flow to deprived heart muscle.',
+        mm: 'ပိတ်ဆို့နေသော နှလုံးသွေးလွှတ်ကြောကို ရှောင်ကွင်း၍ ခန္ဓာကိုယ်အခြားနေရာမှ သွေးကြောအကောင်းဖြင့် ဆက်ပေးသော ခွဲစိတ်မှုမှာ Coronary artery bypass surgery ဖြစ်သည်။' },
+      { id: 'MC75', ch: 4, sec: '4.2', q: 'How do anticoagulants (such as warfarin) and platelet inhibitory drugs (such as low-dose aspirin) protect high-risk cardiovascular patients?',
+        opts: ['They digest fatty atheromas overnight', 'They stimulate bacterial growth in veins', 'They raise blood pressure in capillaries', 'They reduce unwanted blood clot (thrombus) formation inside narrowed arteries'], ans: 3,
+        exp: 'Preventing clot formation over damaged artery walls greatly lowers the risk of heart attack and ischaemic stroke.',
+        mm: 'Anticoagulants နှင့် Aspirin ဆေးများသည် ကျဉ်းနေသောသွေးကြောအတွင်း သွေးခဲ (Thrombus) မဖြစ်စေရန် ကာကွယ်ပေးသည်။' },
+      { id: 'MC76', ch: 4, sec: '4.3', q: 'Which of the following human diseases is classified as an INFECTIOUS disease caused by a living pathogen?',
+        opts: ['Tuberculosis (TB)', 'Type 2 diabetes', 'Atherosclerosis', 'Hypertension'], ans: 0,
+        exp: 'Tuberculosis is caused by the bacterium Mycobacterium tuberculosis; diabetes, atherosclerosis, and hypertension are non-infectious.',
+        mm: 'တီဘီရောဂါ (TB) သည် ဘက်တီးရီးယားကြောင့်ဖြစ်သော ကူးစက်ရောဂါဖြစ်ပြီး ကျန်သုံးခုမှာ မကူးစက်တတ်သောရောဂါများ ဖြစ်သည်။' },
+      { id: 'MC77', ch: 4, sec: '4.3', q: 'Which set of actions is MOST effective for preventing malaria transmission in endemic communities?',
+        opts: ['Taking daily statins and avoiding dairy foods', 'Sleeping under insecticide-treated bed nets, eliminating stagnant water breeding sites, and prompt antimalarial therapy', 'Drinking only carbonated beverages', 'Avoiding direct sunlight during afternoon hours'], ans: 1,
+        exp: 'Blocking female Anopheles bites, removing larval breeding pools, and treating cases swiftly break the Plasmodium transmission cycle.',
+        mm: 'ဆေးစိမ်ခြင်ထောင်ဖြင့်အိပ်ခြင်း၊ ရေဝပ်နေရာများဖယ်ရှားခြင်းနှင့် ငှက်ဖျားဆေးအချိန်မီကုသခြင်းတို့သည် ငှက်ဖျားကာကွယ်ရာတွင် အထိရောက်ဆုံးဖြစ်သည်။' },
+      { id: 'MC78', ch: 4, sec: '4.4', q: 'A farmer bitten by a venomous snake receives an injection of ready-made antivenom antibodies for immediate protection. Which type of immunity is this?',
+        opts: ['Natural active immunity', 'Artificial active immunity', 'Natural passive immunity', 'Artificial passive immunity'], ans: 3,
+        exp: 'Injecting pre-formed antibodies (antiserum/antivenom) provides rapid, temporary artificial passive immunity without creating memory cells.',
+        mm: 'မြွေဆိပ်ဖြေဆေးကဲ့သို့ အသင့်လုပ်ပဋိပစ္စည်းကို ထိုးသွင်းပေးခြင်းဖြင့် ချက်ချင်းရရှိသောခုခံအားမှာ Artificial passive immunity ဖြစ်သည်။' },
+
+      // Ch 5 (+6 -> 15 total)
+      { id: 'MC79', ch: 5, sec: '5.1', q: 'How does plant DEVELOPMENT differ fundamentally from plant GROWTH?',
+        opts: ['Growth is a quantitative, irreversible increase in size or dry mass, whereas development involves cell differentiation and morphogenesis into specialized organs', 'Growth is temporary and reversible, while development decreases cell number', 'Development occurs only in roots while growth occurs only in petals', 'Growth is controlled by genes while development is unrelated to DNA'], ans: 0,
+        exp: 'Growth adds mass and volume; development transforms dividing cells into specialized tissues, leaves, roots, and flowers.',
+        mm: 'ကြီးထွားမှု (Growth) သည် အရွယ်အစားနှင့်ဒြပ်ထုတိုးပွားခြင်းဖြစ်ပြီး ဖွံ့ဖြိုးမှု (Development) မှာ ဆဲလ်များအထူးပြုကွဲပြား၍ အင်္ဂါအစိတ်အပိုင်းများ ပုံဖော်ဖြစ်ပေါ်လာခြင်းဖြစ်သည်။' },
+      { id: 'MC80', ch: 5, sec: '5.1', q: 'What happens if a short-day plant receives a brief flash of red light (660 nm) in the middle of a long uninterrupted night?',
+        opts: ['Pfr converts into auxin and doubles flower yield', 'Pr converts to Pfr, interrupting the critical dark period and inhibiting flowering', 'Ethylene gas freezes stomatal guard cells', 'The plant converts into a long-day fern'], ans: 1,
+        exp: 'Red light switches Pr → Pfr, resetting the phytochrome dark timer so the short-day plant fails to flower.',
+        mm: 'ညအလယ်တွင် အနီရောင်အလင်းဖြင့် ခေတ္တထိုးလိုက်ပါက Pr မှ Pfr သို့ပြောင်းသွားပြီး အမှောင်ချိန်ပြတ်တောက်ကာ Short-day plant ပန်းမပွင့်တော့ပါ။' },
+      { id: 'MC81', ch: 5, sec: '5.3', q: 'At a chemical synapse, what directly triggers neurotransmitter-filled vesicles to fuse with the presynaptic membrane?',
+        opts: ['Breakdown of Schwann cells', 'Flow of haemoglobin across the cleft', 'Influx of calcium ions (Ca²⁺) into the presynaptic knob when an impulse arrives', 'Contraction of the iris'], ans: 2,
+        exp: 'Arrival of an action potential opens voltage-gated Ca²⁺ channels; Ca²⁺ entry triggers exocytosis of neurotransmitter into the synaptic cleft.',
+        mm: 'အာရုံကြောလှိုင်းရောက်ရှိလာချိန်တွင် Presynaptic knob ထဲသို့ ကယ်လ်စီယမ်အိုင်းယွန်း (Ca²⁺) များဝင်ရောက်ခြင်းက Neurotransmitter အိတ်ငယ်များကို ပေါက်ထွက်စေသည်။' },
+      { id: 'MC82', ch: 5, sec: '5.4', q: 'Which coordinated change occurs in the human eye during accommodation when shifting focus from a distant mountain to a nearby textbook?',
+        opts: ['Ciliary muscles relax, suspensory ligaments tighten, and the lens flattens', 'The optic nerve shortens and the retina detaches', 'Cone cells migrate into the blind spot', 'Ciliary muscles contract, suspensory ligaments slacken, and the lens becomes thicker (more convex)'], ans: 3,
+        exp: 'Near focus requires stronger light refraction, achieved by thickening the elastic lens when ciliary muscles contract.',
+        mm: 'အနီးရှိစာအုပ်ကိုကြည့်သောအခါ Ciliary muscles ကျုံ့ပြီး Suspensory ligaments လျော့ကာ မှန်ဘီလူးပိုထူခုံးလာသည်။' },
+      { id: 'MC83', ch: 5, sec: '5.4', q: 'Which anatomical tube connects the middle ear to the pharynx (throat) to equalize air pressure on both sides of the eardrum?',
+        opts: ['Eustachian tube', 'Cochlea', 'Semicircular canal', 'Thoracic duct'], ans: 0,
+        exp: 'The Eustachian tube opens during swallowing or yawning to balance atmospheric pressure across the tympanic membrane.',
+        mm: 'နားစည်နှစ်ဖက်ရှိ လေဖိအားကို ညီမျှစေရန် နားအလယ်ပိုင်းနှင့် လည်ချောင်းကို ဆက်သွယ်ထားသောပြွန်မှာ Eustachian tube ဖြစ်သည်။' },
+      { id: 'MC84', ch: 5, sec: '5.5', q: 'When blood glucose concentration falls below normal during fasting, which pancreatic hormone restores it by stimulating liver glycogen breakdown?',
+        opts: ['Insulin', 'Glucagon', 'Thyroxine', 'Abscisic acid'], ans: 1,
+        exp: 'Glucagon raises blood glucose by promoting glycogenolysis (glycogen → glucose) in liver cells, opposing insulin.',
+        mm: 'သွေးတွင်းသကြားဓာတ်နည်းနေချိန်တွင် အသည်းရှိ Glycogen ကို ဂလူးကို့စ်အဖြစ် ပြန်ဖြိုခွဲပေးသော ပန်ကရိယဟော်မုန်းမှာ Glucagon ဖြစ်သည်။' },
+
+      // Ch 6 (+6 -> 15 total)
+      { id: 'MC85', ch: 6, sec: '6.1', q: 'Climate regulation, natural crop pollination, and flood mitigation by healthy forests and wetlands belong to which category of ecosystem services?',
+        opts: ['Provisioning services', 'Cultural services', 'Regulating services', 'Industrial services'], ans: 2,
+        exp: 'Regulating services are ecological processes that stabilize climate, purify water, control floods, and pollinate crops.',
+        mm: 'ရာသီဥတုထိန်းညှိခြင်း၊ ဝတ်မှုန်ကူးခြင်းနှင့် ရေကြီးမှုကာကွယ်ခြင်းတို့သည် Regulating ecosystem services များဖြစ်ကြသည်။' },
+      { id: 'MC86', ch: 6, sec: '6.2', q: 'Pangolins—heavily targeted by illegal wildlife trade—are unique among all mammals on Earth because their bodies are covered in:',
+        opts: ['Feathers', 'Chitin plates', 'Cellulose bark', 'Overlapping keratin scales'], ans: 3,
+        exp: 'Pangolins are the only truly scaly mammals, curling into a tight armoured ball when threatened.',
+        mm: 'သင်းခွေချပ်များသည် ကမ္ဘာပေါ်တွင် အကြေးခွံ (Keratin scales) များဖုံးအုပ်ထားသော တစ်ခုတည်းသော နို့တိုက်သတ္တဝါများ ဖြစ်သည်။' },
+      { id: 'MC87', ch: 6, sec: '6.2', q: 'Which critically endangered primate, discovered in northern Kachin State, is endemic to Myanmar’s mountainous border forests?',
+        opts: ['Myanmar snub-nosed monkey (Rhinopithecus strykeri)', 'Arctic fox', 'African giraffe', 'Emperor penguin'], ans: 0,
+        exp: 'Rhinopithecus strykeri is a globally rare, high-altitude primate found in northeastern Kachin State.',
+        mm: 'ကချင်ပြည်နယ်မြောက်ပိုင်း တောင်တန်းသစ်တောများတွင် တွေ့ရှိရသော မျိုးသုဉ်းလုနီးပါး ဌာနေရင်းမျောက်မျိုးစိတ်မှာ မြန်မာ့နှာခေါင်းလန်မျောက် (Myanmar snub-nosed monkey) ဖြစ်သည်။' },
+      { id: 'MC88', ch: 6, sec: '6.3', q: 'In conservation biology, what five major threats to biodiversity are summarized by the acronym HIPPO?',
+        opts: ['Hydroponics, Immunity, Photosynthesis, Pollination, Osmosis', 'Habitat loss, Invasive species, Pollution, Population growth, Overexploitation', 'Hormones, Introns, Plasmids, Phloem, Ossicles', 'Humidity, Irrigation, Pathogens, Pesticides, Oxygen'], ans: 1,
+        exp: 'HIPPO stands for Habitat loss/fragmentation, Invasive species, Pollution, human Population growth, and Overexploitation.',
+        mm: 'HIPPO သည် Habitat loss, Invasive species, Pollution, Population growth နှင့် Overexploitation ဟူသော ခြိမ်းခြောက်မှု ၅ ခု၏ အတိုကောက်ဖြစ်သည်။' },
+      { id: 'MC89', ch: 6, sec: '6.3', q: 'How does biomagnification of persistent pesticides (such as DDT) impact organisms along a food chain?',
+        opts: ['Toxin concentration drops to zero in top predators', 'Only green plants accumulate DDT while animals excrete it immediately', 'Toxin concentration increases progressively at each higher trophic level, harming top predators most severely', 'DDT transforms immediately into harmless oxygen gas'], ans: 2,
+        exp: 'Non-biodegradable fat-soluble toxins accumulate in tissues and become increasingly concentrated in secondary and tertiary consumers.',
+        mm: 'မပျက်စီးနိုင်သော ပိုးသတ်ဆေးအဆိပ်များသည် အစာကွင်းဆက်အဆင့်မြင့်လာသည်နှင့်အမျှ ပိုမိုစုပုံလာပြီး ထိပ်ဆုံးသားရဲကောင်များကို အဆိုးရွားဆုံးထိခိုက်စေသည်။' },
+      { id: 'MC90', ch: 6, sec: '6.4', q: 'Which Myanmar Wildlife Sanctuary is renowned for conserving Ayeyarwady Delta mangrove forests and estuarine crocodiles?',
+        opts: ['Hkakaborazi National Park', 'Nat Ma Taung National Park', 'Indawgyi Lake Wildlife Sanctuary', 'Meinmahla Kyun Wildlife Sanctuary'], ans: 3,
+        exp: 'Meinmahla Kyun Wildlife Sanctuary in the Ayeyarwady Delta protects vital coastal mangroves, estuarine crocodiles, and migratory waterbirds.',
+        mm: 'ဧရာဝတီမြစ်ဝကျွန်းပေါ်ရှိ မိန်းမလှကျွန်းဘေးမဲ့တော (Meinmahla Kyun Wildlife Sanctuary) သည် ဒီရေတောများနှင့် ရေငန်မိကျောင်းများကို ထိန်းသိမ်းရာနေရာဖြစ်သည်။' }
     ];
 
     const ALL_QUESTIONS = [
@@ -1381,6 +1861,7 @@
               <span class="tag tag-id">${q.id}</span>
               <span class="tag tag-type">${typeLabels[q.type]}</span>
               <span class="tag tag-ch">${CHAPTER_NAMES[q.ch]}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${resTag}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
@@ -1565,6 +2046,7 @@
             <div class="q-meta">
               <span class="tag tag-id">Q1 (${idx + 1})</span>
               <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${q.ans ? 'TRUE' : 'FALSE'})`}</span>` : ''}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
@@ -1589,6 +2071,7 @@
             <div class="q-meta">
               <span class="tag tag-id">Q2 (${idx + 1})</span>
               <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${escapeHtml(q.display)})`}</span>` : ''}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
@@ -1612,6 +2095,7 @@
             <div class="q-meta">
               <span class="tag tag-id">Q3 (${idx + 1})</span>
               <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
               ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${letters[q.ans]})`}</span>` : ''}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
