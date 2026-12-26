@@ -1,0 +1,11 @@
+Phase 5.8 examination QA
+175 questions inspected; 5 x 100 marks; all chapters represented per paper. Exact duplicate question text absent after edits. Reworded near-duplicates also replaced selectively. Node syntax and 400 grading assertions (plus fraction tests) passed. Browser and teacher validation pending. Marking guides are concise, not full worked solutions.
+Mock 003 Q34: {'q': 'Find the maximum area of a rectangle with perimeter 60 units, and its dimensions.', 'a': '225 square units; 15 by 15', 's': 'Sides x and 30−x (2); A=30x−x² (2); A′=30−2x=0 at 15 (2); A″=−2, maximum 225 (2).'}
+Mock 003 Q35: {'q': 'Evaluate ∫ x² e^(2x) dx by repeated integration by parts.', 'a': 'e^(2x)(x²/2−x/2+1/4)+C', 's': 'Choose u=x², dv=e^(2x)dx (2); obtain x²e^(2x)/2−∫xe^(2x)dx (2); second parts gives xe^(2x)/2−e^(2x)/4 (2); substitute and add C (2).'}
+Mock 004 Q33: {'q': 'A rectangle has its lower vertices on the x-axis and upper vertices on y=27−x², symmetric about the y-axis. Find its maximum area and dimensions.', 'a': '108; width 6, height 18', 's': 'Half-width x, 0≤x≤√27 (2); A=54x−2x³ (2); A′=54−6x²=0 at x=3 (2); A″=−12x<0, endpoints zero; width 6, height 18, area 108 (2).'}
+Mock 005 Q2: {'q': 'Find the modulus of 7−24i.', 'a': 25, 's': '√(49+576)=25.'}
+Mock 005 Q24: {'q': 'How many distinct arrangements of the letters in MISSISSIPPI are possible?', 'a': '34650', 's': '11 letters (1); I and S each repeat 4 times (1); P repeats twice (1); 11!/(4!4!2!)=34650 (1).'}
+Mock 005 Q27: {'q': 'Differentiate y=e^(3x) ln x for x>0.', 'a': 'e^(3x)(3ln x+1/x)', 's': 'Product rule (1); exponential derivative 3e^(3x) (1); logarithmic derivative 1/x (1); combine (1).'}
+Mock 005 Q30: {'q': 'Find the area enclosed by y=4x and y=x².', 'a': '32/3', 's': 'Intersections 0,4 (1); upper curve 4x (1); integrate 4x−x² (1); [2x²−x³/3]₀⁴=32/3 (1).'}
+Mock 005 Q31: {'q': 'Prove by mathematical induction that 1³+2³+…+n³=[n(n+1)/2]² for every positive integer n.', 'a': 'Proof', 's': 'Base n=1 (2); assume [k(k+1)/2]² (2); add (k+1)³ (2); factor (k+1)²[k²+4(k+1)]/4=[(k+1)(k+2)/2]² and conclude (2).'}
+Mock 005 Q32: {'q': 'A committee of four is selected from seven boys and five girls. How many committees contain at least two girls?', 'a': '285', 's': 'Two girls: 5C2×7C2=210 (2); three girls: 5C3×7C1=70 (2); four girls: 5C4=5 (2); sum=285 (2).'}

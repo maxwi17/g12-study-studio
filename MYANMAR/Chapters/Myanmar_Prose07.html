@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>အဖြူနှင့်အနက် — ဒွါဒသမတန်း မြန်မာစာ</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="သင်ခန်းစာ လမ်းညွှန်">
+    <a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="nav-pair"><a href="Myanmar_Prose06.html">← စကားပြေ (၆) ဦးဖေမောင်တင်</a><a href="Myanmar_Prose08.html">စကားပြေ (၈) စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း →</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">အပိုင်း (၂) · အခန်း (၁) · မြန်မာစကားပြေရွေးချယ်ချက် (၇)</div>
+    <h1>အဖြူနှင့်အနက်</h1>
+    <div class="hero-meta">
+      <span>စာရေးသူ/စာဆို — မောင်ခင်မင် (ဓနုဖြူ) (အမည်ရင်း ဦးခင်အေး)</span>
+      <span>ခေတ်/အမျိုးအစား — မျက်မှောက်ခေတ် (၂၁ ရာစု) (ရသစာတမ်း)</span>
+      <span>သင်ရိုးစာမျက်နှာ — ၅၇–၆၁</span>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="အပိုင်းအလိုက် သွားရန်">
+    <a href="#overview">အနှစ်ချုပ်</a>
+    <a href="#vocab">ခက်ဆစ်</a>
+    <a href="#appreciation">စာပေအနုပညာ</a>
+    <a href="#qa">မေးခွန်းနှင့်အဖြေ</a>
+    <a href="#quiz-sec">လေ့ကျင့်ခန်း Quiz</a>
+    <a href="#scans">မူရင်းစာမျက်နှာ</a>
+  </nav>
+
+  <section id="overview" class="card">
+    <h2>သင်ခန်းစာ အနှစ်ချုပ်နှင့် အဓိကအချက်များ</h2>
+    <p>‘အဖြူနှင့်အနက်’ ရသစာတမ်းသည် ဆရာကြီး မောင်ခင်မင် (ဓနုဖြူ) (ဦးခင်အေး — ရန်ကုန်တက္ကသိုလ် မြန်မာစာဌာန ပါမောက္ခ ဌာနမှူးငြိမ်း) ၏ ‘မောင်ရုပ်ဆိုးနှင့် မယ်မဒ္ဒီ ရသစာတမ်းများ’ စာအုပ်မှ ရွေးချယ်ထားခြင်း ဖြစ်သည်။</p><p>စာရေးသူသည် ဘဝတွင် ကြုံတွေ့ရသော မျှော်လင့်ချက်နှင့် လက်တွေ့ဖြစ်ရပ်တို့၏ ခံစားချက်ကွာခြားပုံ လေးမျိုးကို လှပစွာ ခွဲခြမ်းစိတ်ဖြာပြထားသည်။ ယင်းတို့မှာ (၁) ဝမ်းသာစရာကို မျှော်လင့်၍ ဝမ်းသာစရာဖြစ်လာလျှင် ဝမ်းသာရခြင်း၊ (၂) ဝမ်းနည်းစရာကို မျှော်လင့်ထားသော်လည်း ဝမ်းသာစရာဖြစ်လာလျှင် ပို၍ပို၍ ဝမ်းသာရခြင်း၊ (၃) ဝမ်းနည်းစရာကို မျှော်လင့်၍ ဝမ်းနည်းစရာဖြစ်လာလျှင် ဝမ်းနည်းရခြင်း၊ (၄) ဝမ်းသာစရာကို မျှော်လင့်ထားပါလျက် ဝမ်းနည်းစရာဖြစ်လာလျှင် ပို၍ပို၍ ဝမ်းနည်းကြေကွဲရခြင်းတို့ ဖြစ်သည်။</p><p>ဤအတွေးအမြင်ကို ‘ပဝါဖြူ’ နှင့် ‘ဖဲထီးအနက်’ တို့ဖြင့် ထင်ရှားအောင် နှိုင်းယှဉ်တင်စားထားသည်။ အဖြူရောင်ပဝါသည် နုနယ်သဖြင့် အစွန်းအထင်းခံနိုင်ရည်မရှိဘဲ စွန်းလွယ်သကဲ့သို့ အကောင်းချည်းမျှော်လင့်ထားသူသည် အဆိုးကြုံလျှင် မခံနိုင်ဘဲ ကြေကွဲရသည်။ အနက်ရောင်ဖဲထီးကြီးမူကား ထိချင်သလိုထိ၊ ပေချင်သလိုပေ ခံနိုင်ရည်ရှိသကဲ့သို့ အကောင်းဆုံးအခြေအနေတွင် ရှိနေစေကာမူ အဆိုးဆုံးကို ကြိုတင်မျှော်လင့်ထားတတ်သည့် စိတ်ဓာတ်မျိုး မွေးမြူထားသင့်ကြောင်း ရေးဖွဲ့ထားသည်။</p>
+    <div class="keypoints">
+      <h3>သင်ခန်းစာဆိုလိုရင်း (စာမေးပွဲအတွက် မဖြစ်မနေ မှတ်သားရန်)</h3>
+      <ul><li>ဝမ်းသာစရာကို မျှော်လင့်၍ ဝမ်းသာစရာဖြစ်လာလျှင် ဝမ်းသာရပြီး၊ ဝမ်းနည်းစရာကို မျှော်လင့်ထားပါလျက် ဝမ်းသာစရာဖြစ်လာလျှင် ပို၍ပို၍ ဝမ်းသာရသည်။</li><li>ဝမ်းနည်းစရာကို မျှော်လင့်၍ ဝမ်းနည်းစရာဖြစ်လာလျှင် ဝမ်းနည်းရပြီး၊ ဝမ်းသာစရာကို မျှော်လင့်ထားပါလျက် ဝမ်းနည်းစရာဖြစ်လာလျှင် ပို၍ပို၍ ဝမ်းနည်းရသည်။</li><li>အကောင်းဆုံးအခြေအနေတွင် ရှိနေစေကာမူ အဆိုးဆုံးကို ကြိုတင်မျှော်လင့်ထားတတ်သည့် ခံနိုင်ရည်ရှိသော စိတ်ဓာတ်မျိုး မွေးမြူသင့်သည်။</li><li>ပဝါဖြူ (အကောင်းချည်းမျှော်လင့်သောစိတ်) နှင့် ဖဲထီးအနက် (အဆိုးကိုကြိုတင်ပြင်ဆင်ထားသော ခံနိုင်ရည်ရှိသည့်စိတ်) တို့ဖြင့် ထိမိစွာ နှိုင်းယှဉ်ဖော်ပြထားသည်။</li></ul>
+    </div>
+  </section>
+
+  <section id="vocab" class="card">
+    <h2>ခက်ဆစ်အဖွင့်နှင့် အဓိကဝေါဟာရများ</h2>
+    <div class="vocab-controls">
+      <input id="vocabSearch" type="search" placeholder="ခက်ဆစ် သို့မဟုတ် အဓိပ္ပာယ် ရှာဖွေရန်..." aria-label="ခက်ဆစ်ရှာဖွေရန်">
+      <button type="button" class="btn btn-outline" id="toggleFlash">အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်</button>
+    </div>
+    <div id="vocabGrid" class="vocab-grid"></div>
+  </section>
+
+  <section id="appreciation" class="card">
+    <h2>ရသစာတမ်း၏ အတွေးအရေးနှင့် ဝါကျဖွဲ့ဟန်</h2>
+    <div class="appreciation-box"><h3>၁။ အဖြူနှင့်အနက် တင်စားနှိုင်းယှဉ်ချက်</h3><div class="poem-quote">“အနက်ကား အဖြူလို မဟုတ်။ ခံနိုင်ရည်ရှိသည်။ ထိချင်သလိုထိ။ ပေချင်သလိုပေ။ စွန်းချင်သလိုစွန်း။ နက်သည်ထက် နက်၍ ပြောင်သည်ထက် ပြောင်လာမည်သာ။ ဝမ်းနည်းစရာကို ကြိုတင်မျှော်လင့်ထားတတ်သူသည် ဖဲထီးအနက်ကြီးကို အကြမ်းပတမ်း ကိုင်သူကဲ့သို့ ဖြစ်သည်။”</div><p>စာရေးသူသည် နေ့စဉ်တွေ့မြင်နေကျ ပဝါဖြူနှင့် ဖဲထီးအနက်ကို ဘဝဒဿနအတွေးအမြင်နှင့် ချိတ်ဆက်ကာ ရသမြောက်စွာ တင်ပြထားသည်။ ဝါကျတိုများ (‘ထိချင်သလိုထိ။ ပေချင်သလိုပေ။ စွန်းချင်သလိုစွန်း။’) ကို ဆင့်ကဲသုံးနှုန်းထားသဖြင့် အားမာန်ပါပြီး ဖတ်၍သွက်လက်သည်။</p></div>
+  </section>
+
+  <section id="qa" class="card">
+    <h2>စာမေးပွဲပုံစံ မေးခွန်းနှင့် နမူနာအဖြေများ</h2>
+    <div style="margin-bottom:10px;">
+      <button type="button" class="btn btn-outline" id="toggleAllQa">နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်</button>
+    </div>
+    <div id="qaList"><details class="qa-item"><summary>1။ ‘အဖြူနှင့်အနက်’ ရသစာတမ်းမှ မောင်ခင်မင် (ဓနုဖြူ) ၏ အတွေးနှင့် အရေးကို လေ့လာတင်ပြပါ။</summary><div class="qa-ans">အတွေးပိုင်းတွင် လူသားတို့၏ မျှော်လင့်ချက်နှင့် လက်တွေ့အခြေအနေတို့မှ ဖြစ်ပေါ်လာသော ဝမ်းသာခြင်း၊ ဝမ်းနည်းခြင်း ၄ မျိုးကို ယုတ္တိရှိရှိ ခွဲခြမ်းစိတ်ဖြာ၍ အကောင်းဆုံးအခြေအနေ၌ ရှိနေစေကာမူ အဆိုးဆုံးကို ကြိုတင်မျှော်လင့်ပြင်ဆင်ထားသင့်ကြောင်း ဘဝဒဿနကို ဖော်ထုတ်ထားသည်။ အရေးပိုင်းတွင် ပဝါဖြူနှင့် ဖဲထီးအနက်တို့ဖြင့် သရုပ်ပေါ်အောင် နှိုင်းယှဉ်ထားပြီး ဝါကျတိုကျစ်လျစ်များ၊ ပုံစံတူဝါကျများဖြင့် ရသမြောက်စွာ ရေးဖွဲ့ထားသည်။</div></details><details class="qa-item"><summary>2။ ပဝါဖြူနှင့် ဖဲထီးအနက်တို့ကို မည်သည့်သဘောတရားများနှင့် နှိုင်းယှဉ်ဖော်ပြထားသနည်း။</summary><div class="qa-ans">ပဝါဖြူသည် ဖြူစင်နုနယ်သော်လည်း အစွန်းအထင်းဒဏ်ကို မခံနိုင်ဘဲ အလွယ်တကူ ညစ်ပေပျက်စီးတတ်သကဲ့သို့ ဝမ်းသာစရာအကောင်းချည်းကိုသာ မျှော်လင့်ထားသူသည် မမျှော်လင့်ဘဲ ဝမ်းနည်းစရာအဆိုးနှင့် ကြုံရသည့်အခါ အလွန်အမင်း တုန်လှုပ်ကြေကွဲရသည်။ ဖဲထီးအနက်သည် အပေအစွန်းဒဏ်ကို ခံနိုင်ရည်ရှိသကဲ့သို့ ဝမ်းနည်းစရာအဆိုးကို ကြိုတင်မျှော်လင့်ပြင်ဆင်ထားသူသည် လောကဓံအဆိုးနှင့် ကြုံရလျှင်လည်း တည်ငြိမ်စွာ ခံနိုင်ရည်ရှိကြောင်း နှိုင်းယှဉ်ဖော်ပြထားသည်။</div></details><details class="qa-item"><summary>3။ ‘အဖြူနှင့်အနက်’ ရသစာတမ်းကို ဖတ်ရှုပြီး မည်သို့သော ဘဝအသိအမြင် ရရှိသနည်း။</summary><div class="qa-ans">လောကဓံတရားသည် အမြဲတမ်း အကောင်းချည်း မဖြစ်နိုင်သဖြင့် အကောင်းဆုံးအခြေအနေတွင် ရောက်ရှိနေချိန်၌ပင် မမျှော်လင့်သော အဆိုးဆုံးအခြေအနေအတွက် စိတ်ကို ကြိုတင်ပြင်ဆင်ထားတတ်ရမည်ဟု နားလည်ရသည်။ ထိုသို့ ကြိုတင်ပြင်ဆင်ထားခြင်းက အဆိုးကြုံလာလျှင် မပြိုလဲစေဘဲ အကောင်းကြုံလာလျှင်မူ ပို၍ပင် ဝမ်းမြောက်ကြည်နူးစေနိုင်သည်။</div></details><details class="qa-item"><summary>4။ ‘အဖြူနှင့်အနက်’ ရသစာတမ်းမှ ဝါကျဖွဲ့ဟန် ထူးခြားချက်ကို သာဓကဖြင့် ဖော်ပြပါ။</summary><div class="qa-ans">ဆရာမောင်ခင်မင် (ဓနုဖြူ) သည် အဓိပ္ပာယ်လေးနက်ထင်ရှားစေရန် ဝါကျတိုများနှင့် ပုံစံတူဝါကျများကို ထိမိစွာ သုံးနှုန်းသည်။ ဥပမာ- ‘ထိချင်သလိုထိ။ ပေချင်သလိုပေ။ စွန်းချင်သလိုစွန်း။ နက်သည်ထက် နက်၍ ပြောင်သည်ထက် ပြောင်လာမည်သာ။’ ကဲ့သို့ စည်းချက်ညီညီ ဖွဲ့နွဲ့ထားသဖြင့် စာဖတ်သူ၏စိတ်ကို ဆွဲဆောင်နိုင်သည်။</div></details></div>
+  </section>
+
+  <section id="quiz-sec" class="card">
+    <h2>အလိုအလျောက် အမှတ်ပေး လေ့ကျင့်ခန်း (Interactive Quiz)</h2>
+    <div class="quiz-header">
+      <span class="score-pill" id="quizScore">ရမှတ် — ၀ / 6</span>
+      <button type="button" class="btn btn-outline" id="quizReset">ပြန်လည်ဖြေဆိုရန်</button>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <section id="scans">
+    <details class="scan-details">
+      <summary>မူရင်းသင်ရိုးစာမျက်နှာများ ကြည့်ရန် (သင်ရိုးစာမျက်နှာ ၅၇–၆၁ · စာမျက်နှာ 5 မျက်နှာ)</summary>
+      <div class="scan-list"><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 65</figcaption><img loading="lazy" src="../Centers/qa_pages/65.jpg" alt="အဖြူနှင့်အနက် စာမျက်နှာ 65"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 66</figcaption><img loading="lazy" src="../Centers/qa_pages/66.jpg" alt="အဖြူနှင့်အနက် စာမျက်နှာ 66"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 67</figcaption><img loading="lazy" src="../Centers/qa_pages/67.jpg" alt="အဖြူနှင့်အနက် စာမျက်နှာ 67"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 68</figcaption><img loading="lazy" src="../Centers/qa_pages/68.jpg" alt="အဖြူနှင့်အနက် စာမျက်နှာ 68"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 69</figcaption><img loading="lazy" src="../Centers/qa_pages/69.jpg" alt="အဖြူနှင့်အနက် စာမျက်နှာ 69"></figure></div>
+    </details>
+  </section>
+</div>
+
+<script>
+const VOCAB = [["ကျိန်းသေ", "မလွဲဧကန်ဖြစ်သည်။"], ["စိတ်ကူးယဉ်", "ဖြစ်ချင်သောအရာတို့ကိုတွေးတောသည်။"], ["ထိပ်သီး", "အကြီးမြင့်ဆုံး။"], ["နာတာရှည်", "နှစ်လကြာရှည်စွာ ဖျားနာသောရောဂါ။"], ["ရူးမလို နှမ်းမလို", "ရူးပေါပေါဖြစ်တော့မလို။"], ["ဖဲ", "ချောမွတ်ပြောင်လက်သည့် အထည်တစ်မျိုး။"], ["ဗြုန်းခနဲ", "ရုတ်တရက်။ ချက်ချင်း။"], ["မချိတင်ကဲ", "ဝမ်းနည်းကြေကွဲလျက်။ မဖြေဆည်နိုင်ဘဲ။"], ["မျက်ရည်ဖြိုင်ဖြိုင်ကျ", "မျက်လုံးအိမ်မှ မျက်ရည်အများအပြား တစ်ပြိုင်နက်ကျသည်။"], ["လောက", "သတ္တဝါ၊ တောတောင်ရေမြေ၊ ဖြစ်ပျက်မှု အားလုံး။"], ["လျှပ်ပြက်", "ကောင်းကင်ပြင်၌ ရုတ်တရက် ဖြစ်ပေါ်ပြီး ရုတ်တရက် ကွယ်ပျောက်သော အလင်းရောင်။"], ["အကြမ်းပတမ်း", "ကြမ်းတမ်းစွာ။"], ["အရှိန်သေ", "အရှိန်ရပ်တန့်သွားသည်။"], ["အလွန်အမင်း", "လွန်လွန်ကဲကဲ။"], ["အသည်းအသန်", "(ရောဂါ) လွန်ကဲပြင်းထန်စွာ။"]];
+const QUIZ = [{"q": "‘အဖြူနှင့်အနက်’ ရသစာတမ်းကို ရေးသားခဲ့သူမှာ မည်သူနည်း။", "opts": ["မင်းယုဝေ", "မောင်ခင်မင် (ဓနုဖြူ)", "ဒေါက်တာကျော်စိန်", "တင်မောင်မြင့်"], "ans": 1, "exp": "မောင်ခင်မင် (ဓနုဖြူ) ၏ ‘မောင်ရုပ်ဆိုးနှင့် မယ်မဒ္ဒီ ရသစာတမ်းများ’ စာအုပ်မှ ရွေးချယ်ထားခြင်းဖြစ်သည်။"}, {"q": "ဝမ်းနည်းစရာကို မျှော်လင့်ထားသော်လည်း ဝမ်းသာစရာ ဖြစ်လာသည့်အခါ မည်သို့ခံစားရသနည်း။", "opts": ["သာမန်ဝမ်းသာရသည်", "ပို၍ပို၍ ဝမ်းသာရသည်", "ဝမ်းနည်းရသည်", "ခံစားချက်မရှိပါ"], "ans": 1, "exp": "ဝမ်းနည်းစရာကို မျှော်လင့်ထားပါလျက် ဝမ်းသာစရာဖြစ်လာသည့်အခါ ပို၍ပို၍ ဝမ်းသာရသည်။"}, {"q": "ဝမ်းနည်းစရာကို ကြိုတင်မျှော်လင့်ထားတတ်သူကို စာရေးဆရာက မည်သည့်အရာနှင့် နှိုင်းယှဉ်ထားသနည်း။", "opts": ["ပဝါဖြူကိုင်သူ", "ဖဲထီးအနက်ကြီးကို အကြမ်းပတမ်း ကိုင်သူ", "လျှပ်ပြက်ခြင်း", "နာတာရှည်လူနာ"], "ans": 1, "exp": "ခံနိုင်ရည်ရှိသော ဖဲထီးအနက်ကြီးကို ကိုင်သူနှင့် နှိုင်းယှဉ်ထားသည်။"}, {"q": "‘မချိတင်ကဲ’ ဟူသော ခက်ဆစ်၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["ရုတ်တရက်၊ ချက်ချင်း", "ဝမ်းနည်းကြေကွဲလျက်။ မဖြေဆည်နိုင်ဘဲ။", "လွန်လွန်ကဲကဲ", "အရှိန်ရပ်တန့်သွားသည်"], "ans": 1, "exp": "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘မချိတင်ကဲ’ : ဝမ်းနည်းကြေကွဲလျက်။ မဖြေဆည်နိုင်ဘဲ။"}, {"q": "‘ဗြုန်းခနဲ’ ၏ ခက်ဆစ်အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["မလွဲဧကန်", "ရုတ်တရက်။ ချက်ချင်း။", "ကြမ်းတမ်းစွာ", "နှစ်လကြာရှည်စွာ"], "ans": 1, "exp": "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ဗြုန်းခနဲ’ : ရုတ်တရက်။ ချက်ချင်း။"}, {"q": "စာရေးသူက မည်သို့သော စိတ်ဓာတ်မျိုး မွေးမြူသင့်ကြောင်း နိဂုံးချုပ်ထားသနည်း။", "opts": ["အကောင်းကိုသာ အမြဲစိတ်ကူးယဉ်နေသင့်သည်", "အကောင်းဆုံးအခြေအနေတွင် ရှိနေစေကာမူ အဆိုးဆုံးကို ကြိုတင်မျှော်လင့်ထားတတ်သည့် စိတ်ဓာတ်", "ဘာကိုမျှ မမျှော်လင့်ဘဲ နေသင့်သည်", "အရာရာကို ကြောက်ရွံ့နေသင့်သည်"], "ans": 1, "exp": "အကောင်းဆုံးအခြေအနေတွင် ရှိနေစေကာမူ အဆိုးဆုံးကို ကြိုတင်မျှော်လင့်ထားတတ်သည့် စိတ်ဓာတ်မျိုး မွေးမြူသင့်ကြောင်း ရေးဖွဲ့ထားသည်။"}];
+const STORE_KEY = "g12_mya_quiz_Myanmar_Prose07.html";
+
+const vocabGrid = document.getElementById('vocabGrid');
+const vocabSearch = document.getElementById('vocabSearch');
+const toggleFlash = document.getElementById('toggleFlash');
+let flashMode = false;
+
+function renderVocab() {
+  const q = vocabSearch.value.trim();
+  vocabGrid.replaceChildren();
+  vocabGrid.className = 'vocab-grid' + (flashMode ? ' flash-mode' : '');
+  const filtered = VOCAB.filter(([w, m]) => !q || w.includes(q) || m.includes(q));
+  if (!filtered.length) {
+    const p = document.createElement('p');
+    p.textContent = 'ရှာဖွေသော ခက်ဆစ် မတွေ့ပါ။';
+    vocabGrid.append(p);
+    return;
+  }
+  filtered.forEach(([w, m]) => {
+    const item = document.createElement('div');
+    item.className = 'vocab-item';
+    item.title = flashMode ? 'နှိပ်၍ အဓိပ္ပာယ်ကြည့်ရန်' : '';
+    const wd = document.createElement('div');
+    wd.className = 'vocab-word';
+    wd.textContent = w;
+    const mn = document.createElement('div');
+    mn.className = 'vocab-meaning';
+    mn.textContent = m;
+    item.append(wd, mn);
+    item.onclick = () => { if (flashMode) item.classList.toggle('revealed'); };
+    vocabGrid.append(item);
+  });
+}
+
+vocabSearch.addEventListener('input', renderVocab);
+toggleFlash.addEventListener('click', () => {
+  flashMode = !flashMode;
+  toggleFlash.textContent = flashMode ? 'အဓိပ္ပာယ်အားလုံး ပြန်ပြမည်' : 'အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်';
+  renderVocab();
+});
+
+const toggleAllQa = document.getElementById('toggleAllQa');
+let qaExpanded = false;
+toggleAllQa.addEventListener('click', () => {
+  qaExpanded = !qaExpanded;
+  document.querySelectorAll('#qaList details').forEach(d => { d.open = qaExpanded; });
+  toggleAllQa.textContent = qaExpanded ? 'နမူနာအဖြေအားလုံး ပိတ်ရန်' : 'နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်';
+});
+
+let answers = Array(QUIZ.length).fill(-1);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (Array.isArray(saved) && saved.length === QUIZ.length) answers = saved;
+} catch (e) {}
+
+function saveAnswers() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  box.replaceChildren();
+  let right = 0;
+  let done = 0;
+  QUIZ.forEach((item, idx) => {
+    const chosen = answers[idx];
+    if (chosen >= 0) {
+      done++;
+      if (chosen === item.ans) right++;
+    }
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (idx + 1) + '။ ' + item.q;
+    blk.append(title);
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-opt';
+      btn.textContent = optText;
+      if (chosen >= 0) {
+        btn.disabled = true;
+        if (oIdx === chosen && oIdx === item.ans) btn.classList.add('selected-good');
+        else if (oIdx === chosen && oIdx !== item.ans) btn.classList.add('selected-bad');
+        else if (oIdx === item.ans) btn.classList.add('reveal-good');
+      }
+      btn.onclick = () => {
+        answers[idx] = oIdx;
+        saveAnswers();
+        renderQuiz();
+      };
+      opts.append(btn);
+    });
+    blk.append(opts);
+    if (chosen >= 0) {
+      const fb = document.createElement('div');
+      const ok = chosen === item.ans;
+      fb.className = 'q-fb ' + (ok ? 'good' : 'bad');
+      fb.textContent = (ok ? '✓ မှန်ကန်ပါသည်။ ' : '✕ မှားယွင်းပါသည်။ ') + item.exp;
+      blk.append(fb);
+    }
+    box.append(blk);
+  });
+  document.getElementById('quizScore').textContent = 'ရမှတ် — ' + right + ' / ' + QUIZ.length + ' (ဖြေဆိုပြီး ' + done + '/' + QUIZ.length + ')';
+}
+
+document.getElementById('quizReset').addEventListener('click', () => {
+  answers = Array(QUIZ.length).fill(-1);
+  saveAnswers();
+  renderQuiz();
+});
+
+renderVocab();
+renderQuiz();
+</script>
+</body>
+</html>

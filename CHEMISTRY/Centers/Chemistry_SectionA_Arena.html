@@ -1,0 +1,2335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G12 Chemistry | Section A Speed Arena</title>
+  <style>
+    :root {
+      --teal-deep: #123c4a;
+      --teal-mid: #124c55;
+      --btn-main: #14685f;
+      --btn-alt: #17636c;
+      --btn-hover: #0f524b;
+      --mint-soft: #e3f2f1;
+      --mint-tint: #eef8f7;
+      --bg: #eef4f5;
+      --card: #ffffff;
+      --border: #cfe0e3;
+      --text: #132830;
+      --muted: #4b636c;
+      --ok: #137a4b;
+      --ok-bg: #e7f8ef;
+      --ok-border: #9fe0bf;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fecaca;
+      --shadow: 0 2px 10px rgba(18, 60, 74, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15.5px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Myanmar', 'Myanmar Text', sans-serif;
+    }
+    .topbar {
+      background: #0d2e39;
+      color: #d9ecee;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px;
+      font-size: 13.5px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.15s;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.22); }
+    .top-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ebf7f8;
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--teal-deep) 0%, var(--teal-mid) 100%);
+      color: #ffffff;
+      padding: 28px 16px 38px;
+    }
+    .wrap { max-width: 1120px; margin: auto; }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    header h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(23px, 3.8vw, 34px);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    header p { margin: 4px 0; opacity: 0.94; }
+    .mm-sub {
+      font-family: 'Noto Sans Myanmar', 'Myanmar Text', system-ui, sans-serif;
+      font-size: 14.5px;
+      opacity: 0.9;
+    }
+
+    main { max-width: 1120px; margin: -22px auto 64px; padding: 0 16px; }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .mode-btn {
+      border: 1.5px solid #d2e4e7;
+      background: #f4f9fa;
+      color: var(--teal-deep);
+      padding: 13px 14px;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .mode-btn:hover { background: var(--mint-soft); border-color: var(--btn-alt); }
+    .mode-btn.active {
+      background: linear-gradient(120deg, var(--teal-deep), var(--btn-alt));
+      color: #ffffff;
+      border-color: var(--teal-deep);
+      box-shadow: 0 4px 12px rgba(18, 60, 74, 0.22);
+    }
+    .mode-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.86;
+      margin-top: 2px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .score-big { font-size: 20px; font-weight: 800; color: var(--teal-deep); }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    .filter-block { display: grid; gap: 10px; }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--teal-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      min-width: 72px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: #f6fbfb;
+      color: var(--teal-deep);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .pill:hover { border-color: var(--btn-alt); background: var(--mint-soft); }
+    .pill.active {
+      background: var(--teal-deep);
+      color: #ffffff;
+      border-color: var(--teal-deep);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #deecee;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--btn-main), var(--btn-alt));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .q-list { display: grid; gap: 14px; }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--btn-alt);
+      border-radius: 13px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .q-card.correct { border-left-color: var(--ok); background: linear-gradient(180deg, #ffffff, #f7fdf9); }
+    .q-card.wrong { border-left-color: var(--err); background: linear-gradient(180deg, #ffffff, #fff9f9); }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .tag-id { background: var(--teal-deep); color: #ffffff; }
+    .tag-type { background: #e1f1f2; color: var(--teal-mid); }
+    .tag-ch { background: #edf5f7; color: #245764; border-radius: 999px; border: 1px solid #d1e4e8; }
+    .tag-sec { background: #f3f8f9; color: #3d6975; border-radius: 999px; border: 1px solid #d7e6ea; font-weight: 600; font-size: 11.5px; }
+    .tag-res { margin-left: auto; border-radius: 999px; }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .tag-err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+
+    .q-text {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tf-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .choice-btn {
+      border: 1.5px solid #bfd6da;
+      background: #f6fbfb;
+      color: var(--teal-deep);
+      padding: 9px 22px;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--btn-main); background: var(--mint-soft); }
+    .choice-btn.selected { background: var(--btn-alt); color: #ffffff; border-color: var(--btn-alt); }
+    .choice-btn.is-correct { background: var(--ok); color: #ffffff; border-color: var(--ok); }
+    .choice-btn.is-wrong { background: var(--err); color: #ffffff; border-color: var(--err); }
+    .choice-btn:disabled { cursor: default; opacity: 0.94; }
+
+    .mcq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
+    .mcq-btn {
+      text-align: left;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      border: 1.5px solid #c6dade;
+      background: #f9fcfc;
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .mcq-btn:hover:not(:disabled) { border-color: var(--btn-main); background: var(--mint-soft); }
+    .mcq-btn.selected { border-color: var(--btn-alt); background: #d9eff0; color: var(--teal-deep); }
+    .mcq-btn.is-correct { border-color: var(--ok); background: var(--ok-bg); color: #0e5a36; }
+    .mcq-btn.is-wrong { border-color: var(--err); background: var(--err-bg); color: #991b1b; }
+    .mcq-btn:disabled { cursor: default; }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #dfeeef;
+      color: var(--teal-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .mcq-btn.selected .opt-letter { background: var(--btn-alt); color: #ffffff; }
+    .mcq-btn.is-correct .opt-letter { background: var(--ok); color: #ffffff; }
+    .mcq-btn.is-wrong .opt-letter { background: var(--err); color: #ffffff; }
+
+    .fill-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .fill-input {
+      flex: 1;
+      min-width: 210px;
+      max-width: 400px;
+      padding: 9px 13px;
+      border: 1.5px solid #b4cfd4;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 600;
+      color: var(--teal-deep);
+      background: #ffffff;
+    }
+    .fill-input:focus {
+      outline: 0;
+      border-color: var(--btn-main);
+      box-shadow: 0 0 0 3px rgba(20, 104, 95, 0.16);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+    .btn-primary { background: var(--btn-main); color: #ffffff; }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-alt { background: var(--btn-alt); color: #ffffff; }
+    .btn-alt:hover { background: var(--teal-deep); }
+    .btn-ghost {
+      background: #eff7f8;
+      color: var(--teal-deep);
+      border: 1px solid #c3d9dd;
+    }
+    .btn-ghost:hover { background: #dff0f2; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .exp-box {
+      margin-top: 11px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--mint-tint);
+      border: 1px solid #c4e2e0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .exp-box code {
+      background: #ffffff;
+      border: 1px solid #c5dfe0;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      color: var(--teal-deep);
+    }
+    .exp-box .mm {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #b9d7d8;
+      font-family: 'Noto Sans Myanmar', 'Myanmar Text', system-ui, sans-serif;
+      color: #19424b;
+      font-size: 13.8px;
+    }
+
+    /* Simulator */
+    .sim-sticky {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: linear-gradient(120deg, var(--teal-deep), var(--teal-mid));
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(18, 60, 74, 0.24);
+      margin-bottom: 18px;
+    }
+    .timer-box {
+      font-size: 25px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 14px;
+      border-radius: 10px;
+    }
+    .timer-box.low { background: #b91c1c; animation: pulse 1s infinite alternate; }
+    @keyframes pulse { from { opacity: 1; } to { opacity: 0.78; } }
+
+    .sim-section-hdr {
+      background: linear-gradient(95deg, #e2f2f1, #f3f9f9);
+      border: 1px solid #c2dfe0;
+      border-left: 5px solid var(--teal-deep);
+      border-radius: 11px;
+      padding: 12px 16px;
+      margin: 22px 0 12px;
+    }
+    .sim-section-hdr h3 { margin: 0; color: var(--teal-deep); font-size: 17px; }
+    .sim-section-hdr p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+
+    .score-banner {
+      background: linear-gradient(120deg, var(--teal-deep), var(--btn-main));
+      color: #ffffff;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(18, 60, 74, 0.22);
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .score-tile {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .score-tile span { display: block; font-size: 12px; opacity: 0.88; }
+    .score-tile strong { font-size: 20px; }
+
+    .hist-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .hist-table th, .hist-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hist-table th {
+      background: #f1f8f8;
+      color: var(--teal-deep);
+      font-weight: 700;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .mode-switch { grid-template-columns: 1fr; }
+      .mcq-grid { grid-template-columns: 1fr; }
+      .sim-sticky { position: static; }
+    }
+  </style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+  <nav class="topbar" aria-label="Chemistry navigation">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← Chemistry Home</a>
+      <div class="top-stats">
+        <span class="stat-chip" id="hdrSolved">Practice: 0 / 270</span>
+        <span class="stat-chip" id="hdrAcc">Accuracy: 0%</span>
+        <span class="stat-chip" id="hdrBest">Sim Best: — / 30</span>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">Myanmar Grade 12 Chemistry • Chapters 1–8</span>
+      <h1>Section A Speed Arena</h1>
+      <p>270 exam-grade True/False, Fill-in-the-Blank &amp; Multiple-Choice drills + 30-Mark Timed National Exam Simulator.</p>
+      <p class="mm-sub">အခန်း (၁) မှ (၈) အထိ DME စာမေးပွဲပုံစံ Section A မေးခွန်း ၂၇၀ (၉၀ T/F + ၉၀ Fill + ၉၀ MCQ) နှင့် ၃၅ မိနစ် အမှတ် ၃၀ စမ်းသပ်စာမေးပွဲ။</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="mode-switch" role="tablist" aria-label="Arena modes">
+      <button type="button" class="mode-btn active" data-mode="practice" role="tab" aria-selected="true">
+        Practice Mode (270 Qs)
+        <span class="mode-sub">Filter by Chapter &amp; Type • Instant Bilingual Explanations</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="sim" role="tab" aria-selected="false">
+        30-Mark Timed Section A Simulator
+        <span class="mode-sub">10 T/F + 10 Fill + 10 MCQ • 35-Minute Exam Timer</span>
+      </button>
+    </div>
+
+    <!-- PRACTICE MODE PANEL -->
+    <section id="panel-practice" class="panel active" aria-label="Practice mode">
+      <div class="card">
+        <div class="summary-bar">
+          <div>
+            <div class="score-big" id="pracScoreText">0 / 270 Checked (0 Correct)</div>
+            <div class="muted" id="pracSubText">Showing 270 questions • Click an option or type your answer to check immediately.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost" id="revealAllExpBtn">Show/Hide Explanations</button>
+            <button type="button" class="btn btn-ghost" id="resetPracBtn">Reset Progress</button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="pracBar"></div></div>
+        <div class="filter-block" style="margin-top:14px">
+          <div class="filter-row" id="typeFilters">
+            <span class="filter-label">Type</span>
+            <button type="button" class="pill active" data-type="ALL">All (270)</button>
+            <button type="button" class="pill" data-type="tf">True / False (90)</button>
+            <button type="button" class="pill" data-type="fill">Fill-in-the-Blank (90)</button>
+            <button type="button" class="pill" data-type="mcq">MCQ (90)</button>
+          </div>
+          <div class="filter-row" id="chFilters">
+            <span class="filter-label">Chapter</span>
+            <button type="button" class="pill active" data-ch="ALL">All Ch 1–8</button>
+            <button type="button" class="pill" data-ch="1">Ch 1</button>
+            <button type="button" class="pill" data-ch="2">Ch 2</button>
+            <button type="button" class="pill" data-ch="3">Ch 3</button>
+            <button type="button" class="pill" data-ch="4">Ch 4</button>
+            <button type="button" class="pill" data-ch="5">Ch 5</button>
+            <button type="button" class="pill" data-ch="6">Ch 6</button>
+            <button type="button" class="pill" data-ch="7">Ch 7</button>
+            <button type="button" class="pill" data-ch="8">Ch 8</button>
+          </div>
+          <div class="filter-row" id="statusFilters">
+            <span class="filter-label">Status</span>
+            <button type="button" class="pill active" data-status="ALL">All</button>
+            <button type="button" class="pill" data-status="UNANSWERED">Unanswered</button>
+            <button type="button" class="pill" data-status="WRONG">Missed Only</button>
+            <button type="button" class="pill" data-status="CORRECT">Mastered</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="practiceHost" class="q-list"></div>
+    </section>
+
+    <!-- TIMED SIMULATOR PANEL -->
+    <section id="panel-sim" class="panel" aria-label="30-Mark timed simulator">
+      <div class="card">
+        <div class="summary-bar" style="margin-bottom:6px">
+          <div>
+            <div class="score-big">30-Mark National Exam Section A Simulator</div>
+            <div class="muted">Generates a fresh, chapter-balanced paper: <strong>10 True/False + 10 Fill-in-the-Blank + 10 MCQ</strong> (35:00 countdown).</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="startSimBtn">Start Fresh 30-Mark Paper</button>
+            <button type="button" class="btn btn-ghost" id="clearHistBtn">Clear History</button>
+          </div>
+        </div>
+        <div id="simHistoryHost"></div>
+      </div>
+
+      <div id="simActiveHost" style="display:none">
+        <div class="sim-sticky">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <div class="timer-box" id="simTimer">35:00</div>
+            <div>
+              <div style="font-weight:800;font-size:15px" id="simAnswered">Answered: 0 / 30</div>
+              <div style="font-size:12.5px;opacity:0.86">Q1 True/False (10) • Q2 Fill (10) • Q3 MCQ (10)</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost" id="pauseSimBtn">Pause</button>
+            <button type="button" class="btn btn-alt" id="newSimBtn">New Paper</button>
+            <button type="button" class="btn btn-primary" id="submitSimBtn">Submit &amp; Grade</button>
+          </div>
+        </div>
+
+        <div id="simResultHost"></div>
+        <div id="simPaperHost"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== CHAPTER LABELS ====================
+    const CHAPTER_NAMES = {
+      1: 'Ch 1: Bonding & Intermolecular Forces',
+      2: 'Ch 2: Energy Changes',
+      3: 'Ch 3: Chemical Kinetics',
+      4: 'Ch 4: Chemical Equilibrium',
+      5: 'Ch 5: Acid-Base Reactions',
+      6: 'Ch 6: Transition Elements',
+      7: 'Ch 7: Green Environment',
+      8: 'Ch 8: Organic, IR & Polymers'
+    };
+
+    // ==================== 90 TRUE / FALSE QUESTIONS ====================
+    const TF_BANK = [
+      // Ch 1 (7)
+      { id: 'TF01', ch: 1, q: 'An ammonia (NH₃) molecule has a tetrahedral molecular shape.', ans: false,
+        exp: 'NH₃ has a trigonal pyramidal molecular shape (~107°). Although it has 4 electron pairs (tetrahedral electron geometry), 1 lone pair pushes the 3 N–H bonds closer together.',
+        mm: 'NH₃ တွင် lone pair (၁) စုံပါသောကြောင့် မော်လီကျူးပုံသဏ္ဌာန်သည် tetrahedral မဟုတ်ဘဲ trigonal pyramidal (~107°) ဖြစ်သည်။' },
+      { id: 'TF02', ch: 1, q: 'Boron trifluoride (BF₃) is a non-polar molecule even though each B–F bond is polar.', ans: true,
+        exp: 'BF₃ has a symmetrical trigonal planar shape (120°), so the three individual B–F bond dipoles cancel out completely.',
+        mm: 'BF₃ သည် ညီညာသော trigonal planar ပုံသဏ္ဌာန်ရှိ၍ dipole များ ချေဖျက်သွားပြီး non-polar ဖြစ်သည်။' },
+      { id: 'TF03', ch: 1, q: 'In a hydrogen chloride (HCl) molecule, the chlorine atom has three lone pairs (six unshared electrons).', ans: true,
+        exp: 'Chlorine has 7 valence electrons: 1 is shared with H in a single covalent bond, leaving 6 unshared electrons (3 lone pairs).',
+        mm: 'HCl တွင် Cl အက်တမ်၌ တွဲဖက်မထားသော အီလက်ထရွန် ၆ လုံး (lone pair ၃ စုံ) ကျန်ရှိသည်။' },
+      { id: 'TF04', ch: 1, q: 'Potassium sulphate (K₂SO₄) and ammonium chloride (NH₄Cl) contain both ionic and covalent bonds.', ans: true,
+        exp: 'Ionic bonds hold cations and polyatomic ions together (K⁺ with SO₄²⁻; NH₄⁺ with Cl⁻), while covalent bonds hold atoms within SO₄²⁻ and NH₄⁺.',
+        mm: 'K₂SO₄ နှင့် NH₄Cl တို့တွင် အိုင်ယွန်နစ်စည်းနှောင်မှုနှင့် ကော်ဗေးလင့်စည်းနှောင်မှု နှစ်မျိုးလုံး ပါဝင်သည်။' },
+      { id: 'TF05', ch: 1, q: 'Hydrogen bonding can occur only between different molecules (intermolecularly) and never within the same molecule.', ans: false,
+        exp: 'Hydrogen bonding occurs both intermolecularly (e.g. H₂O, NH₃, HF) and intramolecularly (within a single molecule, e.g. 2-nitrophenol).',
+        mm: 'ဟိုက်ဒရိုဂျင်စည်းနှောင်မှုသည် မော်လီကျူးအချင်းချင်းကြား (intermolecular) သာမက မော်လီကျူးတစ်ခုအတွင်း (intramolecular) ၌လည်း ဖြစ်နိုင်သည်။' },
+      { id: 'TF06', ch: 1, q: 'London dispersion forces are the weakest type of intermolecular forces.', ans: true,
+        exp: 'London dispersion forces arise from temporary, instantaneous dipoles and are generally weaker than dipole-dipole interactions and hydrogen bonds.',
+        mm: 'London dispersion forces သည် မော်လီကျူးအချင်းချင်းကြား စွဲငင်အားများအနက် အားအနည်းဆုံးဖြစ်သည်။' },
+      { id: 'TF07', ch: 1, q: 'Two electrons occupying the same atomic orbital must have opposite spins.', ans: true,
+        exp: 'By the Pauli exclusion principle, an orbital holds at most two electrons and they must have paired (opposite) spins.',
+        mm: 'orbital တစ်ခုတည်းတွင်ရှိသော အီလက်ထရွန်နှစ်လုံးသည် ဆန့်ကျင်ဘက် spin ရှိရမည်။' },
+
+      // Ch 2 (6)
+      { id: 'TF08', ch: 2, q: 'Breaking chemical bonds is an endothermic process, whereas forming chemical bonds is an exothermic process.', ans: true,
+        exp: 'Energy must be absorbed (+) to break bonds, and energy is released (−) when new bonds form.',
+        mm: 'ဓာတုစည်းနှောင်မှုဖြတ်တောက်ခြင်းသည် အပူစုပ် (endothermic) ဖြစ်ပြီး စည်းနှောင်မှုအသစ်ဖြစ်ပေါ်ခြင်းသည် အပူထွက် (exothermic) ဖြစ်သည်။' },
+      { id: 'TF09', ch: 2, q: 'A bomb calorimeter is used to measure the energy content of foods and fuels by combustion at constant volume.', ans: true,
+        exp: 'A bomb calorimeter burns a weighed sample in excess oxygen inside a sealed steel vessel (constant volume) surrounded by water.',
+        mm: 'Bomb calorimeter သည် ထုထည်ကိန်းသေအောက်တွင် အစားအစာနှင့် လောင်စာများ၏ စွမ်းအင်ပမာဏကို တိုင်းတာသည်။' },
+      { id: 'TF10', ch: 2, q: 'The standard enthalpy change of combustion (ΔH°c) can be positive for certain organic fuels.', ans: false,
+        exp: 'Complete combustion always releases heat energy, so ΔH°c is always negative (exothermic).',
+        mm: 'လောင်ကျွမ်းမှု (combustion) သည် အမြဲတမ်း အပူထွက်ဓာတ်ပြုမှုဖြစ်၍ ΔH°c သည် အမြဲ အနုတ်တန်ဖိုး (-) ဖြစ်သည်။' },
+      { id: 'TF11', ch: 2, q: 'An instant cold pack cools injuries because it uses an exothermic dissolution reaction.', ans: false,
+        exp: 'An instant cold pack uses an endothermic dissolution (such as NH₄NO₃ in water) that absorbs heat from the surroundings.',
+        mm: 'Instant cold pack သည် ပတ်ဝန်းကျင်မှ အပူစုပ်ယူသော endothermic ဓာတ်ပြုမှုကို အသုံးပြုသည်။' },
+      { id: 'TF12', ch: 2, q: 'According to Hess’s Law, the total enthalpy change of a reaction depends on the intermediate pathway chosen.', ans: false,
+        exp: 'Hess’s Law states that the overall enthalpy change is independent of the route taken; it depends only on the initial and final states.',
+        mm: 'Hess ၏ ဥပဒေသအရ စုစုပေါင်း enthalpy ပြောင်းလဲမှုသည် လမ်းကြောင်းအပေါ်မမူတည်ဘဲ အစနှင့်အဆုံးအခြေအနေပေါ်သာ မူတည်သည်။' },
+      { id: 'TF13', ch: 2, q: 'The standard enthalpy change of neutralisation is defined per one mole of water formed under standard conditions.', ans: true,
+        exp: 'ΔH°n is the enthalpy change when 1 mole of H₂O(l) is produced from the reaction of an acid and a base under standard conditions.',
+        mm: 'Standard enthalpy of neutralisation သည် ရေ ၁ mole ဖြစ်ပေါ်ချိန်ရှိ enthalpy ပြောင်းလဲမှုဖြစ်သည်။' },
+
+      // Ch 3 (6)
+      { id: 'TF14', ch: 3, q: 'The rate of a chemical reaction is negative when measured using the disappearance of a reactant.', ans: false,
+        exp: 'Reaction rate is always positive; a minus sign is placed in front of Δ[reactant]/Δt to make the rate positive.',
+        mm: 'ဓာတ်ပြုနှုန်း (rate of reaction) သည် အမြဲတမ်း အပေါင်းတန်ဖိုး (+) ဖြစ်သည်။' },
+      { id: 'TF15', ch: 3, q: 'A reaction with a lower activation energy generally proceeds faster than one with a higher activation energy at the same temperature.', ans: true,
+        exp: 'A lower Ea allows a larger fraction of colliding particles to overcome the energy barrier per unit time.',
+        mm: 'Activation energy (Ea) နည်းလေ ဓာတ်ပြုနှုန်း ပိုမြန်လေဖြစ်သည်။' },
+      { id: 'TF16', ch: 3, q: 'The transition state (activated complex) is a stable, low-energy intermediate that can be bottled and stored.', ans: false,
+        exp: 'The transition state is an unstable, short-lived, high-energy species at the peak of the potential energy curve.',
+        mm: 'Transition state သည် စွမ်းအင်အမြင့်ဆုံးနှင့် မတည်ငြိမ်သော ကြားခံအခြေအနေဖြစ်၍ သီးခြားခွဲထုတ်မသိမ်းဆည်းနိုင်ပါ။' },
+      { id: 'TF17', ch: 3, q: 'A catalyst lowers the activation energy of a reaction and is permanently consumed at the end of the reaction.', ans: false,
+        exp: 'A catalyst lowers Ea by providing an alternative pathway and remains chemically unchanged (not consumed) at the end.',
+        mm: 'Catalyst သည် Ea ကို လျှော့ချပေးပြီး ဓာတ်ပြုမှုအဆုံးတွင် ကုန်ခမ်းသွားခြင်းမရှိပါ။' },
+      { id: 'TF18', ch: 3, q: 'In the Ostwald process, the solid platinum-rhodium (Pt–Rh) gauze used with ammonia and oxygen gas is a heterogeneous catalyst.', ans: true,
+        exp: 'Because the Pt–Rh catalyst is solid while the reactants (NH₃ and O₂) are gases, they are in different phases (heterogeneous).',
+        mm: 'Ostwald နည်းစဉ်တွင် အစိုင်အခဲ Pt–Rh နှင့် ဓာတ်ငွေ့ဓာတ်ပြုပစ္စည်းများ အခြေအနေမတူ၍ heterogeneous catalyst ဖြစ်သည်။' },
+      { id: 'TF19', ch: 3, q: 'The explosive reaction between hydrogen and chlorine gases in bright sunlight is a photochemical reaction.', ans: true,
+        exp: 'Light photons split Cl₂ molecules into reactive chlorine radicals, initiating the rapid photochemical chain reaction.',
+        mm: 'နေရောင်ခြည်အောက်တွင် H₂ နှင့် Cl₂ ပေါက်ကွဲဓာတ်ပြုခြင်းသည် အလင်းကြောင့်ဖြစ်သော photochemical ဓာတ်ပြုမှုဖြစ်သည်။' },
+
+      // Ch 4 (6)
+      { id: 'TF20', ch: 4, q: 'Once a reversible reaction reaches dynamic equilibrium, both forward and reverse reactions stop completely.', ans: false,
+        exp: 'At dynamic equilibrium, forward and reverse reactions continue simultaneously at equal rates; net concentrations remain constant.',
+        mm: 'Dynamic equilibrium တွင် ဓာတ်ပြုမှုရပ်တန့်မသွားဘဲ အရှေ့နှင့်အနောက် ဓာတ်ပြုနှုန်း ညီမျှစွာ ဆက်ဖြစ်နေသည်။' },
+      { id: 'TF21', ch: 4, q: 'A closed system is required to establish chemical equilibrium.', ans: true,
+        exp: 'Matter must not enter or escape the system so that reactants and products can interconvert continuously.',
+        mm: 'Chemical equilibrium ဖြစ်ပေါ်ရန် အလုံပိတ်စနစ် (closed system) လိုအပ်သည်။' },
+      { id: 'TF22', ch: 4, q: 'Adding a catalyst to an equilibrium mixture shifts the equilibrium position to the right and increases Kc.', ans: false,
+        exp: 'A catalyst accelerates both forward and reverse reactions equally, so equilibrium is reached faster with NO shift and NO change in Kc or Kp.',
+        mm: 'Catalyst သည် equilibrium တည်နေရာကို မပြောင်းလဲစေသလို Kc/Kp တန်ဖိုးကိုလည်း မပြောင်းလဲပါ။' },
+      { id: 'TF23', ch: 4, q: 'Increasing the temperature of a reversible reaction favours the endothermic direction.', ans: true,
+        exp: 'By Le Chatelier’s principle, added heat is partially absorbed by shifting toward the endothermic side.',
+        mm: 'အပူချိန်တိုးလျှင် Le Chatelier ဥပဒေသအရ အပူစုပ် (endothermic) ဘက်သို့ ရွေ့လျားသည်။' },
+      { id: 'TF24', ch: 4, q: 'Increasing the pressure on a gaseous equilibrium shifts the position toward the side with MORE moles of gas.', ans: false,
+        exp: 'Increasing pressure shifts a gaseous equilibrium toward the side with FEWER moles of gas to relieve the pressure.',
+        mm: 'ဖိအားတိုးလျှင် ဓာတ်ငွေ့ mole ပမာဏ ပိုနည်းသောဘက်သို့ ရွေ့လျားသည်။' },
+      { id: 'TF25', ch: 4, q: 'When the equilibrium constant Keq is much smaller than 1, the equilibrium lies to the left (favouring reactants).', ans: true,
+        exp: 'Since Keq = [products]/[reactants], Keq < 1 indicates that reactant concentrations exceed product concentrations at equilibrium.',
+        mm: 'Keq < 1 ဖြစ်လျှင် ဓာတ်ပြုပစ္စည်း (reactants) ဘက်သို့ ပိုမိုအားသာနေသည်။' },
+
+      // Ch 5 (6)
+      { id: 'TF26', ch: 5, q: 'According to the Brønsted-Lowry definition, an acid is a proton donor and a base is a proton acceptor.', ans: true,
+        exp: 'Brønsted-Lowry acids donate H⁺ ions (protons), while Brønsted-Lowry bases accept H⁺ ions.',
+        mm: 'Brønsted-Lowry အယူအဆအရ အက်ဆစ်သည် ပရိုတွန် (H⁺) ပေးသူဖြစ်ပြီး ဘေ့စ်သည် ပရိုတွန်လက်ခံသူဖြစ်သည်။' },
+      { id: 'TF27', ch: 5, q: 'Boron trifluoride (BF₃) acts as a Lewis base because it donates a lone pair of electrons.', ans: false,
+        exp: 'BF₃ has an incomplete octet on boron and accepts a lone pair of electrons, making it a Lewis ACID (while NH₃ is a Lewis base).',
+        mm: 'BF₃ သည် အီလက်ထရွန်စုံကို လက်ခံနိုင်သောကြောင့် Lewis acid ဖြစ်သည်။' },
+      { id: 'TF28', ch: 5, q: 'The ionic product of water (Kw = 1.0 × 10⁻¹⁴ at 25°C) remains constant at all temperatures.', ans: false,
+        exp: 'Autoionisation of water is endothermic, so Kw increases as temperature increases.',
+        mm: 'ရေ၏ autoionisation သည် endothermic ဖြစ်၍ အပူချိန်တိုးလျှင် Kw တန်ဖိုး တိုးလာသည်။' },
+      { id: 'TF29', ch: 5, q: 'Between two weak acids, the stronger acid has a larger Ka value and a smaller pKa value.', ans: true,
+        exp: 'Greater ionisation yields a larger Ka; since pKa = −log₁₀(Ka), a larger Ka corresponds to a smaller pKa.',
+        mm: 'ပိုအားကောင်းသော အက်ဆစ်သည် Ka တန်ဖိုး ပိုကြီးပြီး pKa တန်ဖိုး ပိုငယ်သည်။' },
+      { id: 'TF30', ch: 5, q: 'An aqueous solution of ammonium chloride (NH₄Cl) is acidic with pH < 7.', ans: true,
+        exp: 'NH₄Cl is the salt of a strong acid (HCl) and weak base (NH₃); NH₄⁺ hydrolyses in water to release H₃O⁺ ions.',
+        mm: 'NH₄Cl သည် အားကောင်းအက်ဆစ်နှင့် အားနည်းဘေ့စ်မှ ဖြစ်သောဆားဖြစ်၍ ရေတွင် အက်ဆစ်သဘော (pH < 7) ရှိသည်။' },
+      { id: 'TF31', ch: 5, q: 'An aqueous solution of sodium ethanoate (CH₃COONa) is neutral (pH = 7) at 25°C.', ans: false,
+        exp: 'CH₃COONa comes from a weak acid (CH₃COOH) and strong base (NaOH); CH₃COO⁻ hydrolyses to generate OH⁻, giving a basic solution (pH > 7).',
+        mm: 'CH₃COONa သည် ရေတွင် hydrolysis ဖြစ်ပြီး OH⁻ ထုတ်ပေး၍ ဘေ့စ်သဘော (pH > 7) ရှိသည်။' },
+
+      // Ch 6 (6)
+      { id: 'TF32', ch: 6, q: 'When a 3d transition metal forms a positive ion, it loses electrons from the 3d subshell before the 4s subshell.', ans: false,
+        exp: 'Transition metals ALWAYS lose 4s electrons BEFORE 3d electrons when forming cations (e.g. Fe²⁺ is [Ar] 3d⁶).',
+        mm: 'Transition metal များ အိုင်ယွန်ဖြစ်ချိန်တွင် 3d ထက် 4s အီလက်ထရွန်များကို အရင်ဆုံး ဆုံးရှုံးသည်။' },
+      { id: 'TF33', ch: 6, q: 'The ground-state electron configuration of chromium (Z = 24) is [Ar] 3d⁵ 4s¹.', ans: true,
+        exp: 'Chromium adopts [Ar] 3d⁵ 4s¹ rather than 3d⁴ 4s² due to the extra stability of a half-filled 3d subshell.',
+        mm: 'Cr (Z=24) သည် တစ်ဝက်ပြည့် 3d⁵ တည်ငြိမ်မှုကြောင့် [Ar] 3d⁵ 4s¹ ဖွဲ့စည်းပုံရှိသည်။' },
+      { id: 'TF34', ch: 6, q: 'Manganese (Mn) exhibits the highest oxidation state (+7) in the 3d transition series.', ans: true,
+        exp: 'Manganese uses all two 4s and five 3d electrons to reach +7, as seen in permanganate (MnO₄⁻).',
+        mm: '3d အုပ်စုတွင် Mn သည် အမြင့်ဆုံး oxidation state (+7) ကို ပြသနိုင်သည်။' },
+      { id: 'TF35', ch: 6, q: 'Aqueous Sc³⁺ (3d⁰) and Zn²⁺ (3d¹⁰) ions are strongly coloured and paramagnetic.', ans: false,
+        exp: 'Neither Sc³⁺ nor Zn²⁺ has unpaired d-electrons, so both ions are colourless and diamagnetic.',
+        mm: 'Sc³⁺ (3d⁰) နှင့် Zn²⁺ (3d¹⁰) တို့တွင် unpaired d-electron မရှိ၍ အရောင်မဲ့ပြီး diamagnetic ဖြစ်သည်။' },
+      { id: 'TF36', ch: 6, q: 'Iron (Fe), cobalt (Co), and nickel (Ni) are ferromagnetic metals.', ans: true,
+        exp: 'Fe, Co, and Ni can be permanently magnetised due to strong alignment of magnetic domains.',
+        mm: 'Fe, Co နှင့် Ni တို့သည် ferromagnetic သတ္တုများ ဖြစ်ကြသည်။' },
+      { id: 'TF37', ch: 6, q: 'Titanium (Ti) is widely used in aerospace structures and surgical implants because it is light, strong, and corrosion-resistant.', ans: true,
+        exp: 'Titanium combines high strength-to-weight ratio with biocompatibility and resistance to corrosion.',
+        mm: 'တိုက်တေနီယမ် (Ti) သည် ပေါ့ပါးခိုင်ခံ့ပြီး သံချေးမတက်သောကြောင့် လေယာဉ်နှင့် ဆေးဘက်ဆိုင်ရာ အစားထိုးပစ္စည်းများတွင် သုံးသည်။' },
+
+      // Ch 7 (6)
+      { id: 'TF38', ch: 7, q: 'The phosphorus cycle includes a major gaseous stage in the Earth’s atmosphere.', ans: false,
+        exp: 'Unlike the carbon, nitrogen, and sulphur cycles, the phosphorus cycle does NOT involve the atmosphere.',
+        mm: 'Phosphorus စက်ဝန်းသည် လေထု (atmosphere) မပါဝင်သော biogeochemical စက်ဝန်းဖြစ်သည်။' },
+      { id: 'TF39', ch: 7, q: 'Marine birds play an important role in returning phosphorus from the ocean back to land in the phosphorus cycle.', ans: true,
+        exp: 'Seabirds feed on marine fish and deposit phosphorus-rich guano on land, completing the marine-to-terrestrial transfer.',
+        mm: 'ပင်လယ်ငှက်များသည် ပင်လယ်မှ ဖော့စဖရပ်ကို ကုန်းမြေသို့ ပြန်လည်ပို့ဆောင်ရာတွင် အရေးပါသည်။' },
+      { id: 'TF40', ch: 7, q: 'Ocean acidification is caused by the uptake of atmospheric CO₂ by seawater, which lowers ocean pH.', ans: true,
+        exp: 'Dissolved CO₂ reacts with water to form carbonic acid (H₂CO₃), releasing H⁺ ions and lowering seawater pH.',
+        mm: 'ပင်လယ်ရေသည် လေထုမှ CO₂ ကို စုပ်ယူခြင်းကြောင့် pH ကျဆင်းကာ ocean acidification ဖြစ်ပေါ်သည်။' },
+      { id: 'TF41', ch: 7, q: 'Minamata disease is caused by toxic exposure to cadmium (Cd) compounds.', ans: false,
+        exp: 'Minamata disease is caused by mercury (Hg / methylmercury) poisoning; cadmium causes Itai-Itai disease.',
+        mm: 'Minamata ရောဂါသည် မာကျူရီ (Hg) အဆိပ်သင့်မှုကြောင့်ဖြစ်ပြီး Cd သည် Itai-Itai ရောဂါကို ဖြစ်စေသည်။' },
+      { id: 'TF42', ch: 7, q: 'Radon (Rn) is a radioactive gas whose inhalation increases the risk of lung cancer.', ans: true,
+        exp: 'Radon decays by alpha emission inside the lungs, damaging lung tissue and causing lung cancer.',
+        mm: 'ရေဒွန် (Radon) ရေဒီယိုသတ္တိကြွဓာတ်ငွေ့သည် အဆုတ်ကင်ဆာကို ဖြစ်စေနိုင်သည်။' },
+      { id: 'TF43', ch: 7, q: 'Carbon-14 (C-14) is used in archaeological dating to estimate the age of ancient organic materials.', ans: true,
+        exp: 'Radiocarbon dating measures the remaining C-14 decay ratio in once-living archaeological specimens.',
+        mm: 'C-14 ကို ရှေးဟောင်းသက်ရှိအကြွင်းအကျန်များ၏ သက်တမ်းတွက်ချက်ရာတွင် အသုံးပြုသည်။' },
+
+      // Ch 8 (7)
+      { id: 'TF44', ch: 8, q: 'Ethers have higher boiling points than alcohols of similar molar mass because ethers form strong intermolecular hydrogen bonds.', ans: false,
+        exp: 'Ether molecules (R–O–R′) have no O–H bond and cannot hydrogen-bond with each other, so their boiling points are much lower than isomeric alcohols.',
+        mm: 'Ether များတွင် မော်လီကျူးအချင်းချင်း H-bond မရှိသောကြောင့် alcohol ထက် ဆူမှတ်များစွာ နိမ့်သည်။' },
+      { id: 'TF45', ch: 8, q: 'Propanone (acetone), commonly used as a nail polish remover, is a carboxylic acid.', ans: false,
+        exp: 'Propanone (CH₃COCH₃) is the simplest ketone, not a carboxylic acid.',
+        mm: 'လက်သည်းဆိုးဆေးဖျက်ဆေးတွင်ပါသော propanone (acetone) သည် ketone ဖြစ်ပြီး carboxylic acid မဟုတ်ပါ။' },
+      { id: 'TF46', ch: 8, q: 'In infrared (IR) spectroscopy, bonds involving lighter atoms vibrate at higher frequencies than bonds with heavier atoms.', ans: true,
+        exp: 'Vibrational frequency is inversely related to reduced mass, so light atoms like H (O–H, N–H, C–H) absorb at high wavenumbers (2500–3600 cm⁻¹).',
+        mm: 'IR spectroscopy တွင် ပိုပေါ့သော အက်တမ်များသည် ပိုလေးသော အက်တမ်များထက် ပိုမြင့်သော frequency ဖြင့် တုန်ခါသည်။' },
+      { id: 'TF47', ch: 8, q: 'Absorption of infrared (IR) radiation causes molecular bond vibrations such as stretching and bending.', ans: true,
+        exp: 'IR photons match the quantised vibrational energy levels of covalent bonds, causing stretching and bending modes.',
+        mm: 'IR ရောင်ခြည်စုပ်ယူခြင်းကြောင့် မော်လီကျူးအတွင်း စည်းနှောင်မှုများ ဆန့်ခြင်း (stretching) နှင့် ကွေးခြင်း (bending) တုန်ခါမှုဖြစ်သည်။' },
+      { id: 'TF48', ch: 8, q: 'Teflon (polytetrafluoroethene, PTFE) is well known for its heat-resistant and non-stick properties.', ans: true,
+        exp: 'Strong C–F bonds give PTFE exceptional thermal stability, chemical inertness, and a non-stick surface.',
+        mm: 'Teflon (PTFE) သည် အပူဒဏ်ခံနိုင်ပြီး မကပ်သော (non-stick) ဂုဏ်သတ္တိကြောင့် ထင်ရှားသည်။' },
+      { id: 'TF49', ch: 8, q: 'Photodegradable plastics are designed to break down upon exposure to sunlight (UV radiation).', ans: true,
+        exp: 'Light-sensitive carbonyl groups absorb UV light and trigger cleavage of the polymer chains.',
+        mm: 'Photodegradable ပလတ်စတစ်များသည် နေရောင်ခြည် (အလင်း) ဖြင့် ပြိုကွဲပျက်စီးနိုင်သည်။' },
+      { id: 'TF50', ch: 8, q: 'Amino acids are linked together by covalent peptide bonds to form proteins.', ans: true,
+        exp: 'Condensation between the −COOH of one amino acid and the −NH₂ of another forms a covalent peptide (−CONH−) bond.',
+        mm: 'Amino acid များသည် covalent peptide bond များဖြင့် ချိတ်ဆက်ကာ ပရိုတင်းများ ဖြစ်ပေါ်သည်။' },
+
+      // ==================== EXPANSION: +40 SECTION-TAGGED T/F (+5 PER CHAPTER) ====================
+      // Ch 1 Expansion (+5)
+      { id: 'TF51', ch: 1, sec: '1.3', q: 'The octet rule does not apply to d-block (transition) elements or to electron-deficient molecules such as BF₃.', ans: true,
+        exp: 'Transition metals use d-orbitals beyond an octet, while boron in BF₃ is stable with only 6 valence electrons around the central atom.',
+        mm: 'Octet rule သည် d-block ဒြပ်စင်များနှင့် အီလက်ထရွန် ၆ လုံးသာရှိသော BF₃ ကဲ့သို့မော်လီကျူးများတွင် မသက်ရောက်ပါ။' },
+      { id: 'TF52', ch: 1, sec: '1.2', q: 'Because both contain aluminium and a halogen, AlCl₃ and AlF₃ are equally ionic compounds.', ans: false,
+        exp: 'The electronegativity difference for Al–Cl is 1.5 (< 1.8), making AlCl₃ covalent, whereas Al–F has a difference of 2.5 (> 1.8), making AlF₃ ionic.',
+        mm: 'Al–Cl ၏ electronegativity ခြားနားချက် ၁.၅ (< ၁.၈) ဖြစ်၍ AlCl₃ သည် covalent ဖြစ်ပြီး AlF₃ (ခြားနားချက် ၂.၅) သာ ionic ဖြစ်သည်။' },
+      { id: 'TF53', ch: 1, sec: '1.3', q: 'In PCl₅ and SF₆, the central phosphorus and sulphur atoms strictly obey the octet rule with eight valence electrons.', ans: false,
+        exp: 'Both PCl₅ (10 valence electrons around P) and SF₆ (12 valence electrons around S) are classic expanded-octet exceptions.',
+        mm: 'PCl₅ (၁၀ လုံး) နှင့် SF₆ (၁၂ လုံး) တို့သည် octet ထက်ကျော်လွန်သော expanded octet ခြွင်းချက်များ ဖြစ်ကြသည်။' },
+      { id: 'TF54', ch: 1, sec: '1.5', q: 'Metals are malleable and ductile because layers of positive metal ions can slide past each other without breaking the delocalised sea of electrons.', ans: true,
+        exp: 'Non-directional metallic bonding keeps positive cations bound to the mobile electron sea even when hammered or drawn into wires.',
+        mm: 'သတ္တုအိုင်ယွန်အလွှာများ လျှောရွေ့သွားသော်လည်း delocalised electron များက ဆက်လက်စွဲထားနိုင်၍ ထုနိုင်ဆွဲဆန့်နိုင်သည်။' },
+      { id: 'TF55', ch: 1, sec: '1.3', q: 'According to VSEPR theory, bond pair–bond pair repulsion is stronger than lone pair–lone pair repulsion.', ans: false,
+        exp: 'Repulsion strength decreases in the order: lone pair–lone pair > lone pair–bond pair > bond pair–bond pair.',
+        mm: 'VSEPR သီအိုရီအရ တွန်းကန်အားအစီအစဉ်မှာ lone pair–lone pair > lone pair–bond pair > bond pair–bond pair ဖြစ်သည်။' },
+
+      // Ch 2 Expansion (+5)
+      { id: 'TF56', ch: 2, sec: '2.1', q: 'When heat energy is transferred into a chemical system at constant pressure, the enthalpy of the system decreases.', ans: false,
+        exp: 'Absorbing heat at constant pressure increases the enthalpy of the system (ΔH = q_p > 0).',
+        mm: 'ဖိအားကိန်းသေအောက်တွင် စနစ်အတွင်းသို့ အပူစီးဝင်ပါက enthalpy တန်ဖိုး တိုးလာသည် (ΔH > 0)။' },
+      { id: 'TF57', ch: 2, sec: '2.1', q: 'Photosynthesis is an endothermic process that converts sunlight into chemical energy stored in carbohydrates.', ans: true,
+        exp: 'Green plants absorb solar energy to convert CO₂ and H₂O into glucose (carbohydrates) and O₂, storing energy in chemical bonds.',
+        mm: 'Photosynthesis သည် နေရောင်ခြည်စွမ်းအင်ကို စုပ်ယူကာ ကာဗိုဟိုက်ဒရိတ်အတွင်း ဓာတုစွမ်းအင်အဖြစ် သိုလှောင်သော endothermic ဖြစ်စဉ်ဖြစ်သည်။' },
+      { id: 'TF58', ch: 2, sec: '2.2', q: 'Neutralising any strong monoprotic acid with any strong base in dilute aqueous solution gives approximately −57.3 kJ mol⁻¹ per mole of water formed.', ans: true,
+        exp: 'All strong acid–strong base neutralisations reduce to the same net ionic reaction H⁺(aq) + OH⁻(aq) → H₂O(l) with ΔH°n ≈ −57.3 kJ mol⁻¹.',
+        mm: 'အားကောင်းအက်ဆစ်နှင့် အားကောင်းဘေ့စ် ဓာတ်ပြယ်မှုတိုင်းသည် H⁺ + OH⁻ → H₂O ဖြစ်၍ ΔH°n ≈ −57.3 kJ mol⁻¹ ခန့် တူညီသည်။' },
+      { id: 'TF59', ch: 2, sec: '2.1', q: 'Thermal decomposition of calcium carbonate (CaCO₃(s) → CaO(s) + CO₂(g)) requires continuous heat input and is endothermic.', ans: true,
+        exp: 'Strong heating must be supplied continuously to break bonds in CaCO₃, so ΔH > 0 (endothermic).',
+        mm: 'CaCO₃ ကို အပူဖြင့် ဖြိုခွဲခြင်းသည် အပူစဉ်ဆက်မပြတ်ပေးရသော endothermic ဓာတ်ပြုမှုဖြစ်သည်။' },
+      { id: 'TF60', ch: 2, sec: '2.2', q: 'A simple polystyrene coffee-cup calorimeter measures aqueous reaction heats at constant volume rather than constant pressure.', ans: false,
+        exp: 'A coffee-cup calorimeter is open to atmospheric pressure and measures enthalpy change at constant pressure; a sealed bomb calorimeter operates at constant volume.',
+        mm: 'Coffee-cup calorimeter သည် ဖိအားကိန်းသေ (constant pressure) တွင် တိုင်းတာပြီး bomb calorimeter သာ ထုထည်ကိန်းသေတွင် တိုင်းတာသည်။' },
+
+      // Ch 3 Expansion (+5)
+      { id: 'TF61', ch: 3, sec: '3.2', q: 'The speed of a chemical reaction is determined directly by its enthalpy change (ΔH) rather than its activation energy.', ans: false,
+        exp: 'Reaction rate depends on activation energy (Ea), not on ΔH; even highly exothermic reactions can be extremely slow if Ea is large.',
+        mm: 'ဓာတ်ပြုနှုန်းသည် ΔH အပေါ်မမူတည်ဘဲ activation energy (Ea) အပေါ်သာ အဓိကမူတည်သည်။' },
+      { id: 'TF62', ch: 3, sec: '3.1', q: 'Spontaneous ignition of white phosphorus in air and precipitation of silver chloride are very fast reactions, whereas iron rusting is slow.', ans: true,
+        exp: 'Ionic precipitation and white phosphorus combustion occur within seconds, while rusting of iron proceeds gradually over days or months.',
+        mm: 'ဖော့စဖရပ်အဖြူ မီးလောင်ခြင်းနှင့် AgCl အနည်ကျခြင်းတို့သည် အလွန်မြန်ပြီး သံချေးတက်ခြင်းသည် နှေးကွေးသောဓာတ်ပြုမှုဖြစ်သည်။' },
+      { id: 'TF63', ch: 3, sec: '3.3', q: 'Large lumps of calcium carbonate react faster with dilute hydrochloric acid than an equal mass of finely powdered calcium carbonate.', ans: false,
+        exp: 'Powdered solid exposes a much larger surface area to acid collisions, making the reaction markedly faster than with large lumps.',
+        mm: 'အမှုန့်ကြိတ်ထားသော CaCO₃ သည် မျက်နှာပြင်ဧရိယာပိုကျယ်၍ အတုံးကြီးများထက် ပိုမြန်စွာ ဓာတ်ပြုသည်။' },
+      { id: 'TF64', ch: 3, sec: '3.3', q: 'Increasing external pressure dramatically speeds up chemical reactions that involve only solids and aqueous solutions.', ans: false,
+        exp: 'Solids and liquids are nearly incompressible, so pressure changes significantly affect reaction rates only when gaseous reactants are involved.',
+        mm: 'ဖိအားပြောင်းလဲမှုသည် ဓာတ်ငွေ့ဓာတ်ပြုပစ္စည်းများပါဝင်သော ဓာတ်ပြုမှုများ၏ နှုန်းကိုသာ သိသိသာသာ သက်ရောက်သည်။' },
+      { id: 'TF65', ch: 3, sec: '3.3', q: 'Enzymes are highly specific biological protein catalysts that accelerate biochemical reactions at mild body temperatures.', ans: true,
+        exp: 'Enzymes lower activation energies of specific cellular reactions dramatically without requiring extreme heat or pressure.',
+        mm: 'အင်ဇိုင်းများသည် ခန္ဓာကိုယ်အပူချိန်တွင် ဇီဝဓာတ်ပြုမှုများကို မြန်ဆန်စေသော တိကျသည့် ဇီဝ catalyst များဖြစ်သည်။' },
+
+      // Ch 4 Expansion (+5)
+      { id: 'TF66', ch: 4, sec: '4.1', q: 'The sublimation of solid iodine crystals inside a sealed glass flask (I₂(s) ⇌ I₂(g)) is an example of a solid–vapour heterogeneous equilibrium.', ans: true,
+        exp: 'Solid iodine and violet iodine vapour coexist in two different phases inside a closed vessel at equal sublimation and deposition rates.',
+        mm: 'အလုံပိတ်ပုလင်းထဲရှိ I₂(s) ⇌ I₂(g) သည် အစိုင်အခဲနှင့် အငွေ့အခြေအနေနှစ်မျိုးပါသော heterogeneous equilibrium ဖြစ်သည်။' },
+      { id: 'TF67', ch: 4, sec: '4.1', q: 'In an irreversible reaction such as burning magnesium ribbon in air, the products readily recombine into the original reactants under the same conditions.', ans: false,
+        exp: 'Irreversible reactions proceed essentially in one direction until a reactant is exhausted and cannot easily reverse under the same conditions.',
+        mm: 'မဂ္ဂနီဆီယမ်မီးရှို့ခြင်းကဲ့သို့ irreversible ဓာတ်ပြုမှုသည် တစ်ဖက်တည်းသာသွားပြီး မူလပစ္စည်းအဖြစ် အလွယ်တကူပြန်မပြောင်းနိုင်ပါ။' },
+      { id: 'TF68', ch: 4, sec: '4.2', q: 'Continuously removing a product from an equilibrium mixture shifts the equilibrium position to the right to form more product.', ans: true,
+        exp: 'By Le Chatelier’s principle, lowering product concentration reduces the reverse rate, causing the net reaction to shift forward (right).',
+        mm: 'ထွက်ကုန်ကို စဉ်ဆက်မပြတ်ဖယ်ရှားပေးပါက Le Chatelier ဥပဒေသအရ ထွက်ကုန်ထပ်မံဖြစ်ပေါ်ရန် ညာဘက်သို့ ရွေ့လျားသည်။' },
+      { id: 'TF69', ch: 4, sec: '4.1', q: 'The thermal equilibrium CaCO₃(s) ⇌ CaO(s) + CO₂(g) is a homogeneous equilibrium because all substances share the same vessel.', ans: false,
+        exp: 'Because both solid and gaseous phases are present, this system is a heterogeneous equilibrium.',
+        mm: 'အစိုင်အခဲနှင့် ဓာတ်ငွေ့ အခြေအနေမတူသောကြောင့် CaCO₃(s) ⇌ CaO(s) + CO₂(g) သည် heterogeneous equilibrium ဖြစ်သည်။' },
+      { id: 'TF70', ch: 4, sec: '4.2', q: 'For an exothermic reversible reaction (ΔH < 0), raising the temperature increases both the equilibrium constant Keq and the equilibrium yield of products.', ans: false,
+        exp: 'Raising temperature favours the endothermic reverse direction, which shifts equilibrium left and decreases Keq.',
+        mm: 'Exothermic ဓာတ်ပြုမှုတွင် အပူချိန်တိုးပါက ဘယ်ဘက်သို့ပြန်ရွေ့ပြီး Keq နှင့် ထွက်ကုန်ပမာဏ လျော့ကျသည်။' },
+
+      // Ch 5 Expansion (+5)
+      { id: 'TF71', ch: 5, sec: '5.1', q: 'Arrhenius theory restricts acid–base behaviour to H⁺ and OH⁻ ions in water, whereas Brønsted–Lowry theory explains proton transfers even outside aqueous solutions.', ans: true,
+        exp: 'Brønsted–Lowry acid–base reactions (e.g. HCl(g) + NH₃(g) → NH₄Cl(s)) require only proton transfer, not necessarily water as solvent.',
+        mm: 'Arrhenius သည် ရေပျော်ရည်အတွင်းသာ သတ်မှတ်သော်လည်း Brønsted–Lowry သည် ရေမပါဘဲ ပရိုတွန်လွှဲပြောင်းမှုကိုပါ ရှင်းပြနိုင်သည်။' },
+      { id: 'TF72', ch: 5, sec: '5.3', q: 'Weak acids such as ethanoic acid (CH₃COOH) ionise 100% completely in dilute water and behave as strong electrolytes.', ans: false,
+        exp: 'Weak acids ionise only partially in water (CH₃COOH ⇌ H⁺ + CH₃COO⁻), making them weak electrolytes.',
+        mm: 'CH₃COOH ကဲ့သို့ အားနည်းအက်ဆစ်များသည် ရေတွင် တစ်စိတ်တစ်ပိုင်းသာ အိုင်ယွန်ခွဲ၍ weak electrolyte ဖြစ်သည်။' },
+      { id: 'TF73', ch: 5, sec: '5.5', q: 'The carbonic acid–hydrogencarbonate (H₂CO₃ / HCO₃⁻) buffer system helps keep human blood pH tightly regulated near 7.4.', ans: true,
+        exp: 'Blood buffers neutralise small amounts of metabolic acids or bases so enzymes and oxygen transport function safely near pH 7.4.',
+        mm: 'H₂CO₃ / HCO₃⁻ buffer စနစ်သည် လူ့သွေး၏ pH ကို 7.4 အနီးတွင် တည်ငြိမ်စေရန် ထိန်းသိမ်းပေးသည်။' },
+      { id: 'TF74', ch: 5, sec: '5.1', q: 'Aluminium chloride (AlCl₃) behaves as a Lewis base because its aluminium atom donates a lone pair of electrons.', ans: false,
+        exp: 'Aluminium in AlCl₃ has an incomplete octet (6 valence electrons) and accepts an electron pair, so AlCl₃ is a Lewis acid.',
+        mm: 'AlCl₃ ရှိ Al သည် အီလက်ထရွန်စုံကို လက်ခံနိုင်သောကြောင့် Lewis base မဟုတ်ဘဲ Lewis acid ဖြစ်သည်။' },
+      { id: 'TF75', ch: 5, sec: '5.2', q: 'Pure water heated to 60 °C has pH < 7 and is therefore classified as an acidic solution.', ans: false,
+        exp: 'Although Kw rises with temperature and pH drops below 7, pure water always has [H₃O⁺] = [OH⁻] and remains strictly neutral.',
+        mm: '60 °C တွင် ရေသန့်၏ pH သည် 7 အောက်ရောက်သော်လည်း [H₃O⁺] = [OH⁻] ဖြစ်နေဆဲမို့ ဓာတ်ပြယ် (neutral) သာဖြစ်သည်။' },
+
+      // Ch 6 Expansion (+5)
+      { id: 'TF76', ch: 6, sec: '6.2', q: 'The divalent ions Co²⁺, Ni²⁺, Cu²⁺, and Zn²⁺ are poor reducing agents because removing a third electron requires very high ionisation energy.', ans: true,
+        exp: 'Across the second half of the 3d series, increasing nuclear charge makes oxidation from +2 to +3 energetically unfavourable.',
+        mm: 'Co²⁺, Ni²⁺, Cu²⁺ နှင့် Zn²⁺ တို့သည် တတိယအီလက်ထရွန်ထုတ်ရန် စွမ်းအင်များစွာလိုအပ်၍ အားနည်းသော reducing agent များဖြစ်သည်။' },
+      { id: 'TF77', ch: 6, sec: '6.2', q: 'Vanadium (₂₃V, [Ar] 3d³ 4s²) is paramagnetic because it possesses three unpaired electrons in its 3d subshell.', ans: true,
+        exp: 'According to Hund’s rule, the three 3d electrons occupy separate orbitals with parallel spins, creating a net magnetic moment.',
+        mm: '₂₃V ၏ 3d orbital တွင် unpaired electron ၃ လုံးပါရှိသောကြောင့် paramagnetic ဖြစ်သည်။' },
+      { id: 'TF78', ch: 6, sec: '6.2', q: 'Compared with Group 1 alkali metals, 3d transition metals generally have lower melting points, lower densities, and weaker tensile strength.', ans: false,
+        exp: 'Strong metallic bonding involving both 4s and 3d electrons gives transition metals high melting points, high densities, lustre, and high tensile strength.',
+        mm: '3d transition metal များသည် Group 1 သတ္တုများထက် အရည်ပျော်မှတ်၊ သိပ်သည်းဆနှင့် ခိုင်ခံ့မှု များစွာပိုမြင့်သည်။' },
+      { id: 'TF79', ch: 6, sec: '6.3', q: 'Chromium, nickel, and copper are widely used in electroplating to protect underlying metals from corrosion and give a bright finish.', ans: true,
+        exp: 'Electroplating deposits thin, corrosion-resistant layers of Cr, Ni, or Cu onto steel and other metal parts.',
+        mm: 'Cr, Ni နှင့် Cu တို့ကို သံချေးကာကွယ်ရန်နှင့် တောက်ပစေရန် electroplating တွင် ကျယ်ပြန့်စွာသုံးသည်။' },
+      { id: 'TF80', ch: 6, sec: '6.1', q: 'Zinc (₃₀Zn) exhibits multiple coloured oxidation states (+1, +2, +3, and +4) in aqueous solution.', ans: false,
+        exp: 'Zinc exhibits only the +2 oxidation state (Zn²⁺, 3d¹⁰) in compounds, and its aqueous solutions are colourless.',
+        mm: 'Zn သည် +2 (Zn²⁺, 3d¹⁰) တစ်မျိုးတည်းသာ အဓိကပြပြီး ရေပျော်ရည်တွင် အရောင်မဲ့ဖြစ်သည်။' },
+
+      // Ch 7 Expansion (+5)
+      { id: 'TF81', ch: 7, sec: '7.1', q: 'Sulphur is an essential element in the biogeochemical cycle that forms part of biological proteins and vitamins.', ans: true,
+        exp: 'Sulphur-containing amino acids (such as cysteine and methionine) and key vitamins depend on the global sulphur cycle.',
+        mm: 'ဆာလ်ဖာ (Sulphur) သည် သက်ရှိများ၏ ပရိုတင်းနှင့် ဗီတာမင်များ ဖွဲ့စည်းရာတွင် မရှိမဖြစ်ပါဝင်သော ဒြပ်စင်ဖြစ်သည်။' },
+      { id: 'TF82', ch: 7, sec: '7.1', q: 'Earth’s atmosphere stores a greater total mass of carbon than rocks, geological sediments, and oceans combined.', ans: false,
+        exp: 'Most carbon on Earth is locked inside rocks and sediments; burning fossil fuels rapidly mobilises stored carbon into atmospheric CO₂.',
+        mm: 'ကမ္ဘာပေါ်ရှိ ကာဗွန်အများစုသည် ကျောက်တုံးနှင့် အနည်အနှစ်များအတွင်း သိုလှောင်ထားခြင်းဖြစ်သည်။' },
+      { id: 'TF83', ch: 7, sec: '7.3', q: 'Alpha (α) particles possess greater penetrating power through matter than beta (β) particles and gamma (γ) rays.', ans: false,
+        exp: 'Penetrating power increases in the order α < β < γ; heavy alpha particles are stopped by a sheet of paper or outer skin.',
+        mm: 'ထိုးဖောက်နိုင်စွမ်းအစီအစဉ်မှာ α < β < γ ဖြစ်ပြီး alpha အမှုန်သည် ထိုးဖောက်နိုင်စွမ်း အနည်းဆုံးဖြစ်သည်။' },
+      { id: 'TF84', ch: 7, sec: '7.2', q: 'Direct burning of industrial waste in excess oxygen to produce heat is known as pyrolysis.', ans: false,
+        exp: 'Direct burning with oxygen is incineration; pyrolysis is thermal decomposition of waste in the ABSENCE of oxygen.',
+        mm: 'အောက်ဆီဂျင်ဖြင့် တိုက်ရိုက်မီးရှို့ခြင်းသည် incineration ဖြစ်ပြီး အောက်ဆီဂျင်မပါဘဲ အပူဖြင့်ဖြိုခွဲခြင်းမှသာ pyrolysis ဖြစ်သည်။' },
+      { id: 'TF85', ch: 7, sec: '7.4', q: 'The 7 R’s of green environmental management—Rethink, Refuse, Reduce, Reuse, Repair, Regift, and Recycle—aim to minimise waste and resource depletion.', ans: true,
+        exp: 'Applying the 7 R’s reduces landfill burden, conserves raw materials, and lowers industrial pollution.',
+        mm: '7 R’s (Rethink, Refuse, Reduce, Reuse, Repair, Regift, Recycle) သည် အမှိုက်နှင့် သယံဇာတဖြုန်းတီးမှုကို လျှော့ချရန် ရည်ရွယ်သည်။' },
+
+      // Ch 8 Expansion (+5)
+      { id: 'TF86', ch: 8, sec: '8.1', q: 'Methoxyethane (CH₃OCH₂CH₃) is a colourless gas at room temperature (25 °C) because ether molecules cannot form intermolecular hydrogen bonds.', ans: true,
+        exp: 'Without O–H bonds for intermolecular H-bonding, methoxyethane boils near 7–11 °C and exists as a colourless gas at 25 °C.',
+        mm: 'Methoxyethane သည် မော်လီကျူးအချင်းချင်း H-bond မရှိ၍ ဆူမှတ်နိမ့်ပြီး အခန်းအပူချိန်တွင် အရောင်မဲ့ဓာတ်ငွေ့ဖြစ်သည်။' },
+      { id: 'TF87', ch: 8, sec: '8.1', q: 'Fehling’s solution is an acidic copper(II) reagent that reacts readily with ketones to form a reddish-brown precipitate.', ans: false,
+        exp: 'Fehling’s solution is an ALKALINE copper(II) solution that oxidises aldehydes (not ketones) to give a reddish-brown Cu₂O precipitate.',
+        mm: 'Fehling’s solution သည် အယ်လ်ကာလီပျော်ရည်ဖြစ်ပြီး ketone နှင့်ဓာတ်မပြုဘဲ aldehyde နှင့်သာ နီညိုရောင်အနည်ပေးသည်။' },
+      { id: 'TF88', ch: 8, sec: '8.3', q: 'Condensation polymers typically have higher molecular masses than addition polymers.', ans: false,
+        exp: 'Addition polymers usually grow to very high molecular masses, whereas condensation polymers generally have lower molecular masses.',
+        mm: 'Condensation polymer များသည် addition polymer များထက် မော်လီကျူးဒြပ်ထု ပိုနိမ့်လေ့ရှိသည်။' },
+      { id: 'TF89', ch: 8, sec: '8.2', q: 'In mass spectrometry, the molecular ion peak (M⁺) gives the relative molecular mass (Mr) of an organic compound.', ans: true,
+        exp: 'Removing one electron from a molecule produces the molecular ion M⁺, whose m/z ratio equals the compound’s relative molecular mass.',
+        mm: 'Mass spectrometry ရှိ M⁺ (molecular ion peak) သည် ဒြပ်ပေါင်း၏ relative molecular mass (Mr) ကို ဖော်ပြသည်။' },
+      { id: 'TF90', ch: 8, sec: '8.2', q: 'The very broad carboxylic acid O–H absorption band at 2500–3300 cm⁻¹ is also a prominent feature in the IR spectrum of ethanamide (CH₃CONH₂).', ans: false,
+        exp: 'Primary amides lack an O–H bond and instead display N–H stretching bands around 3300–3500 cm⁻¹, distinguishing them from carboxylic acids.',
+        mm: 'Amide များတွင် O–H စည်းနှောင်မှုမရှိ၍ 2500–3300 cm⁻¹ ကျယ်ပြန့်သော peak မပါဘဲ 3300–3500 cm⁻¹ တွင် N–H peak သာ တွေ့ရသည်။' }
+    ];
+
+    // ==================== 90 FILL-IN-THE-BLANK QUESTIONS ====================
+    const FILL_BANK = [
+      // Ch 1 (6)
+      { id: 'FB01', ch: 1, q: 'The molecular shape of an ammonia (NH₃) molecule is __________.', display: 'trigonal pyramidal',
+        accept: ['trigonal pyramidal', 'pyramidal'],
+        exp: 'NH₃ has 3 bonding pairs and 1 lone pair around N, giving a trigonal pyramidal geometry (~107°).',
+        mm: 'NH₃ ၏ မော်လီကျူးပုံသဏ္ဌာန်သည် trigonal pyramidal ဖြစ်သည်။' },
+      { id: 'FB02', ch: 1, q: 'The molecular shape of a water (H₂O) molecule with a bond angle of ~104.5° is __________.', display: 'bent (V-shaped)',
+        accept: ['bent', 'v-shaped', 'v shaped', 'angular', 'bent (v-shaped)'],
+        exp: 'Two lone pairs on oxygen compress the H–O–H bond angle to ~104.5°, creating a bent / V-shaped molecule.',
+        mm: 'H₂O ၏ ပုံသဏ္ဌာန်သည် bent (သို့) V-shaped ဖြစ်သည်။' },
+      { id: 'FB03', ch: 1, q: 'Both BeCl₂ and CO₂ have a bond angle of 180° and a __________ molecular geometry.', display: 'linear',
+        accept: ['linear'],
+        exp: 'Two bonding electron regions with zero lone pairs on the central atom arrange 180° apart (linear).',
+        mm: 'BeCl₂ နှင့် CO₂ တို့သည် ၁၈၀° linear ပုံသဏ္ဌာန်ရှိသည်။' },
+      { id: 'FB04', ch: 1, q: 'Methane (CH₄), SiF₄, and CF₄ all have a symmetrical __________ shape with a 109.5° bond angle.', display: 'tetrahedral',
+        accept: ['tetrahedral'],
+        exp: 'Four equivalent bonding pairs and no lone pairs around the central atom give a regular tetrahedral shape.',
+        mm: 'CH₄, SiF₄ နှင့် CF₄ တို့သည် tetrahedral ပုံသဏ္ဌာန်ရှိသည်။' },
+      { id: 'FB05', ch: 1, q: 'Diamond, graphite, and silicon dioxide (SiO₂) are examples of __________ covalent structures.', display: 'giant',
+        accept: ['giant', 'giant covalent', 'network', 'macromolecular'],
+        exp: 'All atoms are linked in a continuous three-dimensional (or layered) giant covalent network.',
+        mm: 'စိန်၊ ဂရပ်ဖိုက်နှင့် SiO₂ တို့သည် giant covalent ဖွဲ့စည်းပုံများဖြစ်သည်။' },
+      { id: 'FB06', ch: 1, q: 'A simple cubic unit cell has 8 corner particles (each shared by 8 cells), giving __________ net atom(s) per unit cell.', display: '1',
+        accept: ['1', 'one'],
+        exp: '8 corners × (1/8) = 1 net atom per simple cubic unit cell.',
+        mm: 'Simple cubic unit cell တစ်ခုတွင် စုစုပေါင်း အက်တမ် ၁ လုံး (8 × 1/8 = 1) ပါဝင်သည်။' },
+
+      // Ch 2 (6)
+      { id: 'FB07', ch: 2, q: 'A reaction that absorbs heat from the surroundings (ΔH > 0) is called an __________ reaction.', display: 'endothermic',
+        accept: ['endothermic'],
+        exp: 'Endothermic reactions absorb thermal energy, causing the temperature of the surroundings to drop.',
+        mm: 'ပတ်ဝန်းကျင်မှ အပူစုပ်ယူသော ဓာတ်ပြုမှုကို endothermic ဟုခေါ်သည်။' },
+      { id: 'FB08', ch: 2, q: 'A reaction that releases heat to the surroundings (ΔH < 0) is called an __________ reaction.', display: 'exothermic',
+        accept: ['exothermic'],
+        exp: 'Exothermic reactions release thermal energy, warming the surroundings.',
+        mm: 'ပတ်ဝန်းကျင်သို့ အပူထုတ်လွှတ်သော ဓာတ်ပြုမှုကို exothermic ဟုခေါ်သည်။' },
+      { id: 'FB09', ch: 2, q: 'The energy content of foods and fuels is measured accurately using a __________ calorimeter.', display: 'bomb',
+        accept: ['bomb', 'bomb calorimeter'],
+        exp: 'A bomb calorimeter burns a sample at constant volume in pure oxygen to measure calorific value.',
+        mm: 'အစားအစာနှင့် လောင်စာများ၏ စွမ်းအင်ကို bomb calorimeter ဖြင့် တိုင်းတာသည်။' },
+      { id: 'FB10', ch: 2, q: 'The law stating that total enthalpy change is independent of the pathway taken is __________ Law.', display: "Hess's",
+        accept: ["hess's", 'hess', 'hesss', "hess's law", 'hess law'],
+        exp: 'Hess’s Law of constant heat summation lets us compute ΔH indirectly via thermochemical cycles.',
+        mm: 'လမ်းကြောင်းပေါ်မမူတည်ဘဲ enthalpy ပြောင်းလဲမှုတူညီကြောင်း ဖော်ပြသည်မှာ Hess ဥပဒေသဖြစ်သည်။' },
+      { id: 'FB11', ch: 2, q: 'Standard enthalpy changes (ΔH°) are measured at 1 atm pressure and __________ °C (298 K).', display: '25',
+        accept: ['25', '25 c', '25°c', '25 °c'],
+        exp: 'Standard thermodynamic temperature is 298 K, which equals 25 °C.',
+        mm: 'Standard enthalpy တိုင်းတာသည့် စံအပူချိန်မှာ 25 °C (298 K) ဖြစ်သည်။' },
+      { id: 'FB12', ch: 2, q: 'The enthalpy change when 1 mole of a substance burns completely in excess oxygen is the standard enthalpy change of __________.', display: 'combustion',
+        accept: ['combustion'],
+        exp: 'ΔH°c is always negative because combustion is exothermic.',
+        mm: 'အောက်ဆီဂျင်အလျှံပယ်တွင် ၁ mole အပြည့်အဝလောင်ကျွမ်းမှုကို enthalpy of combustion ဟုခေါ်သည်။' },
+
+      // Ch 3 (6)
+      { id: 'FB13', ch: 3, q: 'The standard unit of reaction rate for an aqueous solution is __________.', display: 'mol dm⁻³ s⁻¹',
+        accept: ['mol dm-3 s-1', 'mol/dm3/s', 'mol dm-3s-1', 'mol l-1 s-1', 'm s-1', 'm/s', 'mol dm^-3 s^-1'],
+        exp: 'Rate = Δconcentration / Δtime, giving mol dm⁻³ s⁻¹ (or M s⁻¹).',
+        mm: 'ပျော်ရည်ဓာတ်ပြုမှုအတွက် ဓာတ်ပြုနှုန်းယူနစ်မှာ mol dm⁻³ s⁻¹ ဖြစ်သည်။' },
+      { id: 'FB14', ch: 3, q: 'The minimum kinetic energy that colliding particles must have to react is called the __________.', display: 'activation energy',
+        accept: ['activation energy', 'ea'],
+        exp: 'Only collisions with energy ≥ Ea and proper orientation lead to product formation.',
+        mm: 'ဓာတ်ပြုမှုဖြစ်ရန် အနည်းဆုံးလိုအပ်သော စွမ်းအင်ကို activation energy ဟုခေါ်သည်။' },
+      { id: 'FB15', ch: 3, q: 'The unstable, high-energy species at the peak of an energy barrier is called the activated complex or __________.', display: 'transition state',
+        accept: ['transition state', 'activated complex'],
+        exp: 'At the transition state, old bonds are partially broken and new bonds are partially formed.',
+        mm: 'စွမ်းအင်အမြင့်ဆုံးထိပ်ရှိ မတည်ငြိမ်သောအခြေအနေကို transition state ဟုခေါ်သည်။' },
+      { id: 'FB16', ch: 3, q: 'A catalyst that exists in a different phase from the reactants is called a __________ catalyst.', display: 'heterogeneous',
+        accept: ['heterogeneous', 'heterogeneous catalyst'],
+        exp: 'Example: solid Pt–Rh gauze in the Ostwald process or solid Fe in the Haber process.',
+        mm: 'ဓာတ်ပြုပစ္စည်းများနှင့် အခြေအနေမတူသော catalyst ကို heterogeneous catalyst ဟုခေါ်သည်။' },
+      { id: 'FB17', ch: 3, q: 'A chemical reaction triggered by absorbing light energy is known as a __________ reaction.', display: 'photochemical',
+        accept: ['photochemical', 'photochemical reaction'],
+        exp: 'Examples include photosynthesis and the sunlight-initiated reaction of H₂ with Cl₂.',
+        mm: 'အလင်းစွမ်းအင်ကြောင့် စတင်ဖြစ်ပေါ်သော ဓာတ်ပြုမှုကို photochemical reaction ဟုခေါ်သည်။' },
+      { id: 'FB18', ch: 3, q: 'When reaction rate of a gas is tracked by pressure per second, the common unit is __________.', display: 'atm s⁻¹',
+        accept: ['atm s-1', 'atm/s', 'atm s^-1', 'pa s-1', 'pa/s'],
+        exp: 'For gaseous reactions, pressure is proportional to concentration, giving units of atm s⁻¹.',
+        mm: 'ဓာတ်ငွေ့ဓာတ်ပြုနှုန်းကို ဖိအားဖြင့် တိုင်းတာလျှင် ယူနစ်မှာ atm s⁻¹ ဖြစ်သည်။' },
+
+      // Ch 4 (6)
+      { id: 'FB19', ch: 4, q: 'Chemical equilibrium is termed __________ because both forward and reverse reactions continue at equal rates.', display: 'dynamic',
+        accept: ['dynamic', 'dynamic equilibrium'],
+        exp: 'Microscopic reactions continue nonstop while macroscopic concentrations remain constant.',
+        mm: 'အရှေ့နှင့်အနောက် ဓာတ်ပြုနှုန်းညီမျှစွာ ဆက်ဖြစ်နေသောကြောင့် dynamic equilibrium ဟုခေါ်သည်။' },
+      { id: 'FB20', ch: 4, q: 'The rule predicting how an equilibrium shifts when subjected to a stress is __________ principle.', display: "Le Chatelier's",
+        accept: ["le chatelier's", 'le chatelier', 'le chateliers', "le chatelier's principle", 'le chatelier principle'],
+        exp: 'A system at equilibrium shifts to counteract any imposed change in T, P, or concentration.',
+        mm: 'အပူချိန်၊ ဖိအား၊ ပြင်းအားပြောင်းလဲမှုအပေါ် equilibrium ရွေ့လျားမှုကို Le Chatelier ဥပဒေသဖြင့် ခန့်မှန်းသည်။' },
+      { id: 'FB21', ch: 4, q: 'The equilibrium constant written in terms of partial pressures of gases is denoted by __________.', display: 'Kp',
+        accept: ['kp', 'k_p'],
+        exp: 'Kp uses partial pressures (atm or Pa) of gaseous products over gaseous reactants.',
+        mm: 'ဓာတ်ငွေ့များ၏ partial pressure ဖြင့် ဖော်ပြသော equilibrium ကိန်းသေမှာ Kp ဖြစ်သည်။' },
+      { id: 'FB22', ch: 4, q: 'In N₂(g) + 3H₂(g) ⇌ 2NH₃(g), increasing total pressure shifts equilibrium to the __________ side.', display: 'right (product)',
+        accept: ['right', 'product', 'products', 'forward', 'ammonia', 'right (product)'],
+        exp: 'Left has 4 moles of gas; right has 2 moles of gas. Higher pressure favours fewer gas moles (right).',
+        mm: 'ဓာတ်ငွေ့ mole နည်းသော ညာဘက် (ထွက်ကုန်ဘက်) သို့ ရွေ့လျားသည်။' },
+      { id: 'FB23', ch: 4, q: 'In heterogeneous equilibrium expressions, pure solids and pure __________ are omitted.', display: 'liquids',
+        accept: ['liquids', 'liquid'],
+        exp: 'The molar concentrations (activities) of pure solids and pure liquids are constant and taken as 1.',
+        mm: 'Kc နှင့် Kp ညီမျှခြင်းများတွင် pure solid နှင့် pure liquid များကို ထည့်သွင်းမရေးပါ။' },
+      { id: 'FB24', ch: 4, q: 'If Keq > 1, the equilibrium position favours the __________.', display: 'products',
+        accept: ['products', 'product', 'right', 'forward'],
+        exp: 'Keq > 1 means numerator [products] is larger than denominator [reactants].',
+        mm: 'Keq > 1 ဖြစ်လျှင် ထွက်ကုန် (products) ဘက်သို့ ပိုမိုအားသာသည်။' },
+
+      // Ch 5 (7)
+      { id: 'FB25', ch: 5, q: 'Autoionisation of pure water produces hydroxide (OH⁻) ions and __________ (H₃O⁺) ions.', display: 'hydronium',
+        accept: ['hydronium', 'hydronium ion', 'hydronium ions', 'h3o+', 'oxonium'],
+        exp: '2H₂O(l) ⇌ H₃O⁺(aq) + OH⁻(aq).',
+        mm: 'ရေ၏ autoionisation ကြောင့် OH⁻ နှင့် hydronium (H₃O⁺) အိုင်ယွန်များ ဖြစ်ပေါ်သည်။' },
+      { id: 'FB26', ch: 5, q: 'At 25°C, the numerical value of the ionic product of water (Kw) is __________.', display: '1.0 × 10⁻¹⁴',
+        accept: ['1.0 x 10-14', '1e-14', '10-14', '1 x 10-14', '1.0e-14', '1.0*10^-14', '10^-14', '1*10^-14', '1.0×10-14', '1×10-14'],
+        exp: 'At 25°C, [H₃O⁺] = [OH⁻] = 1.0 × 10⁻⁷ M, so Kw = 1.0 × 10⁻¹⁴.',
+        mm: '25°C တွင် Kw တန်ဖိုးမှာ 1.0 × 10⁻¹⁴ ဖြစ်သည်။' },
+      { id: 'FB27', ch: 5, q: 'In the Lewis acid-base theory, NH₃ donates a lone pair of electrons and therefore acts as a Lewis __________.', display: 'base',
+        accept: ['base', 'lewis base'],
+        exp: 'Lewis base = electron-pair donor; Lewis acid = electron-pair acceptor.',
+        mm: 'အီလက်ထရွန်စုံ ပေးနိုင်သော NH₃ သည် Lewis base ဖြစ်သည်။' },
+      { id: 'FB28', ch: 5, q: 'A solution that resists noticeable changes in pH upon adding small amounts of acid or base is a __________ solution.', display: 'buffer',
+        accept: ['buffer', 'buffer solution'],
+        exp: 'A buffer contains a weak acid + its conjugate base salt (or a weak base + its conjugate acid salt).',
+        mm: 'အက်ဆစ် သို့မဟုတ် ဘေ့စ် အနည်းငယ်ထည့်သော်လည်း pH မပြောင်းအောင် ထိန်းပေးသောပျော်ရည်ကို buffer ဟုခေါ်သည်။' },
+      { id: 'FB29', ch: 5, q: 'The conjugate base of ethanoic acid (CH₃COOH) is the __________ ion (CH₃COO⁻).', display: 'ethanoate',
+        accept: ['ethanoate', 'acetate', 'ch3coo-', 'ethanoate ion'],
+        exp: 'Removing one H⁺ from CH₃COOH leaves its conjugate base CH₃COO⁻ (ethanoate ion).',
+        mm: 'CH₃COOH မှ H⁺ တစ်လုံးထွက်သွားလျှင် ကျန်ရှိသော conjugate base မှာ ethanoate (CH₃COO⁻) ဖြစ်သည်။' },
+      { id: 'FB30', ch: 5, q: 'An aqueous solution of sodium chloride (NaCl) has pH = 7 and is classified as __________.', display: 'neutral',
+        accept: ['neutral'],
+        exp: 'Neither Na⁺ nor Cl⁻ hydrolyses significantly in water, so the solution stays neutral.',
+        mm: 'NaCl ပျော်ရည်သည် hydrolysis မဖြစ်၍ ဓာတ်ပြယ် (neutral) ဖြစ်သည်။' },
+      { id: 'FB31', ch: 5, q: 'For any aqueous solution at 25°C, the sum pH + pOH is equal to __________.', display: '14',
+        accept: ['14', '14.0', 'fourteen'],
+        exp: 'Taking −log₁₀ of [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ yields pH + pOH = 14.',
+        mm: '25°C တွင် ရေပျော်ရည်တိုင်းအတွက် pH + pOH = 14 ဖြစ်သည်။' },
+
+      // Ch 6 (7)
+      { id: 'FB32', ch: 6, q: 'When a 3d transition metal forms a positive ion, electrons are removed first from the __________ orbital.', display: '4s',
+        accept: ['4s', '4s orbital', '4s subshell'],
+        exp: 'Once 3d orbitals are occupied, 4s lies higher in energy and its electrons are lost first during ionisation.',
+        mm: '3d transition metal များသည် 4s orbital မှ အီလက်ထရွန်များကို အရင်ဆုံး ဆုံးရှုံးသည်။' },
+      { id: 'FB33', ch: 6, q: 'The ground-state valence electron configuration of copper (Z = 29) after [Ar] is __________.', display: '3d¹⁰ 4s¹',
+        accept: ['3d10 4s1', '3d104s1', '4s1 3d10', '[ar] 3d10 4s1'],
+        exp: 'Copper has [Ar] 3d¹⁰ 4s¹ due to the extra stability of a completely filled 3d subshell.',
+        mm: 'Cu (Z=29) ၏ အီလက်ထရွန်ဖွဲ့စည်းပုံမှာ [Ar] 3d¹⁰ 4s¹ ဖြစ်သည်။' },
+      { id: 'FB34', ch: 6, q: 'Transition metal ions containing unpaired electrons are weakly attracted by a magnetic field and are called __________.', display: 'paramagnetic',
+        accept: ['paramagnetic'],
+        exp: 'Unpaired electron spins generate net magnetic moments that align weakly with an external field.',
+        mm: 'Unpaired electron ပါပြီး သံလိုက်စက်ကွင်းသို့ အနည်းငယ်ဆွဲငင်ခံရသည်ကို paramagnetic ဟုခေါ်သည်။' },
+      { id: 'FB35', ch: 6, q: 'Ions such as Sc³⁺ and Zn²⁺ with all electrons paired are weakly repelled by a magnetic field and are called __________.', display: 'diamagnetic',
+        accept: ['diamagnetic'],
+        exp: 'All electron spins are paired, giving zero net magnetic moment (diamagnetic).',
+        mm: 'အီလက်ထရွန်အားလုံး စုံတွဲနေပြီး သံလိုက်စက်ကွင်းမှ အနည်းငယ်တွန်းကန်ခံရသည်ကို diamagnetic ဟုခေါ်သည်။' },
+      { id: 'FB36', ch: 6, q: 'The transition metal used as a catalyst in the hydrogenation of alkenes (e.g. making margarine) is __________.', display: 'nickel (Ni)',
+        accept: ['nickel', 'ni', 'nickel (ni)'],
+        exp: 'Finely divided nickel catalyses the addition of H₂ across C=C double bonds.',
+        mm: 'Alkene များကို hydrogenation လုပ်ရာတွင် နီကယ် (Ni) ကို catalyst အဖြစ် သုံးသည်။' },
+      { id: 'FB37', ch: 6, q: 'Deficiency of the transition metal __________ in human blood leads to anaemia.', display: 'iron (Fe)',
+        accept: ['iron', 'fe', 'iron (fe)'],
+        exp: 'Iron is the central metal ion in haemoglobin required for oxygen transport.',
+        mm: 'သံဓာတ် (Fe) ချို့တဲ့ပါက သွေးအားနည်းရောဂါ (anaemia) ဖြစ်ပွားသည်။' },
+      { id: 'FB38', ch: 6, q: 'Wilson’s disease and Menkes disease are human disorders associated with abnormal metabolism of __________.', display: 'copper (Cu)',
+        accept: ['copper', 'cu', 'copper (cu)'],
+        exp: 'Wilson’s disease involves excess copper accumulation; Menkes disease involves copper deficiency.',
+        mm: 'Wilson’s နှင့် Menkes ရောဂါများသည် ကြေးနီ (Cu) ဓာတ် ဇီဝဖြစ်စဉ်မူမမှန်ခြင်းနှင့် သက်ဆိုင်သည်။' },
+
+      // Ch 7 (6)
+      { id: 'FB39', ch: 7, q: 'Among the four biogeochemical cycles, the __________ cycle does NOT involve the atmosphere.', display: 'phosphorus',
+        accept: ['phosphorus', 'phosphorus cycle', 'p'],
+        exp: 'Phosphorus moves mainly through rocks, soil, water, and living organisms with no gaseous atmospheric phase.',
+        mm: 'လေထုမပါဝင်သော စက်ဝန်းမှာ phosphorus cycle ဖြစ်သည်။' },
+      { id: 'FB40', ch: 7, q: 'Toxic cadmium (linked to Itai-Itai disease) commonly exists in polluted water in the __________ oxidation state.', display: '+2',
+        accept: ['+2', '2+', '2', 'ii', 'cd2+'],
+        exp: 'Cadmium is primarily present as Cd²⁺ (+2 oxidation state) in environmental contamination.',
+        mm: 'ကက်ဒမီယမ်သည် ပတ်ဝန်းကျင်တွင် +2 (Cd²⁺) oxidation state ဖြင့် အဓိကတွေ့ရသည်။' },
+      { id: 'FB41', ch: 7, q: 'The fissile isotope used as nuclear fuel in most power reactors is __________.', display: 'U-235',
+        accept: ['u-235', 'u235', 'uranium-235', 'uranium 235', '235u'],
+        exp: 'Uranium-235 undergoes sustained nuclear fission upon capturing thermal neutrons.',
+        mm: 'နျူကလီးယားလောင်စာအဖြစ် U-235 ကို အသုံးပြုသည်။' },
+      { id: 'FB42', ch: 7, q: 'Nanoparticles of ZnO and __________ (TiO₂) act as photocatalysts to break down environmental pollutants.', display: 'titanium dioxide',
+        accept: ['titanium dioxide', 'tio2', 'titanium(iv) oxide', 'titania'],
+        exp: 'UV-activated TiO₂ and ZnO nanoparticles oxidise organic pollutants into harmless CO₂ and H₂O.',
+        mm: 'ZnO နှင့် titanium dioxide (TiO₂) နာနိုအမှုန်များကို photocatalyst အဖြစ် သုံးသည်။' },
+      { id: 'FB43', ch: 7, q: 'Green synthesis of __________ acid uses glucose and biocatalysts instead of carcinogenic benzene.', display: 'adipic',
+        accept: ['adipic', 'adipic acid', 'hexanedioic'],
+        exp: 'Adipic acid (a monomer for Nylon-6,6) can be produced via green biocatalysis from glucose.',
+        mm: 'Adipic acid ကို ဘင်ဇင်းအစား ဂလူးကို့စ်မှ green synthesis နည်းဖြင့် ထုတ်လုပ်နိုင်သည်။' },
+      { id: 'FB44', ch: 7, q: 'Plastics manufactured from renewable plant biomass such as corn starch or sugarcane are called __________.', display: 'bioplastics',
+        accept: ['bioplastics', 'bioplastic', 'biodegradable plastics'],
+        exp: 'Bioplastics reduce dependence on petroleum feedstocks and often biodegrade faster.',
+        mm: 'အပင်ဇီဝပစ္စည်းများမှ ထုတ်လုပ်သော ပလတ်စတစ်များကို bioplastics ဟုခေါ်သည်။' },
+
+      // Ch 8 (6)
+      { id: 'FB45', ch: 8, q: 'Converting vegetable oil (triglycerides) with methanol into biodiesel and glycerol is called __________.', display: 'transesterification',
+        accept: ['transesterification'],
+        exp: 'Transesterification exchanges the glycerol backbone of triglycerides with methyl groups from methanol.',
+        mm: 'ဟင်းသီးဟင်းရွက်ဆီနှင့် မီသနောမှ ဘိုင်အိုဒီဇယ်ထုတ်လုပ်ခြင်းကို transesterification ဟုခေါ်သည်။' },
+      { id: 'FB46', ch: 8, q: 'A strong, sharp IR peak near 1680–1750 cm⁻¹ indicates the presence of a __________ (C=O) group.', display: 'carbonyl',
+        accept: ['carbonyl', 'carbonyl group', 'c=o'],
+        exp: 'Aldehydes, ketones, carboxylic acids, esters, and amides all display a strong C=O stretch near 1680–1750 cm⁻¹.',
+        mm: '1680–1750 cm⁻¹ အနီးရှိ ထင်ရှားချွန်ထက်သော IR peak သည် carbonyl (C=O) အုပ်စုကို ပြသည်။' },
+      { id: 'FB47', ch: 8, q: 'A very broad IR absorption band spanning 2500–3300 cm⁻¹ is characteristic of the O–H bond in a __________.', display: 'carboxylic acid',
+        accept: ['carboxylic acid', 'carboxylic acids', 'cooh'],
+        exp: 'Strong hydrogen-bonded dimers in carboxylic acids broaden the O–H stretch across 2500–3300 cm⁻¹.',
+        mm: '2500–3300 cm⁻¹ ကျယ်ပြန့်သော O–H peak သည် carboxylic acid ၏ လက္ခဏာဖြစ်သည်။' },
+      { id: 'FB48', ch: 8, q: 'A polymer synthesised from two or more different monomers (such as Nylon-6,6) is called a __________.', display: 'copolymer',
+        accept: ['copolymer', 'co-polymer'],
+        exp: 'A homopolymer uses one monomer type; a copolymer combines two or more different monomers.',
+        mm: 'Monomer နှစ်မျိုး သို့မဟုတ် နှစ်မျိုးထက်ပို၍ ပေါင်းစပ်ထားသော ပိုလီမာကို copolymer ဟုခေါ်သည်။' },
+      { id: 'FB49', ch: 8, q: 'DNA stands for __________ acid.', display: 'deoxyribonucleic',
+        accept: ['deoxyribonucleic', 'deoxyribonucleic acid'],
+        exp: 'DNA is a natural polynucleotide built from deoxyribose sugar, phosphate, and nitrogenous bases.',
+        mm: 'DNA ၏ အရှည်မှာ deoxyribonucleic acid ဖြစ်သည်။' },
+      { id: 'FB50', ch: 8, q: 'Aerobic bacterial oxidation (fermentation) of ethanol in air produces __________ acid (vinegar).', display: 'ethanoic',
+        accept: ['ethanoic', 'ethanoic acid', 'acetic', 'acetic acid'],
+        exp: 'Acetobacter bacteria oxidise C₂H₅OH + O₂ → CH₃COOH + H₂O.',
+        mm: 'လေထဲတွင် ဘက်တီးရီးယားဖြင့် ethanol ကို fermentation လုပ်လျှင် ethanoic acid (ရှာလကာရည်) ရရှိသည်။' },
+
+      // ==================== EXPANSION: +40 SECTION-TAGGED FILL (+5 PER CHAPTER) ====================
+      // Ch 1 Expansion (+5)
+      { id: 'FB51', ch: 1, sec: '1.3', q: 'A covalent bond in which both shared electrons are donated by only one of the bonded atoms (as in NH₄⁺ and H₃O⁺) is called a __________ bond.', display: 'coordinate',
+        accept: ['coordinate', 'dative', 'coordinate covalent', 'dative covalent'],
+        exp: 'In a coordinate (dative) covalent bond, a lone pair from one atom is shared with an electron-deficient atom or ion.',
+        mm: 'အက်တမ်တစ်လုံးတည်းမှ အီလက်ထရွန်စုံတစ်ခုလုံးကို မျှဝေပေးသော covalent bond ကို coordinate (dative) bond ဟုခေါ်သည်။' },
+      { id: 'FB52', ch: 1, sec: '1.2', q: 'In a face-centred cubic (fcc) crystal structure, each particle has a coordination number of __________.', display: '12',
+        accept: ['12', 'twelve'],
+        exp: 'Face-centred cubic packing surrounds every atom with 12 equidistant nearest neighbours (vs 6 for simple cubic and 8 for bcc).',
+        mm: 'Face-centred cubic (fcc) ဖွဲ့စည်းပုံတွင် အမှုန်တစ်ခုစီ၏ coordination number မှာ 12 ဖြစ်သည်။' },
+      { id: 'FB53', ch: 1, sec: '1.3', q: 'Weak __________ forces hold the flat hexagonal carbon layers of graphite together, enabling them to slide smoothly.', display: 'van der Waals',
+        accept: ['van der waals', 'london dispersion', 'dispersion', 'intermolecular', 'weak van der waals'],
+        exp: 'Strong covalent bonds act within each hexagonal sheet, while weak van der Waals (dispersion) forces act between adjacent sheets.',
+        mm: 'ဂရပ်ဖိုက်၏ ခြောက်ထောင့်အလွှာများကြားတွင် အားနည်းသော van der Waals အားများ ရှိသောကြောင့် အလွယ်တကူ လျှောရွေ့နိုင်သည်။' },
+      { id: 'FB54', ch: 1, sec: '1.5', q: 'In metallic bonding, positive metal cations are surrounded by a mobile sea of __________ electrons.', display: 'delocalised',
+        accept: ['delocalised', 'delocalized', 'free', 'mobile', 'valence'],
+        exp: 'Valence electrons detach from individual metal atoms and move freely throughout the entire metal lattice.',
+        mm: 'သတ္တုစည်းနှောင်မှုတွင် အပေါင်းအိုင်ယွန်များကို လွတ်လပ်စွာရွေ့လျားနေသော delocalised electron များက ဝန်းရံထားသည်။' },
+      { id: 'FB55', ch: 1, sec: '1.2', q: 'A body-centred cubic (bcc) unit cell contains 8 corner atoms and 1 centre atom, giving __________ net atoms per unit cell.', display: '2',
+        accept: ['2', 'two'],
+        exp: '(8 × 1/8) + 1 = 2 net atoms per body-centred cubic unit cell.',
+        mm: 'Body-centred cubic (bcc) unit cell တစ်ခုတွင် (8 × 1/8) + 1 = အက်တမ် ၂ လုံး ပါဝင်သည်။' },
+
+      // Ch 2 Expansion (+5)
+      { id: 'FB56', ch: 2, sec: '2.1', q: 'In thermochemistry, the specific chemical reaction under study is called the __________, while everything outside it forms the surroundings.', display: 'system',
+        accept: ['system', 'chemical system'],
+        exp: 'Energy exchange occurs between the system (reactants and products) and the surroundings (container, solvent, air).',
+        mm: 'လေ့လာနေသော ဓာတ်ပြုမှုအစိတ်အပိုင်းကို system ဟုခေါ်ပြီး ကျန်ပတ်ဝန်းကျင်အားလုံးကို surroundings ဟုခေါ်သည်။' },
+      { id: 'FB57', ch: 2, sec: '2.2', q: 'Under standard thermodynamic conditions, all aqueous solutions have a molar concentration of __________ mol dm⁻³.', display: '1',
+        accept: ['1', '1.0', 'one', '1 m'],
+        exp: 'Standard conditions are defined as 298 K (25 °C), 1 atm (101 kPa), and 1 mol dm⁻³ for solutions.',
+        mm: 'စံအခြေအနေ (standard conditions) တွင် ပျော်ရည်ပြင်းအားမှာ 1 mol dm⁻³ ဖြစ်သည်။' },
+      { id: 'FB58', ch: 2, sec: '2.2', q: 'An insulated polystyrene __________ calorimeter is commonly used in school laboratories to measure aqueous enthalpy changes at constant pressure.', display: 'coffee-cup',
+        accept: ['coffee-cup', 'coffee cup', 'styrofoam', 'cup'],
+        exp: 'A nested polystyrene coffee-cup calorimeter minimises heat loss while keeping the reaction at constant atmospheric pressure.',
+        mm: 'ဖိအားကိန်းသေအောက်တွင် ရေပျော်ရည် enthalpy ပြောင်းလဲမှုတိုင်းရန် coffee-cup calorimeter ကို အသုံးပြုသည်။' },
+      { id: 'FB59', ch: 2, sec: '2.3', q: 'Using average bond energies, the reaction enthalpy is calculated as ΔH = Σ(bonds broken) − Σ(bonds __________).', display: 'formed',
+        accept: ['formed', 'made'],
+        exp: 'Breaking reactant bonds absorbs energy (+), while forming product bonds releases energy (−).',
+        mm: 'Bond energy ဖြင့် ΔH တွက်ရာတွင် ဖြတ်တောက်သောစည်းနှောင်မှုစုစုပေါင်းမှ အသစ်ဖြစ်ပေါ်သော (formed) စည်းနှောင်မှုစုစုပေါင်းကို နုတ်ရသည်။' },
+      { id: 'FB60', ch: 2, sec: '2.1', q: 'The heat absorbed or released by a chemical system at constant pressure is equal to its change in __________.', display: 'enthalpy',
+        accept: ['enthalpy', 'enthalpy change', 'h', 'delta h'],
+        exp: 'At constant pressure, ΔH = q_p, so enthalpy change directly equals the heat transferred.',
+        mm: 'ဖိအားကိန်းသေအောက်တွင် စုပ်ယူ သို့မဟုတ် ထုတ်လွှတ်သော အပူပမာဏသည် enthalpy ပြောင်းလဲမှုနှင့် တူညီသည်။' },
+
+      // Ch 3 Expansion (+5)
+      { id: 'FB61', ch: 3, sec: '3.2', q: 'The theoretical model explaining how concentration, temperature, and orientation control reaction rates via particle impacts is __________ theory.', display: 'collision',
+        accept: ['collision', 'collision theory'],
+        exp: 'Collision theory states that reactant particles must collide with sufficient energy (≥ Ea) and proper geometry to react.',
+        mm: 'အမှုန်များတိုက်မိခြင်းဖြင့် ဓာတ်ပြုနှုန်းကို ရှင်းပြသော သီအိုရီမှာ collision theory ဖြစ်သည်။' },
+      { id: 'FB62', ch: 3, sec: '3.3', q: 'Biological protein molecules that act as highly specific catalysts in living cells are called __________.', display: 'enzymes',
+        accept: ['enzymes', 'enzyme'],
+        exp: 'Enzymes dramatically lower activation energies for specific biochemical reactions in organisms.',
+        mm: 'သက်ရှိဆဲလ်များအတွင်း တိကျစွာအလုပ်လုပ်သော ဇီဝ catalyst များကို enzyme ဟုခေါ်သည်။' },
+      { id: 'FB63', ch: 3, sec: '3.3', q: 'Grinding a solid reactant into a fine powder accelerates its reaction by increasing its __________ area.', display: 'surface',
+        accept: ['surface', 'surface area'],
+        exp: 'Greater exposed surface area allows more frequent collisions between solid particles and surrounding fluid molecules.',
+        mm: 'အစိုင်အခဲကို အမှုန့်ကြိတ်ခြင်းဖြင့် မျက်နှာပြင်ဧရိယာ (surface area) ကျယ်လာပြီး ဓာတ်ပြုနှုန်းမြန်လာသည်။' },
+      { id: 'FB64', ch: 3, sec: '3.3', q: 'In the industrial Haber process for synthesising ammonia, finely divided __________ serves as the heterogeneous catalyst.', display: 'iron',
+        accept: ['iron', 'fe', 'iron catalyst'],
+        exp: 'Solid iron (Fe) catalyses N₂(g) + 3H₂(g) ⇌ 2NH₃(g) by adsorbing and weakening the strong N≡N triple bond.',
+        mm: 'Haber နည်းစဉ်တွင် သံမှုန့် (iron, Fe) ကို heterogeneous catalyst အဖြစ် အသုံးပြုသည်။' },
+      { id: 'FB65', ch: 3, sec: '3.2', q: 'Particle collisions that have energy ≥ Ea and the correct spatial orientation to yield products are termed __________ collisions.', display: 'effective',
+        accept: ['effective', 'successful', 'fruitful'],
+        exp: 'Only the fraction of total collisions that are effective actually convert reactants into products.',
+        mm: 'လုံလောက်သောစွမ်းအင်နှင့် မှန်ကန်သောဦးတည်ချက်ပါရှိပြီး ထွက်ကုန်ဖြစ်စေသော တိုက်မိမှုကို effective collision ဟုခေါ်သည်။' },
+
+      // Ch 4 Expansion (+5)
+      { id: 'FB66', ch: 4, sec: '4.1', q: 'A chemical reaction that can proceed simultaneously in both forward and reverse directions is called a __________ reaction.', display: 'reversible',
+        accept: ['reversible', 'reversible reaction'],
+        exp: 'Reversible reactions are written with a double half-arrow (⇌) and can establish equilibrium in a closed system.',
+        mm: 'အရှေ့နှင့်အနောက် နှစ်ဖက်လုံးသွားနိုင်သော ဓာတ်ပြုမှုကို reversible reaction ဟုခေါ်သည်။' },
+      { id: 'FB67', ch: 4, sec: '4.1', q: 'An equilibrium system in which reactants and products exist in more than one physical phase is called a __________ equilibrium.', display: 'heterogeneous',
+        accept: ['heterogeneous', 'heterogeneous equilibrium'],
+        exp: 'Example: CaCO₃(s) ⇌ CaO(s) + CO₂(g) contains both solid and gaseous phases.',
+        mm: 'ဓာတ်ပြုပစ္စည်းနှင့် ထွက်ကုန်များ ရုပ်အခြေအနေမတူသော equilibrium ကို heterogeneous equilibrium ဟုခေါ်သည်။' },
+      { id: 'FB68', ch: 4, sec: '4.3', q: 'The equilibrium constant Kc is written using the equilibrium molar __________ of reactants and products.', display: 'concentrations',
+        accept: ['concentrations', 'concentration', 'molar concentrations', 'molar concentration'],
+        exp: 'Kc relates the equilibrium concentrations (mol dm⁻³) raised to their stoichiometric coefficients.',
+        mm: 'Kc ကို ဓာတ်ပြုပစ္စည်းနှင့် ထွက်ကုန်များ၏ equilibrium ပြင်းအား (concentrations) များဖြင့် ဖော်ပြသည်။' },
+      { id: 'FB69', ch: 4, sec: '4.2', q: 'For an exothermic forward reaction (ΔH < 0), lowering the temperature shifts equilibrium toward the __________ side.', display: 'product',
+        accept: ['product', 'products', 'right', 'forward'],
+        exp: 'Cooling removes heat, so the equilibrium shifts in the heat-releasing (exothermic forward / product) direction.',
+        mm: 'Exothermic ဓာတ်ပြုမှုတွင် အပူချိန်လျှော့ချပါက အပူပြန်ထုတ်ပေးရန် ထွက်ကုန် (product / right) ဘက်သို့ ရွေ့လျားသည်။' },
+      { id: 'FB70', ch: 4, sec: '4.3', q: 'Among concentration, pressure, catalysts, and temperature, the only factor that alters the value of Keq is __________.', display: 'temperature',
+        accept: ['temperature', 'temp'],
+        exp: 'Concentration, pressure, and catalysts leave Keq unchanged; only a change in temperature shifts Keq.',
+        mm: 'Keq တန်ဖိုးကို ပြောင်းလဲစေနိုင်သော တစ်ခုတည်းသော အချက်မှာ အပူချိန် (temperature) ဖြစ်သည်။' },
+
+      // Ch 5 Expansion (+5)
+      { id: 'FB71', ch: 5, sec: '5.1', q: 'According to the Lewis definition, an acid is an electron-pair __________.', display: 'acceptor',
+        accept: ['acceptor', 'electron-pair acceptor', 'electron pair acceptor'],
+        exp: 'Species with vacant low-energy orbitals (such as BF₃, AlCl₃, or H⁺) accept electron pairs and act as Lewis acids.',
+        mm: 'Lewis အယူအဆအရ အက်ဆစ်သည် အီလက်ထရွန်စုံကို လက်ခံသူ (acceptor) ဖြစ်သည်။' },
+      { id: 'FB72', ch: 5, sec: '5.3', q: 'The basicity of sulphuric acid (H₂SO₄) is two because each molecule can provide two __________ ions.', display: 'hydrogen',
+        accept: ['hydrogen', 'h+', 'proton', 'protons', 'hydronium'],
+        exp: 'H₂SO₄ is a diprotic (dibasic) acid capable of donating two H⁺ ions per molecule.',
+        mm: 'H₂SO₄ မော်လီကျူးတစ်ခုသည် ဟိုက်ဒရိုဂျင်အိုင်ယွန် (H⁺) ၂ လုံး ပေးနိုင်သောကြောင့် basicity ၂ ဖြစ်သည်။' },
+      { id: 'FB73', ch: 5, sec: '5.1', q: 'Removing one proton from hydrofluoric acid (HF) leaves its conjugate base, the __________ ion (F⁻).', display: 'fluoride',
+        accept: ['fluoride', 'f-', 'fluoride ion'],
+        exp: 'HF ⇌ H⁺ + F⁻, so F⁻ (fluoride ion) is the conjugate base of HF.',
+        mm: 'HF မှ H⁺ တစ်လုံးထွက်သွားလျှင် ကျန်ရှိသော conjugate base မှာ fluoride (F⁻) အိုင်ယွန်ဖြစ်သည်။' },
+      { id: 'FB74', ch: 5, sec: '5.5', q: 'An aqueous mixture of weak base ammonia (NH₃) and its salt ammonium chloride (NH₄Cl) forms a __________ buffer solution.', display: 'basic',
+        accept: ['basic', 'alkaline', 'basic buffer'],
+        exp: 'A weak base paired with its conjugate acid salt maintains a steady pH above 7 (basic buffer).',
+        mm: 'အားနည်းဘေ့စ် NH₃ နှင့် ၎င်း၏ဆား NH₄Cl အရောသည် basic buffer ဖြစ်သည်။' },
+      { id: 'FB75', ch: 5, sec: '5.3', q: 'Acids, bases, and salts that dissociate completely into ions in water and conduct electricity strongly are called strong __________.', display: 'electrolytes',
+        accept: ['electrolytes', 'electrolyte'],
+        exp: 'Complete ionisation produces a high concentration of mobile ions, resulting in strong electrical conductivity.',
+        mm: 'ရေတွင် အပြည့်အဝအိုင်ယွန်ခွဲပြီး လျှပ်စစ်ကောင်းစွာစီးကူးသော ပစ္စည်းများကို strong electrolyte ဟုခေါ်သည်။' },
+
+      // Ch 6 Expansion (+5)
+      { id: 'FB76', ch: 6, sec: '6.1', q: 'Using the argon core [Ar], the ground-state electronic configuration of scandium (₂₁Sc) is __________.', display: '[Ar] 3d¹ 4s²',
+        accept: ['[ar] 3d1 4s2', '[ar] 4s2 3d1', '3d1 4s2', '4s2 3d1', '[ar]3d14s2'],
+        exp: 'Scandium has 21 electrons: 18 in [Ar], 2 in 4s, and 1 in 3d → [Ar] 3d¹ 4s².',
+        mm: 'Sc (Z=21) ၏ အတိုချုံး အီလက်ထရွန်ဖွဲ့စည်းပုံမှာ [Ar] 3d¹ 4s² ဖြစ်သည်။' },
+      { id: 'FB77', ch: 6, sec: '6.2', q: 'When a coloured transition metal ion absorbs specific wavelengths of visible light, the colour observed is the __________ colour.', display: 'complementary',
+        accept: ['complementary', 'complementary colour', 'complementary color'],
+        exp: 'Unabsorbed visible wavelengths are transmitted to the eye, producing the complementary colour (e.g. absorbing red looks blue-green).',
+        mm: 'စုပ်ယူခံရသောအလင်း၏ ဆန့်ကျင်ဘက်ဖြစ်သော complementary colour ကို မျက်စိဖြင့် မြင်ရသည်။' },
+      { id: 'FB78', ch: 6, sec: '6.3', q: 'Depositing a thin protective layer of chromium, nickel, or copper onto another metal using electric current is called __________.', display: 'electroplating',
+        accept: ['electroplating', 'plating'],
+        exp: 'Electroplating uses electrolysis to coat metal objects with corrosion-resistant, lustrous transition metals.',
+        mm: 'လျှပ်စစ်စီးကြောင်းဖြင့် သတ္တုတစ်ခုပေါ် Cr, Ni, Cu အလွှာပါးအုပ်ခြင်းကို electroplating ဟုခေါ်သည်။' },
+      { id: 'FB79', ch: 6, sec: '6.3', q: 'The black transition metal oxide __________ (MnO₂) catalyses the rapid decomposition of hydrogen peroxide (H₂O₂) into water and oxygen.', display: 'manganese(IV) oxide',
+        accept: ['manganese(iv) oxide', 'manganese dioxide', 'mno2', 'manganese iv oxide'],
+        exp: 'MnO₂ lowers the activation energy of 2H₂O₂ → 2H₂O + O₂ without being consumed.',
+        mm: 'H₂O₂ ဖြိုခွဲမှုကို မြန်ဆန်စေရန် manganese(IV) oxide (MnO₂) ကို catalyst အဖြစ် သုံးသည်။' },
+      { id: 'FB80', ch: 6, sec: '6.1', q: 'The first (3d) transition series comprises ten elements running from scandium (Z = 21) to __________ (Z = 30).', display: 'zinc',
+        accept: ['zinc', 'zn'],
+        exp: 'The 3d series consists of Sc, Ti, V, Cr, Mn, Fe, Co, Ni, Cu, and Zn (Z = 21 to 30).',
+        mm: '3d အုပ်စုသည် scandium (Z = 21) မှ zinc (Z = 30) အထိ ဒြပ်စင် ၁၀ မျိုး ပါဝင်သည်။' },
+
+      // Ch 7 Expansion (+5)
+      { id: 'FB81', ch: 7, sec: '7.1', q: 'In the nitrogen cycle, converting inert atmospheric nitrogen gas (N₂) into ammonia or ammonium compounds is called nitrogen __________.', display: 'fixation',
+        accept: ['fixation', 'nitrogen fixation'],
+        exp: 'Nitrogen-fixing bacteria (such as Rhizobium in legume root nodules) and lightning convert N₂ into usable nitrogen compounds.',
+        mm: 'လေထု N₂ ဓာတ်ငွေ့ကို အမိုးနီးယားဒြပ်ပေါင်းအဖြစ် ပြောင်းလဲခြင်းကို nitrogen fixation ဟုခေါ်သည်။' },
+      { id: 'FB82', ch: 7, sec: '7.2', q: 'The toxic heavy metal __________ (Pb) acts as a neurotoxin that damages the brain and nervous system, particularly in children.', display: 'lead',
+        accept: ['lead', 'pb'],
+        exp: 'Lead exposure from old paints, batteries, or contaminated pipes causes severe neurological and developmental harm.',
+        mm: 'ခဲ (lead, Pb) သည် ကလေးများ၏ ဦးနှောက်နှင့် အာရုံကြောစနစ်ကို ထိခိုက်စေသော အဆိပ်သင့်သတ္တုဖြစ်သည်။' },
+      { id: 'FB83', ch: 7, sec: '7.3', q: 'The radioactive isotope __________ (Cs-137) is employed in cancer radiotherapy and industrial thickness gauges.', display: 'caesium-137',
+        accept: ['caesium-137', 'cesium-137', 'cs-137', 'cs137', 'caesium 137', 'cesium 137'],
+        exp: 'Caesium-137 emits gamma radiation useful in medical therapy and non-contact industrial measurement.',
+        mm: 'Caesium-137 (Cs-137) ရေဒီယိုအိုင်ဆိုတုပ်ကို ကင်ဆာဓာတ်ရောင်ခြည်ကုထုံးနှင့် စက်မှုတိုင်းတာရေးတွင် သုံးသည်။' },
+      { id: 'FB84', ch: 7, sec: '7.2', q: 'The persistent organic industrial pollutants known as PCBs have the full chemical name polychlorinated __________.', display: 'biphenyls',
+        accept: ['biphenyls', 'biphenyl', 'polychlorinated biphenyls'],
+        exp: 'PCBs (polychlorinated biphenyls) persist in ecosystems and bioaccumulate in fatty tissues of organisms.',
+        mm: 'PCBs ၏ အရှည်အမည်မှာ polychlorinated biphenyls ဖြစ်သည်။' },
+      { id: 'FB85', ch: 7, sec: '7.1', q: 'In the nitrogen cycle, the bacterial conversion of soil nitrates (NO₃⁻) back into atmospheric N₂ gas is called __________.', display: 'denitrification',
+        accept: ['denitrification'],
+        exp: 'Denitrifying bacteria complete the nitrogen cycle by returning nitrogen gas to the atmosphere.',
+        mm: 'မြေဆီလွှာရှိ nitrate များကို လေထု N₂ ဓာတ်ငွေ့အဖြစ် ပြန်ပြောင်းပေးသောဖြစ်စဉ်ကို denitrification ဟုခေါ်သည်။' },
+
+      // Ch 8 Expansion (+5)
+      { id: 'FB86', ch: 8, sec: '8.1', q: 'The IUPAC name of ethyl methyl ketone (CH₃COCH₂CH₃) is __________.', display: '2-butanone',
+        accept: ['2-butanone', 'butan-2-one', 'butanone', '2 butanone'],
+        exp: 'A 4-carbon chain with the carbonyl group on C-2 is named 2-butanone (or butan-2-one).',
+        mm: 'Ethyl methyl ketone (CH₃COCH₂CH₃) ၏ IUPAC အမည်မှာ 2-butanone ဖြစ်သည်။' },
+      { id: 'FB87', ch: 8, sec: '8.1', q: 'Warming a carboxylic acid with an alcohol in the presence of concentrated H₂SO₄ to form a fruity-smelling ester is called __________.', display: 'esterification',
+        accept: ['esterification'],
+        exp: 'Esterification is a reversible condensation reaction: RCOOH + R′OH ⇌ RCOOR′ + H₂O.',
+        mm: 'Carboxylic acid နှင့် alcohol တို့ H₂SO₄ ပါဝင်၍ ester ဖြစ်ပေါ်သောဓာတ်ပြုမှုကို esterification ဟုခေါ်သည်။' },
+      { id: 'FB88', ch: 8, sec: '8.3', q: 'A polymer constructed by repeating only a single type of monomer (such as polyethene or polypropene) is called a __________.', display: 'homopolymer',
+        accept: ['homopolymer', 'homo-polymer'],
+        exp: 'A homopolymer contains one kind of repeating monomer unit, whereas a copolymer contains two or more different monomers.',
+        mm: 'Monomer တစ်မျိုးတည်းဖြင့် တည်ဆောက်ထားသော ပိုလီမာကို homopolymer ဟုခေါ်သည်။' },
+      { id: 'FB89', ch: 8, sec: '8.2', q: 'In a mass spectrum, the peak labelled M⁺ that reveals the relative molecular mass (Mr) of the compound is called the __________ ion peak.', display: 'molecular',
+        accept: ['molecular', 'molecular ion', 'parent'],
+        exp: 'The molecular ion (M⁺) forms when one electron is knocked out of an intact sample molecule.',
+        mm: 'Mass spectrum တွင် ဒြပ်ပေါင်း၏ Mr ကို ပြသသော M⁺ peak ကို molecular ion peak ဟုခေါ်သည်။' },
+      { id: 'FB90', ch: 8, sec: '8.3', q: 'The plastic recycling abbreviation HDPE stands for high-density __________.', display: 'polyethene',
+        accept: ['polyethene', 'polyethylene', 'poly(ethene)', 'polythene'],
+        exp: 'HDPE (high-density polyethene) has largely unbranched chains that pack tightly, giving rigidity and strength.',
+        mm: 'HDPE ၏ အရှည်အမည်မှာ high-density polyethene (သို့) high-density polyethylene ဖြစ်သည်။' }
+    ];
+
+    // ==================== 90 MULTIPLE CHOICE QUESTIONS ====================
+    const MCQ_BANK = [
+      // Ch 1 (6)
+      { id: 'MC01', ch: 1, q: 'Which molecule is trigonal planar and non-polar?',
+        opts: ['NH₃', 'BF₃', 'H₂O', 'PCl₃'], ans: 1,
+        exp: 'BF₃ has 3 bonding pairs and 0 lone pairs on boron (120° trigonal planar), so all B–F dipoles cancel.',
+        mm: 'BF₃ သည် trigonal planar ဖြစ်ပြီး dipole များ ချေဖျက်သွား၍ non-polar ဖြစ်သည်။' },
+      { id: 'MC02', ch: 1, q: 'Which compound contains BOTH ionic and covalent bonds?',
+        opts: ['NaCl', 'CO₂', 'Na₂CO₃', 'CH₄'], ans: 2,
+        exp: 'Na₂CO₃ has ionic bonds between Na⁺ and CO₃²⁻, and covalent bonds between C and O inside CO₃²⁻.',
+        mm: 'Na₂CO₃ တွင် Na⁺ နှင့် CO₃²⁻ ကြား ionic bond ရှိပြီး CO₃²⁻ အတွင်း covalent bond ရှိသည်။' },
+      { id: 'MC03', ch: 1, q: 'How many lone pairs of electrons exist on the chlorine atom in one HCl molecule?',
+        opts: ['1', '2', '3', '4'], ans: 2,
+        exp: 'Chlorine uses 1 of its 7 valence electrons to bond with H, leaving 6 electrons = 3 lone pairs.',
+        mm: 'HCl တွင် Cl အက်တမ်၌ lone pair ၃ စုံ (အီလက်ထရွန် ၆ လုံး) ရှိသည်။' },
+      { id: 'MC04', ch: 1, q: 'Which giant covalent substance conducts electricity well due to delocalised electrons?',
+        opts: ['Diamond', 'Silicon dioxide (SiO₂)', 'Graphite', 'Solid iodine'], ans: 2,
+        exp: 'Each carbon in graphite bonds to 3 others, leaving 1 delocalised electron per carbon free to move along layers.',
+        mm: 'ဂရပ်ဖိုက်တွင် လွတ်လပ်စွာရွေ့လျားနိုင်သော delocalised electron များပါ၍ လျှပ်စစ်စီးကူးသည်။' },
+      { id: 'MC05', ch: 1, q: 'Why does H₂O (100 °C) have a much higher boiling point than H₂S (−60 °C)?',
+        opts: ['H₂O has stronger London dispersion forces', 'H₂O forms strong intermolecular hydrogen bonds', 'H₂O is an ionic compound', 'H₂O has a larger molar mass'], ans: 1,
+        exp: 'Oxygen is small and highly electronegative, allowing strong intermolecular hydrogen bonding in water.',
+        mm: 'ရေမော်လီကျူးများကြားတွင် အားကောင်းသော hydrogen bonding ရှိသောကြောင့် ဆူမှတ်မြင့်သည်။' },
+      { id: 'MC06', ch: 1, q: 'What is the approximate H–N–H bond angle in an ammonia (NH₃) molecule?',
+        opts: ['180°', '120°', '109.5°', '107°'], ans: 3,
+        exp: 'Lone-pair–bond-pair repulsion compresses the ideal tetrahedral angle (109.5°) down to ~107°.',
+        mm: 'NH₃ တွင် lone pair ၏ တွန်းကန်အားကြောင့် bond angle သည် 107° ခန့် ဖြစ်သည်။' },
+
+      // Ch 2 (7)
+      { id: 'MC07', ch: 2, q: 'When the energy released in bond making is greater than the energy absorbed in bond breaking, the reaction is:',
+        opts: ['Exothermic with ΔH < 0', 'Endothermic with ΔH > 0', 'Exothermic with ΔH > 0', 'Isothermal with ΔH = 0'], ans: 0,
+        exp: 'ΔH = Σ(bonds broken) − Σ(bonds formed) < 0, releasing net heat (exothermic).',
+        mm: 'စည်းနှောင်မှုအသစ်ဖြစ်ချိန်ထွက်သော စွမ်းအင်ပိုများလျှင် အပူထွက် (exothermic, ΔH < 0) ဖြစ်သည်။' },
+      { id: 'MC08', ch: 2, q: 'Which enthalpy change is ALWAYS exothermic (negative ΔH°)?',
+        opts: ['Enthalpy of atomisation', 'First ionisation energy', 'Enthalpy of combustion', 'Bond dissociation energy'], ans: 2,
+        exp: 'Complete combustion always releases heat, whereas atomisation, ionisation, and bond breaking absorb heat.',
+        mm: 'Enthalpy of combustion သည် အမြဲတမ်း အပူထွက် (−) ဖြစ်သည်။' },
+      { id: 'MC09', ch: 2, q: 'Which salt is commonly used inside instant cold packs because it dissolves endothermically?',
+        opts: ['NH₄NO₃', 'CaCl₂', 'NaOH', 'Na₂O'], ans: 0,
+        exp: 'Ammonium nitrate (NH₄NO₃) absorbs substantial heat when dissolving in water, creating an instant cooling effect.',
+        mm: 'Instant cold pack များတွင် ရေ၌အပူစုပ်ပျော်ဝင်သော NH₄NO₃ ကို အသုံးပြုသည်။' },
+      { id: 'MC10', ch: 2, q: 'Which equation represents the standard enthalpy change of neutralisation?',
+        opts: ['H⁺(aq) + OH⁻(aq) → H₂O(l)', 'H₂(g) + ½O₂(g) → H₂O(l)', '2H⁺(aq) + 2OH⁻(aq) → 2H₂O(l)', 'H₂O(l) → H₂O(g)'], ans: 0,
+        exp: 'Standard enthalpy of neutralisation is defined for the formation of exactly 1 mole of water from H⁺ and OH⁻.',
+        mm: 'ရေ ၁ mole ဖြစ်ပေါ်သော H⁺(aq) + OH⁻(aq) → H₂O(l) သည် neutralisation ကို ကိုယ်စားပြုသည်။' },
+      { id: 'MC11', ch: 2, q: 'If 100 g of water (c = 4.18 J g⁻¹ °C⁻¹) warms by 10 °C, how much heat energy is absorbed by the water?',
+        opts: ['418 J', '4180 J', '41.8 kJ', '2090 J'], ans: 1,
+        exp: 'q = mcΔT = 100 × 4.18 × 10 = 4180 J (4.18 kJ).',
+        mm: 'q = mcΔT = 100 × 4.18 × 10 = 4180 J ဖြစ်သည်။' },
+      { id: 'MC12', ch: 2, q: 'Hess’s Law is a direct consequence of the Law of Conservation of:',
+        opts: ['Mass', 'Electric charge', 'Energy', 'Volume'], ans: 2,
+        exp: 'Because energy cannot be created or destroyed, ΔH between two states is independent of the path.',
+        mm: 'Hess ဥပဒေသသည် စွမ်းအင်တည်မြဲမှုဥပဒေသ (Conservation of Energy) မှ ဆင်းသက်လာသည်။' },
+      { id: 'MC13', ch: 2, q: 'A bomb calorimeter measures the heat of combustion of a fuel at constant:',
+        opts: ['Pressure', 'Volume', 'Concentration', 'pH'], ans: 1,
+        exp: 'The rigid, sealed steel bomb keeps the reaction volume strictly constant.',
+        mm: 'Bomb calorimeter သည် ထုထည်ကိန်းသေ (constant volume) တွင် တိုင်းတာသည်။' },
+
+      // Ch 3 (6)
+      { id: 'MC14', ch: 3, q: 'Which change increases reaction rate by providing an alternative pathway with lower activation energy?',
+        opts: ['Increasing reactant concentration', 'Adding a suitable catalyst', 'Grinding a solid reactant into powder', 'Increasing gas pressure'], ans: 1,
+        exp: 'Only a catalyst changes the reaction mechanism to lower Ea; the other factors only increase collision frequency.',
+        mm: 'Activation energy ကို လျှော့ချပေးနိုင်သည်မှာ catalyst တစ်မျိုးတည်းသာဖြစ်သည်။' },
+      { id: 'MC15', ch: 3, q: 'For 2A → B + 3C, if A disappears at 0.04 mol dm⁻³ s⁻¹, what is the rate of formation of B?',
+        opts: ['0.08 mol dm⁻³ s⁻¹', '0.04 mol dm⁻³ s⁻¹', '0.02 mol dm⁻³ s⁻¹', '0.06 mol dm⁻³ s⁻¹'], ans: 2,
+        exp: 'Rate = −(1/2)Δ[A]/Δt = +Δ[B]/Δt = 0.04 / 2 = 0.02 mol dm⁻³ s⁻¹.',
+        mm: '2A မှ B တစ်ဆသာဖြစ်၍ B ဖြစ်ပေါ်နှုန်း = 0.04 / 2 = 0.02 mol dm⁻³ s⁻¹ ဖြစ်သည်။' },
+      { id: 'MC16', ch: 3, q: 'Which of the following is an example of a homogeneous catalyst?',
+        opts: ['Solid Fe in the Haber process', 'Solid Pt–Rh gauze in the Ostwald process', 'Aqueous H⁺ ions in ester hydrolysis', 'Solid V₂O₅ in the Contact process'], ans: 2,
+        exp: 'Aqueous H⁺ ions are in the same liquid solution phase as the dissolved ester and water.',
+        mm: 'ပျော်ရည်တစ်မျိုးတည်းတွင်ရှိသော aqueous H⁺ သည် homogeneous catalyst ဖြစ်သည်။' },
+      { id: 'MC17', ch: 3, q: 'Why does raising temperature sharply increase the rate of most chemical reactions?',
+        opts: ['It lowers activation energy to zero', 'A much higher proportion of molecules have energy ≥ Ea', 'It increases the molar mass of reactants', 'It removes the need for proper orientation'], ans: 1,
+        exp: 'Higher temperature shifts the Maxwell–Boltzmann distribution right, dramatically increasing molecules with E ≥ Ea.',
+        mm: 'အပူချိန်တိုးလျှင် Ea ထက်များသော စွမ်းအင်ရှိသည့် မော်လီကျူးအရေအတွက် သိသိသာသာတိုးလာသည်။' },
+      { id: 'MC18', ch: 3, q: 'According to collision theory, an effective collision requires energy ≥ Ea AND:',
+        opts: ['Proper spatial orientation', 'Presence of a solid catalyst', 'Equal molecular weights', 'Zero enthalpy change'], ans: 0,
+        exp: 'Reacting atoms must collide in the correct geometric orientation to break old bonds and form new ones.',
+        mm: 'ထိရောက်သော တိုက်မိမှုဖြစ်ရန် လုံလောက်သောစွမ်းအင်အပြင် မှန်ကန်သော ဦးတည်ချက် (proper orientation) လိုအပ်သည်။' },
+      { id: 'MC19', ch: 3, q: 'Which process is a photochemical reaction?',
+        opts: ['Neutralisation of HCl by NaOH', 'Rusting of iron in moist air', 'Reaction of H₂ and Cl₂ in sunlight', 'Thermal decomposition of CaCO₃'], ans: 2,
+        exp: 'Light energy initiates the free-radical reaction between H₂ and Cl₂.',
+        mm: 'နေရောင်ခြည်အောက်တွင် H₂ နှင့် Cl₂ ဓာတ်ပြုခြင်းသည် photochemical ဓာတ်ပြုမှုဖြစ်သည်။' },
+
+      // Ch 4 (6)
+      { id: 'MC20', ch: 4, q: 'For N₂O₄(g) ⇌ 2NO₂(g) (ΔH = +58 kJ mol⁻¹), which change increases the yield of brown NO₂?',
+        opts: ['Decreasing temperature', 'Increasing pressure', 'Increasing temperature', 'Adding a catalyst'], ans: 2,
+        exp: 'The forward reaction is endothermic (+ΔH), so raising temperature shifts equilibrium right toward NO₂.',
+        mm: 'အရှေ့ဓာတ်ပြုမှုသည် endothermic ဖြစ်၍ အပူချိန်တိုးလျှင် NO₂ ဘက်သို့ ရွေ့လျားသည်။' },
+      { id: 'MC21', ch: 4, q: 'Which factor alone changes the numerical value of the equilibrium constant Kc?',
+        opts: ['Temperature', 'Initial concentration', 'Total pressure', 'Adding a catalyst'], ans: 0,
+        exp: 'Kc and Kp depend ONLY on temperature for a given chemical equation.',
+        mm: 'Kc နှင့် Kp တန်ဖိုးကို အပူချိန် (temperature) တစ်ခုတည်းကသာ ပြောင်းလဲစေနိုင်သည်။' },
+      { id: 'MC22', ch: 4, q: 'What is the correct Kp expression for CaCO₃(s) ⇌ CaO(s) + CO₂(g)?',
+        opts: ['Kp = P(CaO)·P(CO₂) / P(CaCO₃)', 'Kp = P(CO₂)', 'Kp = 1 / P(CO₂)', 'Kp = P(CaO) / P(CaCO₃)'], ans: 1,
+        exp: 'Pure solids (CaCO₃ and CaO) are omitted from Kp, leaving only the gaseous component P(CO₂).',
+        mm: 'အစိုင်အခဲများကို ဖယ်ထုတ်လိုက်သောအခါ Kp = P(CO₂) သာ ကျန်ရှိသည်။' },
+      { id: 'MC23', ch: 4, q: 'For H₂(g) + I₂(g) ⇌ 2HI(g), increasing total pressure at constant temperature will:',
+        opts: ['Shift equilibrium to the right', 'Shift equilibrium to the left', 'Cause no shift in equilibrium position', 'Increase the value of Kp'], ans: 2,
+        exp: 'Both sides have 2 moles of gas (Δn = 0), so pressure changes do not shift the equilibrium position.',
+        mm: 'နှစ်ဖက်လုံးတွင် ဓာတ်ငွေ့ ၂ mole စီ တူညီသောကြောင့် ဖိအားပြောင်းသော်လည်း equilibrium မရွေ့ပါ။' },
+      { id: 'MC24', ch: 4, q: 'Which statement is ALWAYS true when a closed reversible system reaches dynamic equilibrium?',
+        opts: ['[Reactants] = [Products]', 'Forward reaction rate = Reverse reaction rate', 'Kc = 1.0', 'Both reactions have stopped'], ans: 1,
+        exp: 'Equal opposing rates define dynamic equilibrium; concentrations stay constant but need not be equal.',
+        mm: 'Dynamic equilibrium တွင် အရှေ့နှင့်အနောက် ဓာတ်ပြုနှုန်း ညီမျှခြင်းသည် အမြဲမှန်ကန်သည်။' },
+      { id: 'MC25', ch: 4, q: 'If Keq = 4.5 × 10⁶ at 298 K, what does this indicate about the equilibrium mixture?',
+        opts: ['Products strongly predominate', 'Reactants strongly predominate', 'Reactants and products are equal', 'The reaction is extremely slow'], ans: 0,
+        exp: 'A very large Keq (>> 1) means the reaction goes nearly to completion, heavily favouring products.',
+        mm: 'Keq တန်ဖိုး အလွန်ကြီးမားခြင်းသည် ထွက်ကုန် (products) များ အများအပြားဖြစ်ပေါ်နေကြောင်း ပြသည်။' },
+
+      // Ch 5 (6)
+      { id: 'MC26', ch: 5, q: 'Which pair is a Brønsted-Lowry conjugate acid-base pair?',
+        opts: ['H₂SO₄ and SO₄²⁻', 'NH₄⁺ and NH₃', 'H₃O⁺ and OH⁻', 'HCl and NaOH'], ans: 1,
+        exp: 'A conjugate acid-base pair differs by exactly ONE proton (H⁺): NH₄⁺ / NH₃.',
+        mm: 'Conjugate acid-base စုံတွဲသည် H⁺ တစ်လုံးသာ ကွာခြားရမည် (NH₄⁺ နှင့် NH₃)။' },
+      { id: 'MC27', ch: 5, q: 'In the reaction BF₃ + NH₃ → F₃B←NH₃, boron trifluoride (BF₃) acts as a:',
+        opts: ['Brønsted-Lowry acid', 'Arrhenius base', 'Lewis acid', 'Lewis base'], ans: 2,
+        exp: 'BF₃ accepts the lone pair of electrons from NH₃, making BF₃ a Lewis acid.',
+        mm: 'BF₃ သည် အီလက်ထရွန်စုံကို လက်ခံသောကြောင့် Lewis acid ဖြစ်သည်။' },
+      { id: 'MC28', ch: 5, q: 'Four weak acids have pKa values: W = 4.76, X = 3.75, Y = 9.21, Z = 2.86. Which is the STRONGEST acid?',
+        opts: ['Acid W', 'Acid X', 'Acid Y', 'Acid Z'], ans: 3,
+        exp: 'The smallest pKa (2.86) corresponds to the largest Ka and therefore the strongest acid.',
+        mm: 'pKa တန်ဖိုး အငယ်ဆုံးဖြစ်သော Z (2.86) သည် အားအကောင်းဆုံး အက်ဆစ်ဖြစ်သည်။' },
+      { id: 'MC29', ch: 5, q: 'What is the pH of a 0.001 mol dm⁻³ HCl (strong acid) solution at 25°C?',
+        opts: ['1', '2', '3', '11'], ans: 2,
+        exp: 'HCl ionises completely: [H⁺] = 10⁻³ M → pH = −log₁₀(10⁻³) = 3.',
+        mm: 'pH = −log₁₀(0.001) = 3 ဖြစ်သည်။' },
+      { id: 'MC30', ch: 5, q: 'Which salt produces a BASIC (alkaline, pH > 7) solution when dissolved in water?',
+        opts: ['NaCl', 'NH₄Cl', 'CH₃COONa', 'KNO₃'], ans: 2,
+        exp: 'CH₃COONa is formed from a weak acid and a strong base; CH₃COO⁻ hydrolyses to produce OH⁻.',
+        mm: 'CH₃COONa သည် အားနည်းအက်ဆစ်နှင့် အားကောင်းဘေ့စ်မှ ဖြစ်၍ ရေတွင် ဘေ့စ်သဘော (pH > 7) ရှိသည်။' },
+      { id: 'MC31', ch: 5, q: 'Which mixture acts as an acidic buffer solution?',
+        opts: ['HCl + NaCl', 'CH₃COOH + CH₃COONa', 'NaOH + NaCl', 'HNO₃ + KNO₃'], ans: 1,
+        exp: 'An acidic buffer consists of a weak acid (CH₃COOH) and its salt with a strong base (CH₃COONa).',
+        mm: 'အားနည်းအက်ဆစ် CH₃COOH နှင့် ၎င်း၏ဆား CH₃COONa အရောသည် acidic buffer ဖြစ်သည်။' },
+
+      // Ch 6 (6)
+      { id: 'MC32', ch: 6, q: 'What is the ground-state electron configuration of the Fe²⁺ ion (Z = 26)?',
+        opts: ['[Ar] 3d⁴ 4s²', '[Ar] 3d⁶', '[Ar] 3d⁵ 4s¹', '[Ar] 3d⁶ 4s²'], ans: 1,
+        exp: 'Fe is [Ar] 3d⁶ 4s². Removing two electrons from the 4s orbital first gives Fe²⁺ = [Ar] 3d⁶.',
+        mm: 'Fe ([Ar] 3d⁶ 4s²) မှ 4s အီလက်ထရွန် ၂ လုံးအရင်ထွက်၍ Fe²⁺ = [Ar] 3d⁶ ဖြစ်သည်။' },
+      { id: 'MC33', ch: 6, q: 'Which aqueous transition metal ion is COLOURLESS?',
+        opts: ['Cu²⁺', 'Fe³⁺', 'Zn²⁺', 'Cr³⁺'], ans: 2,
+        exp: 'Zn²⁺ has a completely filled 3d¹⁰ subshell with no unpaired electrons for d–d transitions, so it is colourless.',
+        mm: 'Zn²⁺ (3d¹⁰) တွင် d–d transition မဖြစ်နိုင်၍ အရောင်မဲ့ဖြစ်သည်။' },
+      { id: 'MC34', ch: 6, q: 'Why do most aqueous transition metal ions appear coloured?',
+        opts: ['They have high densities', 'Partially filled d-orbitals allow d–d electron transitions absorbing visible light', 'They react with nitrogen in air', 'All their electrons are paired'], ans: 1,
+        exp: 'In ligand fields, d-orbitals split and unpaired d-electrons absorb specific visible wavelengths, transmitting the complementary colour.',
+        mm: 'တစ်စိတ်တစ်ပိုင်းပြည့် d-orbital များတွင် d–d electron transition ဖြစ်ခြင်းကြောင့် အရောင်ရှိသည်။' },
+      { id: 'MC35', ch: 6, q: 'Which trio of metals consists entirely of ferromagnetic elements?',
+        opts: ['Cu, Ag, Au', 'Sc, Ti, V', 'Fe, Co, Ni', 'Zn, Cd, Hg'], ans: 2,
+        exp: 'Iron (Fe), cobalt (Co), and nickel (Ni) are the classic 3d ferromagnetic elements.',
+        mm: 'Fe, Co နှင့် Ni တို့သည် ferromagnetic သတ္တု ၃ မျိုးဖြစ်သည်။' },
+      { id: 'MC36', ch: 6, q: 'Which transition metal oxide serves as the catalyst in the Contact process (2SO₂ + O₂ ⇌ 2SO₃)?',
+        opts: ['Fe₂O₃', 'CuO', 'V₂O₅', 'ZnO'], ans: 2,
+        exp: 'Vanadium(V) oxide (V₂O₅) catalyses the oxidation of SO₂ to SO₃ in sulphuric acid manufacture.',
+        mm: 'Contact နည်းစဉ်တွင် V₂O₅ ကို catalyst အဖြစ် အသုံးပြုသည်။' },
+      { id: 'MC37', ch: 6, q: 'What is the oxidation state of manganese in KMnO₄?',
+        opts: ['+2', '+4', '+6', '+7'], ans: 3,
+        exp: '+1 + x + 4(−2) = 0 → x = +7, the highest oxidation state in the 3d series.',
+        mm: 'KMnO₄ တွင် Mn ၏ oxidation state မှာ +7 ဖြစ်သည်။' },
+
+      // Ch 7 (7)
+      { id: 'MC38', ch: 7, q: 'Which biogeochemical cycle does NOT involve the atmosphere?',
+        opts: ['Carbon cycle', 'Nitrogen cycle', 'Phosphorus cycle', 'Sulphur cycle'], ans: 2,
+        exp: 'Phosphorus circulates between rocks, soils, water bodies, and organisms without a major gaseous stage.',
+        mm: 'Phosphorus စက်ဝန်းတွင် လေထုအဆင့် မပါဝင်ပါ။' },
+      { id: 'MC39', ch: 7, q: 'Which heavy metal caused Minamata disease through contaminated seafood?',
+        opts: ['Lead (Pb)', 'Mercury (Hg)', 'Cadmium (Cd)', 'Arsenic (As)'], ans: 1,
+        exp: 'Methylmercury bioaccumulated in fish in Minamata Bay caused severe neurological illness.',
+        mm: 'မာကျူရီ (Hg) အဆိပ်သင့်မှုကြောင့် Minamata ရောဂါ ဖြစ်ပွားသည်။' },
+      { id: 'MC40', ch: 7, q: 'Chronic poisoning by cadmium (Cd²⁺) in contaminated food and water causes:',
+        opts: ['Itai-Itai disease', 'Minamata disease', 'Anaemia', 'Scurvy'], ans: 0,
+        exp: 'Cadmium damages kidneys and weakens bones, causing painful Itai-Itai disease.',
+        mm: 'ကက်ဒမီယမ် (Cd²⁺) အဆိပ်သင့်မှုကြောင့် Itai-Itai ရောဂါ ဖြစ်ပွားသည်။' },
+      { id: 'MC41', ch: 7, q: 'Which toxic element is a notorious contaminant of deep groundwater wells?',
+        opts: ['Arsenic (As)', 'Neon (Ne)', 'Calcium (Ca)', 'Magnesium (Mg)'], ans: 0,
+        exp: 'Naturally occurring arsenic leaches from aquifers into groundwater, posing serious health hazards.',
+        mm: 'မြေအောက်ရေညစ်ညမ်းမှုတွင် အန္တရာယ်အကြီးဆုံး ဒြပ်စင်တစ်ခုမှာ အာဆင်းနစ် (As) ဖြစ်သည်။' },
+      { id: 'MC42', ch: 7, q: 'Which indoor radioactive gas is a major cause of lung cancer?',
+        opts: ['Argon', 'Radon', 'Helium', 'Nitrogen'], ans: 1,
+        exp: 'Radon (Rn) seeps from uranium-bearing soil and rocks into poorly ventilated buildings.',
+        mm: 'ရေဒွန် (Radon) ရေဒီယိုသတ္တိကြွဓာတ်ငွေ့သည် အဆုတ်ကင်ဆာ ဖြစ်စေသည်။' },
+      { id: 'MC43', ch: 7, q: 'Which nanoparticle photocatalyst is widely used to decompose organic pollutants under UV light?',
+        opts: ['NaCl', 'TiO₂', 'CaCO₃', 'K₂SO₄'], ans: 1,
+        exp: 'TiO₂ (and ZnO) nanoparticles generate reactive hydroxyl radicals under UV light to break down pollutants.',
+        mm: 'TiO₂ နာနိုအမှုန်များကို UV အလင်းအောက်တွင် ညစ်ညမ်းပစ္စည်းများ ဖြိုခွဲရန် သုံးသည်။' },
+      { id: 'MC44', ch: 7, q: 'What is the direct chemical cause of ocean acidification?',
+        opts: ['Dissolving atmospheric N₂', 'Dissolving excess atmospheric CO₂ to form carbonic acid', 'Evaporation of fresh water', 'Photosynthesis by algae'], ans: 1,
+        exp: 'CO₂(g) + H₂O(l) ⇌ H₂CO₃(aq) ⇌ H⁺(aq) + HCO₃⁻(aq), lowering seawater pH.',
+        mm: 'လေထု CO₂ များ ပင်လယ်ရေတွင် ပျော်ဝင်၍ carbonic acid ဖြစ်ခြင်းကြောင့် pH ကျဆင်းသည်။' },
+
+      // Ch 8 (6)
+      { id: 'MC45', ch: 8, q: 'Which organic compound is the common solvent used in nail polish remover?',
+        opts: ['Ethanoic acid', 'Propanone (acetone)', 'Methoxyethane', 'Ethanamide'], ans: 1,
+        exp: 'Propanone (CH₃COCH₃) is a volatile ketone widely used as nail polish remover.',
+        mm: 'လက်သည်းဆိုးဆေးဖျက်ဆေးတွင် အသုံးပြုသည်မှာ propanone (acetone) ဖြစ်သည်။' },
+      { id: 'MC46', ch: 8, q: 'Reacting ethanoic acid with ammonia followed by strong heating produces:',
+        opts: ['Ethyl ethanoate', 'Ethanamide', 'Ethanol', 'Ethanal'], ans: 1,
+        exp: 'CH₃COOH + NH₃ → CH₃COONH₄ → (heat) → CH₃CONH₂ (ethanamide) + H₂O.',
+        mm: 'Ethanoic acid နှင့် NH₃ ဓာတ်ပြုပြီး အပူပေးလျှင် ethanamide ရရှိသည်။' },
+      { id: 'MC47', ch: 8, q: 'Which pair of compounds can be distinguished directly by a strong, sharp IR C=O peak around 1715 cm⁻¹?',
+        opts: ['Propanone vs Propan-2-ol', 'Propanone vs Propanal', 'Ethanoic acid vs Propanoic acid', 'Ethanol vs Propan-1-ol'], ans: 0,
+        exp: 'Propanone has a strong C=O stretch (~1715 cm⁻¹) and no O–H stretch, whereas propan-2-ol has a broad O–H stretch (3200–3600 cm⁻¹) and no C=O.',
+        mm: 'Propanone တွင် C=O peak (~1715 cm⁻¹) ရှိပြီး propan-2-ol တွင် C=O မရှိဘဲ O–H peak ရှိသည်။' },
+      { id: 'MC48', ch: 8, q: 'Which polymer is hard, lightweight, brittle, and used for insulated cups and protective foam packaging?',
+        opts: ['Teflon (PTFE)', 'Styrofoam (polystyrene)', 'LDPE', 'Nylon-6,6'], ans: 1,
+        exp: 'Polystyrene (Styrofoam) is rigid, lightweight, brittle, and an excellent thermal insulator.',
+        mm: 'Styrofoam (polystyrene) သည် မာကျောပေါ့ပါး၍ ကျွတ်ဆတ်ပြီး အပူကာခွက်များတွင် သုံးသည်။' },
+      { id: 'MC49', ch: 8, q: 'Which of the following is a CONDENSATION polymer?',
+        opts: ['Polyethene (HDPE)', 'Polyvinyl chloride (PVC)', 'Polystyrene', 'Nylon-6,6'], ans: 3,
+        exp: 'Nylon-6,6 is formed by condensation of hexanedioic acid and 1,6-diaminohexane with elimination of H₂O.',
+        mm: 'Nylon-6,6 သည် ရေမော်လီကျူးထွက်ကာ ဖြစ်ပေါ်သော condensation polymer ဖြစ်သည်။' },
+      { id: 'MC50', ch: 8, q: 'Which chemical test produces brisk effervescence of CO₂ with propanoic acid but NO reaction with propan-1-ol?',
+        opts: ['Adding aqueous NaHCO₃', 'Adding metallic Na', 'Warming with acidified K₂Cr₂O₇', 'Adding bromine water'], ans: 0,
+        exp: 'Carboxylic acids are acidic enough to liberate CO₂ from NaHCO₃; alcohols are too weakly acidic to react with NaHCO₃.',
+        mm: 'NaHCO₃ ပျော်ရည်သည် carboxylic acid နှင့်သာ CO₂ အမြှုပ်ထွက်ပြီး alcohol နှင့် ဓာတ်မပြုပါ။' },
+
+      // ==================== EXPANSION: +40 SECTION-TAGGED MCQ (+5 PER CHAPTER) ====================
+      // Ch 1 Expansion (+5)
+      { id: 'MC51', ch: 1, sec: '1.3', q: 'Which molecule is an example of an expanded octet where the central atom holds more than eight valence electrons?',
+        opts: ['CH₄', 'NH₃', 'SF₆', 'H₂O'], ans: 2,
+        exp: 'Sulphur in SF₆ forms six single covalent bonds, accommodating 12 valence electrons around the central atom.',
+        mm: 'SF₆ တွင် ဆာလ်ဖာအက်တမ်ပတ်လည်၌ အီလက်ထရွန် ၁၂ လုံးရှိ၍ expanded octet ခြွင်းချက်ဖြစ်သည်။' },
+      { id: 'MC52', ch: 1, sec: '1.2', q: 'Given electronegativities Al = 1.5, Cl = 3.0, and F = 4.0, which bonding classification is correct?',
+        opts: ['AlCl₃ is covalent and AlF₃ is ionic', 'Both AlCl₃ and AlF₃ are purely ionic', 'AlCl₃ is ionic and AlF₃ is covalent', 'Both AlCl₃ and AlF₃ are metallic'], ans: 0,
+        exp: 'ΔEN(Al–Cl) = 1.5 (< 1.8) gives covalent character in AlCl₃, whereas ΔEN(Al–F) = 2.5 (> 1.8) makes AlF₃ ionic.',
+        mm: 'Al–Cl ခြားနားချက် ၁.၅ (< ၁.၈) ဖြစ်၍ AlCl₃ သည် covalent ဖြစ်ပြီး Al–F ခြားနားချက် ၂.၅ ဖြစ်၍ AlF₃ သည် ionic ဖြစ်သည်။' },
+      { id: 'MC53', ch: 1, sec: '1.4', q: 'Which molecule is POLAR because a lone pair on the central atom prevents the bond dipoles from cancelling?',
+        opts: ['CO₂', 'PF₃', 'BF₃', 'CCl₄'], ans: 1,
+        exp: 'PF₃ is trigonal pyramidal (1 lone pair on P), giving a net dipole moment, whereas CO₂, BF₃, and CCl₄ are symmetrical and non-polar.',
+        mm: 'PF₃ တွင် lone pair ပါရှိပြီး trigonal pyramidal ဖြစ်၍ dipole များ မချေဖျက်နိုင်ဘဲ polar မော်လီကျူးဖြစ်သည်။' },
+      { id: 'MC54', ch: 1, sec: '1.3', q: 'What dimer forms when two AlCl₃ molecules join by chlorine lone pairs donating into empty orbitals on aluminium?',
+        opts: ['AlCl₄⁺ held by metallic bonds', 'Al₂Cl₃ held by hydrogen bonds', 'AlCl₂⁻ held by triple bonds', 'Al₂Cl₆ held by coordinate (dative) bonds'], ans: 3,
+        exp: 'Two Cl atoms bridge the two Al atoms via coordinate covalent bonds to form the Al₂Cl₆ dimer, completing each Al octet.',
+        mm: 'AlCl₃ မော်လီကျူး ၂ ခုသည် Cl ၏ lone pair များမှတစ်ဆင့် coordinate bond ဖြင့် ချိတ်ဆက်ကာ Al₂Cl₆ ဖြစ်ပေါ်သည်။' },
+      { id: 'MC55', ch: 1, sec: '1.2', q: 'What are the coordination numbers of simple cubic, body-centred cubic (bcc), and face-centred cubic (fcc) unit cells respectively?',
+        opts: ['4, 6, 8', '6, 8, 12', '8, 12, 16', '6, 10, 12'], ans: 1,
+        exp: 'Each particle touches 6 nearest neighbours in simple cubic, 8 in bcc, and 12 in fcc packing.',
+        mm: 'Simple cubic, bcc နှင့် fcc တို့၏ coordination number များမှာ အစဉ်လိုက် 6, 8, 12 ဖြစ်သည်။' },
+
+      // Ch 2 Expansion (+5)
+      { id: 'MC56', ch: 2, sec: '2.1', q: 'Which natural or chemical process is ENDOTHERMIC (absorbs energy from its surroundings)?',
+        opts: ['Combustion of methane fuel', 'Neutralisation of HCl by NaOH', 'Photosynthesis in green leaves', 'Cellular respiration of glucose'], ans: 2,
+        exp: 'Photosynthesis absorbs light energy to synthesise glucose from CO₂ and H₂O, storing energy as chemical energy.',
+        mm: 'Photosynthesis သည် အလင်းစွမ်းအင်ကို စုပ်ယူ၍ ဂလူးကို့စ်ထုတ်လုပ်သော endothermic ဖြစ်စဉ်ဖြစ်သည်။' },
+      { id: 'MC57', ch: 2, sec: '2.2', q: 'Which set correctly states standard thermodynamic conditions for measuring ΔH°?',
+        opts: ['298 K (25 °C), 1 atm (101 kPa), 1 mol dm⁻³', '273 K (0 °C), 1 atm, 0.1 mol dm⁻³', '373 K (100 °C), 1 atm, 1 mol dm⁻³', '298 K, 10 atm, 2 mol dm⁻³'], ans: 0,
+        exp: 'Standard conditions are 298 K (25 °C), 1 atm (101 kPa) pressure, and 1 mol dm⁻³ for solutions.',
+        mm: 'Standard conditions မှာ 298 K (25 °C)၊ 1 atm (101 kPa) နှင့် 1 mol dm⁻³ ဖြစ်သည်။' },
+      { id: 'MC58', ch: 2, sec: '2.3', q: 'In a Hess’s Law enthalpy cycle, Route I converts reactants directly to products (ΔH₁) while Route II goes via an intermediate (ΔH₂ followed by ΔH₃). Which equation holds?',
+        opts: ['ΔH₁ = ΔH₂ × ΔH₃', 'ΔH₁ = ΔH₂ − ΔH₃', 'ΔH₁ = ΔH₃ / ΔH₂', 'ΔH₁ = ΔH₂ + ΔH₃'], ans: 3,
+        exp: 'By Hess’s Law, Route I = Route II, so the direct enthalpy change ΔH₁ equals the algebraic sum ΔH₂ + ΔH₃.',
+        mm: 'Hess ဥပဒေသအရ Route I = Route II ဖြစ်သောကြောင့် ΔH₁ = ΔH₂ + ΔH₃ ဖြစ်သည်။' },
+      { id: 'MC59', ch: 2, sec: '2.3', q: 'For H₂(g) + Cl₂(g) → 2HCl(g), given average bond energies H–H = 436, Cl–Cl = 243, and H–Cl = 432 kJ mol⁻¹, what is ΔH?',
+        opts: ['+185 kJ mol⁻¹', '−185 kJ mol⁻¹', '−247 kJ mol⁻¹', '+247 kJ mol⁻¹'], ans: 1,
+        exp: 'ΔH = Σ(broken) − Σ(formed) = (436 + 243) − 2(432) = 679 − 864 = −185 kJ mol⁻¹.',
+        mm: 'ΔH = (436 + 243) − 2(432) = 679 − 864 = −185 kJ mol⁻¹ ဖြစ်သည်။' },
+      { id: 'MC60', ch: 2, sec: '2.2', q: 'Why is the standard enthalpy of neutralisation of a weak acid (such as CH₃COOH) with NaOH less exothermic than −57.3 kJ mol⁻¹?',
+        opts: ['Part of the released heat is absorbed to completely ionise the weak acid', 'No water is produced during the reaction', 'NaOH cannot react with weak acids', 'Weak acid neutralisation is always endothermic'], ans: 0,
+        exp: 'Some heat from H⁺ + OH⁻ → H₂O is consumed in dissociating unionised CH₃COOH molecules, making the net ΔH°n less negative.',
+        mm: 'အားနည်းအက်ဆစ်ကို အပြည့်အဝအိုင်ယွန်ခွဲရန် အပူအချို့စုပ်ယူသုံးစွဲရ၍ ထွက်သောအပူ −57.3 kJ mol⁻¹ ထက် လျော့နည်းသည်။' },
+
+      // Ch 3 Expansion (+5)
+      { id: 'MC61', ch: 3, sec: '3.1', q: 'Which pair correctly contrasts a VERY FAST chemical reaction with a SLOW chemical reaction?',
+        opts: ['Fermentation of sugar (fast) vs Dynamite explosion (slow)', 'Weathering of limestone (fast) vs Neutralisation of HCl (slow)', 'Rusting of iron (fast) vs Burning white phosphorus (slow)', 'Precipitation of AgCl (fast) vs Rusting of iron (slow)'], ans: 3,
+        exp: 'Ionic precipitation of AgCl is virtually instantaneous, whereas iron rusting in moist air occurs slowly.',
+        mm: 'AgCl အနည်ကျခြင်းသည် ချက်ချင်းဖြစ်ပေါ်သော အလွန်မြန်ဓာတ်ပြုမှုဖြစ်ပြီး သံချေးတက်ခြင်းသည် နှေးကွေးသည်။' },
+      { id: 'MC62', ch: 3, sec: '3.2', q: 'Three reactions X, Y, and Z at 25 °C have activation energies of 45, 72, and 110 kJ mol⁻¹ respectively. Which proceeds FASTEST?',
+        opts: ['Reaction X (Ea = 45 kJ mol⁻¹)', 'Reaction Y (Ea = 72 kJ mol⁻¹)', 'Reaction Z (Ea = 110 kJ mol⁻¹)', 'All three proceed at identical rates'], ans: 0,
+        exp: 'The lowest activation energy barrier allows the largest fraction of colliding particles to react per second.',
+        mm: 'Activation energy အနည်းဆုံးဖြစ်သော X (45 kJ mol⁻¹) သည် အမြန်ဆုံး ဓာတ်ပြုသည်။' },
+      { id: 'MC63', ch: 3, sec: '3.3', q: 'How does increasing reactant concentration accelerate a reaction in aqueous solution?',
+        opts: ['It lowers the activation energy barrier', 'It increases the kinetic energy of every particle', 'It packs more particles per unit volume, raising collision frequency', 'It converts an endothermic reaction into an exothermic one'], ans: 2,
+        exp: 'Higher concentration means more reactant molecules per unit volume, leading to more frequent effective collisions.',
+        mm: 'ပြင်းအားတိုးလျှင် တစ်ယူနစ်ထုထည်အတွင်း အမှုန်အရေအတွက်များလာပြီး တိုက်မိနှုန်း (collision frequency) မြင့်တက်လာသည်။' },
+      { id: 'MC64', ch: 3, sec: '3.3', q: 'On a Maxwell–Boltzmann kinetic energy distribution curve, raising the temperature causes the curve to:',
+        opts: ['Shift left and become taller', 'Flatten and shift right, increasing the area with E ≥ Ea', 'Remain unchanged while Ea drops to zero', 'Shrink to half its total area'], ans: 1,
+        exp: 'Total area (number of molecules) stays constant, while the peak shifts right and lowers so far more molecules exceed Ea.',
+        mm: 'အပူချိန်တိုးလျှင် မျဉ်းကွေးသည် ညာဘက်သို့ရွေ့ပြီး နိမ့်သွားကာ Ea ထက်များသော မော်လီကျူးဧရိယာ တိုးလာသည်။' },
+      { id: 'MC65', ch: 3, sec: '3.3', q: 'Which industrial heterogeneous catalyst is CORRECTLY matched with its process?',
+        opts: ['V₂O₅ — Haber process', 'Fe — Ostwald process', 'Pt–Rh gauze — Ostwald process', 'Ni — Contact process'], ans: 2,
+        exp: 'Pt–Rh gauze catalyses ammonia oxidation in the Ostwald process (Fe is Haber; V₂O₅ is Contact; Ni is alkene hydrogenation).',
+        mm: 'Ostwald နည်းစဉ်တွင် Pt–Rh gauze ကို catalyst အဖြစ် မှန်ကန်စွာတွဲဖက်အသုံးပြုသည်။' },
+
+      // Ch 4 Expansion (+5)
+      { id: 'MC66', ch: 4, sec: '4.1', q: 'Which reversible reaction represents a HOMOGENEOUS equilibrium?',
+        opts: ['CaCO₃(s) ⇌ CaO(s) + CO₂(g)', 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g)', 'C(s) + H₂O(g) ⇌ CO(g) + H₂(g)', 'I₂(s) ⇌ I₂(g)'], ans: 1,
+        exp: 'In N₂(g) + 3H₂(g) ⇌ 2NH₃(g), all reactants and products are in the same gaseous phase.',
+        mm: 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g) တွင် ပါဝင်ပစ္စည်းအားလုံး ဓာတ်ငွေ့အခြေအနေတစ်မျိုးတည်းဖြစ်၍ homogeneous equilibrium ဖြစ်သည်။' },
+      { id: 'MC67', ch: 4, sec: '4.2', q: 'For the exothermic Haber synthesis N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (ΔH = −92 kJ mol⁻¹), which conditions maximise equilibrium yield of NH₃?',
+        opts: ['Low temperature and high pressure', 'High temperature and low pressure', 'High temperature and high pressure', 'Low temperature and low pressure'], ans: 0,
+        exp: 'Low temperature favours the exothermic forward reaction, and high pressure favours the side with fewer gas moles (4 → 2).',
+        mm: 'Exothermic ဖြစ်၍ အပူချိန်နိမ့်ခြင်းနှင့် ဓာတ်ငွေ့ mole နည်းသောဘက်အတွက် ဖိအားမြင့်ခြင်းက NH₃ အထွက်ကို အများဆုံးဖြစ်စေသည်။' },
+      { id: 'MC68', ch: 4, sec: '4.2', q: 'In PCl₅(g) ⇌ PCl₃(g) + Cl₂(g), what happens to the equilibrium position when total pressure is DECREASED at constant temperature?',
+        opts: ['Shifts left toward PCl₅ (fewer gas moles)', 'Causes no shift because Kp is unchanged', 'Reduces Kp to zero', 'Shifts right toward PCl₃ and Cl₂ (more gas moles)'], ans: 3,
+        exp: 'Left has 1 mol gas; right has 2 mol gas. Decreasing pressure shifts equilibrium toward the side with MORE gas moles (right).',
+        mm: 'ဖိအားလျှော့ချပါက ဓာတ်ငွေ့ mole ပိုများသော ညာဘက် (PCl₃ နှင့် Cl₂) သို့ ရွေ့လျားသည်။' },
+      { id: 'MC69', ch: 4, sec: '4.3', q: 'What is the correct Kc expression for the equilibrium 2SO₂(g) + O₂(g) ⇌ 2SO₃(g)?',
+        opts: ['[SO₃] / ([SO₂][O₂])', '([SO₂]²[O₂]) / [SO₃]²', '[SO₃]² / ([SO₂]²[O₂])', '2[SO₃] / (2[SO₂] + [O₂])'], ans: 2,
+        exp: 'Product concentrations raised to their coefficients go in the numerator, and reactant concentrations in the denominator.',
+        mm: 'ထွက်ကုန် [SO₃]² ကို အပေါ်ထားပြီး ဓာတ်ပြုပစ္စည်း [SO₂]²[O₂] ကို အောက်တွင်ထား၍ Kc ကို ရေးသည်။' },
+      { id: 'MC70', ch: 4, sec: '4.2', q: 'Adding an iron catalyst to N₂(g) + 3H₂(g) ⇌ 2NH₃(g) at constant temperature will:',
+        opts: ['Shift equilibrium permanently to the right', 'Allow equilibrium to be reached faster without changing equilibrium composition', 'Increase the numerical value of Kp', 'Halt the reverse decomposition of NH₃'], ans: 1,
+        exp: 'A catalyst lowers Ea for both forward and reverse directions equally, shortening time to equilibrium with zero shift.',
+        mm: 'Catalyst သည် အရှေ့နှင့်အနောက် နှုန်းကို တူညီစွာမြန်စေပြီး equilibrium တည်နေရာကို မပြောင်းလဲပါ။' },
+
+      // Ch 5 Expansion (+5)
+      { id: 'MC71', ch: 5, sec: '5.2', q: 'What is the pH of a 0.01 mol dm⁻³ NaOH (strong base) solution at 25 °C?',
+        opts: ['2', '10', '12', '13'], ans: 2,
+        exp: '[OH⁻] = 10⁻² M → pOH = 2 → pH = 14 − 2 = 12.',
+        mm: '[OH⁻] = 0.01 M ဖြစ်၍ pOH = 2 ဖြစ်ပြီး pH = 14 − 2 = 12 ဖြစ်သည်။' },
+      { id: 'MC72', ch: 5, sec: '5.1', q: 'Which molecule acts as a Lewis BASE because it has a lone pair of electrons available for donation?',
+        opts: ['BF₃', 'AlCl₃', 'BeCl₂', 'H₂O'], ans: 3,
+        exp: 'Oxygen in H₂O carries two lone pairs that can be donated to form a coordinate bond, making H₂O a Lewis base.',
+        mm: 'H₂O ရှိ အောက်ဆီဂျင်တွင် ပေးနိုင်သော lone pair ပါရှိသောကြောင့် Lewis base ဖြစ်သည်။' },
+      { id: 'MC73', ch: 5, sec: '5.3', q: 'Two weak bases have Kb(P) = 1.8 × 10⁻⁵ and Kb(Q) = 4.3 × 10⁻¹⁰. Which statement is true?',
+        opts: ['Base P is stronger and has a smaller pKb than Base Q', 'Base Q is stronger and has a smaller pKb than Base P', 'Base P has a larger pKb than Base Q', 'Both bases have equal strength'], ans: 0,
+        exp: 'A larger Kb indicates greater ionisation (stronger base), and since pKb = −log₁₀(Kb), stronger bases have smaller pKb.',
+        mm: 'Kb ပိုကြီးသော Base P သည် ပိုအားကောင်းပြီး pKb တန်ဖိုး ပိုငယ်သည်။' },
+      { id: 'MC74', ch: 5, sec: '5.4', q: 'What is the pH classification of an aqueous solution of potassium nitrate (KNO₃), derived from HNO₃ and KOH?',
+        opts: ['Strongly acidic (pH < 4)', 'Weakly acidic (pH ≈ 5.5)', 'Neutral (pH = 7 at 25 °C)', 'Basic (pH > 7)'], ans: 2,
+        exp: 'KNO₃ is the salt of a strong acid (HNO₃) and a strong base (KOH); neither ion hydrolyses, leaving the solution neutral.',
+        mm: 'KNO₃ သည် အားကောင်းအက်ဆစ်နှင့် အားကောင်းဘေ့စ်မှဖြစ်သောဆားဖြစ်၍ ရေတွင် ဓာတ်ပြယ် (pH = 7) ဖြစ်သည်။' },
+      { id: 'MC75', ch: 5, sec: '5.5', q: 'When a small volume of dilute HCl is added to an acidic buffer of CH₃COOH and CH₃COONa, which species neutralises the added H₃O⁺ ions?',
+        opts: ['Na⁺ ions', 'CH₃COO⁻ ions', 'Cl⁻ ions', 'Neutral CH₃COOH molecules'], ans: 1,
+        exp: 'Conjugate base ethanoate ions react with added acid: CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O, preventing a sharp drop in pH.',
+        mm: 'ထပ်ထည့်လိုက်သော H₃O⁺ အိုင်ယွန်များကို buffer အတွင်းရှိ CH₃COO⁻ အိုင်ယွန်များက ချေဖျက်ပေးသည်။' },
+
+      // Ch 6 Expansion (+5)
+      { id: 'MC76', ch: 6, sec: '6.2', q: 'Why are 3d transition elements able to display variable oxidation states in their compounds?',
+        opts: ['Their 1s and 2s orbitals have identical energies', 'Their 3d and 4s subshells are close in energy, allowing both to participate in bonding', 'They have completely empty outer shells', 'They possess only one valence electron'], ans: 1,
+        exp: 'Because 4s and 3d energy levels lie close together, different numbers of 3d electrons can be lost or shared alongside 4s electrons.',
+        mm: '3d နှင့် 4s orbital များ၏ စွမ်းအင်နီးကပ်နေသောကြောင့် နှစ်မျိုးလုံး စည်းနှောင်မှုတွင် ပါဝင်နိုင်ပြီး oxidation state အမျိုးမျိုးပြနိုင်သည်။' },
+      { id: 'MC77', ch: 6, sec: '6.1', q: 'Which 3d transition element has the anomalous ground-state electronic configuration [Ar] 3d¹⁰ 4s¹?',
+        opts: ['Chromium (₂₄Cr)', 'Nickel (₂₈Ni)', 'Copper (₂₉Cu)', 'Zinc (₃₀Zn)'], ans: 2,
+        exp: 'Copper promotes one 4s electron into 3d to achieve the extra stability of a completely filled 3d¹⁰ subshell.',
+        mm: 'ကြေးနီ (₂₉Cu) သည် ပြည့်ဝသော 3d¹⁰ တည်ငြိမ်မှုကြောင့် [Ar] 3d¹⁰ 4s¹ ဖွဲ့စည်းပုံရှိသည်။' },
+      { id: 'MC78', ch: 6, sec: '6.2', q: 'Which 3d metal ion possesses FIVE unpaired d-electrons and shows strong paramagnetism?',
+        opts: ['Sc³⁺ (3d⁰)', 'Zn²⁺ (3d¹⁰)', 'Cu⁺ (3d¹⁰)', 'Mn²⁺ (3d⁵)'], ans: 3,
+        exp: 'Mn²⁺ has configuration [Ar] 3d⁵, placing one unpaired electron in each of the five 3d orbitals.',
+        mm: 'Mn²⁺ (3d⁵) တွင် unpaired electron ၅ လုံးအထိ ပါရှိသောကြောင့် အားကောင်းသော paramagnetic ဖြစ်သည်။' },
+      { id: 'MC79', ch: 6, sec: '6.3', q: 'Which transition metal catalyst–process pairing is INCORRECT?',
+        opts: ['ZnO — oxidation of ammonia in the Ostwald process', 'Fe — synthesis of ammonia in the Haber process', 'V₂O₅ — oxidation of SO₂ to SO₃ in the Contact process', 'Ni — hydrogenation of unsaturated alkenes'], ans: 0,
+        exp: 'The Ostwald process uses a Pt–Rh gauze catalyst, not ZnO.',
+        mm: 'Ostwald နည်းစဉ်တွင် ZnO မဟုတ်ဘဲ Pt–Rh ကိုသာ catalyst အဖြစ် အသုံးပြုသည်။' },
+      { id: 'MC80', ch: 6, sec: '6.2', q: 'Which property is NOT typical of 3d transition metals?',
+        opts: ['High metallic lustre and tensile strength', 'Ability to act as industrial catalysts', 'Formation of coloured aqueous ions', 'Very soft texture with melting point below 100 °C'], ans: 3,
+        exp: 'Soft texture and low melting points (< 100 °C) describe Group 1 alkali metals like Na and K, not transition metals.',
+        mm: 'အလွန်ပျော့ပျောင်းပြီး အရည်ပျော်မှတ် 100 °C အောက်ရှိခြင်းသည် Group 1 သတ္တုများ၏ ဂုဏ်သတ္တိသာဖြစ်သည်။' },
+
+      // Ch 7 Expansion (+5)
+      { id: 'MC81', ch: 7, sec: '7.1', q: 'Which stage of the nitrogen cycle oxidises ammonia (NH₃ / NH₄⁺) into nitrites (NO₂⁻) and nitrates (NO₃⁻)?',
+        opts: ['Nitrification', 'Denitrification', 'Ammonification', 'Assimilation'], ans: 0,
+        exp: 'Nitrifying bacteria perform nitrification, converting ammonium ions via nitrites into plant-usable nitrates.',
+        mm: 'အမိုးနီးယားကို nitrite နှင့် nitrate များအဖြစ် ပြောင်းလဲပေးသောအဆင့်မှာ nitrification ဖြစ်သည်။' },
+      { id: 'MC82', ch: 7, sec: '7.2', q: 'Which list correctly identifies the four common families of chemical pesticides?',
+        opts: ['Alkanes, alkenes, alkynes, and arenes', 'Organochlorines, organophosphates, carbamates, and pyrethroids', 'Chlorides, sulphates, nitrates, and carbonates', 'Polyesters, polyamides, polyalkenes, and proteins'], ans: 1,
+        exp: 'Organochlorines (e.g. DDT), organophosphates, carbamates, and pyrethroids are the four main chemical pesticide families.',
+        mm: 'ပိုးသတ်ဆေးအုပ်စုကြီး ၄ မျိုးမှာ organochlorines, organophosphates, carbamates နှင့် pyrethroids တို့ဖြစ်သည်။' },
+      { id: 'MC83', ch: 7, sec: '7.3', q: 'Which order correctly ranks nuclear radiation from LOWEST to HIGHEST penetrating power?',
+        opts: ['Gamma < Beta < Alpha', 'Beta < Alpha < Gamma', 'Alpha < Beta < Gamma', 'Alpha < Gamma < Beta'], ans: 2,
+        exp: 'Alpha particles are stopped by paper, beta by thin aluminium, while gamma rays require thick lead or concrete shielding.',
+        mm: 'ထိုးဖောက်နိုင်စွမ်း အနည်းဆုံးမှ အများဆုံးအစီအစဉ်မှာ Alpha < Beta < Gamma ဖြစ်သည်။' },
+      { id: 'MC84', ch: 7, sec: '7.4', q: 'Why is the green biocatalytic synthesis of adipic acid from glucose favoured over the traditional petrochemical method?',
+        opts: ['It avoids carcinogenic benzene feedstock and reduces toxic emissions', 'It relies on concentrated mercury salts as catalysts', 'It demands reaction temperatures above 2000 °C', 'It generates large quantities of non-biodegradable heavy metal waste'], ans: 0,
+        exp: 'Green synthesis starts from renewable glucose using biocatalysts under mild conditions, eliminating toxic benzene and nitrous oxide waste.',
+        mm: 'ဂလူးကို့စ်မှ green synthesis ထုတ်လုပ်ခြင်းသည် ကင်ဆာဖြစ်စေသော ဘင်ဇင်းကို ရှောင်ရှားနိုင်ပြီး ညစ်ညမ်းမှုကို လျှော့ချပေးသည်။' },
+      { id: 'MC85', ch: 7, sec: '7.2', q: 'Which group of atmospheric gases is primarily responsible for the enhanced greenhouse effect and global warming?',
+        opts: ['Nitrogen (N₂) and argon (Ar)', 'Helium (He) and neon (Ne)', 'Oxygen (O₂) and hydrogen (H₂)', 'Carbon dioxide (CO₂), methane (CH₄), and nitrous oxide (N₂O)'], ans: 3,
+        exp: 'CO₂, CH₄, and N₂O trap outgoing infrared radiation in the troposphere, driving global warming.',
+        mm: 'CO₂, CH₄ နှင့် N₂O တို့သည် ကမ္ဘာကြီးပူနွေးလာစေသော အဓိက greenhouse gas များဖြစ်သည်။' },
+
+      // Ch 8 Expansion (+5)
+      { id: 'MC86', ch: 8, sec: '8.1', q: 'What organic product is formed when propan-2-ol (a secondary alcohol) is oxidised with acidified potassium dichromate(VI)?',
+        opts: ['Propanal', 'Propanoic acid', 'Methoxyethane', 'Propanone'], ans: 3,
+        exp: 'Oxidation of a secondary alcohol (CH₃CH(OH)CH₃) produces a ketone—in this case, propanone (CH₃COCH₃).',
+        mm: 'Secondary alcohol ဖြစ်သော propan-2-ol ကို oxidation လုပ်လျှင် ketone ဖြစ်သော propanone ရရှိသည်။' },
+      { id: 'MC87', ch: 8, sec: '8.1', q: 'Reducing a ketone such as propanone with LiAlH₄ or NaBH₄ yields which class of organic compound?',
+        opts: ['Secondary alcohol', 'Primary alcohol', 'Carboxylic acid', 'Primary amide'], ans: 0,
+        exp: 'Reduction reverses ketone oxidation: R–CO–R′ + 2[H] → R–CH(OH)–R′ (a secondary alcohol).',
+        mm: 'Ketone ကို reduction လုပ်ပါက secondary alcohol ပြန်လည်ရရှိသည်။' },
+      { id: 'MC88', ch: 8, sec: '8.1', q: 'What is the IUPAC name of the N-substituted amide CH₃CONHCH₃?',
+        opts: ['Ethanamide', 'Ethyl methanoate', 'N-methyl ethanamide', 'Propanamide'], ans: 2,
+        exp: 'The two-carbon acyl chain gives ethanamide, with a methyl substituent attached directly to nitrogen: N-methyl ethanamide.',
+        mm: 'CH₃CONHCH₃ တွင် N ပေါ်၌ methyl အုပ်စုတွဲနေ၍ N-methyl ethanamide ဟု ခေါ်သည်။' },
+      { id: 'MC89', ch: 8, sec: '8.2', q: 'Which IR wavenumber absorption range corresponds to the N–H stretching vibration in amines and amides?',
+        opts: ['1000–1300 cm⁻¹', '1680–1750 cm⁻¹', '2100–2260 cm⁻¹', '3300–3500 cm⁻¹'], ans: 3,
+        exp: 'N–H stretches appear in the high-frequency region at 3300–3500 cm⁻¹ (while C=O is near 1680–1750 cm⁻¹).',
+        mm: 'Amine နှင့် amide များရှိ N–H စည်းနှောင်မှုသည် IR 3300–3500 cm⁻¹ အတွင်း စုပ်ယူသည်။' },
+      { id: 'MC90', ch: 8, sec: '8.3', q: 'Which formula correctly represents the repeating unit of polypropene formed from propene (CH₂=CH–CH₃)?',
+        opts: ['–[CH₂–CH₂]–', '–[CH₂–CH(CH₃)]–', '–[CH₂–CH(Cl)]–', '–[CF₂–CF₂]–'], ans: 1,
+        exp: 'Opening the C=C double bond of CH₂=CH(CH₃) gives the two-carbon backbone repeat unit –[CH₂–CH(CH₃)]–.',
+        mm: 'Propene (CH₂=CH–CH₃) မှ addition polymerisation ဖြစ်သော polypropene ၏ repeating unit မှာ –[CH₂–CH(CH₃)]– ဖြစ်သည်။' }
+    ];
+
+    // Combined practice list (270 items)
+    const ALL_QUESTIONS = [
+      ...TF_BANK.map(q => ({ ...q, type: 'tf' })),
+      ...FILL_BANK.map(q => ({ ...q, type: 'fill' })),
+      ...MCQ_BANK.map(q => ({ ...q, type: 'mcq' }))
+    ];
+
+    // ==================== HELPERS ====================
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeAnswer(str) {
+      const subMap = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9',
+                       '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9',
+                       '⁻':'-','⁺':'+','−':'-','–':'-','—':'-','×':'x','’':"'",'‘':"'" };
+      let out = String(str || '').trim().toLowerCase();
+      out = out.replace(/[₀-₉⁰¹²³⁴-⁹⁻⁺−–—×’‘]/g, ch => subMap[ch] || ch);
+      out = out.replace(/\.$/, '');
+      out = out.replace(/\s+/g, ' ').trim();
+      return out;
+    }
+
+    function gradeFill(userInput, q) {
+      const norm = normalizeAnswer(userInput);
+      if (!norm) return false;
+      const compact = norm.replace(/\s+/g, '');
+      return q.accept.some(a => {
+        const na = normalizeAnswer(a);
+        return norm === na || compact === na.replace(/\s+/g, '');
+      });
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Chapter-balanced random pick of n questions from a 90-item bank
+    function pickBalanced(bank, count) {
+      const byCh = {};
+      for (let c = 1; c <= 8; c++) byCh[c] = shuffle(bank.filter(q => q.ch === c));
+      const picked = [];
+      const chapters = shuffle([1, 2, 3, 4, 5, 6, 7, 8]);
+      // Pick 1 from each chapter first (8 items), then 2 more from random chapters -> 10 items
+      chapters.forEach(c => {
+        if (picked.length < count && byCh[c].length) picked.push(byCh[c].pop());
+      });
+      const extraChapters = shuffle([1, 2, 3, 4, 5, 6, 7, 8]);
+      for (const c of extraChapters) {
+        if (picked.length >= count) break;
+        if (byCh[c].length) picked.push(byCh[c].pop());
+      }
+      return shuffle(picked);
+    }
+
+    // ==================== STORAGE ====================
+    const PRAC_KEY = 'chem-secA-practice-v1';
+    const SIM_KEY = 'chem-secA-sim-v1';
+
+    let practiceState = {}; // { [id]: { val, ok } }
+    let filterType = 'ALL';
+    let filterCh = 'ALL';
+    let filterStatus = 'ALL';
+    let forceShowExp = false;
+
+    function loadPractice() {
+      try {
+        practiceState = JSON.parse(localStorage.getItem(PRAC_KEY) || '{}') || {};
+      } catch (e) { practiceState = {}; }
+    }
+    function savePractice() {
+      try { localStorage.setItem(PRAC_KEY, JSON.stringify(practiceState)); } catch (e) {}
+    }
+
+    function loadSimHistory() {
+      try {
+        const d = JSON.parse(localStorage.getItem(SIM_KEY) || 'null');
+        if (d && Array.isArray(d.attempts)) return d;
+      } catch (e) {}
+      return { bestScore: 0, attempts: [] };
+    }
+    function saveSimHistory(hist) {
+      try { localStorage.setItem(SIM_KEY, JSON.stringify(hist)); } catch (e) {}
+    }
+
+    // ==================== HEADER & PRACTICE UI ====================
+    function updateHeaderStats() {
+      const entries = Object.values(practiceState);
+      const solved = entries.length;
+      const correct = entries.filter(e => e.ok).length;
+      const acc = solved ? Math.round((correct / solved) * 100) : 0;
+      const hist = loadSimHistory();
+      document.getElementById('hdrSolved').textContent = `Practice: ${solved} / ${ALL_QUESTIONS.length}`;
+      document.getElementById('hdrAcc').textContent = `Accuracy: ${acc}%`;
+      document.getElementById('hdrBest').textContent = hist.attempts.length ? `Sim Best: ${hist.bestScore} / 30` : 'Sim Best: — / 30';
+      document.getElementById('pracScoreText').textContent = `${solved} / ${ALL_QUESTIONS.length} Checked (${correct} Correct • ${acc}%)`;
+      document.getElementById('pracBar').style.width = `${Math.round((solved / ALL_QUESTIONS.length) * 100)}%`;
+    }
+
+    function getFilteredQuestions() {
+      return ALL_QUESTIONS.filter(q => {
+        if (filterType !== 'ALL' && q.type !== filterType) return false;
+        if (filterCh !== 'ALL' && q.ch !== Number(filterCh)) return false;
+        const st = practiceState[q.id];
+        if (filterStatus === 'UNANSWERED' && st) return false;
+        if (filterStatus === 'WRONG' && (!st || st.ok)) return false;
+        if (filterStatus === 'CORRECT' && (!st || !st.ok)) return false;
+        return true;
+      });
+    }
+
+    function renderPractice() {
+      const host = document.getElementById('practiceHost');
+      const items = getFilteredQuestions();
+      document.getElementById('pracSubText').textContent =
+        `Showing ${items.length} of ${ALL_QUESTIONS.length} questions • Click an answer or type & press Enter to check.`;
+
+      if (!items.length) {
+        host.innerHTML = `<div class="empty-state"><strong>No questions match this filter.</strong><br>Try switching Chapter, Type, or Status back to <em>All</em>.</div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const typeLabels = { tf: 'True / False', fill: 'Fill-in-the-Blank', mcq: 'MCQ' };
+
+      host.innerHTML = items.map(q => {
+        const st = practiceState[q.id];
+        const cardCls = st ? (st.ok ? 'correct' : 'wrong') : '';
+        const showExp = Boolean(st) || forceShowExp;
+
+        let bodyHtml = '';
+        if (q.type === 'tf') {
+          const tCls = st ? (q.ans === true ? 'is-correct' : (st.val === true ? 'is-wrong' : '')) : '';
+          const fCls = st ? (q.ans === false ? 'is-correct' : (st.val === false ? 'is-wrong' : '')) : '';
+          bodyHtml = `
+            <div class="tf-row">
+              <button type="button" class="choice-btn ${tCls}" data-tf="true">TRUE</button>
+              <button type="button" class="choice-btn ${fCls}" data-tf="false">FALSE</button>
+            </div>`;
+        } else if (q.type === 'fill') {
+          const val = st ? st.val : '';
+          bodyHtml = `
+            <div class="fill-row">
+              <input type="text" class="fill-input" value="${escapeHtml(val)}" placeholder="Type your answer..." aria-label="Answer for ${q.id}">
+              <button type="button" class="btn btn-primary" data-check-fill="1">Check</button>
+              ${st && !st.ok ? `<button type="button" class="btn btn-ghost" data-retry-fill="1">Clear</button>` : ''}
+            </div>`;
+        } else {
+          bodyHtml = `
+            <div class="mcq-grid">
+              ${q.opts.map((opt, idx) => {
+                let cls = '';
+                if (st) {
+                  if (idx === q.ans) cls = 'is-correct';
+                  else if (idx === st.val) cls = 'is-wrong';
+                }
+                return `<button type="button" class="mcq-btn ${cls}" data-mcq="${idx}"><span class="opt-letter">${letters[idx]}</span><span>${escapeHtml(opt)}</span></button>`;
+              }).join('')}
+            </div>`;
+        }
+
+        const resTag = st
+          ? `<span class="tag tag-res ${st.ok ? 'tag-ok' : 'tag-err'}">${st.ok ? '✓ Correct' : `✗ Incorrect${q.type === 'fill' ? ` (Ans: ${escapeHtml(q.display)})` : q.type === 'tf' ? ` (Ans: ${q.ans ? 'TRUE' : 'FALSE'})` : ` (Ans: ${letters[q.ans]})`}`}</span>`
+          : '';
+
+        const expHtml = showExp
+          ? `<div class="exp-box">
+               ${q.type === 'fill' ? `<strong>Accepted Answer:</strong> <code>${escapeHtml(q.display)}</code> — ` : `<strong>Explanation:</strong> `}
+               ${escapeHtml(q.exp)}
+               <div class="mm"><strong>မြန်မာရှင်းလင်းချက်:</strong> ${escapeHtml(q.mm)}</div>
+             </div>`
+          : '';
+
+        return `
+          <article class="q-card ${cardCls}" data-qid="${q.id}" data-qtype="${q.type}">
+            <div class="q-meta">
+              <span class="tag tag-id">${q.id}</span>
+              <span class="tag tag-type">${typeLabels[q.type]}</span>
+              <span class="tag tag-ch">${CHAPTER_NAMES[q.ch]}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
+              ${resTag}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            ${bodyHtml}
+            ${expHtml}
+          </article>`;
+      }).join('');
+
+      // Attach listeners
+      host.querySelectorAll('.q-card').forEach(card => {
+        const qid = card.dataset.qid;
+        const q = ALL_QUESTIONS.find(x => x.id === qid);
+
+        if (q.type === 'tf') {
+          card.querySelectorAll('button[data-tf]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const val = btn.dataset.tf === 'true';
+              practiceState[qid] = { val, ok: val === q.ans };
+              savePractice();
+              updateHeaderStats();
+              renderPractice();
+            });
+          });
+        } else if (q.type === 'fill') {
+          const inp = card.querySelector('.fill-input');
+          const checkBtn = card.querySelector('button[data-check-fill]');
+          const retryBtn = card.querySelector('button[data-retry-fill]');
+          const doCheck = () => {
+            const val = inp.value.trim();
+            if (!val) { inp.focus(); return; }
+            practiceState[qid] = { val, ok: gradeFill(val, q) };
+            savePractice();
+            updateHeaderStats();
+            renderPractice();
+          };
+          checkBtn.addEventListener('click', doCheck);
+          inp.addEventListener('keydown', e => { if (e.key === 'Enter') doCheck(); });
+          if (retryBtn) {
+            retryBtn.addEventListener('click', () => {
+              delete practiceState[qid];
+              savePractice();
+              updateHeaderStats();
+              renderPractice();
+            });
+          }
+        } else {
+          card.querySelectorAll('button[data-mcq]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const val = Number(btn.dataset.mcq);
+              practiceState[qid] = { val, ok: val === q.ans };
+              savePractice();
+              updateHeaderStats();
+              renderPractice();
+            });
+          });
+        }
+      });
+    }
+
+    // ==================== 30-MARK TIMED SIMULATOR ====================
+    const SIM_DURATION_SEC = 35 * 60; // 35 minutes
+    let simState = {
+      paper: null,
+      answers: { tf: {}, fill: {}, mcq: {} },
+      submitted: false,
+      reviewFilter: 'ALL',
+      remainingSec: SIM_DURATION_SEC,
+      paused: false,
+      timerId: null
+    };
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function stopSimTimer() {
+      if (simState.timerId) {
+        clearInterval(simState.timerId);
+        simState.timerId = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const box = document.getElementById('simTimer');
+      box.textContent = formatTime(simState.remainingSec);
+      box.classList.toggle('low', simState.remainingSec <= 300 && !simState.submitted);
+    }
+
+    function startSimTimer() {
+      stopSimTimer();
+      simState.timerId = setInterval(() => {
+        if (simState.paused || simState.submitted) return;
+        simState.remainingSec -= 1;
+        updateTimerUI();
+        if (simState.remainingSec <= 0) {
+          submitSimulator(true);
+        }
+      }, 1000);
+    }
+
+    function updateSimAnsweredCount() {
+      if (!simState.paper) return;
+      const tfCount = Object.keys(simState.answers.tf).length;
+      const fillCount = Object.values(simState.answers.fill).filter(v => String(v || '').trim().length > 0).length;
+      const mcqCount = Object.keys(simState.answers.mcq).length;
+      document.getElementById('simAnswered').textContent = `Answered: ${tfCount + fillCount + mcqCount} / 30`;
+    }
+
+    function renderSimHistory() {
+      const hist = loadSimHistory();
+      const host = document.getElementById('simHistoryHost');
+      if (!hist.attempts.length) {
+        host.innerHTML = `<p class="muted" style="margin:10px 0 0">No timed simulator attempts yet. Click <strong>Start Fresh 30-Mark Paper</strong> to test your exam speed!</p>`;
+        return;
+      }
+      const avg = (hist.attempts.reduce((a, b) => a + b.total, 0) / hist.attempts.length).toFixed(1);
+      const rows = hist.attempts.slice(0, 8).map((a, i) => `
+        <tr>
+          <td>#${hist.attempts.length - i}</td>
+          <td>${escapeHtml(a.date)}</td>
+          <td><strong>${a.total} / 30</strong> (${Math.round(a.total * 100 / 30)}%)</td>
+          <td>T/F ${a.tf}/10 • Fill ${a.fill}/10 • MCQ ${a.mcq}/10</td>
+          <td>${escapeHtml(a.timeUsed)}</td>
+        </tr>`).join('');
+      host.innerHTML = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <span class="tag tag-ok">Best Score: ${hist.bestScore} / 30 (${Math.round(hist.bestScore * 100 / 30)}%)</span>
+          <span class="tag tag-ch">Attempts: ${hist.attempts.length}</span>
+          <span class="tag tag-ch">Average: ${avg} / 30</span>
+        </div>
+        <table class="hist-table">
+          <thead><tr><th>Run</th><th>Date</th><th>Score</th><th>Breakdown</th><th>Time Used</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function startNewSimulator() {
+      stopSimTimer();
+      simState = {
+        paper: {
+          tf: pickBalanced(TF_BANK, 10),
+          fill: pickBalanced(FILL_BANK, 10),
+          mcq: pickBalanced(MCQ_BANK, 10)
+        },
+        answers: { tf: {}, fill: {}, mcq: {} },
+        submitted: false,
+        reviewFilter: 'ALL',
+        remainingSec: SIM_DURATION_SEC,
+        paused: false,
+        timerId: null
+      };
+      document.getElementById('simActiveHost').style.display = 'block';
+      document.getElementById('simResultHost').innerHTML = '';
+      document.getElementById('pauseSimBtn').textContent = 'Pause';
+      document.getElementById('pauseSimBtn').disabled = false;
+      document.getElementById('submitSimBtn').disabled = false;
+      updateTimerUI();
+      renderSimPaper();
+      updateSimAnsweredCount();
+      startSimTimer();
+    }
+
+    function renderSimPaper() {
+      const p = simState.paper;
+      const host = document.getElementById('simPaperHost');
+      const letters = ['A', 'B', 'C', 'D'];
+      const onlyMistakes = simState.submitted && simState.reviewFilter === 'WRONG';
+
+      let html = '';
+
+      // Section 1: 10 True / False
+      html += `<div class="sim-section-hdr"><h3>Question 1 — True or False (10 Marks)</h3><p>Write TRUE or FALSE for each statement (1 mark each).</p></div><div class="q-list">`;
+      p.tf.forEach((q, idx) => {
+        const chosen = simState.answers.tf[q.id];
+        const ok = simState.submitted && chosen === q.ans;
+        if (onlyMistakes && ok) return;
+        const cardCls = simState.submitted ? (ok ? 'correct' : 'wrong') : '';
+        html += `
+          <article class="q-card ${cardCls}" data-stype="tf" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">Q1 (${idx + 1})</span>
+              <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
+              ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${q.ans ? 'TRUE' : 'FALSE'})`}</span>` : ''}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            <div class="tf-row">
+              <button type="button" class="choice-btn ${!simState.submitted ? (chosen === true ? 'selected' : '') : (q.ans === true ? 'is-correct' : (chosen === true ? 'is-wrong' : ''))}" ${simState.submitted ? 'disabled' : ''} data-val="true">TRUE</button>
+              <button type="button" class="choice-btn ${!simState.submitted ? (chosen === false ? 'selected' : '') : (q.ans === false ? 'is-correct' : (chosen === false ? 'is-wrong' : ''))}" ${simState.submitted ? 'disabled' : ''} data-val="false">FALSE</button>
+            </div>
+            ${simState.submitted ? `<div class="exp-box"><strong>Explanation:</strong> ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာရှင်းလင်းချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>`;
+      });
+      html += `</div>`;
+
+      // Section 2: 10 Fill-in-the-Blank
+      html += `<div class="sim-section-hdr"><h3>Question 2 — Fill in the Blanks (10 Marks)</h3><p>Enter the exact chemistry term, symbol, or value (1 mark each).</p></div><div class="q-list">`;
+      p.fill.forEach((q, idx) => {
+        const val = simState.answers.fill[q.id] || '';
+        const ok = simState.submitted && gradeFill(val, q);
+        if (onlyMistakes && ok) return;
+        const cardCls = simState.submitted ? (ok ? 'correct' : 'wrong') : '';
+        html += `
+          <article class="q-card ${cardCls}" data-stype="fill" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">Q2 (${idx + 1})</span>
+              <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
+              ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${escapeHtml(q.display)})`}</span>` : ''}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            <div class="fill-row">
+              <input type="text" class="fill-input" value="${escapeHtml(val)}" ${simState.submitted ? 'disabled' : ''} placeholder="Your answer..." aria-label="Simulator fill ${idx + 1}">
+            </div>
+            ${simState.submitted ? `<div class="exp-box"><strong>Correct Answer:</strong> <code>${escapeHtml(q.display)}</code> — ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာရှင်းလင်းချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>`;
+      });
+      html += `</div>`;
+
+      // Section 3: 10 MCQ
+      html += `<div class="sim-section-hdr"><h3>Question 3 — Multiple Choice (10 Marks)</h3><p>Select the single best answer A, B, C, or D (1 mark each).</p></div><div class="q-list">`;
+      p.mcq.forEach((q, idx) => {
+        const chosen = simState.answers.mcq[q.id];
+        const ok = simState.submitted && chosen === q.ans;
+        if (onlyMistakes && ok) return;
+        const cardCls = simState.submitted ? (ok ? 'correct' : 'wrong') : '';
+        html += `
+          <article class="q-card ${cardCls}" data-stype="mcq" data-qid="${q.id}">
+            <div class="q-meta">
+              <span class="tag tag-id">Q3 (${idx + 1})</span>
+              <span class="tag tag-ch">Ch ${q.ch}</span>
+              ${q.sec ? `<span class="tag tag-sec">Sec ${escapeHtml(q.sec)}</span>` : ''}
+              ${simState.submitted ? `<span class="tag tag-res ${ok ? 'tag-ok' : 'tag-err'}">${ok ? '✓ 1/1' : `✗ 0/1 (Ans: ${letters[q.ans]})`}</span>` : ''}
+            </div>
+            <p class="q-text">${escapeHtml(q.q)}</p>
+            <div class="mcq-grid">
+              ${q.opts.map((opt, oi) => {
+                let cls = '';
+                if (!simState.submitted) {
+                  if (oi === chosen) cls = 'selected';
+                } else {
+                  if (oi === q.ans) cls = 'is-correct';
+                  else if (oi === chosen) cls = 'is-wrong';
+                }
+                return `<button type="button" class="mcq-btn ${cls}" ${simState.submitted ? 'disabled' : ''} data-opt="${oi}"><span class="opt-letter">${letters[oi]}</span><span>${escapeHtml(opt)}</span></button>`;
+              }).join('')}
+            </div>
+            ${simState.submitted ? `<div class="exp-box"><strong>Explanation:</strong> ${escapeHtml(q.exp)}<div class="mm"><strong>မြန်မာရှင်းလင်းချက်:</strong> ${escapeHtml(q.mm)}</div></div>` : ''}
+          </article>`;
+      });
+      html += `</div>`;
+
+      host.innerHTML = html;
+
+      if (!simState.submitted) {
+        host.querySelectorAll('article[data-stype="tf"]').forEach(card => {
+          const qid = card.dataset.qid;
+          card.querySelectorAll('button[data-val]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              simState.answers.tf[qid] = (btn.dataset.val === 'true');
+              card.querySelectorAll('button[data-val]').forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateSimAnsweredCount();
+            });
+          });
+        });
+
+        host.querySelectorAll('article[data-stype="fill"]').forEach(card => {
+          const qid = card.dataset.qid;
+          const inp = card.querySelector('.fill-input');
+          inp.addEventListener('input', () => {
+            simState.answers.fill[qid] = inp.value;
+            updateSimAnsweredCount();
+          });
+        });
+
+        host.querySelectorAll('article[data-stype="mcq"]').forEach(card => {
+          const qid = card.dataset.qid;
+          card.querySelectorAll('button[data-opt]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              simState.answers.mcq[qid] = Number(btn.dataset.opt);
+              card.querySelectorAll('button[data-opt]').forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateSimAnsweredCount();
+            });
+          });
+        });
+      }
+    }
+
+    function submitSimulator(autoTimeout) {
+      if (simState.submitted || !simState.paper) return;
+      stopSimTimer();
+      simState.submitted = true;
+      document.getElementById('pauseSimBtn').disabled = true;
+      document.getElementById('submitSimBtn').disabled = true;
+
+      const p = simState.paper;
+      const tfScore = p.tf.filter(q => simState.answers.tf[q.id] === q.ans).length;
+      const fillScore = p.fill.filter(q => gradeFill(simState.answers.fill[q.id] || '', q)).length;
+      const mcqScore = p.mcq.filter(q => simState.answers.mcq[q.id] === q.ans).length;
+      const total = tfScore + fillScore + mcqScore;
+      const pct = Math.round((total / 30) * 100);
+      const timeUsed = formatTime(SIM_DURATION_SEC - simState.remainingSec);
+
+      const hist = loadSimHistory();
+      if (total > hist.bestScore) hist.bestScore = total;
+      hist.attempts.unshift({
+        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
+        total, tf: tfScore, fill: fillScore, mcq: mcqScore, timeUsed
+      });
+      if (hist.attempts.length > 20) hist.attempts = hist.attempts.slice(0, 20);
+      saveSimHistory(hist);
+      renderSimHistory();
+      updateHeaderStats();
+
+      const badge = pct >= 80 ? 'Distinction Pace (ဂုဏ်ထူးအဆင့်!)' : pct >= 60 ? 'Credit Pace (ကောင်းမွန်သည်)' : 'Keep Drilling (ထပ်မံလေ့ကျင့်ပါ)';
+      document.getElementById('simResultHost').innerHTML = `
+        <div class="score-banner">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <div style="font-size:13px;opacity:0.9">${autoTimeout ? 'Time Up — Auto-Graded!' : 'Section A Paper Graded'} • ${badge}</div>
+              <div style="font-size:30px;font-weight:800;margin-top:2px">${total} / 30 Marks (${pct}%)</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" id="revAllBtn">Show All (30)</button>
+              <button type="button" class="btn btn-ghost" id="revWrongBtn">Missed Only (${30 - total})</button>
+            </div>
+          </div>
+          <div class="score-grid">
+            <div class="score-tile"><span>True / False</span><strong>${tfScore} / 10</strong></div>
+            <div class="score-tile"><span>Fill in Blanks</span><strong>${fillScore} / 10</strong></div>
+            <div class="score-tile"><span>Multiple Choice</span><strong>${mcqScore} / 10</strong></div>
+            <div class="score-tile"><span>Time Used</span><strong>${timeUsed}</strong></div>
+          </div>
+        </div>`;
+
+      document.getElementById('revAllBtn').addEventListener('click', () => {
+        simState.reviewFilter = 'ALL';
+        renderSimPaper();
+      });
+      document.getElementById('revWrongBtn').addEventListener('click', () => {
+        simState.reviewFilter = 'WRONG';
+        renderSimPaper();
+      });
+
+      renderSimPaper();
+      document.getElementById('simResultHost').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==================== WIRING ====================
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === m);
+          b.setAttribute('aria-selected', b.dataset.mode === m ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(p => {
+          p.classList.toggle('active', p.id === `panel-${m}`);
+        });
+      });
+    });
+
+    document.getElementById('typeFilters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-type]');
+      if (!btn) return;
+      filterType = btn.dataset.type;
+      document.querySelectorAll('#typeFilters .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderPractice();
+    });
+
+    document.getElementById('chFilters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-ch]');
+      if (!btn) return;
+      filterCh = btn.dataset.ch;
+      document.querySelectorAll('#chFilters .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderPractice();
+    });
+
+    document.getElementById('statusFilters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-status]');
+      if (!btn) return;
+      filterStatus = btn.dataset.status;
+      document.querySelectorAll('#statusFilters .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderPractice();
+    });
+
+    document.getElementById('revealAllExpBtn').addEventListener('click', () => {
+      forceShowExp = !forceShowExp;
+      renderPractice();
+    });
+
+    document.getElementById('resetPracBtn').addEventListener('click', () => {
+      if (confirm('Reset all saved Section A practice progress?')) {
+        practiceState = {};
+        savePractice();
+        updateHeaderStats();
+        renderPractice();
+      }
+    });
+
+    document.getElementById('startSimBtn').addEventListener('click', startNewSimulator);
+    document.getElementById('newSimBtn').addEventListener('click', () => {
+      if (simState.submitted || confirm('Generate a brand-new 30-mark paper and reset the 35:00 timer?')) {
+        startNewSimulator();
+      }
+    });
+    document.getElementById('pauseSimBtn').addEventListener('click', () => {
+      simState.paused = !simState.paused;
+      document.getElementById('pauseSimBtn').textContent = simState.paused ? 'Resume' : 'Pause';
+    });
+    document.getElementById('submitSimBtn').addEventListener('click', () => {
+      if (confirm('Submit your 30-mark Section A paper for automatic grading?')) {
+        submitSimulator(false);
+      }
+    });
+    document.getElementById('clearHistBtn').addEventListener('click', () => {
+      if (confirm('Clear all saved Simulator score history?')) {
+        saveSimHistory({ bestScore: 0, attempts: [] });
+        renderSimHistory();
+        updateHeaderStats();
+      }
+    });
+
+    // Init
+    loadPractice();
+    updateHeaderStats();
+    renderPractice();
+    renderSimHistory();
+  </script>
+</body>
+</html>

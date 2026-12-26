@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Physics Mock Examination 007 — National Prediction B (Distinction)</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f0f4fa;color:#18283f;font:16px/1.65 system-ui,"Noto Sans Myanmar",sans-serif}
+    header{background:linear-gradient(110deg,#173b62,#286b9c);color:white;padding:24px 16px}
+    .wrap{max-width:1060px;margin:auto}
+    main{max-width:1060px;margin:20px auto;padding:0 15px 60px}
+    .card{background:white;border:1px solid #dce5ef;border-radius:15px;padding:21px;margin:17px 0;box-shadow:0 2px 9px #193a5b0a}
+    h1{margin:0;font-size:clamp(24px,4vw,37px)}
+    h2{margin:0 0 12px}
+    h3{margin:18px 0 6px}
+    .muted{color:#64758b}
+    .small{font-size:13px}
+    .badge{display:inline-block;background:#dceafb;color:#205789;border-radius:15px;padding:3px 9px;font-size:12px;font-weight:700}
+    .bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .button{background:#2365a0;color:white;border:0;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:700}
+    .button:disabled{opacity:.5;cursor:not-allowed}
+    .button.secondary{background:#64768b}
+    .button.danger{background:#ad4444}
+    .q{border-top:1px solid #e0e7ef;padding:14px 0}
+    .opts{display:flex;gap:8px;flex-wrap:wrap}
+    .opts label{border:1px solid #cddbe9;border-radius:8px;padding:7px 12px;cursor:pointer}
+    .opts label:has(input:checked){background:#e0efff;border-color:#4a86c4}
+    input[type=text],textarea{font:inherit;border:1px solid #b8c8d9;border-radius:8px;padding:10px;width:100%}
+    textarea{min-height:130px;resize:vertical}
+    .feedback{padding:9px;border-radius:8px;margin-top:8px}
+    .good{background:#e5f5ec;color:#155b3a}
+    .bad{background:#fff0ed;color:#963b2e}
+    .warning{padding:14px;border:1px solid #e7c77f;background:#fff9e8;border-radius:10px}
+    .paper{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+    .stat{background:#f2f7fc;padding:12px;border-radius:10px}
+    .stat strong{display:block;font-size:23px}
+    .hidden{display:none!important}
+    .rubric{background:#eef7f1;border:1px solid #c7e4d0;border-radius:9px;padding:12px;margin-top:10px}
+    details{margin:8px 0}
+    summary{cursor:pointer;font-weight:650}
+    .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .nav a{color:#e5f2ff}
+    .timer{font-variant-numeric:tabular-nums;font-size:24px;font-weight:800}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+    label{display:block}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffb03a}
+    @media print{header,.button,.nav,.controls{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}.rubric{display:none}}
+  </style>
+<!-- think-theme --><link rel="stylesheet" href="../../../brand/think-theme.css"><script src="../../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">NATIONAL PREDICTION B • DISTINCTION • 2024–2025 DME FORMAT</span>
+    <h1>Myanmar Grade 12 — Physics</h1>
+    <p>Physics Mock Examination 007 — National Prediction B (Distinction) • 3 hours • 100 marks</p>
+    <div class="nav">
+      <a href="#sectionA">Section A</a>
+      <a href="#sectionB">Section B</a>
+      <a href="#result">Results</a>
+      <a href="../index.html">All eight papers</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2>Exam instructions / စာမေးပွဲညွှန်ကြားချက်</h2>
+    <p>Section A: answer all questions (40 marks). Section B: answer any FOUR numbered questions out of 4–9; each question has parts (a) and (b), worth 15 marks together (60 marks). Write all Section B answers in a separate notebook.</p>
+    <p>အပိုင်း (A) မေးခွန်းအားလုံးဖြေပါ။ အပိုင်း (B) တွင် မေးခွန်း ၄ မှ ၉ အထိ ၆ ပုဒ်အနက် ၄ ပုဒ်သာ ရွေးချယ်ဖြေပါ။</p>
+    <div class="paper">
+      <div class="stat">Time remaining<strong class="timer" id="clock">03:00:00</strong></div>
+      <div class="stat">Section A<strong>40 marks</strong></div>
+      <div class="stat">Section B<strong>60 marks</strong></div>
+      <div class="stat">Written selected<strong id="chosen">0 / 4</strong></div>
+    </div>
+    <div class="bar controls" style="margin-top:15px">
+      <button class="button" id="start" onclick="startExam()">Start 3-hour examination</button>
+      <button class="button secondary" onclick="saveNow()">Save progress</button>
+      <button class="button secondary" onclick="exportAnswers()">Export answers</button>
+      <button class="button danger" onclick="resetExam()">Reset attempt</button>
+    </div>
+    <p class="small muted" id="status">You can read questions before starting. Your answers are stored in this browser when available.</p>
+    <div class="warning"><b>Important:</b> This is an original National Prediction practice examination targeting Distinction-level mastery across all 13 chapters of the 2024–2025 Myanmar DME Grade 12 Physics curriculum. Section A is auto-marked; Section B provides complete worked solutions and a best-4-of-6 self-marking calculator. The exam timer starts when you press Start.</div>
+  </section>
+
+  <section class="card" id="sectionA">
+    <h2>SECTION (A) — Answer ALL questions (40 marks)</h2>
+    <h3>1. True or False (10 marks)</h3>
+    <div id="tf"></div>
+    <h3>2. Fill in the blanks (15 marks)</h3>
+    <div id="fill"></div>
+    <h3>3. Choose the correct answer (15 marks)</h3>
+    <div id="mcq"></div>
+  </section>
+
+  <section class="card" id="sectionB">
+    <h2>SECTION (B) — Answer any FOUR questions (60 marks)</h2>
+    <p>Select exactly four of the six numbered questions (Q4–Q9). Each contains parts (a) [7 marks] and (b) [8 marks] for 15 marks per question. Written answers are self-marked against step-by-step worked solutions after submission (best 4 of 6 counted).</p>
+    <div id="written"></div>
+  </section>
+
+  <section class="card" id="result">
+    <h2>Submit and review</h2>
+    <p>Section A is automatically graded out of 40. For Section B, compare your notebook solutions with the worked model answers and enter your self-assessed marks (0–15 per question); the best 4 of 6 scores are totaled out of 60.</p>
+    <div class="bar controls">
+      <button class="button" id="submit" onclick="submitExam()">Submit examination</button>
+      <button class="button secondary" onclick="window.print()">Print questions</button>
+    </div>
+    <div id="results"></div>
+  </section>
+
+  <section class="card">
+    <h2>About this mock examination</h2>
+    <p>Mock Examination 007 (National Prediction B — Distinction) contains 100% fresh questions across Chapters 1–13 designed to test Distinction-level problem solving: rotational kinematics with total linear acceleration, conical pendulum dynamics, capillary rise, solar PV array sizing, Fourier conduction & Stefan–Boltzmann radiation, spherical sound intensity & moving-observer Doppler shifts, astronomical telescope adjustments, diffraction grating maximum order, mixed capacitor networks, multi-cell power efficiency, AC generators, Boolean logic truth tables, relativistic time dilation, and nuclear mass-defect energy.</p>
+    <p><a href="../index.html">Return to eight-paper examination dashboard</a></p>
+  </section>
+
+  <footer class="small muted">Offline practice suite • Physics Mock Examination 007 — National Prediction B • 2024–2025 DME Blueprint.</footer>
+</main>
+<script>
+const DATA={
+  "tf":[
+    ["If a rotating rigid wheel has constant non-zero angular acceleration, the linear speed of a point on its rim increases linearly with time.",true,"v = rω = r(ω₀ + αt), which increases linearly with time t when α is constant."],
+    ["For a conical pendulum swinging in a horizontal circle, the vertical component of string tension balances the weight of the bob.",true,"T cosθ = mg maintains vertical equilibrium while T sinθ supplies centripetal force."],
+    ["According to Stokes' law, the viscous drag force on a small sphere falling through a fluid is inversely proportional to its speed.",false,"Stokes' law gives F_v = 6πηrv, which is directly proportional to speed v."],
+    ["Burning fossil fuels releases carbon dioxide, which enhances the greenhouse effect and contributes to global warming.",true,"Excess atmospheric CO₂ absorbs outgoing infrared radiation and warms the lower atmosphere."],
+    ["In an isothermal expansion of an ideal gas, the internal energy of the gas remains constant and the heat absorbed equals the work done by the gas.",true,"At constant temperature ΔU = 0 for an ideal gas, so Q = ΔU + W = W."],
+    ["At the same temperature, the speed of sound in dry air is greater than the speed of sound in steel.",false,"Sound travels much faster in solids such as steel (~5000 m/s) than in gases such as air (~340 m/s)."],
+    ["In a refracting astronomical telescope in normal adjustment, the distance between the objective and eyepiece lenses equals the sum of their focal lengths.",true,"In normal adjustment (final image at infinity), tube length L = f_o + f_e."],
+    ["Decreasing the slit separation d in Young's double-slit experiment decreases the fringe spacing on the screen.",false,"Since β = λD/d, decreasing slit separation d increases the fringe spacing β."],
+    ["Connecting capacitors in parallel increases the equivalent capacitance because the effective plate area is increased.",true,"C_eq = C₁ + C₂ + …, which is always greater than any individual capacitance."],
+    ["According to Einstein's special theory of relativity, the measured length of an object moving at relativistic speed is shorter along its direction of motion than its proper length.",true,"Length contraction gives L = L₀/γ < L₀ along the direction of relative motion."]
+  ],
+  "fill":[
+    ["One complete revolution is equal to ______ radians.",["2π","2pi","2 pi","6.28","6.283"],"A full circle of 360° equals 2π radians."],
+    ["The gravitational force between a planet and a satellite provides the ______ force that keeps the satellite in circular orbit.",["centripetal"],"Gravitational attraction acts radially inward as the centripetal force."],
+    ["The constant maximum velocity reached by a small sphere falling through a viscous fluid when net force becomes zero is called ______ velocity.",["terminal"],"Terminal velocity occurs when viscous drag plus buoyancy balances weight."],
+    ["The SI unit of solar irradiance (intensity of solar radiation) is ______.",["w/m²","w/m2","watt per square metre","watt per square meter","w m⁻²","w m-2","w m^-2"],"Irradiance is power per unit area, measured in W/m²."],
+    ["The mode of heat transfer that can occur through a vacuum without requiring any material medium is ______.",["radiation","thermal radiation"],"Thermal radiation propagates as electromagnetic waves through vacuum."],
+    ["Sound waves with frequencies above 20 kHz are known as ______.",["ultrasound","ultrasonic waves","ultrasonic"],"Ultrasound lies above the upper human hearing limit of 20 kHz."],
+    ["The ability of the human eye lens to adjust its focal length to focus on objects at different distances is called ______.",["accommodation"],"Ciliary muscles change the eye lens curvature during accommodation."],
+    ["A glass plate ruled with thousands of closely spaced parallel lines per centimetre used to measure light wavelengths is called a diffraction ______.",["grating"],"A diffraction grating produces sharp principal maxima satisfying d sinθ = mλ."],
+    ["When an isolated charged capacitor has a dielectric inserted between its plates, its potential difference ______.",["decreases","falls","drops","reduces"],"With Q constant and C increasing to κC₀, V = Q/C decreases by a factor of κ."],
+    ["The rate of heat production in a conductor of resistance R carrying steady current I is given by P = ______ (in terms of I and R).",["i²r","i2r","i^2r","i^2 r"],"Joule heating power is P = I²R."],
+    ["The law stating that the direction of an induced current always opposes the change in magnetic flux producing it is ______ law.",["lenz's","lenz","lenzs"],"Lenz's law expresses energy conservation in electromagnetic induction."],
+    ["A generator converts mechanical energy into ______ energy.",["electrical","electric"],"An electric generator uses electromagnetic induction to convert mechanical work into electrical energy."],
+    ["A ______ is a semiconductor component whose resistance decreases markedly as temperature increases (type NTC).",["thermistor","ntc thermistor"],"An NTC (negative temperature coefficient) thermistor decreases resistance with rising temperature."],
+    ["In digital electronics, a ______ gate produces output 1 whenever at least one of its inputs is 1.",["or"],"An OR gate outputs 1 if any input is 1."],
+    ["The combining of two light atomic nuclei to form a heavier nucleus with the release of energy is called nuclear ______.",["fusion"],"Nuclear fusion powers the Sun and stars by fusing light nuclei."]
+  ],
+  "mcq":[
+    ["A wheel of radius 0.25 m rotates at 20 rad/s. The centripetal acceleration of a point on its rim is:",["5.0 m/s²","100 m/s²","400 m/s²"],1,"a_c = rω² = 0.25 × 20² = 100 m/s²."],
+    ["If the speed of a car going around a circular curve of fixed radius is doubled, the centripetal force required becomes:",["twice as large","four times as large","half as large"],1,"Since F_c = mv²/r ∝ v², doubling v quadruples F_c."],
+    ["A soap bubble of radius r has surface tension γ. The excess pressure inside the soap bubble compared to outside air is:",["2γ/r","4γ/r","γ/r"],1,"A soap bubble has two liquid–air surfaces (inner and outer), giving ΔP = 4γ/r."],
+    ["A solar panel of area 2.0 m² receives solar irradiance of 800 W/m² and operates at 20% efficiency. Its electrical power output is:",["160 W","320 W","1600 W"],1,"P_out = η I A = 0.20 × 800 × 2.0 = 320 W."],
+    ["In a thermodynamic process, a gas absorbs 500 J of heat and does 180 J of external work. The change in internal energy ΔU of the gas is:",["+320 J","+680 J","−320 J"],0,"By the First Law, ΔU = Q − W = 500 − 180 = +320 J."],
+    ["The speed of sound in air at 0 °C is 331 m/s. When the frequency of a sound wave in air is doubled at constant temperature, its wavelength becomes:",["doubled","unchanged","halved"],2,"Wave speed v = fλ stays constant at fixed temperature, so doubling f halves λ."],
+    ["An astronomical telescope has an objective of focal length 100 cm and an eyepiece of focal length 5.0 cm. Its angular magnification in normal adjustment is:",["20","95","105"],0,"M = f_o / f_e = 100 / 5.0 = 20."],
+    ["A diffraction grating has 500 lines per millimetre. Its grating spacing d is:",["2.0 × 10⁻⁶ m","5.0 × 10⁻⁴ m","2.0 × 10⁻³ m"],0,"d = 10⁻³ m / 500 = 2.0 × 10⁻⁶ m."],
+    ["A 10 μF capacitor is charged to 100 V. The electrostatic energy stored in it is:",["0.050 J","0.10 J","0.50 J"],0,"U = ½CV² = 0.5 × 10×10⁻⁶ × 100² = 0.050 J."],
+    ["Two cells each of emf 1.5 V and internal resistance 0.5 Ω are connected in series with a 5.0 Ω resistor. The current in the circuit is:",["0.25 A","0.50 A","0.60 A"],1,"E_tot = 3.0 V, r_tot = 1.0 Ω, so I = 3.0 / (5.0 + 1.0) = 0.50 A."],
+    ["An ideal transformer has 400 primary turns and 100 secondary turns. If 240 V AC is applied to the primary, the secondary voltage is:",["60 V","120 V","960 V"],0,"V_s = V_p (N_s/N_p) = 240 × (100/400) = 60 V."],
+    ["A flat loop of area 0.050 m² lies perpendicular to a 0.60 T uniform magnetic field. The magnetic flux through the loop is:",["0.0030 Wb","0.030 Wb","12 Wb"],1,"Normal is parallel to B (θ = 0°), so Φ_B = BA cos 0° = 0.60 × 0.050 = 0.030 Wb."],
+    ["Which Boolean expression corresponds to De Morgan's theorem for the complement of (A + B)?",["Ā · B̄","Ā + B̄","A · B"],0,"De Morgan's theorem states that (A + B)' = A' · B'."],
+    ["A radioactive isotope has a half-life of 6.0 hours. Starting with 80 g, the mass remaining undecayed after 18 hours is:",["20 g","10 g","5.0 g"],1,"18 / 6.0 = 3 half-lives; remaining mass = 80 / 2³ = 10 g."],
+    ["A spacecraft travels past Earth at speed v = 0.60c. The Lorentz factor γ = 1/√(1 − v²/c²) is:",["0.80","1.25","1.67"],1,"γ = 1/√(1 − 0.36) = 1/√0.64 = 1/0.80 = 1.25."]
+  ],
+  "written":[
+    ["4(a)","7 marks","Write the three equations of rotational motion for constant angular acceleration and state the relation between linear acceleration components (a_T, a_c) and rotational quantities (α, ω). A grinding wheel of radius 0.20 m starts from rest and accelerates uniformly at 4.0 rad/s² for 5.0 s. Calculate (i) its final angular velocity, (ii) the total angle turned in radians and revolutions, and (iii) the magnitude of the total linear acceleration of a point on its rim at t = 2.0 s.","Rotational equations (constant α): ω = ω₀ + αt; θ = ω₀t + ½αt²; ω² = ω₀² + 2αθ. Linear components: tangential acceleration a_T = rα and centripetal acceleration a_c = rω², with total acceleration a = √(a_T² + a_c²). Calculation (ω₀ = 0, α = 4.0 rad/s², r = 0.20 m): (i) ω = 0 + 4.0 × 5.0 = 20.0 rad/s. (ii) θ = 0 + 0.5 × 4.0 × 5.0² = 50.0 rad; revolutions = 50.0 / (2π) = 7.96 rev. (iii) At t = 2.0 s: ω(2) = 4.0 × 2.0 = 8.0 rad/s; a_T = 0.20 × 4.0 = 0.80 m/s²; a_c = 0.20 × 8.0² = 12.80 m/s²; a = √(0.80² + 12.80²) = √(0.64 + 163.84) = √164.48 = 12.82 m/s².","Three equations & a_T, a_c relations (2); (i) ω = 20.0 rad/s (1); (ii) θ = 50.0 rad & 7.96 rev (2); (iii) a_T, a_c & resultant a = 12.82 m/s² (2)."],
+    ["4(b)","8 marks","Explain the forces acting on a conical pendulum bob moving in a horizontal circle with a free-body diagram description, and derive tan θ = v²/(rg). A 0.50 kg bob is attached to a 1.20 m string and whirled as a conical pendulum such that the string makes an angle of 30° with the vertical (g = 9.8 m/s²). Calculate (i) the radius r of the circular path, (ii) the tension T in the string, (iii) the speed v of the bob, and (iv) the period of revolution.","Two forces act on the bob: downward weight mg and string tension T directed along the string at angle θ to the vertical. Resolving T: vertical component T cosθ = mg (zero vertical acceleration) and horizontal component T sinθ = mv²/r (supplies centripetal force). Dividing gives tan θ = v²/(rg). Calculation (m = 0.50 kg, L = 1.20 m, θ = 30°): (i) r = L sin 30° = 1.20 × 0.5 = 0.60 m. (ii) T = mg / cos 30° = (0.50 × 9.8) / 0.86603 = 5.66 N. (iii) v = √(rg tan 30°) = √(0.60 × 9.8 × 0.57735) = √3.3948 = 1.84 m/s. (iv) Period T_rev = 2πr / v = (2π × 0.60) / 1.8425 = 2.05 s.","Force diagram description & derivation of tan θ = v²/(rg) (3); (i) r = 0.60 m (1); (ii) T = 5.66 N (1.5); (iii) v = 1.84 m/s (1.5); (iv) period 2.05 s (1)."],
+    ["5(a)","7 marks","Define surface tension and coefficient of viscosity, stating their SI units. Explain capillary rise of water in a clean glass tube. A clean glass capillary tube of internal radius 0.40 mm is dipped vertically into pure water (surface tension γ = 0.0728 N/m, density ρ = 1000 kg/m³, contact angle θ = 0°, g = 9.8 m/s²). Calculate (i) the height h to which water rises in the tube, and (ii) the pressure difference across the curved meniscus.","Surface tension γ = F/l is the tangential force per unit length acting along the liquid surface (SI unit: N/m). Coefficient of viscosity η is the ratio of tangential shear stress to velocity gradient in a flowing fluid (SI unit: Pa·s or N·s/m²). Capillary rise occurs because adhesive forces between water and clean glass exceed cohesive forces within water, creating a concave meniscus whose upward surface-tension force lifts the water column until balanced by its weight. Calculation: (i) h = 2γ cosθ / (ρgr) = (2 × 0.0728 × 1) / (1000 × 9.8 × 0.40×10⁻³) = 0.1456 / 3.92 = 0.03714 m = 3.71 cm. (ii) ΔP = 2γ/r = 0.1456 / 0.00040 = 364 Pa (also ρgh = 364 Pa).","Two definitions with SI units & capillary rise explanation (3); (i) h = 3.71 cm (2); (ii) ΔP = 364 Pa (2)."],
+    ["5(b)","8 marks","Explain how a photovoltaic solar cell converts sunlight into electricity, and compare solar photovoltaic power with biomass energy in terms of renewability and environmental impact. A school installs a solar photovoltaic array of total area 40 m² with conversion efficiency 18%. On a clear day, the average solar irradiance is 750 W/m² for 6.0 hours. (i) Calculate the electrical power output of the array in kW. (ii) Calculate the daily electrical energy generated in kWh and in MJ. (iii) If electricity costs 150 MMK per kWh, find the daily savings.","In a photovoltaic p–n junction silicon cell, incident photons with sufficient energy free electrons from atoms, creating electron–hole pairs; the built-in junction electric field separates these charges across the junction, producing a DC voltage and current through an external circuit. Comparison: both solar PV and biomass are renewable. Solar PV emits no greenhouse gases during operation (though panel manufacturing uses energy/materials) and requires no fuel; biomass is approximately carbon-neutral only when sustainably replanted, and burning biomass releases smoke/particulates and requires agricultural land/water. Calculation: (i) P_in = I A = 750 × 40 = 30,000 W = 30 kW; P_out = η P_in = 0.18 × 30,000 = 5400 W = 5.40 kW. (ii) E = 5.40 kW × 6.0 h = 32.4 kWh; in MJ: E = 32.4 × 3.6 = 116.64 MJ. (iii) Daily savings = 32.4 × 150 = 4860 MMK.","PV working principle & solar vs biomass comparison (3); (i) P_out = 5.40 kW (2); (ii) E = 32.4 kWh & 116.64 MJ (2); (iii) savings = 4860 MMK (1)."],
+    ["6(a)","7 marks","State the law of thermal conduction (Fourier's law) and the Stefan–Boltzmann law of thermal radiation. Distinguish between conduction and radiation. (i) A glass window pane of area 1.5 m² and thickness 6.0 mm has thermal conductivity κ = 0.80 W/(m·K). If the inside surface is at 24 °C and the outside surface is at 34 °C, calculate the rate of heat conduction through the glass. (ii) A blackbody sphere of surface area 0.20 m² is heated to 727 °C (e = 1, σ = 5.67 × 10⁻⁸ W/(m²·K⁴)). Calculate its rate of thermal radiation.","Thermal conduction: H = κA(T₂ − T₁)/l (rate of heat flow is proportional to area and temperature gradient). Stefan–Boltzmann law: H = eσAT⁴ (radiant power is proportional to the fourth power of absolute temperature). Distinction: conduction requires a material medium and transfers heat via molecular collisions/free electrons, whereas radiation transfers heat via electromagnetic waves and travels through vacuum. Calculation: (i) H_cond = 0.80 × 1.5 × (34 − 24) / 0.0060 = 12 / 0.0060 = 2000 W (2.0 kW). (ii) T = 727 + 273 = 1000 K; H_rad = 1 × 5.67×10⁻⁸ × 0.20 × (1000)⁴ = 5.67×10⁻⁸ × 0.20 × 10¹² = 11,340 W (11.34 kW).","Both laws & conduction vs radiation distinction (3); (i) H_cond = 2000 W (2); (ii) T = 1000 K & H_rad = 11,340 W (2)."],
+    ["6(b)","8 marks","Define sound intensity and sound intensity level, and explain why echoes are not distinctly heard in small rooms. (i) A loudspeaker radiates sound uniformly in all directions with acoustic power 0.40 W. Calculate the sound intensity and sound intensity level at a distance of 5.0 m from the speaker (I₀ = 1.0 × 10⁻¹² W/m²). (ii) A train moving at 30 m/s blows a 500 Hz whistle while approaching a car travelling at 20 m/s toward the train (v = 340 m/s). Find the frequency heard by the car driver.","Sound intensity I = P/A is the sound power passing perpendicularly through unit area (W/m²). Sound intensity level β = 10 log₁₀(I/I₀) is a logarithmic scale measured in decibels (dB). Distinct echoes require a time delay of at least ~0.1 s (minimum reflecting distance ≈ 17 m in air); in small rooms the reflected sound returns in less than 0.1 s and blends with the original sound as reverberation. Calculation: (i) I = P / (4πr²) = 0.40 / (4π × 5.0²) = 0.40 / (100π) = 1.273 × 10⁻³ W/m². β = 10 log₁₀(1.2732×10⁻³ / 1.0×10⁻¹²) = 10 log₁₀(1.2732×10⁹) = 91.05 dB. (ii) Both source and observer move toward each other: f' = f [(v + v_o) / (v − v_s)] = 500 × [(340 + 20) / (340 − 30)] = 500 × (360 / 310) = 580.65 Hz.","Definitions & echo/small-room explanation (3); (i) I = 1.273 × 10⁻³ W/m² & β = 91.05 dB (3); (ii) Doppler substitution & f' = 580.65 Hz (2)."],
+    ["7(a)","7 marks","Describe the ray path of a refracting astronomical telescope in normal adjustment, and state the difference between the objective lens of a compound microscope and that of an astronomical telescope. An astronomical telescope in normal adjustment has an objective focal length of 120 cm and an eyepiece focal length of 4.0 cm. (i) Calculate its angular magnification and tube length. (ii) If the eyepiece is adjusted so the final image is formed at the near point D = 25 cm, calculate the new distance between the eyepiece and the intermediate image.","In normal adjustment, parallel rays from a distant object pass through the convex objective to form a real, inverted intermediate image at the objective's focal plane, which coincides with the eyepiece's front focal plane; rays emerge parallel from the eyepiece so the final virtual, inverted image is at infinity. Difference: a microscope objective has a very short focal length and small aperture, whereas an astronomical telescope objective has a long focal length and large aperture to collect faint light. Calculation: (i) M = f_o / f_e = 120 / 4.0 = 30; L = f_o + f_e = 120 + 4.0 = 124 cm. (ii) For the eyepiece forming a virtual image at v_e = −25 cm with f_e = +4.0 cm: 1/u_e = 1/f_e − 1/v_e = 1/4.0 − 1/(−25) = 29/100 ⇒ u_e = 100/29 = 3.45 cm (new tube length = 123.45 cm).","Ray path description & microscope vs telescope objective comparison (3); (i) M = 30 & L = 124 cm (2); (ii) lens equation with sign convention & u_e = 3.45 cm (2)."],
+    ["7(b)","8 marks","Explain why a diffraction grating produces sharper and brighter maxima than a double slit, and state the grating equation defining each symbol. Monochromatic light of wavelength 589 nm strikes a diffraction grating ruled with 400 lines per millimetre at normal incidence. Calculate (i) the grating spacing d, (ii) the angular positions θ₁ and θ₂ of the first-order and second-order bright maxima, and (iii) the highest order of bright maximum observable with this grating.","A diffraction grating has thousands of equally spaced slits; constructive interference from many slits concentrates far more light intensity into principal maxima while even tiny deviations from the exact condition cause waves from many slits to cancel, making maxima much sharper and narrower than in a double slit. Grating equation: d sinθ = mλ, where d is grating spacing, θ is diffraction angle, m = 0, 1, 2, … is the order of maximum, and λ is wavelength. Calculation: (i) d = 10⁻³ m / 400 = 2.50 × 10⁻⁶ m (2.50 μm). (ii) sin θ₁ = 1 × 589×10⁻⁹ / 2.50×10⁻⁶ = 0.2356 ⇒ θ₁ = 13.63°; sin θ₂ = 2 × 0.2356 = 0.4712 ⇒ θ₂ = 28.11°. (iii) Maximum order requires sin θ ≤ 1 ⇒ m_max ≤ d/λ = 2.50×10⁻⁶ / 589×10⁻⁹ = 4.244, so the highest observable order is m = 4.","Sharpness/brightness explanation & grating equation (2); (i) d = 2.50 × 10⁻⁶ m (2); (ii) θ₁ = 13.63° & θ₂ = 28.11° (2); (iii) d/λ = 4.24 & m_max = 4 (2)."],
+    ["8(a)","7 marks","Explain what happens to the capacitance, charge, voltage, and stored energy of a parallel-plate capacitor when a dielectric slab is inserted while the capacitor remains connected to a constant-voltage battery. A 6.0 μF capacitor and a 12.0 μF capacitor are connected in parallel, and this parallel combination is connected in series with a 9.0 μF capacitor across a 90 V battery. Calculate (i) the equivalent capacitance of the network, (ii) the total charge drawn from the battery, and (iii) the potential difference across the 9.0 μF capacitor and across the parallel branch.","While connected to a constant-voltage battery: voltage V remains constant; capacitance increases by factor κ (C = κC₀); charge increases by factor κ (Q = CV = κQ₀) as the battery supplies additional charge; stored energy U = ½CV² also increases by factor κ. Calculation: Parallel branch C_p = 6.0 + 12.0 = 18.0 μF. (i) Series with 9.0 μF: 1/C_eq = 1/18.0 + 1/9.0 = 3/18.0 = 1/6.0 ⇒ C_eq = 6.00 μF. (ii) Q_total = C_eq V = 6.00 × 90 = 540 μC. (iii) V_9 = Q_total / 9.0 = 540 / 9.0 = 60.0 V; V_p = 90 − 60.0 = 30.0 V (check: Q_p = 18.0 × 30.0 = 540 μC).","Effect of dielectric on C, Q, V, U at constant V (3); (i) C_eq = 6.00 μF (2); (ii) Q = 540 μC & (iii) V_9 = 60.0 V, V_p = 30.0 V (2)."],
+    ["8(b)","8 marks","Define kilowatt-hour (kWh) and explain why domestic appliances are connected in parallel rather than in series. Four identical cells, each of emf 1.5 V and internal resistance 0.40 Ω, are connected in series to supply a 6.4 Ω heating coil. Calculate (i) the total emf and total internal resistance, (ii) the circuit current and terminal potential difference across the battery, (iii) the useful power delivered to the 6.4 Ω coil and the power dissipated inside the cells, and (iv) the efficiency of power transfer to the load.","One kilowatt-hour (1 kWh = 3.6 × 10⁶ J) is the electrical energy consumed by a 1 kW appliance operating for 1 hour. Domestic appliances are wired in parallel so that every appliance receives the full rated mains voltage, can be switched on/off independently, and a fault in one appliance does not cut off the others. Calculation: (i) E_tot = 4 × 1.5 = 6.0 V; r_tot = 4 × 0.40 = 1.60 Ω. (ii) I = E_tot / (R + r_tot) = 6.0 / (6.4 + 1.60) = 6.0 / 8.0 = 0.75 A; V_term = I R = 0.75 × 6.4 = 4.80 V (or E_tot − I r_tot = 6.0 − 1.20 = 4.80 V). (iii) P_load = I²R = 0.75² × 6.4 = 3.60 W; P_int = I²r_tot = 0.75² × 1.60 = 0.90 W. (iv) η = P_load / (P_load + P_int) = 3.60 / 4.50 = 0.80 = 80.0%.","Definition of kWh & parallel wiring reasons (2); (i) E = 6.0 V, r = 1.60 Ω (1); (ii) I = 0.75 A, V = 4.80 V (2); (iii) P_load = 3.60 W, P_int = 0.90 W (2); (iv) η = 80.0% (1)."],
+    ["9(a)","7 marks","State the operating principle of an AC generator and explain two ways to increase its peak induced emf. (i) A circular generator coil of 250 turns and area 0.040 m² rotates at 50 revolutions per second in a uniform magnetic field of 0.15 T. Calculate its angular frequency ω, peak induced emf ε₀, and rms emf ε_rms. (ii) Construct the truth table for the Boolean expression Y = (A · B) + B̄ and identify which input combinations give Y = 1.","An AC generator works on Faraday's law of electromagnetic induction: rotating a conducting coil in a magnetic field continuously changes the magnetic flux linkage Φ = NBA cos(ωt), inducing a sinusoidal alternating emf ε = NBAω sin(ωt). Ways to increase peak emf ε₀ = NBAω: increase number of turns N, use a stronger magnetic field B, increase coil area A, or rotate the coil faster (higher ω) (any two). Calculation: (i) ω = 2πf = 2π(50) = 100π = 314.16 rad/s; ε₀ = NBAω = 250 × 0.15 × 0.040 × 314.159 = 150π = 471.24 V; ε_rms = ε₀/√2 = 471.24 / 1.4142 = 333.22 V. (ii) Truth table for Y = (A·B) + B̄: (A=0,B=0)→0+1=1; (A=0,B=1)→0+0=0; (A=1,B=0)→0+1=1; (A=1,B=1)→1+0=1. Thus Y = 1 for (0,0), (1,0), and (1,1).","AC generator principle & two ways to raise ε₀ (2); (i) ω = 314.16 rad/s, ε₀ = 471.24 V, ε_rms = 333.22 V (3); (ii) full 4-row truth table & identification of Y = 1 states (2)."],
+    ["9(b)","8 marks","State Einstein's two postulates of special relativity and explain the meaning of proper time and proper length. (i) An unstable subatomic particle has a proper lifetime of 2.20 μs when at rest and travels at speed v = 0.80c relative to a laboratory. Calculate the Lorentz factor γ, the lifetime measured by laboratory observers, and the distance the particle travels in the laboratory before decaying (c = 3.0 × 10⁸ m/s). (ii) In a nuclear fission reaction, a mass defect of 0.20 u occurs (1 u = 1.66 × 10⁻²⁷ kg). Calculate the energy released in joules and in MeV (1 MeV = 1.60 × 10⁻¹³ J).","Postulates: (1) The laws of physics have the same form in all inertial frames of reference. (2) The speed of light in vacuum c is the same for all inertial observers regardless of the motion of source or observer. Proper time Δt₀ is the time interval measured by a clock at rest relative to two events at the same location; proper length L₀ is the length of an object measured in its own rest frame. Calculation: (i) γ = 1/√(1 − v²/c²) = 1/√(1 − 0.64) = 1/0.60 = 5/3 = 1.667. Dilated lifetime Δt = γ Δt₀ = (5/3) × 2.20 μs = 3.667 μs (3.667 × 10⁻⁶ s). Distance d = v Δt = (0.80 × 3.0×10⁸) × 3.6667×10⁻⁶ = 2.40×10⁸ × 3.6667×10⁻⁶ = 880 m. (ii) Δm = 0.20 × 1.66×10⁻²⁷ = 3.32 × 10⁻²⁸ kg; E = Δm c² = 3.32×10⁻²⁸ × (3.0×10⁸)² = 2.988 × 10⁻¹¹ J; E_MeV = 2.988×10⁻¹¹ / 1.60×10⁻¹³ = 186.75 MeV.","Two postulates & proper time/length definitions (3); (i) γ = 1.667, Δt = 3.667 μs & d = 880 m (3); (ii) E = 2.988 × 10⁻¹¹ J & 186.75 MeV (2)."]
+  ]
+};
+const KEY='mm_g12_physics_mock007';
+let state={answers:{},selected:[],startedAt:null,deadline:null,submitted:false,marks:{}};
+let ticker=null;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object')state={...state,...d}}catch(e){}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function saveNow(){collect();persist();document.getElementById('status').textContent='Progress saved locally (if browser storage is available).'}
+function collect(){document.querySelectorAll('input[data-answer],textarea[data-answer]').forEach(el=>{if(el.type==='radio'){if(el.checked)state.answers[el.dataset.answer]=el.value}else state.answers[el.dataset.answer]=el.value});state.selected=Array.from(document.querySelectorAll('input[data-select]:checked')).map(x=>x.value);persist()}
+function render(){
+  document.getElementById('tf').innerHTML=DATA.tf.map((q,i)=>`<div class="q"><b>1(${i+1}). ${esc(q[0])}</b><div class="opts"><label><input type="radio" name="t${i}" data-answer="t${i}" value="true"> True</label><label><input type="radio" name="t${i}" data-answer="t${i}" value="false"> False</label></div><div id="ft${i}"></div></div>`).join('');
+  document.getElementById('fill').innerHTML=DATA.fill.map((q,i)=>`<div class="q"><label for="f${i}"><b>2(${i+1}).</b> ${esc(q[0])}</label><input type="text" id="f${i}" data-answer="f${i}" placeholder="Type missing word(s)" autocomplete="off"><div id="ff${i}"></div></div>`).join('');
+  document.getElementById('mcq').innerHTML=DATA.mcq.map((q,i)=>`<div class="q"><b>3(${i+1}). ${esc(q[0])}</b><div class="opts">${q[1].map((o,j)=>`<label><input type="radio" name="m${i}" data-answer="m${i}" value="${j}"> ${'ABC'[j]}. ${esc(o)}</label>`).join('')}</div><div id="fm${i}"></div></div>`).join('');
+  const w=[];
+  for(let k=4;k<=9;k++){
+    const entries=DATA.written.filter(x=>x[0].startsWith(k+'('));
+    w.push(`<div class="card" style="box-shadow:none"><label><input type="checkbox" data-select value="${k}" onchange="updateChosen()"> <b>Question ${k} — Select this question (15 marks)</b></label>${entries.map(x=>`<div class="q"><span class="badge">${x[0]} • ${x[1]}</span><p>${esc(x[2])}</p><p class="small muted">Write your answer, equations and diagrams in your notebook. / စာရွက်ပေါ်တွင် ဖြေဆိုပါ။</p><div class="rubric hidden" id="rw${x[0]}"><b>Worked model answer</b><p>${esc(x[3])}</p><b>Marking points (15-mark rubric breakdown)</b><p>${esc(x[4])}</p></div></div>`).join('')}</div>`);
+  }
+  document.getElementById('written').innerHTML=w.join('');
+  for(const [k,v] of Object.entries(state.answers)){const els=document.querySelectorAll(`[data-answer="${CSS.escape(k)}"]`);els.forEach(el=>{if(el.type==='radio')el.checked=el.value===v;else el.value=v})}
+  document.querySelectorAll('input[data-select]').forEach(el=>el.checked=state.selected.includes(el.value));
+  document.querySelectorAll('input[data-answer],textarea[data-answer]').forEach(el=>el.addEventListener('change',saveNow));
+  document.querySelectorAll('textarea[data-answer],input[type=text][data-answer]').forEach(el=>el.addEventListener('input',()=>{state.answers[el.dataset.answer]=el.value;persist()}));
+  updateChosen();
+  if(state.submitted)showResults();
+  if(state.startedAt&&!state.submitted){document.getElementById('start').disabled=true;tick();ticker=setInterval(tick,1000)}
+}
+function updateChosen(){state.selected=Array.from(document.querySelectorAll('input[data-select]:checked')).map(x=>x.value);document.getElementById('chosen').textContent=state.selected.length+' / 4';document.querySelectorAll('input[data-select]').forEach(x=>x.disabled=!x.checked&&state.selected.length>=4);persist()}
+function startExam(){if(state.startedAt||state.submitted)return;state.startedAt=Date.now();state.deadline=state.startedAt+3*3600*1000;persist();document.getElementById('start').disabled=true;ticker=setInterval(tick,1000);tick()}
+function tick(){if(!state.deadline)return;const sec=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));document.getElementById('clock').textContent=[Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':');if(sec===0&&!state.submitted){clearInterval(ticker);collect();state.submitted=true;persist();showResults();document.getElementById('status').textContent='Time expired. Answers have been submitted.'}}
+function normalize(s){return String(s||'').normalize("NFKC").toLowerCase().trim().replace(/[.]$/,'').replace(/\s+/g,' ').replace(/²/g,'2').replace(/⁻/g,'-').replace(/\s*\/\s*/g,'/')}
+function gradeA(){let t=0,f=0,m=0;DATA.tf.forEach((q,i)=>{if(state.answers['t'+i]===String(q[1]))t++});DATA.fill.forEach((q,i)=>{if(q[1].some(x=>normalize(x)===normalize(state.answers['f'+i])))f++});DATA.mcq.forEach((q,i)=>{if(state.answers['m'+i]===String(q[2]))m++});return {t,f,m,total:t+f+m}}
+function submitExam(){if(state.submitted)return;collect();if(state.selected.length!==4&&!confirm('Fewer than four written questions selected. Submit Section A anyway? (You can still self-mark any of Q4–Q9 using the Best 4 of 6 calculator.)'))return;if(!confirm('Submit this attempt? Objective answers and Section B worked solutions will be revealed.'))return;collect();state.submitted=true;persist();clearInterval(ticker);showResults();document.getElementById('result').scrollIntoView({behavior:'smooth'})}
+function showResults(){
+  const g=gradeA();
+  document.getElementById('results').innerHTML=`<div class="paper" style="margin:15px 0"><div class="stat">True/False<strong>${g.t}/10</strong></div><div class="stat">Fill blanks<strong>${g.f}/15</strong></div><div class="stat">MCQ<strong>${g.m}/15</strong></div><div class="stat">Section A<strong>${g.total}/40</strong></div></div><p><b>Section B (Best 4 of 6 calculator):</b> Compare your notebook answers with the worked solutions above and enter your self-assessed mark (0–15) per question.</p><div id="markinputs"></div><div class="stat" id="overall"></div><button class="button secondary" onclick="exportAnswers()" style="margin-top:10px">Download result and answers</button>`;
+  for(let i=0;i<10;i++){const q=DATA.tf[i],correct=state.answers['t'+i]===String(q[1]);document.getElementById('ft'+i).innerHTML=`<div class="feedback ${correct?'good':'bad'}">${correct?'✓ Correct':'✗ Incorrect or unanswered'} — ${correct?'1/1':'0/1'} — Expected: ${q[1]?'True':'False'}. ${esc(q[2])}</div>`}
+  for(let i=0;i<15;i++){const q=DATA.fill[i],correct=q[1].some(x=>normalize(x)===normalize(state.answers['f'+i]));document.getElementById('ff'+i).innerHTML=`<div class="feedback ${correct?'good':'bad'}">${correct?'✓ Correct':'✗ Incorrect or unanswered'} — ${correct?'1/1':'0/1'} — Expected: ${esc(q[1][0])}. ${esc(q[2])}</div>`}
+  for(let i=0;i<15;i++){const q=DATA.mcq[i],correct=state.answers['m'+i]===String(q[2]);document.getElementById('fm'+i).innerHTML=`<div class="feedback ${correct?'good':'bad'}">${correct?'✓ Correct':'✗ Incorrect or unanswered'} — ${correct?'1/1':'0/1'} — Expected: ${'ABC'[q[2]]}. ${esc(q[1][q[2]])}. ${esc(q[3])}</div>`}
+  document.querySelectorAll('.rubric').forEach(x=>x.classList.remove('hidden'));
+  const keysToMark=state.selected.length===4?state.selected:['4','5','6','7','8','9'];
+  document.getElementById('markinputs').innerHTML=keysToMark.map(k=>`<label class="q">Question ${k}: <input type="number" min="0" max="15" step="0.5" value="${state.marks[k]??''}" data-mark="${k}" style="width:90px" onchange="updateMarks()"> / 15</label>`).join('');
+  const summary=document.createElement('div');
+  summary.className='stat';
+  summary.innerHTML=`<strong>Automatic score: ${g.total}/40 (${(g.total/40*100).toFixed(1)}%)</strong><p>${g.total} correct; ${40-g.total} incorrect or unanswered. Section B is self-assessed (best 4 of 6 counted).</p>`;
+  document.getElementById('results').prepend(summary);
+  updateMarks();
+  document.getElementById('submit').disabled=true;
+  document.querySelectorAll('input[data-answer],textarea[data-answer],input[data-select]').forEach(x=>x.disabled=true);
+  document.getElementById('status').textContent='Submitted. Section A graded; Section B awaits self-assessment.';
+}
+function updateMarks(){
+  document.querySelectorAll('[data-mark]').forEach(x=>{const n=Number(x.value);if(x.value!==''&&Number.isFinite(n)&&n>=0&&n<=15)state.marks[x.dataset.mark]=n;else delete state.marks[x.dataset.mark]});
+  persist();
+  const g=gradeA();
+  const keys=state.selected.length===4?state.selected:['4','5','6','7','8','9'];
+  const entered=keys.map(k=>state.marks[k]).filter(v=>v!==undefined).sort((a,b)=>b-a);
+  const best4=entered.slice(0,4);
+  const b=best4.reduce((s,v)=>s+v,0);
+  const count=best4.length;
+  document.getElementById('overall').innerHTML=`<strong>${count===4 ? `Self-assessed total: ${g.total+b} / 100` : `Section A: ${g.total} / 40 — Section B not fully assessed`}</strong><br>Section A: ${g.total} / 40; Section B (best 4 of 6): ${b} / 60 (${count}/4 counted from ${entered.length} marked). This is not an official grade.`;
+}
+function exportAnswers(){
+  collect();
+  const g=gradeA();
+  const lines=['Physics Mock Examination 007 — National Prediction B (Distinction)','Submitted: '+state.submitted,'Section A: '+(state.submitted?g.total+'/40':'not submitted'),'Selected Section B: '+state.selected.join(', '),'Section B self-marks: '+JSON.stringify(state.marks),'',...DATA.tf.map((q,i)=>`1(${i+1}) ${q[0]}\nAnswer: ${state.answers['t'+i]||'(blank)'}`),...DATA.fill.map((q,i)=>`2(${i+1}) ${q[0]}\nAnswer: ${state.answers['f'+i]||'(blank)'}`),...DATA.mcq.map((q,i)=>`3(${i+1}) ${q[0]}\nAnswer: ${state.answers['m'+i]===undefined?'(blank)':'ABC'[Number(state.answers['m'+i])]}`),...DATA.written.map(q=>`${q[0]} ${q[2]}\nAnswer: Written on paper; not collected digitally`)];
+  const blob=new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='Physics_Mock_007_Answers.txt';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function resetExam(){if(!confirm('Delete this attempt and all locally saved answers?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+load();render();
+</script>
+</body>
+</html>

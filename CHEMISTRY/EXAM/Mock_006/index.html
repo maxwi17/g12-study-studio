@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mock 006 | Chemistry — 2025–2026 National Exam Prediction (Set A)</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f2f7f7;color:#18343b;font:16px/1.65 system-ui,"Noto Sans Myanmar",sans-serif}
+    header{position:sticky;top:0;z-index:100;background:linear-gradient(110deg,#123f48,#176b65);color:#fff;padding:14px 18px;box-shadow:0 3px 12px #123f482e}
+    .hdr-wrap{max-width:1060px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+    .hdr-left{display:flex;flex-direction:column;gap:4px}
+    .hdr-title{font-size:clamp(18px,2.5vw,23px);font-weight:800;margin:0;letter-spacing:-.01em}
+    .hdr-sub{font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .hdr-sub a{color:#c9f5ee;text-decoration:none;font-weight:600}
+    .hdr-sub a:hover{text-decoration:underline;color:#fff}
+    .hdr-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .timer-pill{background:#ffffff1c;border:1px solid #ffffff38;border-radius:10px;padding:6px 14px;display:flex;align-items:center;gap:8px}
+    .timer-pill span.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;opacity:.85}
+    .timer{font-variant-numeric:tabular-nums;font-size:21px;font-weight:800;color:#fff}
+    main{max-width:1060px;margin:22px auto;padding:0 16px 70px}
+    .card{background:#fff;border:1px solid #d8e6e6;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 2px 10px #123f480a}
+    h1{margin:6px 0 4px;font-size:clamp(24px,4vw,34px);color:#123f48}
+    h2{margin:0 0 10px;font-size:21px;color:#123f48}
+    h3{margin:20px 0 8px;font-size:18px;color:#176b65}
+    .muted{color:#52696d}
+    .small{font-size:13.5px}
+    .mm{color:#35565c;font-size:14.5px}
+    .badge{display:inline-block;background:#dcf3ef;color:#125c57;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;letter-spacing:.03em}
+    .badge.pred{background:#e7e5ff;color:#4338ca}
+    .badge.or-tag{background:#fef3c7;color:#92400e;margin-left:6px}
+    .badge.ch{background:#eaf4f4;color:#185a5e;font-weight:600}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+    .stat{background:#f3f9f9;border:1px solid #dbeaea;border-radius:11px;padding:12px 14px}
+    .stat strong{display:block;font-size:22px;color:#123f48}
+    .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .btn{background:#176b65;color:#fff;border:0;padding:10px 17px;border-radius:9px;cursor:pointer;font:inherit;font-weight:700;font-size:14.5px;transition:background .15s}
+    .btn:hover{background:#125651}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .btn.secondary{background:#4f6d72}
+    .btn.secondary:hover{background:#3d575b}
+    .btn.outline{background:#fff;color:#125c57;border:1px solid #a7cfca}
+    .btn.outline:hover{background:#eef8f6}
+    .btn.danger{background:#b44343}
+    .btn.danger:hover{background:#933333}
+    .notice{padding:13px 16px;border:1px solid #bde0da;background:#eff9f7;border-radius:11px;margin-top:12px;font-size:14px}
+    .q-item{border-top:1px solid #e3efef;padding:15px 0}
+    .q-item:first-child{border-top:0;padding-top:6px}
+    .q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+    .q-text{font-weight:600;color:#163137}
+    .opts{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+    .opts.vertical{flex-direction:column}
+    .opts label{border:1px solid #cbe0df;border-radius:9px;padding:8px 13px;cursor:pointer;display:flex;align-items:center;gap:8px;background:#fbfefe;transition:all .12s}
+    .opts label:hover{border-color:#176b65;background:#f0f9f8}
+    .opts label:has(input:checked){background:#dcf3ef;border-color:#176b65;font-weight:600}
+    input[type=text],textarea,input[type=number]{font:inherit;border:1px solid #b9d4d3;border-radius:9px;padding:10px 12px;color:#18343b;background:#fff}
+    input[type=text]{width:min(100%,460px)}
+    textarea{width:100%;min-height:115px;resize:vertical;line-height:1.55}
+    input:focus-visible,textarea:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+    .feedback{padding:10px 13px;border-radius:9px;margin-top:9px;font-size:14px}
+    .feedback.good{background:#e4f7ee;border:1px solid #a7e2c3;color:#135435}
+    .feedback.bad{background:#fff0ed;border:1px solid #f3beb5;color:#8e3024}
+    .b-group{border:1px solid #d4e6e6;border-radius:14px;padding:18px;margin:16px 0;background:#fcfefe}
+    .b-group-hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid #e0efef;margin-bottom:12px}
+    .b-part{border-top:1px dashed #d3e5e5;padding:16px 0}
+    .b-part:first-of-type{border-top:0;padding-top:4px}
+    .or-toggle{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+    .or-btn{padding:6px 13px;border-radius:8px;border:1px solid #a8cfcb;background:#fff;color:#145651;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700}
+    .or-btn.active{background:#176b65;color:#fff;border-color:#176b65}
+    .prompt-box{background:#f5fafa;border-left:4px solid #176b65;padding:12px 15px;border-radius:0 10px 10px 0;margin:8px 0 12px}
+    .prompt-box p{margin:5px 0}
+    .self-mark-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;padding:10px 13px;background:#f2f8f8;border:1px solid #d5e7e7;border-radius:10px}
+    .self-mark-row input[type=number]{width:82px;text-align:center;font-weight:700}
+    details.model-ans{margin-top:10px;border:1px solid #bde0d7;border-radius:10px;background:#f3fbf8;overflow:hidden}
+    details.model-ans summary{cursor:pointer;padding:11px 14px;font-weight:700;color:#12554e;background:#e4f5ef;list-style:none;display:flex;justify-content:space-between;align-items:center}
+    details.model-ans summary::-webkit-details-marker{display:none}
+    details.model-ans summary::after{content:"Show Full Solution ▾";font-size:12.5px;opacity:.85}
+    details.model-ans[open] summary::after{content:"Hide Solution ▴"}
+    .ans-body{padding:14px 16px;font-size:14.5px;line-height:1.7}
+    .ans-body .mk{display:inline-block;background:#176b65;color:#fff;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:middle}
+    .ans-body .eq{background:#fff;border:1px solid #cde5df;border-radius:8px;padding:8px 12px;margin:7px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;overflow-x:auto}
+    .ans-body ul{margin:6px 0;padding-left:20px}
+    .ans-body li{margin:4px 0}
+    .score-banner{background:linear-gradient(110deg,#123f48,#176b65);color:#fff;border-radius:14px;padding:20px;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+    .score-cell{background:#ffffff18;border-radius:10px;padding:12px 14px}
+    .score-cell span{font-size:12.5px;opacity:.9;display:block}
+    .score-cell strong{font-size:25px;display:block;margin-top:2px}
+    .grade-pill{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:#fff;color:#123f48}
+    .ref-box{background:#f7fbfb;border:1px solid #d4e7e7;border-radius:10px;padding:12px 15px;font-size:13.5px;margin-top:12px}
+    footer{text-align:center;margin-top:28px;color:#52696d;font-size:13.5px}
+    @media print{
+      header,.controls,.or-toggle,details.model-ans,.self-mark-row{display:none!important}
+      body{background:#fff}
+      .card,.b-group{box-shadow:none;break-inside:avoid}
+    }
+  </style>
+<!-- think-theme --><link rel="stylesheet" href="../../../brand/think-theme.css"><script src="../../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<header>
+  <div class="hdr-wrap">
+    <div class="hdr-left">
+      <div class="hdr-title">Mock 006 · Chemistry — National Prediction (Set A)</div>
+      <div class="hdr-sub">
+        <a href="../../index.html">← Chemistry Home</a>
+        <span>·</span>
+        <a href="../index.html">Exam Hub (All 7 Mocks)</a>
+        <span>·</span>
+        <a href="#sectionA">Section A</a>
+        <a href="#sectionB">Section B</a>
+        <a href="#resultsCard">Scoreboard</a>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="timer-pill" aria-live="off">
+        <span class="lbl">Time</span>
+        <span class="timer" id="clock">03:00:00</span>
+      </div>
+      <button class="btn" id="hdrStartBtn" style="background:#f59e0b;color:#122b30" onclick="startExam()">Start Exam</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="bar" style="margin-bottom:8px">
+      <span class="badge pred">2025–2026 NATIONAL EXAM PREDICTION • SET A</span>
+      <span class="badge">MASTERY–DISTINCTION</span>
+      <span class="badge ch">OFFICIAL MYANMAR DME BLUEPRINT</span>
+    </div>
+    <h1>Grade 12 Chemistry — Mock Examination 006</h1>
+    <p class="muted" style="margin:4px 0 6px">Full Syllabus (Chapters 1–8) • Time Allowed: 3 Hours • Total Marks: 100</p>
+    <p class="mm" style="margin:0 0 12px">အပိုင်း (A) မေးခွန်းအားလုံးကို အလိုအလျောက် အမှတ်ပေးမည် (၃၀ မှတ်)။ အပိုင်း (B) မေးခွန်းအားလုံးကို ဖြေဆိုပြီး အသေးစိတ် ဂုဏ်ထူးအဆင့် နမူနာအဖြေနှင့် တိုက်ဆိုင်၍ ကိုယ်တိုင်အမှတ်ပေးပါ (၇၀ မှတ်)။ OR ပါသော မေးခွန်းတွင် Option A သို့မဟုတ် Option B တစ်ခုသာ ရွေးချယ်ဖြေဆိုပါ။</p>
+
+    <div class="stats-grid">
+      <div class="stat">Section A (Auto-Graded)<strong>30 Marks</strong><span class="small muted">10 T/F + 10 Fill + 10 MCQ</span></div>
+      <div class="stat">Section B (Self-Marked)<strong>70 Marks</strong><span class="small muted">Q4(25) + Q5(15) + Q6(15) + Q7(15)</span></div>
+      <div class="stat">Time Allowed<strong>3 Hours</strong><span class="small muted">180 minutes countdown</span></div>
+      <div class="stat">Saved Best / Last<strong id="savedBanner">Not graded</strong><span class="small muted" id="savedSub">Stored in browser</span></div>
+    </div>
+
+    <div class="bar controls" style="margin-top:14px">
+      <button class="btn" id="startBtn" onclick="startExam()">▶ Start 3-Hour Exam</button>
+      <button class="btn secondary" onclick="saveState(true)">Save Progress</button>
+      <button class="btn outline" onclick="toggleAllSolutions(true)">Expand All Model Answers</button>
+      <button class="btn outline" onclick="window.print()">Print Paper</button>
+      <button class="btn danger" onclick="resetExam()">Reset Attempt</button>
+    </div>
+
+    <div class="ref-box">
+      <strong>Useful Data &amp; Constants (DME Standard):</strong>
+      <code>c(water) = 4.18 J g⁻¹ °C⁻¹</code> ·
+      <code>Kw (25°C) = 1.0 × 10⁻¹⁴ mol² dm⁻⁶</code> ·
+      <code>R = 8.314 J mol⁻¹ K⁻¹</code> ·
+      Relative atomic masses: <code>H = 1, C = 12, N = 14, O = 16, Na = 23, S = 32, Cl = 35.5, Ca = 40, Fe = 56</code>.
+    </div>
+    <p class="small muted" id="statusMsg" style="margin:10px 0 0">Press <b>Start 3-Hour Exam</b> to launch the official countdown timer. Progress saves automatically to this browser.</p>
+  </section>
+
+  <!-- SECTION A -->
+  <section class="card" id="sectionA">
+    <div class="bar" style="justify-content:space-between">
+      <h2>SECTION (A) — Answer ALL questions</h2>
+      <span class="badge">30 MARKS • AUTO-GRADED</span>
+    </div>
+    <p class="small muted" style="margin-top:0">Answer all 30 items across Q1 (10 marks), Q2 (10 marks), and Q3 (10 marks). Case-insensitive grading accepts standard equivalent names and chemical formulas in Q2.</p>
+
+    <h3>1. Write TRUE or FALSE for each of the following statements. (10 marks)</h3>
+    <div id="tfBox"></div>
+
+    <h3>2. Fill in the blanks with the correct word(s), notation(s), term(s), unit(s), etc., as necessary. (10 marks)</h3>
+    <div id="fillBox"></div>
+
+    <h3>3. Choose the best answer for each question given in the following. (10 marks)</h3>
+    <div id="mcqBox"></div>
+  </section>
+
+  <!-- SECTION B -->
+  <section class="card" id="sectionB">
+    <div class="bar" style="justify-content:space-between">
+      <h2>SECTION (B) — Answer ALL questions</h2>
+      <span class="badge">70 MARKS • DISTINCTION MODEL ANSWERS</span>
+    </div>
+    <p class="small muted" style="margin-top:0">Answer Q4 (25 marks), Q5 (15 marks), Q6 (15 marks), and Q7 (15 marks). Where an internal <b>OR</b> option appears (Q6a, Q6b, Q7a, Q7c), choose and answer <b>one</b> alternative only. After writing your solutions, open the Distinction-Level Marking Scheme and enter your self-assessed mark (0–5) for each part.</p>
+    <div id="secBBox"></div>
+  </section>
+
+  <!-- RESULTS & SUBMISSION -->
+  <section class="card" id="resultsCard">
+    <h2>Submit, Grade &amp; Total Scoreboard</h2>
+    <p class="small muted" style="margin-top:0">Click <b>Submit &amp; Grade Section A</b> to automatically score Q1–Q3 out of 30 and record your exam result. Update your Section B self-marks (out of 70) at any time to compute your full 100-mark score.</p>
+    <div class="bar controls">
+      <button class="btn" id="gradeBtn" onclick="gradeSectionA()">✓ Submit &amp; Grade Section A</button>
+      <button class="btn secondary" onclick="toggleAllSolutions(true)">Show All Section B Marking Schemes</button>
+      <button class="btn outline" onclick="toggleAllSolutions(false)">Collapse All Marking Schemes</button>
+    </div>
+
+    <div class="score-banner" id="scoreBanner">
+      <div class="score-cell">
+        <span>Section A (Auto-Graded)</span>
+        <strong id="dispA">— / 30</strong>
+      </div>
+      <div class="score-cell">
+        <span>Section B (Self-Marked)</span>
+        <strong id="dispB">0 / 70</strong>
+      </div>
+      <div class="score-cell">
+        <span>Combined Total</span>
+        <strong id="dispTotal">— / 100</strong>
+      </div>
+      <div class="score-cell">
+        <span>Performance Band</span>
+        <strong id="dispBand">Pending</strong>
+        <span class="grade-pill" id="dispPill">Submit Section A to score</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Myanmar Grade 12 Chemistry (New Curriculum) • Mock 006 — 2025–2026 National Exam Prediction (Set A) • 100 Marks • 3 Hours
+  </footer>
+</main>
+
+<script>
+const SCORE_KEY = 'chem-mock006-score';
+const STATE_KEY = 'chem-mock006-state';
+
+const TF_QS = [
+  { ch:'Ch 1', q:'In a face-centred cubic (FCC) unit cell, each corner particle is shared by eight adjacent unit cells.', ans:true, exp:'True. Each of the 8 corner particles contributes 1/8 (and each of the 6 face-centred particles contributes 1/2), giving 4 net particles per FCC unit cell.' },
+  { ch:'Ch 1', q:'Hydrogen bonding is weaker than London dispersion forces in liquid water (H₂O).', ans:false, exp:'False. Hydrogen bonding is the strongest intermolecular force in water, far stronger than London dispersion forces, explaining H₂O’s anomalously high boiling point (100°C).' },
+  { ch:'Ch 2', q:'The standard enthalpy of formation of oxygen gas, O₂(g), at 298 K and 1 atm is zero.', ans:true, exp:'True. By definition, ΔH°f of any pure element in its most stable reference state under standard conditions (298 K, 1 atm) is 0 kJ mol⁻¹.' },
+  { ch:'Ch 3', q:'Raising the temperature shifts the peak of the Maxwell–Boltzmann energy distribution curve to lower kinetic energies.', ans:false, exp:'False. Higher temperature flattens the curve and shifts the peak to higher kinetic energies, increasing the fraction of molecules having energy ≥ Ea.' },
+  { ch:'Ch 4', q:'In a reversible reaction at dynamic equilibrium, the forward and reverse reactions proceed at equal rates.', ans:true, exp:'True. At dynamic equilibrium both forward and reverse reactions continue simultaneously at identical rates, keeping macroscopic concentrations constant.' },
+  { ch:'Ch 5', q:'An aqueous solution of ammonium chloride (NH₄Cl) turns blue litmus paper red because NH₄⁺ ions undergo hydrolysis.', ans:true, exp:'True. NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ produces hydronium ions (pH < 7), making aqueous NH₄Cl acidic.' },
+  { ch:'Ch 6', q:'Iron, cobalt, and nickel are ferromagnetic elements whose bulk magnetic domains can remain permanently aligned.', ans:true, exp:'True. Fe, Co, and Ni are the three ferromagnetic 3d transition metals capable of forming permanent magnets.' },
+  { ch:'Ch 7', q:'Ocean acidification increases the concentration of carbonate ions (CO₃²⁻) available for marine corals to form CaCO₃ shells.', ans:false, exp:'False. Excess dissolved CO₂ produces H⁺ ions that react with CO₃²⁻ to form HCO₃⁻, depleting carbonate ions and hindering coral/shell calcification.' },
+  { ch:'Ch 7', q:'Beta (β) particles have greater penetrating power through matter than alpha (α) particles.', ans:true, exp:'True. Penetrating power increases in the order α < β < γ; alpha particles are stopped by paper, whereas beta particles penetrate paper and are stopped by thin aluminium.' },
+  { ch:'Ch 8', q:'Polytetrafluoroethene (Teflon) is produced by condensation polymerisation of tetrafluoroethene monomers.', ans:false, exp:'False. PTFE (Teflon), [–CF₂–CF₂–]ₙ, is formed by addition polymerisation of CF₂=CF₂ with no elimination of small molecules.' }
+];
+
+const FILL_QS = [
+  { ch:'Ch 1', q:'The ideal VSEPR bond angle in a tetrahedral CH₄ molecule is ___ degrees.', accepts:['109.5','109.5°','109.5 degrees','109.5deg'], display:'109.5', exp:'Four equivalent bonding domains around carbon adopt tetrahedral geometry with an ideal bond angle of 109.5°.' },
+  { ch:'Ch 2', q:'An insulated device used experimentally to measure heat absorbed or released in a chemical reaction is called a ___.', accepts:['calorimeter','bomb calorimeter','coffee-cup calorimeter','coffee cup calorimeter'], display:'calorimeter', exp:'A calorimeter (coffee-cup or bomb calorimeter) measures ΔT to determine reaction heat q = mcΔT.' },
+  { ch:'Ch 3', q:'A biological protein catalyst that accelerates specific biochemical reactions in living cells is an ___.', accepts:['enzyme','enzymes'], display:'enzyme', exp:'Enzymes are highly specific biological catalysts that lower activation energy under mild physiological conditions.' },
+  { ch:'Ch 4', q:'In the Contact process, the exothermic equilibrium 2SO₂(g) + O₂(g) ⇌ 2SO₃(g) is favoured in the forward direction by ___ temperature.', accepts:['low','lower','lowering','decreasing','decreased'], display:'low / lower', exp:'By Le Chatelier’s principle, lowering temperature shifts an exothermic equilibrium toward the heat-releasing (forward) direction.' },
+  { ch:'Ch 5', q:'A substance such as H₂O or HCO₃⁻ that can act as both a Brønsted–Lowry acid and base is described as ___.', accepts:['amphoteric','amphiprotic'], display:'amphoteric / amphiprotic', exp:'Amphoteric (amphiprotic) species can either donate a proton (acid) or accept a proton (base).' },
+  { ch:'Ch 6', q:'Because the Sc³⁺ ion has an empty 3d⁰ subshell, its aqueous solutions are ___.', accepts:['colourless','colorless'], display:'colourless', exp:'With no 3d electrons (3d⁰), no d–d electronic transitions can occur in visible light, so Sc³⁺ solutions are colourless.' },
+  { ch:'Ch 7', q:'In the nitrogen cycle, the conversion of soil nitrates (NO₃⁻) back into atmospheric N₂ gas by anaerobic bacteria is called ___.', accepts:['denitrification'], display:'denitrification', exp:'Denitrifying bacteria under anaerobic conditions reduce NO₃⁻ back to N₂(g), completing the nitrogen cycle.' },
+  { ch:'Ch 7', q:'Titanium dioxide (TiO₂) nanoparticles are widely applied in green water treatment as ___ to break down organic pollutants under UV light.', accepts:['photocatalysts','photocatalyst','catalysts','catalyst'], display:'photocatalysts', exp:'TiO₂ nanoparticles act as UV-activated photocatalysts that oxidise hazardous organic contaminants into harmless CO₂ and H₂O.' },
+  { ch:'Ch 8', q:'The reaction of an ester with an alcohol to form a different ester (used to manufacture biodiesel) is called ___.', accepts:['transesterification'], display:'transesterification', exp:'Transesterification exchanges the alkoxy group of an ester with that of an alcohol (e.g., triglycerides + methanol → biodiesel + glycerol).' },
+  { ch:'Ch 8', q:'In infrared (IR) spectroscopy, a very broad absorption band spanning 2500–3300 cm⁻¹ is characteristic of the O–H stretch of a ___.', accepts:['carboxylic acid','carboxylic acids'], display:'carboxylic acid', exp:'Strong intermolecular hydrogen bonding in carboxylic acid dimers produces a very broad O–H stretching absorption at 2500–3300 cm⁻¹.' }
+];
+
+const MCQ_QS = [
+  { ch:'Ch 1', q:'Which molecule forms intermolecular hydrogen bonds between its own molecules?', opts:['CH₄','HCl','NH₃','CCl₄'], ans:2, exp:'NH₃ has H directly bonded to strongly electronegative N (which has a lone pair), allowing strong intermolecular hydrogen bonding.' },
+  { ch:'Ch 2', q:'Using average bond enthalpies (C=C = 614, H–H = 436, C–C = 348, C–H = 413 kJ mol⁻¹), calculate ΔH for C₂H₄(g) + H₂(g) → C₂H₆(g).', opts:['−248 kJ mol⁻¹','−124 kJ mol⁻¹','+124 kJ mol⁻¹','+248 kJ mol⁻¹'], ans:1, exp:'Bonds broken = (614 + 4×413 + 436) = 2702 kJ; bonds formed = (348 + 6×413) = 2826 kJ; ΔH = 2702 − 2826 = −124 kJ mol⁻¹.' },
+  { ch:'Ch 3', q:'For 4NH₃(g) + 5O₂(g) → 4NO(g) + 6H₂O(g), if NH₃ is consumed at 0.24 mol dm⁻³ s⁻¹, at what rate is H₂O formed?', opts:['0.06 mol dm⁻³ s⁻¹','0.16 mol dm⁻³ s⁻¹','0.24 mol dm⁻³ s⁻¹','0.36 mol dm⁻³ s⁻¹'], ans:3, exp:'Rate = −(1/4)Δ[NH₃]/Δt = 0.24/4 = 0.06 mol dm⁻³ s⁻¹; therefore Δ[H₂O]/Δt = 6 × 0.06 = 0.36 mol dm⁻³ s⁻¹.' },
+  { ch:'Ch 4', q:'Which gaseous equilibrium is NOT shifted by changing total pressure at constant temperature?', opts:['N₂(g) + 3H₂(g) ⇌ 2NH₃(g)','2SO₂(g) + O₂(g) ⇌ 2SO₃(g)','H₂(g) + I₂(g) ⇌ 2HI(g)','PCl₅(g) ⇌ PCl₃(g) + Cl₂(g)'], ans:2, exp:'H₂(g) + I₂(g) ⇌ 2HI(g) has 2 mol of gas on both sides (Δn = 0), so pressure changes do not shift the equilibrium position.' },
+  { ch:'Ch 5', q:'What is the pH of a 0.005 mol dm⁻³ aqueous solution of Ba(OH)₂ at 25°C?', opts:['2.0','2.3','11.7','12.0'], ans:3, exp:'Ba(OH)₂ is a strong dibasic base: [OH⁻] = 2 × 0.005 = 0.01 = 10⁻² mol dm⁻³, so pOH = 2.0 and pH = 14.0 − 2.0 = 12.0.' },
+  { ch:'Ch 6', q:'Which hydrated transition-metal ion is responsible for the characteristic pale blue colour of aqueous copper(II) sulfate?', opts:['[Cu(H₂O)₆]²⁺','[Fe(H₂O)₆]²⁺','[Cr(H₂O)₆]³⁺','[Zn(H₂O)₆]²⁺'], ans:0, exp:'Hexaaquacopper(II), [Cu(H₂O)₆]²⁺ (3d⁹), absorbs orange-red light and transmits pale blue light.' },
+  { ch:'Ch 7', q:'Which radioactive isotope is used for radiocarbon dating of ancient organic archaeological artifacts?', opts:['U-235','Cs-137','C-14','Rn-222'], ans:2, exp:'Carbon-14 (t₁/₂ ≈ 5730 years) decays steadily after an organism dies, allowing age determination of organic materials.' },
+  { ch:'Ch 7', q:'Which heavy metal caused Minamata disease through biomagnification of its methyl compound in seafood?', opts:['Cadmium (Cd)','Mercury (Hg)','Arsenic (As)','Chromium (Cr)'], ans:1, exp:'Methylmercury (CH₃Hg⁺) accumulated in fish from industrial mercury discharges in Minamata Bay, causing severe neurological damage.' },
+  { ch:'Ch 8', q:'Heating ethyl ethanoate (CH₃COOCH₂CH₃) with aqueous sodium hydroxide (saponification) yields:', opts:['CH₃COOH and CH₃CH₂OH','CH₃COONa and CH₃CH₂OH','CH₃CH₂COONa and CH₃OH','CH₃CONH₂ and NaOH'], ans:1, exp:'Alkaline hydrolysis of an ester is irreversible and forms the carboxylate salt (sodium ethanoate, CH₃COONa) and the alcohol (ethanol).' },
+  { ch:'Ch 8', q:'Which polymer is a biodegradable aliphatic polyester produced from renewable corn or sugarcane starch?', opts:['Polystyrene (PS)','Polyvinyl chloride (PVC)','Polylactic acid (PLA)','Polytetrafluoroethene (PTFE)'], ans:2, exp:'Polylactic acid (PLA) is a renewable bioplastic whose ester linkages can be hydrolysed by microorganisms during composting.' }
+];
+
+const SEC_B = [
+  {
+    qnum: 4,
+    total: 25,
+    subtitle: 'Answer ALL five parts (a) to (e). Each part carries 5 marks.',
+    parts: [
+      {
+        id:'4a', label:'(a)', ch:'Ch 1 • Bonding, VSEPR & Intermolecular Forces', marks:5,
+        options:[{
+          prompt:`<p><b>(i)</b> Draw the Lewis (electron-dot) structures of <b>NH₃</b>, <b>BF₃</b>, and <b>CO₂</b>, and state the VSEPR molecular geometry and approximate bond angle of each. <i>(3 marks)</i></p>
+          <p><b>(ii)</b> Explain why <b>CO₂</b> is a non-polar molecule even though each C=O bond is polar, and explain why <b>NH₃</b> has a much higher boiling point (−33°C) than <b>PH₃</b> (−88°C). <i>(2 marks)</i></p>`,
+          solution:`<p><b>(i) Lewis structures, geometries &amp; bond angles (3 marks):</b></p>
+          <ul>
+            <li><b>NH₃:</b> Central N forms 3 single covalent bonds to H and retains <b>1 lone pair</b> (4 electron domains: 3 BP + 1 LP). Shape: <b>Trigonal pyramidal</b>; bond angle ≈ <b>107°</b> (compressed below 109.5° by stronger LP–BP repulsion). <span class="mk">1 mark</span></li>
+            <li><b>BF₃:</b> Central B forms 3 single covalent bonds to F with <b>0 lone pairs</b> (3 electron domains: 3 BP; incomplete octet). Shape: <b>Trigonal planar</b>; bond angle = <b>120°</b>. <span class="mk">1 mark</span></li>
+            <li><b>CO₂:</b> Central C forms 2 double bonds (<code>O=C=O</code>, with 2 lone pairs on each O) and <b>0 lone pairs</b> on C (2 electron domains). Shape: <b>Linear</b>; bond angle = <b>180°</b>. <span class="mk">1 mark</span></li>
+          </ul>
+          <p><b>(ii) Polarity &amp; Intermolecular Forces (2 marks):</b></p>
+          <ul>
+            <li><b>Non-polarity of CO₂:</b> Although each C=O bond is polar (O is more electronegative than C), CO₂ is symmetrical and <b>linear (180°)</b>; the two equal bond dipoles point in exactly opposite directions and <b>cancel out</b> (net dipole moment = 0). <span class="mk">1 mark</span></li>
+            <li><b>Boiling point of NH₃ vs PH₃:</b> Nitrogen is small and highly electronegative, so NH₃ molecules form strong intermolecular <b>hydrogen bonds</b> requiring much more thermal energy to overcome. PH₃ lacks hydrogen bonding (only weaker dipole–dipole and London dispersion forces), hence boils at a much lower temperature. <span class="mk">1 mark</span></li>
+          </ul>`
+        }]
+      },
+      {
+        id:'4b', label:'(b)', ch:'Ch 2 • Thermochemistry & Hess’s Law', marks:5,
+        options:[{
+          prompt:`<p><b>(i)</b> Define <i>standard enthalpy of formation</i> (ΔH°<sub>f</sub>) and state <b>Hess’s Law</b>. <i>(1.5 marks)</i></p>
+          <p><b>(ii)</b> Construct an enthalpy cycle (or use Hess’s Law equations) to calculate the standard enthalpy of formation of liquid ethanol, <b>C₂H₅OH(l)</b>, from the following standard enthalpies of combustion: <i>(2.5 marks)</i><br>
+          ΔH°<sub>c</sub>[C(s, graphite)] = −393.5 kJ mol⁻¹ ; &nbsp; ΔH°<sub>c</sub>[H₂(g)] = −285.8 kJ mol⁻¹ ; &nbsp; ΔH°<sub>c</sub>[C₂H₅OH(l)] = −1366.8 kJ mol⁻¹.</p>
+          <p><b>(iii)</b> State whether the formation of ethanol from its elements is exothermic or endothermic, and state how the enthalpy of products compares with that of reactants. <i>(1 mark)</i></p>`,
+          solution:`<p><b>(i) Definitions (1.5 marks):</b></p>
+          <ul>
+            <li><b>Standard enthalpy of formation (ΔH°<sub>f</sub>):</b> The enthalpy change when <b>1 mole</b> of a compound is formed from its constituent elements in their most stable standard states at 298 K and 1 atm. <span class="mk">1 mark</span></li>
+            <li><b>Hess’s Law:</b> The total enthalpy change of a chemical reaction is independent of the route taken, provided initial and final conditions are identical. <span class="mk">0.5 mark</span></li>
+          </ul>
+          <p><b>(ii) Enthalpy Cycle &amp; Calculation (2.5 marks):</b></p>
+          <div class="eq">Target equation:  2C(s) + 3H₂(g) + ½O₂(g) → C₂H₅OH(l)   (ΔH°f)<br>
+Combustion products (both routes lead to):  2CO₂(g) + 3H₂O(l)<br>
+By Hess’s Law:  ΔH°f[C₂H₅OH(l)] = ΣΔH°c(reactants) − ΣΔH°c(products)</div>
+          <div class="eq">ΔH°f = 2 × ΔH°c[C(s)] + 3 × ΔH°c[H₂(g)] − ΔH°c[C₂H₅OH(l)]<br>
+     = 2(−393.5) + 3(−285.8) − (−1366.8)<br>
+     = −787.0 − 857.4 + 1366.8<br>
+     = −1644.4 + 1366.8 = −277.6 kJ mol⁻¹</div>
+          <ul>
+            <li>Correct balanced formation equation &amp; Hess’s Law expression <span class="mk">1 mark</span></li>
+            <li>Correct substitution &amp; intermediate sum (−1644.4 + 1366.8) <span class="mk">1 mark</span></li>
+            <li>Final answer <b>−277.6 kJ mol⁻¹</b> with sign and units <span class="mk">0.5 mark</span></li>
+          </ul>
+          <p><b>(iii) Classification (1 mark):</b></p>
+          <ul>
+            <li>Because ΔH°<sub>f</sub> is negative (−277.6 kJ mol⁻¹), the reaction is <b>exothermic</b> (heat is released), meaning the enthalpy of the product C₂H₅OH(l) is <b>lower</b> than the total enthalpy of the reactant elements (energetically more stable). <span class="mk">1 mark</span></li>
+          </ul>`
+        }]
+      },
+      {
+        id:'4c', label:'(c)', ch:'Ch 3 & Ch 4 • Kinetics & Equilibrium', marks:5,
+        options:[{
+          prompt:`<p><b>(i)</b> In the thermal decomposition <code>2N₂O₅(g) → 4NO₂(g) + O₂(g)</code>, the concentration of N₂O₅ decreases from <b>0.480 mol dm⁻³</b> to <b>0.240 mol dm⁻³</b> in <b>120 s</b>. Calculate: (1) the average rate of disappearance of N₂O₅, (2) the overall rate of reaction, and (3) the average rate of formation of NO₂. <i>(2 marks)</i></p>
+          <p><b>(ii)</b> Explain, using <b>Collision Theory</b>, how adding a catalyst increases the rate of a chemical reaction. <i>(1.5 marks)</i></p>
+          <p><b>(iii)</b> For the Contact process equilibrium <code>2SO₂(g) + O₂(g) ⇌ 2SO₃(g)</code> (ΔH = −196 kJ mol⁻¹), use <b>Le Chatelier’s Principle</b> to predict and explain the effect of (1) increasing pressure and (2) increasing temperature on the yield of SO₃. <i>(1.5 marks)</i></p>`,
+          solution:`<p><b>(i) Reaction Rate Calculations (2 marks):</b></p>
+          <div class="eq">1) Rate of disappearance of N₂O₅ = −Δ[N₂O₅]/Δt = (0.480 − 0.240) / 120 = 0.240 / 120 = 0.0020 mol dm⁻³ s⁻¹  (2.0 × 10⁻³ mol dm⁻³ s⁻¹)<br>
+2) Overall rate of reaction = −(1/2)Δ[N₂O₅]/Δt = (1/2) × 0.0020 = 0.0010 mol dm⁻³ s⁻¹  (1.0 × 10⁻³ mol dm⁻³ s⁻¹)<br>
+3) Rate of formation of NO₂ = +4 × (overall rate) = 4 × 0.0010 = 0.0040 mol dm⁻³ s⁻¹  (4.0 × 10⁻³ mol dm⁻³ s⁻¹)</div>
+          <ul>
+            <li>Rate of disappearance of N₂O₅ = <b>0.0020 mol dm⁻³ s⁻¹</b> <span class="mk">0.5 mark</span></li>
+            <li>Overall rate = <b>0.0010 mol dm⁻³ s⁻¹</b> <span class="mk">0.5 mark</span></li>
+            <li>Rate of formation of NO₂ = <b>0.0040 mol dm⁻³ s⁻¹</b> with correct units <span class="mk">1 mark</span></li>
+          </ul>
+          <p><b>(ii) Collision Theory Explanation of Catalyst (1.5 marks):</b></p>
+          <ul>
+            <li>A catalyst provides an <b>alternative reaction pathway with a lower activation energy (E<sub>a</sub>)</b> without being consumed. <span class="mk">1 mark</span></li>
+            <li>Consequently, a greater proportion of colliding particles possess energy ≥ E<sub>a</sub>, increasing the <b>frequency of effective (successful) collisions</b> per unit time and raising the rate. <span class="mk">0.5 mark</span></li>
+          </ul>
+          <p><b>(iii) Le Chatelier’s Principle on Contact Process (1.5 marks):</b></p>
+          <ul>
+            <li><b>Increasing pressure:</b> There are <b>3 moles</b> of gas on the left (2SO₂ + O₂) and <b>2 moles</b> on the right (2SO₃). Increasing pressure shifts equilibrium to the side with fewer gas moles (<b>right / forward</b>), <b>increasing</b> SO₃ yield. <span class="mk">0.75 mark</span></li>
+            <li><b>Increasing temperature:</b> Forward reaction is exothermic (ΔH &lt; 0). Adding heat shifts equilibrium in the endothermic direction (<b>left / reverse</b>), <b>decreasing</b> SO₃ yield. <span class="mk">0.75 mark</span></li>
+          </ul>`
+        }]
+      },
+      {
+        id:'4d', label:'(d)', ch:'Ch 8 • Organic Chemistry, IR Spectroscopy & Polymers', marks:5,
+        options:[{
+          prompt:`<p><b>(i)</b> Give the IUPAC names of <code>CH₃CH₂COOCH₃</code> and <code>CH₃CH₂CONH₂</code>. <i>(1 mark)</i></p>
+          <p><b>(ii)</b> Explain how <b>infrared (IR) spectroscopy</b> distinguishes between ethanoic acid (<code>CH₃COOH</code>) and ethyl ethanoate (<code>CH₃COOCH₂CH₃</code>), quoting the characteristic wavenumber ranges. <i>(2 marks)</i></p>
+          <p><b>(iii)</b> Write the repeating units of <b>Teflon (PTFE)</b> and <b>Styrofoam (polystyrene)</b>, and match each polymer to one key property and practical use. <i>(2 marks)</i></p>`,
+          solution:`<p><b>(i) IUPAC Names (1 mark):</b></p>
+          <ul>
+            <li><code>CH₃CH₂COOCH₃</code> → <b>Methyl propanoate</b> (ester) <span class="mk">0.5 mark</span></li>
+            <li><code>CH₃CH₂CONH₂</code> → <b>Propanamide</b> (primary amide) <span class="mk">0.5 mark</span></li>
+          </ul>
+          <p><b>(ii) IR Spectroscopy Differentiation (2 marks):</b></p>
+          <ul>
+            <li>Both ethanoic acid and ethyl ethanoate show a strong, sharp <b>C=O</b> stretching absorption at <b>1680–1750 cm⁻¹</b> (textbook range 1650–1750 cm⁻¹). <span class="mk">1 mark</span></li>
+            <li>However, <b>ethanoic acid (CH₃COOH)</b> additionally shows a <b>very broad O–H stretching band at 2500–3300 cm⁻¹</b> due to strong hydrogen bonding, whereas <b>ethyl ethanoate</b> lacks any O–H bond and therefore shows <b>no absorption in the 2500–3300 cm⁻¹ region</b>. <span class="mk">1 mark</span></li>
+          </ul>
+          <p><b>(iii) Repeat Units, Properties &amp; Uses (2 marks):</b></p>
+          <ul>
+            <li><b>Teflon (PTFE):</b> Repeat unit <code>[–CF₂–CF₂–]ₙ</code> (from monomer CF₂=CF₂). Property &amp; use: Extremely <b>chemically inert, heat-resistant, low-friction (non-stick)</b> → used for non-stick cookware coatings and chemical-resistant gaskets/tubing. <span class="mk">1 mark</span></li>
+            <li><b>Styrofoam (Polystyrene, PS):</b> Repeat unit <code>[–CH₂–CH(C₆H₅)–]ₙ</code> (from phenylethene/styrene). Property &amp; use: <b>Lightweight, rigid foam, excellent thermal/shock insulator</b> → used for protective packaging, disposable insulated cups, and thermal insulation boards. <span class="mk">1 mark</span></li>
+          </ul>`
+        }]
+      },
+      {
+        id:'4e', label:'(e)', ch:'Ch 7 • Chemistry & Green Environment', marks:5,
+        options:[{
+          prompt:`<p><b>(i)</b> Briefly outline the <b>Phosphorus Cycle</b> and state one major way it differs from the Carbon and Nitrogen cycles. <i>(1.5 marks)</i></p>
+          <p><b>(ii)</b> Write chemical equations explaining <b>ocean acidification</b> caused by elevated atmospheric CO₂ and describe its harmful impact on marine calcifying organisms. <i>(2 marks)</i></p>
+          <p><b>(iii)</b> List any <b>four</b> of the <b>7 R’s of sustainability</b>, and briefly explain how photocatalytic nanoparticles (such as <b>TiO₂</b>) contribute to green environmental remediation. <i>(1.5 marks)</i></p>`,
+          solution:`<p><b>(i) Phosphorus Cycle (1.5 marks):</b></p>
+          <ul>
+            <li>Weathering of phosphate-bearing sedimentary rocks releases inorganic phosphate ions (<b>PO₄³⁻</b>) into soil and water → absorbed by plants to synthesise DNA, ATP, and phospholipids → transferred along food chains to animals → returned to soil/sediments via excretion and microbial decomposition, eventually forming new rock over geological time. <span class="mk">1 mark</span></li>
+            <li><b>Key difference:</b> Unlike Carbon and Nitrogen cycles, the phosphorus cycle is purely sedimentary and has <b>no significant gaseous atmospheric phase</b>. <span class="mk">0.5 mark</span></li>
+          </ul>
+          <p><b>(ii) Ocean Acidification (2 marks):</b></p>
+          <div class="eq">CO₂(g) + H₂O(l) ⇌ H₂CO₃(aq) ⇌ H⁺(aq) + HCO₃⁻(aq)<br>
+H⁺(aq) + CO₃²⁻(aq) ⇌ HCO₃⁻(aq)</div>
+          <ul>
+            <li>Correct balanced dissolution/ionisation equations lowering ocean pH <span class="mk">1 mark</span></li>
+            <li>Increased H⁺ ions react with dissolved carbonate ions (CO₃²⁻), reducing CO₃²⁻ availability so corals, shellfish, and plankton cannot build or maintain their <b>CaCO₃</b> shells/skeletons (shell dissolution and coral reef degradation). <span class="mk">1 mark</span></li>
+          </ul>
+          <p><b>(iii) 7 R’s &amp; Photocatalytic Nanoparticles (1.5 marks):</b></p>
+          <ul>
+            <li><b>7 R’s (any four):</b> <b>Rethink, Refuse, Reduce, Reuse, Repair, Regift, Recycle</b> (accept 4 correct items). <span class="mk">0.5 mark</span></li>
+            <li><b>TiO₂ photocatalytic nanoparticles:</b> Possess a very high surface-area-to-volume ratio; when irradiated by UV/sunlight, they generate reactive hydroxyl radicals (•OH) that oxidise toxic organic dyes, pesticides, and bacteria in wastewater into harmless <b>CO₂, H₂O, and mineral ions</b> without adding hazardous chemical oxidants. <span class="mk">1 mark</span></li>
+          </ul>`
+        }]
+      }
+    ]
+  },
+  {
+    qnum: 5,
+    total: 15,
+    subtitle: 'Answer ALL three parts (a) to (c). Each part carries 5 marks.',
+    parts: [
+      {
+        id:'5a', label:'(a)', ch:'Ch 6 • Transition Elements', marks:5,
+        options:[{
+          prompt:`<p><b>(i)</b> Write the ground-state electronic configurations using the <code>[Ar]</code> core for: <b>Cr (Z = 24)</b>, <b>Cu (Z = 29)</b>, <b>Fe³⁺ (Z = 26)</b>, and <b>Sc³⁺ (Z = 21)</b>. Explain the anomalous configurations of Cr and Cu. <i>(2.5 marks)</i></p>
+          <p><b>(ii)</b> Classify <b>Fe³⁺</b> and <b>Sc³⁺</b> as paramagnetic or diamagnetic, and explain why aqueous <b>Sc³⁺</b> and <b>Zn²⁺</b> salts are colourless. <i>(1.5 marks)</i></p>
+          <p><b>(iii)</b> State one important medical or industrial use each for <b>titanium (Ti)</b> and <b>chromium (Cr)</b>. <i>(1 mark)</i></p>`,
+          solution:`<p><b>(i) [Ar] Configurations &amp; Anomalies (2.5 marks):</b></p>
+          <div class="eq">Cr  (Z=24): [Ar] 3d⁵ 4s¹        Cu  (Z=29): [Ar] 3d¹⁰ 4s¹<br>
+Fe³⁺(Z=26): [Ar] 3d⁵            Sc³⁺(Z=21): [Ar] 3d⁰  (or simply [Ar])</div>
+          <ul>
+            <li>All four configurations correct (0.5 mark each; note 4s electrons are lost before 3d in forming Fe³⁺) <span class="mk">2 marks</span></li>
+            <li><b>Anomaly explanation:</b> Promoting one 4s electron into 3d gives Cr a symmetrical <b>half-filled 3d⁵</b> subshell and Cu a symmetrical <b>completely filled 3d¹⁰</b> subshell, both conferring extra exchange stability and lower total energy. <span class="mk">0.5 mark</span></li>
+          </ul>
+          <p><b>(ii) Magnetism &amp; Colourlessness (1.5 marks):</b></p>
+          <ul>
+            <li><b>Fe³⁺ (3d⁵):</b> Has <b>5 unpaired electrons</b> → strongly <b>paramagnetic</b> (attracted into a magnetic field). <b>Sc³⁺ (3d⁰):</b> Has <b>no unpaired electrons</b> (all electrons paired in [Ar]) → <b>diamagnetic</b> (weakly repelled). <span class="mk">0.75 mark</span></li>
+            <li><b>Why Sc³⁺ &amp; Zn²⁺ are colourless:</b> Visible colour in transition-metal ions arises from <b>d–d electronic transitions</b> between split 3d orbitals. Sc³⁺ has an empty <b>3d⁰</b> subshell and Zn²⁺ has a full <b>3d¹⁰</b> subshell; neither allows d–d excitation, so no visible light is absorbed. <span class="mk">0.75 mark</span></li>
+          </ul>
+          <p><b>(iii) Uses (1 mark):</b></p>
+          <ul>
+            <li><b>Titanium (Ti):</b> Artificial hip/knee joints, dental implants, or aerospace alloys (lightweight, high strength, biocompatible, corrosion-resistant). <span class="mk">0.5 mark</span></li>
+            <li><b>Chromium (Cr):</b> Stainless steel alloying and chrome electroplating (forms a tough, corrosion-resistant protective Cr₂O₃ layer). <span class="mk">0.5 mark</span></li>
+          </ul>`
+        }]
+      },
+      {
+        id:'5b', label:'(b)', ch:'Ch 5 • Acid–Base Reactions, Weak Acid pH & Salt Hydrolysis', marks:5,
+        options:[{
+          prompt:`<p><b>(i)</b> Define a <b>Brønsted–Lowry acid</b> and <b>base</b>, and identify the two conjugate acid–base pairs in: <code>HCO₃⁻(aq) + H₂O(l) ⇌ CO₃²⁻(aq) + H₃O⁺(aq)</code>. <i>(1.5 marks)</i></p>
+          <p><b>(ii)</b> Calculate the <b>pH</b> and <b>pOH</b> of a <b>0.20 mol dm⁻³</b> aqueous solution of ethanoic acid (<code>CH₃COOH</code>) at 25°C, given <code>K<sub>a</sub> = 1.8 × 10⁻⁵ mol dm⁻³</code>. <i>(2.5 marks)</i></p>
+          <p><b>(iii)</b> Explain, with an ionic hydrolysis equation, whether an aqueous solution of sodium ethanoate (<code>CH₃COONa</code>) is acidic, neutral, or basic. <i>(1 mark)</i></p>`,
+          solution:`<p><b>(i) Brønsted–Lowry Theory (1.5 marks):</b></p>
+          <ul>
+            <li>A Brønsted–Lowry <b>acid</b> is a proton (H⁺) donor; a Brønsted–Lowry <b>base</b> is a proton (H⁺) acceptor. <span class="mk">0.5 mark</span></li>
+            <li>Conjugate pair 1: <b>HCO₃⁻</b> (acid) / <b>CO₃²⁻</b> (conjugate base); Conjugate pair 2: <b>H₂O</b> (base) / <b>H₃O⁺</b> (conjugate acid). <span class="mk">1 mark</span></li>
+          </ul>
+          <p><b>(ii) Weak Acid pH &amp; pOH Calculation (2.5 marks):</b></p>
+          <div class="eq">CH₃COOH(aq) ⇌ H⁺(aq) + CH₃COO⁻(aq)<br>
+Ka = [H⁺][CH₃COO⁻] / [CH₃COOH] ≈ [H⁺]² / C   (since Ka ≪ C, dissociation &lt; 1%)<br>
+[H⁺] = √(Ka × C) = √(1.8 × 10⁻⁵ × 0.20) = √(3.6 × 10⁻⁶) = 1.897 × 10⁻³ mol dm⁻³<br>
+pH  = −log₁₀(1.897 × 10⁻³) = 2.72<br>
+pOH = 14.00 − pH = 14.00 − 2.72 = 11.28</div>
+          <ul>
+            <li>Correct K<sub>a</sub> expression and approximation <code>[H⁺] = √(K<sub>a</sub>C)</code> <span class="mk">1 mark</span></li>
+            <li>Correct <code>[H⁺] = 1.90 × 10⁻³ mol dm⁻³</code> (note: exact quadratic gives 1.89 × 10⁻³, same pH 2.72) <span class="mk">0.5 mark</span></li>
+            <li><b>pH = 2.72</b> (0.5 mark) and <b>pOH = 11.28</b> (0.5 mark) <span class="mk">1 mark</span></li>
+          </ul>
+          <p><b>(iii) Salt Hydrolysis of CH₃COONa (1 mark):</b></p>
+          <div class="eq">CH₃COO⁻(aq) + H₂O(l) ⇌ CH₃COOH(aq) + OH⁻(aq)</div>
+          <ul>
+            <li>CH₃COONa is the salt of a strong base (NaOH) and weak acid (CH₃COOH). The ethanoate anion hydrolyses water to generate <b>OH⁻ ions</b>, making the solution <b>basic (pH &gt; 7)</b>. <span class="mk">1 mark</span></li>
+          </ul>`
+        }]
+      },
+      {
+        id:'5c', label:'(c)', ch:'Ch 2 & Ch 5 • Integrated Calorimetry & Neutralisation', marks:5,
+        options:[{
+          prompt:`<p><b>(i)</b> In a coffee-cup calorimeter, <b>50.0 cm³</b> of <b>1.00 mol dm⁻³ HCl</b> is mixed with <b>50.0 cm³</b> of <b>1.00 mol dm⁻³ NaOH</b>, both initially at <b>24.5°C</b>. The maximum temperature reached is <b>31.3°C</b>. Assuming total mass of solution = <b>100.0 g</b> and <code>c = 4.18 J g⁻¹ °C⁻¹</code>, calculate:</p>
+          <p>(1) heat absorbed by the solution (<code>q</code> in J and kJ), (2) moles of water formed, and (3) the molar enthalpy of neutralisation (<code>ΔH°<sub>neut</sub></code> in kJ mol⁻¹). <i>(3.5 marks)</i></p>
+          <p><b>(ii)</b> Explain why the standard enthalpy of neutralisation of a weak acid (such as CH₃COOH) with NaOH (−55.2 kJ mol⁻¹) is <b>less exothermic</b> than that of a strong acid with NaOH (−57.3 kJ mol⁻¹). <i>(1.5 marks)</i></p>`,
+          solution:`<p><b>(i) Calorimetry Calculation (3.5 marks):</b></p>
+          <div class="eq">HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)<br>
+1) ΔT = 31.3 − 24.5 = 6.8 °C<br>
+   q = m c ΔT = 100.0 g × 4.18 J g⁻¹ °C⁻¹ × 6.8 °C = 2842.4 J = 2.8424 kJ<br>
+2) n(HCl) = n(NaOH) = (50.0 / 1000) dm³ × 1.00 mol dm⁻³ = 0.0500 mol → n(H₂O) = 0.0500 mol<br>
+3) ΔH°neut = −q / n(H₂O) = −2.8424 kJ / 0.0500 mol = −56.85 kJ mol⁻¹</div>
+          <ul>
+            <li>Temperature rise ΔT = 6.8°C and <b>q = 2842.4 J (2.84 kJ)</b> <span class="mk">1.5 marks</span></li>
+            <li>Moles of H₂O formed = <b>0.0500 mol</b> <span class="mk">1 mark</span></li>
+            <li><b>ΔH°<sub>neut</sub> = −56.85 kJ mol⁻¹</b> (or −56.8 kJ mol⁻¹) with negative sign for exothermic reaction <span class="mk">1 mark</span></li>
+          </ul>
+          <p><b>(ii) Weak Acid vs Strong Acid Neutralisation (1.5 marks):</b></p>
+          <ul>
+            <li>Strong acids and bases are completely ionised, so neutralisation is purely <code>H⁺(aq) + OH⁻(aq) → H₂O(l)</code> (ΔH° ≈ −57.3 kJ mol⁻¹). <span class="mk">0.5 mark</span></li>
+            <li>Weak acids like CH₃COOH are only partially ionised; part of the heat evolved during water formation is <b>absorbed (endothermic enthalpy of ionisation)</b> to dissociate the remaining unionised CH₃COOH molecules, resulting in a less negative (less exothermic) net ΔH°<sub>neut</sub>. <span class="mk">1 mark</span></li>
+          </ul>`
+        }]
+      }
+    ]
+  },
+  {
+    qnum: 6,
+    total: 15,
+    subtitle: 'Answer ALL three parts (a) to (c). Parts (a) and (b) include an internal OR choice — answer ONE option only per part.',
+    parts: [
+      {
+        id:'6a', label:'(a)', ch:'Ch 8 • Ester/Amide Hydrolysis & Transesterification', marks:5,
+        options:[
+          {
+            title:'Option A — Ester Hydrolysis & Transesterification',
+            prompt:`<p>Write balanced chemical equations (showing conditions) for each of the following reactions of esters:</p>
+            <p><b>(i)</b> Acid-catalysed hydrolysis of ethyl ethanoate (<code>CH₃COOCH₂CH₃</code>). <i>(1.5 marks)</i></p>
+            <p><b>(ii)</b> Alkaline hydrolysis (saponification) of ethyl ethanoate with aqueous NaOH, noting why it goes to completion unlike acidic hydrolysis. <i>(2 marks)</i></p>
+            <p><b>(iii)</b> Transesterification of methyl ethanoate (<code>CH₃COOCH₃</code>) with ethanol, and state one industrial use of transesterification. <i>(1.5 marks)</i></p>`,
+            solution:`<p><b>(i) Acidic Hydrolysis (1.5 marks):</b></p>
+            <div class="eq">CH₃COOCH₂CH₃ + H₂O  ⇌[dil. H₂SO₄ / H⁺, reflux]  CH₃COOH + CH₃CH₂OH</div>
+            <ul>
+              <li>Balanced reversible equation producing ethanoic acid + ethanol with dilute acid &amp; reflux conditions. <span class="mk">1.5 marks</span></li>
+            </ul>
+            <p><b>(ii) Alkaline Hydrolysis / Saponification (2 marks):</b></p>
+            <div class="eq">CH₃COOCH₂CH₃ + NaOH(aq)  →[reflux]  CH₃COONa + CH₃CH₂OH</div>
+            <ul>
+              <li>Balanced irreversible equation producing sodium ethanoate + ethanol. <span class="mk">1 mark</span></li>
+              <li><b>Completion reason:</b> The OH⁻ ion reacts irreversibly to convert the acid product into the resonance-stabilised carboxylate salt (CH₃COO⁻ Na⁺), which cannot react back with ethanol. <span class="mk">1 mark</span></li>
+            </ul>
+            <p><b>(iii) Transesterification (1.5 marks):</b></p>
+            <div class="eq">CH₃COOCH₃ + CH₃CH₂OH  ⇌[H⁺ or OH⁻ catalyst]  CH₃COOCH₂CH₃ + CH₃OH</div>
+            <ul>
+              <li>Balanced equation producing ethyl ethanoate + methanol <span class="mk">1 mark</span></li>
+              <li><b>Industrial use:</b> Manufacture of <b>biodiesel</b> (reacting vegetable oil triglycerides with methanol to form fatty acid methyl esters + glycerol) or recycling PET plastics. <span class="mk">0.5 mark</span></li>
+            </ul>`
+          },
+          {
+            title:'Option B (OR) — Amide Synthesis & Hydrolysis',
+            prompt:`<p>Write balanced chemical equations and conditions for the following reactions of <b>ethanamide (CH₃CONH₂)</b>:</p>
+            <p><b>(i)</b> Laboratory preparation of ethanamide by heating ammonium ethanoate (or reacting ethyl ethanoate with concentrated ammonia). <i>(1.5 marks)</i></p>
+            <p><b>(ii)</b> Acidic hydrolysis of ethanamide with dilute HCl under reflux. <i>(1.5 marks)</i></p>
+            <p><b>(iii)</b> Alkaline hydrolysis of ethanamide with aqueous NaOH under heat, including a simple chemical test to confirm the gas evolved. <i>(2 marks)</i></p>`,
+            solution:`<p><b>(i) Synthesis of Ethanamide (1.5 marks):</b></p>
+            <div class="eq">CH₃COONH₄(s)  →[heat]  CH₃CONH₂(s) + H₂O(g)<br>
+(or: CH₃COOCH₂CH₃ + NH₃ → CH₃CONH₂ + CH₃CH₂OH)</div>
+            <ul><li>Balanced equation with correct condition. <span class="mk">1.5 marks</span></li></ul>
+            <p><b>(ii) Acidic Hydrolysis of Ethanamide (1.5 marks):</b></p>
+            <div class="eq">CH₃CONH₂ + H₂O + HCl(aq)  →[reflux]  CH₃COOH + NH₄Cl</div>
+            <ul><li>Products: ethanoic acid + ammonium chloride (HCl traps NH₃ as NH₄⁺). <span class="mk">1.5 marks</span></li></ul>
+            <p><b>(iii) Alkaline Hydrolysis &amp; Gas Test (2 marks):</b></p>
+            <div class="eq">CH₃CONH₂ + NaOH(aq)  →[heat]  CH₃COONa + NH₃(g)↑</div>
+            <ul>
+              <li>Balanced equation forming sodium ethanoate + ammonia gas <span class="mk">1 mark</span></li>
+              <li><b>Test for NH₃(g):</b> Pungent gas turns <b>moist red litmus paper blue</b> (or produces dense white fumes of NH₄Cl with a glass rod dipped in conc. HCl). <span class="mk">1 mark</span></li>
+            </ul>`
+          }
+        ]
+      },
+      {
+        id:'6b', label:'(b)', ch:'Ch 4 • Quantitative Chemical Equilibrium (Kc / Kp)', marks:5,
+        options:[
+          {
+            title:'Option A — ICE Table & Kc Calculation',
+            prompt:`<p>For the homogeneous gas equilibrium <code>H₂(g) + I₂(g) ⇌ 2HI(g)</code> at 450°C, <b>0.50 mol</b> of H₂ and <b>0.50 mol</b> of I₂ are introduced into a sealed <b>2.0 dm³</b> vessel. At equilibrium, <b>0.80 mol</b> of HI is found to be present.</p>
+            <p><b>(i)</b> Write the equilibrium constant expression <code>K<sub>c</sub></code>. <i>(1 mark)</i></p>
+            <p><b>(ii)</b> Determine the equilibrium molar concentrations of H₂, I₂, and HI, and calculate <code>K<sub>c</sub></code> at 450°C. <i>(3 marks)</i></p>
+            <p><b>(iii)</b> State and explain the effect of halving the container volume at constant temperature on the equilibrium amount of HI. <i>(1 mark)</i></p>`,
+            solution:`<p><b>(i) K<sub>c</sub> Expression (1 mark):</b></p>
+            <div class="eq">Kc = [HI]² / ([H₂][I₂])   (dimensionless since Δn = 2 − 2 = 0)</div>
+            <p><b>(ii) ICE Table &amp; K<sub>c</sub> Calculation (3 marks):</b></p>
+            <div class="eq">Initial concentrations (in 2.0 dm³):<br>
+  [H₂]₀ = 0.50 / 2.0 = 0.25 mol dm⁻³ ;  [I₂]₀ = 0.50 / 2.0 = 0.25 mol dm⁻³ ;  [HI]₀ = 0<br>
+At equilibrium:  [HI]eq = 0.80 / 2.0 = 0.40 mol dm⁻³  →  2x = 0.40  →  x = 0.20 mol dm⁻³<br>
+  [H₂]eq = 0.25 − 0.20 = 0.05 mol dm⁻³ ;  [I₂]eq = 0.25 − 0.20 = 0.05 mol dm⁻³<br><br>
+Kc = (0.40)² / (0.05 × 0.05) = 0.16 / 0.0025 = 64</div>
+            <ul>
+              <li>Correct initial concentrations and x = 0.20 mol dm⁻³ <span class="mk">1 mark</span></li>
+              <li>Equilibrium concentrations: [H₂] = 0.05, [I₂] = 0.05, [HI] = 0.40 mol dm⁻³ <span class="mk">1 mark</span></li>
+              <li>Substitution and exact value <b>K<sub>c</sub> = 64</b> (no units) <span class="mk">1 mark</span></li>
+            </ul>
+            <p><b>(iii) Volume Change Effect (1 mark):</b></p>
+            <ul>
+              <li>Halving the volume doubles the pressure, but because total gas moles are equal on both sides (1 + 1 = 2 mol vs 2 mol, Δn = 0), there is <b>no shift</b> in equilibrium position and the equilibrium amount of HI remains <b>unchanged</b>. <span class="mk">1 mark</span></li>
+            </ul>`
+          },
+          {
+            title:'Option B (OR) — Partial Pressures & Kp Calculation',
+            prompt:`<p>At 250°C, phosphorus pentachloride dissociates according to: <code>PCl₅(g) ⇌ PCl₃(g) + Cl₂(g)</code>, with <code>K<sub>p</sub> = 1.80 atm</code>.</p>
+            <p><b>(i)</b> Write the <code>K<sub>p</sub></code> expression for this equilibrium. <i>(1 mark)</i></p>
+            <p><b>(ii)</b> If the equilibrium partial pressures are <code>P(PCl₅) = 0.50 atm</code> and <code>P(PCl₃) = 0.90 atm</code>, calculate the equilibrium partial pressure of Cl₂ and the total pressure of the mixture. <i>(3 marks)</i></p>
+            <p><b>(iii)</b> Predict and explain how increasing the total pressure at 250°C affects the degree of dissociation of PCl₅. <i>(1 mark)</i></p>`,
+            solution:`<p><b>(i) K<sub>p</sub> Expression (1 mark):</b></p>
+            <div class="eq">Kp = (P(PCl₃) × P(Cl₂)) / P(PCl₅)</div>
+            <p><b>(ii) Partial Pressure &amp; Total Pressure Calculation (3 marks):</b></p>
+            <div class="eq">1.80 = (0.90 × P(Cl₂)) / 0.50<br>
+P(Cl₂) = (1.80 × 0.50) / 0.90 = 0.90 / 0.90 = 1.00 atm<br>
+P_total = P(PCl₅) + P(PCl₃) + P(Cl₂) = 0.50 + 0.90 + 1.00 = 2.40 atm</div>
+            <ul>
+              <li>Rearrangement and substitution <span class="mk">1 mark</span></li>
+              <li><b>P(Cl₂) = 1.00 atm</b> <span class="mk">1 mark</span></li>
+              <li><b>P<sub>total</sub> = 2.40 atm</b> (Dalton’s Law of Partial Pressures) <span class="mk">1 mark</span></li>
+            </ul>
+            <p><b>(iii) Pressure Effect (1 mark):</b></p>
+            <ul>
+              <li>There is 1 mol of gas on the left vs 2 mol on the right. Increasing pressure shifts equilibrium to the <b>left</b> (fewer gas moles), <b>decreasing</b> the degree of dissociation of PCl₅. <span class="mk">1 mark</span></li>
+            </ul>`
+          }
+        ]
+      },
+      {
+        id:'6c', label:'(c)', ch:'Ch 1 • Cubic Unit Cells, Ionic Lattices & Giant Covalent Solids', marks:5,
+        options:[{
+          prompt:`<p><b>(i)</b> Determine the number of net particles (atoms/ions) per unit cell in <b>Simple Cubic (SC)</b>, <b>Body-Centred Cubic (BCC)</b>, and <b>Face-Centred Cubic (FCC)</b> structures, showing the sharing fractions. <i>(2 marks)</i></p>
+          <p><b>(ii)</b> Explain why solid ionic NaCl is hard and brittle, and conducts electricity when molten or dissolved in water but not in the solid state. <i>(2 marks)</i></p>
+          <p><b>(iii)</b> Explain why silicon dioxide (<code>SiO₂</code>, m.p. 1710°C) has a vastly higher melting point than carbon dioxide (<code>CO₂</code>, sublimes at −78°C). <i>(1 mark)</i></p>`,
+          solution:`<p><b>(i) Net Particles per Cubic Unit Cell (2 marks):</b></p>
+          <div class="eq">Simple Cubic (SC):         8 corners × (1/8) = 1 particle<br>
+Body-Centred Cubic (BCC):  8 corners × (1/8) + 1 centre × 1 = 2 particles<br>
+Face-Centred Cubic (FCC):  8 corners × (1/8) + 6 faces × (1/2) = 4 particles</div>
+          <ul><li>All three counts with sharing fractions correctly shown. <span class="mk">2 marks</span></li></ul>
+          <p><b>(ii) Properties of Ionic NaCl (2 marks):</b></p>
+          <ul>
+            <li><b>Hard &amp; brittle:</b> Strong electrostatic attractions between oppositely charged Na⁺ and Cl⁻ ions hold the lattice firmly; however, mechanical stress shifts one ion layer so like charges (Na⁺/Na⁺ and Cl⁻/Cl⁻) align, causing strong repulsion and cleavage. <span class="mk">1 mark</span></li>
+            <li><b>Electrical conductivity:</b> In solid NaCl, ions are locked in fixed lattice positions and cannot move. When molten or aqueous, Na⁺ and Cl⁻ ions become <b>free/mobile</b> to migrate and carry electric current. <span class="mk">1 mark</span></li>
+          </ul>
+          <p><b>(iii) SiO₂ vs CO₂ Melting Points (1 mark):</b></p>
+          <ul>
+            <li><b>SiO₂</b> is a <b>giant covalent (macromolecular) network</b> where melting requires breaking countless strong covalent Si–O bonds. <b>CO₂</b> consists of discrete simple molecules held only by weak <b>London dispersion forces</b> that require very little energy to overcome. <span class="mk">1 mark</span></li>
+          </ul>`
+        }]
+      }
+    ]
+  },
+  {
+    qnum: 7,
+    total: 15,
+    subtitle: 'Answer ALL three parts (a) to (c). Parts (a) and (c) include an internal OR choice — answer ONE option only per part.',
+    parts: [
+      {
+        id:'7a', label:'(a)', ch:'Ch 2 • Bond Enthalpies OR Experimental Calorimetry', marks:5,
+        options:[
+          {
+            title:'Option A — Bond Enthalpy of Methane Combustion',
+            prompt:`<p><b>(i)</b> Calculate the enthalpy change (<code>ΔH</code>) for the complete combustion of gaseous methane: <code>CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g)</code>, using the average bond enthalpies: <code>C–H = 413</code>, <code>O=O = 498</code>, <code>C=O = 805</code>, and <code>O–H = 464 kJ mol⁻¹</code>. <i>(3.5 marks)</i></p>
+            <p><b>(ii)</b> The textbook standard enthalpy of combustion of methane is <b>−890 kJ mol⁻¹</b>. Give <b>two</b> reasons why this experimental value is more negative than your calculated answer in (i). <i>(1.5 marks)</i></p>`,
+            solution:`<p><b>(i) Bond Enthalpy Calculation (3.5 marks):</b></p>
+            <div class="eq">Bonds broken (reactants):  4(C–H) + 2(O=O) = 4(413) + 2(498) = 1652 + 996 = +2648 kJ mol⁻¹<br>
+Bonds formed (products):   2(C=O) + 4(O–H) = 2(805) + 4(464) = 1610 + 1856 = 3466 kJ mol⁻¹<br>
+ΔH = Σ(Bonds broken) − Σ(Bonds formed) = 2648 − 3466 = −818 kJ mol⁻¹</div>
+            <ul>
+              <li>Correct count &amp; sum of bonds broken (+2648 kJ mol⁻¹) <span class="mk">1.5 marks</span></li>
+              <li>Correct count &amp; sum of bonds formed (3466 kJ mol⁻¹) <span class="mk">1 mark</span></li>
+              <li>Final result <b>−818 kJ mol⁻¹</b> (exothermic) <span class="mk">1 mark</span></li>
+            </ul>
+            <p><b>(ii) Two Reasons for Discrepancy (1.5 marks):</b></p>
+            <ul>
+              <li><b>Physical state of water:</b> Bond-energy calculations apply to <b>gaseous H₂O(g)</b>, whereas standard combustion at 298 K produces <b>liquid H₂O(l)</b>; condensation of 2 mol H₂O(g) releases extra exothermic heat (~88 kJ). <span class="mk">1 mark</span></li>
+              <li><b>Average bond enthalpies:</b> Tabulated values are averages across many different compounds rather than exact bond energies specific to CH₄ and CO₂. <span class="mk">0.5 mark</span></li>
+            </ul>`
+          },
+          {
+            title:'Option B (OR) — Spirit-Burner Combustion Calorimetry',
+            prompt:`<p><b>(i)</b> In a laboratory calorimetry experiment, burning <b>0.64 g</b> of liquid methanol (<code>CH₃OH</code>, M = 32 g mol⁻¹) heats <b>250 g</b> of water from <b>22.0°C</b> to <b>35.0°C</b> (<code>c = 4.18 J g⁻¹ °C⁻¹</code>). Calculate the experimental molar enthalpy of combustion (<code>ΔH<sub>c</sub></code>) of methanol in kJ mol⁻¹. <i>(3.5 marks)</i></p>
+            <p><b>(ii)</b> The accepted literature value is <b>−726 kJ mol⁻¹</b>. State <b>two</b> practical reasons why the experimental magnitude is lower than the literature value. <i>(1.5 marks)</i></p>`,
+            solution:`<p><b>(i) Calculation (3.5 marks):</b></p>
+            <div class="eq">1) n(CH₃OH) = 0.64 g / 32 g mol⁻¹ = 0.020 mol<br>
+2) ΔT = 35.0 − 22.0 = 13.0 °C<br>
+3) q = m c ΔT = 250 × 4.18 × 13.0 = 13585 J = 13.585 kJ<br>
+4) ΔHc = −q / n = −13.585 / 0.020 = −679.25 kJ mol⁻¹  (−679.3 kJ mol⁻¹)</div>
+            <ul>
+              <li>Moles of methanol = <b>0.020 mol</b> <span class="mk">1 mark</span></li>
+              <li>Heat absorbed by water <b>q = 13585 J (13.585 kJ)</b> <span class="mk">1.5 marks</span></li>
+              <li><b>ΔH<sub>c</sub> = −679.25 kJ mol⁻¹</b> (or −679.3 kJ mol⁻¹) with negative sign <span class="mk">1 mark</span></li>
+            </ul>
+            <p><b>(ii) Two Sources of Error (1.5 marks):</b></p>
+            <ul>
+              <li><b>Heat loss to surroundings / calorimeter:</b> Some combustion heat escapes into the air or warms the metal beaker/tripod instead of the water. <span class="mk">1 mark</span></li>
+              <li><b>Incomplete combustion / evaporation:</b> Formation of soot (C) or CO releases less heat than complete combustion to CO₂, and volatile methanol may evaporate from the wick before burning. <span class="mk">0.5 mark</span></li>
+            </ul>`
+          }
+        ]
+      },
+      {
+        id:'7b', label:'(b)', ch:'Ch 6 • Variable Oxidation States & Transition-Metal Catalysis', marks:5,
+        options:[{
+          prompt:`<p><b>(i)</b> Explain why 3d transition elements exhibit <b>variable oxidation states</b>, illustrating with two common oxidation states of <b>iron</b> and three of <b>manganese</b>. <i>(2 marks)</i></p>
+          <p><b>(ii)</b> Explain how solid transition metals and their oxides act as <b>heterogeneous catalysts</b> (mentioning adsorption and alternative lower-E<sub>a</sub> pathway), and write the two redox equations showing how <b>V₂O₅</b> catalyses the oxidation of SO₂ to SO₃ in the Contact process. <i>(3 marks)</i></p>`,
+          solution:`<p><b>(i) Variable Oxidation States (2 marks):</b></p>
+          <ul>
+            <li>The <b>4s and 3d subshells have very similar energies</b>, so after losing 4s electrons, varying numbers of 3d electrons can also be lost or shared in bonding without an excessive jump in ionisation energy. <span class="mk">1 mark</span></li>
+            <li>Examples: <b>Fe</b> commonly exhibits <b>+2</b> (Fe²⁺) and <b>+3</b> (Fe³⁺); <b>Mn</b> exhibits <b>+2</b> (Mn²⁺), <b>+4</b> (MnO₂), and <b>+7</b> (MnO₄⁻) (also +3, +6). <span class="mk">1 mark</span></li>
+          </ul>
+          <p><b>(ii) Heterogeneous Catalysis &amp; V₂O₅ Mechanism (3 marks):</b></p>
+          <ul>
+            <li><b>Mechanism:</b> Transition metals/oxides provide active surface sites with partially filled d-orbitals to <b>adsorb</b> reactant molecules, weakening their internal bonds and bringing them into close, favourable orientation so reaction proceeds via a <b>lower activation energy</b> pathway, followed by <b>desorption</b> of products. <span class="mk">1.5 marks</span></li>
+            <li><b>Contact Process Redox Cycle (V₂O₅):</b>
+              <div class="eq">Step 1:  V₂O₅(s) + SO₂(g) → V₂O₄(s) + SO₃(g)    (V reduced from +5 to +4)<br>
+Step 2:  V₂O₄(s) + ½O₂(g) → V₂O₅(s)            (V re-oxidised from +4 to +5; catalyst regenerated)</div>
+              Correct two balanced steps showing variable oxidation states (+5 ⇌ +4) <span class="mk">1.5 marks</span>
+            </li>
+          </ul>`
+        }]
+      },
+      {
+        id:'7c', label:'(c)', ch:'Ch 8 Spectroscopy/Organic Tests OR Ch 7 Environmental Toxicology', marks:5,
+        options:[
+          {
+            title:'Option A — Organic Structure Identification (IR & Mass Spec)',
+            prompt:`<p>An unknown organic liquid <b>X</b> has molecular formula <code>C₃H₆O₂</code>. Its mass spectrum shows a molecular ion peak at <b>m/z = 74</b>. Its IR spectrum displays a strong, sharp peak at <b>1715 cm⁻¹</b> and a very broad absorption at <b>2500–3300 cm⁻¹</b>. Adding aqueous <b>Na₂CO₃</b> to <b>X</b> produces brisk effervescence of a gas that turns limewater milky.</p>
+            <p><b>(i)</b> Interpret the IR peaks, mass-spec value, and Na₂CO₃ test to deduce the structural formula and IUPAC name of <b>X</b>. <i>(2.5 marks)</i></p>
+            <p><b>(ii)</b> Write the balanced equation for the reaction of <b>X</b> with aqueous Na₂CO₃. <i>(1 mark)</i></p>
+            <p><b>(iii)</b> Draw and name one functional-group isomer of <b>X</b> (also C₃H₆O₂), and state how its IR spectrum differs from that of <b>X</b>. <i>(1.5 marks)</i></p>`,
+            solution:`<p><b>(i) Deduction &amp; Identification of X (2.5 marks):</b></p>
+            <ul>
+              <li><b>m/z = 74</b> confirms relative molecular mass M<sub>r</sub>(C₃H₆O₂) = 3(12) + 6(1) + 2(16) = 74. <span class="mk">0.5 mark</span></li>
+              <li><b>IR 1715 cm⁻¹</b> (C=O stretch) + <b>very broad 2500–3300 cm⁻¹</b> (hydrogen-bonded acid O–H stretch) + <b>CO₂ effervescence with Na₂CO₃</b> uniquely confirm a <b>carboxylic acid (–COOH)</b> functional group. <span class="mk">1 mark</span></li>
+              <li>Therefore <b>X</b> is <b>propanoic acid</b>, structural formula <code>CH₃CH₂COOH</code>. <span class="mk">1 mark</span></li>
+            </ul>
+            <p><b>(ii) Reaction with Na₂CO₃ (1 mark):</b></p>
+            <div class="eq">2CH₃CH₂COOH(aq) + Na₂CO₃(aq) → 2CH₃CH₂COONa(aq) + H₂O(l) + CO₂(g)↑</div>
+            <p><b>(iii) Functional-Group Isomer &amp; IR Contrast (1.5 marks):</b></p>
+            <ul>
+              <li>Isomer: <b>Methyl ethanoate</b> (<code>CH₃COOCH₃</code>) or <b>ethyl methanoate</b> (<code>HCOOCH₂CH₃</code>) — an ester. <span class="mk">0.75 mark</span></li>
+              <li>IR contrast: The ester retains the strong sharp <b>C=O peak (~1735 cm⁻¹)</b> but completely <b>lacks the very broad O–H band at 2500–3300 cm⁻¹</b> (and does not effervesce with Na₂CO₃). <span class="mk">0.75 mark</span></li>
+            </ul>`
+          },
+          {
+            title:'Option B (OR) — Heavy-Metal Toxicology & Radon Hazard',
+            prompt:`<p>For each of the following three environmental hazards studied in Grade 12 Chemistry, state <b>one major source</b> and <b>one severe human health effect</b>: <b>(1) Mercury (Hg)</b>, <b>(2) Arsenic (As)</b>, and <b>(3) Radon gas (Rn-222)</b>. <i>(3.5 marks)</i></p>
+            <p>Additionally, describe <b>two</b> practical prevention or remediation measures to protect communities from heavy-metal water contamination or indoor radon exposure. <i>(1.5 marks)</i></p>`,
+            solution:`<p><b>(i) Sources &amp; Health Effects (3.5 marks):</b></p>
+            <ul>
+              <li><b>Mercury (Hg):</b> Sources — coal-fired power plants, artisanal gold mining, industrial chlor-alkali/chemical waste. Health effect — converted by aquatic bacteria to <b>methylmercury</b>, biomagnifies in fish, causing severe neurological damage, tremors, birth defects (<b>Minamata disease</b>). <span class="mk">1.25 marks</span></li>
+              <li><b>Arsenic (As):</b> Sources — natural dissolution from arsenic-bearing minerals into deep groundwater tube wells, mining/smelting, wood preservatives. Health effect — chronic poisoning (<b>arsenicosis</b>) causing hyperpigmentation/skin lesions, cardiovascular disease, and increased risk of skin/lung/bladder cancers. <span class="mk">1.25 marks</span></li>
+              <li><b>Radon (Rn-222):</b> Source — colourless, odourless radioactive noble gas from natural decay of uranium/radium in bedrock and soil seeping into basements. Health effect — inhaled alpha-emitting decay daughters damage bronchial tissue, making radon a leading cause of <b>lung cancer</b>. <span class="mk">1 mark</span></li>
+            </ul>
+            <p><b>(ii) Two Practical Mitigation Measures (1.5 marks):</b></p>
+            <ul>
+              <li><b>Water treatment for Hg/As:</b> Activated carbon / iron-oxide adsorption filters, reverse osmosis, rainwater harvesting, and strict industrial effluent treatment (replacing mercury-based processes under green chemistry). <span class="mk">0.75 mark</span></li>
+              <li><b>Indoor radon mitigation:</b> Sub-slab soil depressurisation (vent pipes), sealing basement foundation cracks, and improving indoor ventilation. <span class="mk">0.75 mark</span></li>
+            </ul>`
+          }
+        ]
+      }
+    ]
+  }
+];
+
+let state = {
+  startedAt: null,
+  remainingSec: 10800,
+  tf: {},
+  fill: {},
+  mcq: {},
+  orChoice: {},
+  written: {},
+  selfMarks: {},
+  gradedA: false,
+  scoreA: null
+};
+let timerId = null;
+
+function normStr(s) {
+  return String(s || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, c => '0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)])
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, c => '0123456789+-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻'.indexOf(c)])
+    .replace(/[–—−]/g, '-')
+    .replace(/\s+/g, ' ');
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state = Object.assign(state, parsed);
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState(showToast) {
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    if (state.gradedA && state.scoreA !== null) {
+      const secB = calcSecB();
+      const total = state.scoreA + secB;
+      const summary = secB > 0 ? `${state.scoreA}/30 (Total ${total}/100)` : `${state.scoreA}/30`;
+      localStorage.setItem(SCORE_KEY, summary);
+    }
+    if (showToast) {
+      document.getElementById('statusMsg').textContent = 'Progress saved locally at ' + new Date().toLocaleTimeString() + '.';
+    }
+  } catch (e) {}
+  updateScoreboard();
+}
+
+function formatClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const r = String(s % 60).padStart(2, '0');
+  return `${h}:${m}:${r}`;
+}
+
+function startExam() {
+  if (timerId) return;
+  if (!state.startedAt) state.startedAt = Date.now();
+  const endMs = Date.now() + state.remainingSec * 1000;
+  document.getElementById('startBtn').disabled = true;
+  document.getElementById('hdrStartBtn').disabled = true;
+  document.getElementById('hdrStartBtn').textContent = 'Running';
+  document.getElementById('statusMsg').textContent = '3-hour examination timer is running. Good luck!';
+  timerId = setInterval(() => {
+    const left = Math.max(0, Math.ceil((endMs - Date.now()) / 1000));
+    state.remainingSec = left;
+    document.getElementById('clock').textContent = formatClock(left);
+    if (left % 15 === 0) saveState(false);
+    if (left <= 0) {
+      clearInterval(timerId);
+      timerId = null;
+      gradeSectionA();
+      document.getElementById('statusMsg').textContent = 'Time is up! Section A has been graded automatically.';
+    }
+  }, 500);
+}
+
+function renderSectionA() {
+  const tfBox = document.getElementById('tfBox');
+  tfBox.innerHTML = TF_QS.map((item, i) => {
+    const letter = String.fromCharCode(97 + i);
+    const cur = state.tf[i];
+    return `
+      <div class="q-item" id="tf-item-${i}">
+        <div class="q-head">
+          <div class="q-text">(${letter}) ${item.q}</div>
+          <span class="badge ch">${item.ch}</span>
+        </div>
+        <div class="opts">
+          <label><input type="radio" name="tf_${i}" value="true" ${cur === true ? 'checked' : ''} onchange="setTF(${i}, true)"> TRUE</label>
+          <label><input type="radio" name="tf_${i}" value="false" ${cur === false ? 'checked' : ''} onchange="setTF(${i}, false)"> FALSE</label>
+        </div>
+        <div class="feedback" id="tf-fb-${i}" hidden></div>
+      </div>`;
+  }).join('');
+
+  const fillBox = document.getElementById('fillBox');
+  fillBox.innerHTML = FILL_QS.map((item, i) => {
+    const letter = String.fromCharCode(97 + i);
+    const val = (state.fill[i] || '').replace(/"/g, '&quot;');
+    return `
+      <div class="q-item" id="fill-item-${i}">
+        <div class="q-head">
+          <div class="q-text">(${letter}) ${item.q}</div>
+          <span class="badge ch">${item.ch}</span>
+        </div>
+        <input type="text" id="fill_${i}" value="${val}" placeholder="Type your answer..." oninput="setFill(${i}, this.value)">
+        <div class="feedback" id="fill-fb-${i}" hidden></div>
+      </div>`;
+  }).join('');
+
+  const mcqBox = document.getElementById('mcqBox');
+  mcqBox.innerHTML = MCQ_QS.map((item, i) => {
+    const letter = String.fromCharCode(97 + i);
+    const cur = state.mcq[i];
+    const optsHtml = item.opts.map((opt, j) => {
+      const optLetter = String.fromCharCode(65 + j);
+      return `<label><input type="radio" name="mcq_${i}" value="${j}" ${cur === j ? 'checked' : ''} onchange="setMCQ(${i}, ${j})"> <b>${optLetter}.</b> ${opt}</label>`;
+    }).join('');
+    return `
+      <div class="q-item" id="mcq-item-${i}">
+        <div class="q-head">
+          <div class="q-text">(${letter}) ${item.q}</div>
+          <span class="badge ch">${item.ch}</span>
+        </div>
+        <div class="opts vertical">${optsHtml}</div>
+        <div class="feedback" id="mcq-fb-${i}" hidden></div>
+      </div>`;
+  }).join('');
+}
+
+function setTF(i, val) { state.tf[i] = val; saveState(false); }
+function setFill(i, val) { state.fill[i] = val; saveState(false); }
+function setMCQ(i, val) { state.mcq[i] = val; saveState(false); }
+
+function renderSectionB() {
+  const box = document.getElementById('secBBox');
+  box.innerHTML = SEC_B.map(group => {
+    const partsHtml = group.parts.map(part => {
+      const hasOr = part.options.length > 1;
+      const chosenIdx = Number(state.orChoice[part.id] || 0);
+      const opt = part.options[chosenIdx];
+      const ansText = (state.written[part.id] || '');
+      const markVal = state.selfMarks[part.id] !== undefined ? state.selfMarks[part.id] : '';
+      const toggleHtml = hasOr ? `
+        <div class="or-toggle" role="tablist" aria-label="Choose Option A or Option B">
+          ${part.options.map((o, idx) => `
+            <button type="button" class="or-btn ${idx === chosenIdx ? 'active' : ''}" onclick="chooseOr('${part.id}', ${idx})">${o.title}</button>
+          `).join('')}
+        </div>` : '';
+      return `
+        <div class="b-part" id="part-${part.id}">
+          <div class="q-head">
+            <div>
+              <strong style="font-size:16.5px;color:#123f48">Q${group.qnum}${part.label}</strong>
+              <span class="badge ch" style="margin-left:6px">${part.ch}</span>
+              ${hasOr ? '<span class="badge or-tag">INTERNAL OR CHOICE</span>' : ''}
+            </div>
+            <span class="badge">${part.marks} marks</span>
+          </div>
+          ${toggleHtml}
+          <div class="prompt-box">${opt.prompt}</div>
+          <textarea placeholder="Write your full equations, calculations, and explanation for Q${group.qnum}${part.label} here..." oninput="setWritten('${part.id}', this.value)">${escapeHtml(ansText)}</textarea>
+          <details class="model-ans">
+            <summary>Distinction-Level Model Answer &amp; Marking Scheme — Q${group.qnum}${part.label}${hasOr ? ' (' + opt.title + ')' : ''}</summary>
+            <div class="ans-body">${opt.solution}</div>
+          </details>
+          <div class="self-mark-row">
+            <label for="sm_${part.id}"><strong>Self-Assessed Mark for Q${group.qnum}${part.label}:</strong></label>
+            <input type="number" id="sm_${part.id}" min="0" max="${part.marks}" step="0.5" value="${markVal}" placeholder="0–${part.marks}" oninput="setSelfMark('${part.id}', this.value, ${part.marks})">
+            <span class="small muted">/ ${part.marks} marks</span>
+          </div>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="b-group">
+        <div class="b-group-hdr">
+          <div>
+            <h3 style="margin:0;color:#123f48">Question ${group.qnum} (${group.total} marks)</h3>
+            <div class="small muted">${group.subtitle}</div>
+          </div>
+          <span class="badge">${group.total} marks</span>
+        </div>
+        ${partsHtml}
+      </div>`;
+  }).join('');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function chooseOr(partId, idx) {
+  state.orChoice[partId] = idx;
+  saveState(false);
+  renderSectionB();
+}
+
+function setWritten(partId, val) {
+  state.written[partId] = val;
+  saveState(false);
+}
+
+function setSelfMark(partId, val, maxM) {
+  if (val === '') {
+    delete state.selfMarks[partId];
+  } else {
+    let n = parseFloat(val);
+    if (isNaN(n)) n = 0;
+    n = Math.max(0, Math.min(maxM, n));
+    state.selfMarks[partId] = n;
+  }
+  saveState(false);
+}
+
+function gradeSectionA() {
+  let score = 0;
+  TF_QS.forEach((item, i) => {
+    const ok = state.tf[i] === item.ans;
+    if (ok) score++;
+    const fb = document.getElementById(`tf-fb-${i}`);
+    fb.hidden = false;
+    fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = `<b>${ok ? '✓ Correct (+1)' : '✗ Incorrect (0)'}</b> — Answer: <b>${item.ans ? 'TRUE' : 'FALSE'}</b>. ${item.exp}`;
+  });
+
+  FILL_QS.forEach((item, i) => {
+    const userVal = normStr(state.fill[i]);
+    const ok = userVal.length > 0 && item.accepts.some(a => normStr(a) === userVal);
+    if (ok) score++;
+    const fb = document.getElementById(`fill-fb-${i}`);
+    fb.hidden = false;
+    fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = `<b>${ok ? '✓ Correct (+1)' : '✗ Incorrect (0)'}</b> — Accepted answer: <b>${item.display}</b>. ${item.exp}`;
+  });
+
+  MCQ_QS.forEach((item, i) => {
+    const ok = state.mcq[i] === item.ans;
+    if (ok) score++;
+    const optLetter = String.fromCharCode(65 + item.ans);
+    const fb = document.getElementById(`mcq-fb-${i}`);
+    fb.hidden = false;
+    fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = `<b>${ok ? '✓ Correct (+1)' : '✗ Incorrect (0)'}</b> — Answer: <b>${optLetter}. ${item.opts[item.ans]}</b>. ${item.exp}`;
+  });
+
+  state.gradedA = true;
+  state.scoreA = score;
+  saveState(false);
+  document.getElementById('statusMsg').textContent = `Section A graded: ${score} / 30. Review explanations above and self-mark Section B below.`;
+  document.getElementById('resultsCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function calcSecB() {
+  let sum = 0;
+  SEC_B.forEach(g => g.parts.forEach(p => {
+    const v = Number(state.selfMarks[p.id]);
+    if (!isNaN(v)) sum += v;
+  }));
+  return Math.round(sum * 10) / 10;
+}
+
+function updateScoreboard() {
+  const secB = calcSecB();
+  document.getElementById('dispB').textContent = `${secB} / 70`;
+  if (state.gradedA && state.scoreA !== null) {
+    const total = Math.round((state.scoreA + secB) * 10) / 10;
+    document.getElementById('dispA').textContent = `${state.scoreA} / 30`;
+    document.getElementById('dispTotal').textContent = `${total} / 100`;
+    let band = 'Needs Revision', pill = 'Review weak chapters';
+    if (total >= 80) { band = 'Distinction'; pill = 'ဂုဏ်ထူးအဆင့် (≥ 80)'; }
+    else if (total >= 60) { band = 'Credit'; pill = 'အဆင့်မီ ကောင်းမွန် (60–79)'; }
+    else if (total >= 40) { band = 'Pass'; pill = 'အောင်မှတ်ပြည့်မီ (40–59)'; }
+    document.getElementById('dispBand').textContent = band;
+    document.getElementById('dispPill').textContent = pill;
+    document.getElementById('savedBanner').textContent = `${total} / 100`;
+    document.getElementById('savedSub').textContent = `Sec A: ${state.scoreA}/30 · Sec B: ${secB}/70`;
+  } else {
+    document.getElementById('dispA').textContent = '— / 30';
+    document.getElementById('dispTotal').textContent = '— / 100';
+    document.getElementById('dispBand').textContent = 'Pending';
+    document.getElementById('dispPill').textContent = 'Submit Section A to score';
+    try {
+      const prev = localStorage.getItem(SCORE_KEY);
+      if (prev) {
+        document.getElementById('savedBanner').textContent = prev;
+        document.getElementById('savedSub').textContent = 'Previous saved result';
+      }
+    } catch (e) {}
+  }
+}
+
+function toggleAllSolutions(open) {
+  document.querySelectorAll('details.model-ans').forEach(d => { d.open = open; });
+}
+
+function resetExam() {
+  if (!confirm('Reset all answers, self-marks, and timer for Mock 006?')) return;
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  state = { startedAt:null, remainingSec:10800, tf:{}, fill:{}, mcq:{}, orChoice:{}, written:{}, selfMarks:{}, gradedA:false, scoreA:null };
+  try {
+    localStorage.removeItem(STATE_KEY);
+    localStorage.removeItem(SCORE_KEY);
+  } catch (e) {}
+  document.getElementById('clock').textContent = formatClock(10800);
+  document.getElementById('startBtn').disabled = false;
+  document.getElementById('hdrStartBtn').disabled = false;
+  document.getElementById('hdrStartBtn').textContent = 'Start Exam';
+  document.getElementById('savedBanner').textContent = 'Not graded';
+  document.getElementById('savedSub').textContent = 'Stored in browser';
+  document.getElementById('statusMsg').textContent = 'Attempt cleared. Ready to start fresh.';
+  renderSectionA();
+  renderSectionB();
+  updateScoreboard();
+}
+
+loadState();
+document.getElementById('clock').textContent = formatClock(state.remainingSec);
+renderSectionA();
+renderSectionB();
+if (state.gradedA) gradeSectionA();
+else updateScoreboard();
+</script>
+</body>
+</html>

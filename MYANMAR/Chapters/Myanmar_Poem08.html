@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ပဒေသာလက်ရာ — ဒွါဒသမတန်း မြန်မာစာ</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="သင်ခန်းစာ လမ်းညွှန်">
+    <a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="nav-pair"><a href="Myanmar_Poem07.html">← ကဗျာ (၇) လက်ဖက်ရည်ကြမ်းဝိုင်း</a><a href="Myanmar_Drama01.html">ပြဇာတ် (၁) ရေသည်ပြဇာတ် →</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">အပိုင်း (၂) · အခန်း (၂) · မြန်မာကဗျာရွေးချယ်ချက် (၈)</div>
+    <h1>ပဒေသာလက်ရာ</h1>
+    <div class="hero-meta">
+      <span>စာရေးသူ/စာဆို — တက္ကသိုလ်တောသား (အမည်ရင်း ဦးအောင်သောင်း)</span>
+      <span>ခေတ်/အမျိုးအစား — မျက်မှောက်ခေတ် (၂၁ ရာစု) (သံပေါက်)</span>
+      <span>သင်ရိုးစာမျက်နှာ — ၁၀၁–၁၀၄</span>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="အပိုင်းအလိုက် သွားရန်">
+    <a href="#overview">အနှစ်ချုပ်</a>
+    <a href="#vocab">ခက်ဆစ်</a>
+    <a href="#appreciation">စာပေအနုပညာ</a>
+    <a href="#qa">မေးခွန်းနှင့်အဖြေ</a>
+    <a href="#quiz-sec">လေ့ကျင့်ခန်း Quiz</a>
+    <a href="#scans">မူရင်းစာမျက်နှာ</a>
+  </nav>
+
+  <section id="overview" class="card">
+    <h2>သင်ခန်းစာ အနှစ်ချုပ်နှင့် အဓိကအချက်များ</h2>
+    <p>‘ပဒေသာလက်ရာ’ သံပေါက်ကဗျာသည် တက္ကသိုလ်တောသား (ဦးအောင်သောင်း — ရန်ကုန်တက္ကသိုလ် မြန်မာစာဌာန ပါမောက္ခငြိမ်း) စပ်ဆိုခဲ့သော ကဗျာတစ်ပုဒ် ဖြစ်သည်။ ဤကဗျာသည် ဘိုးဘွားများလက်ထက်က ဖန်တီးခဲ့သည့် မြန်မာ့သုခုမအနုပညာဖြစ်သော ရုပ်သေးရုပ်ပြုလုပ်ပုံနှင့် မြန်မာ့အစဉ်အလာ ရုပ်သေးသဘင်ပညာကို တန်ဖိုးထားထိန်းသိမ်းစောင့်ရှောက်သင့်ကြောင်း ရေးဖွဲ့ထားခြင်း ဖြစ်သည်။</p><p>ကဗျာတွင် ပေါ့ပါးပျဉ်းတွဲသော ယမနေသားကို ပန်းပုဆရာက ဉာဏ်ကွန့်မြူး၍ ထုဆစ်ခြင်း၊ ပန်းချီဆရာက ဆေးစုံခြယ်သ ခုံးမျက်စဖြင့် ပြုံးပြက်ပြုအောင် ရေးဆွဲခြင်း၊ ရွှေချည်ထိုးဆရာက ရွှေမျှင်ငွေမျှင်ဘော်ကြယ်များဖြင့် နန်းသုံးတော်ဝင်အဝတ်တန်ဆာ ဆင်ယင်ခြင်း၊ ဂီတဆရာက နောက်ခံတေးနှင့် စည်းချက်ချတီးမှုတ်ခြင်း၊ ကြိုးဆွဲပညာရှင်က ကော့ညွတ်ကွေးညက်စွာ ကပြဖျော်ဖြေခြင်း စသည့် အနုပညာပေါင်းစုံ ပေါင်းစပ်ထားပုံကို အဆင့်ဆင့် ဖွဲ့ဆိုထားသည်။</p><p>ဤသို့ နိပါတ်တော်လာ ဇာတ်ခင်းများဖြင့် ငိုရရယ်ရ ဘဝသင်ခန်းစာများ ပေးစွမ်းနေသော မြန်မာ့ရုပ်သေးလက်ရာသည် စေတနာဓာတ်နှင့် လက်ရာတတ်တို့ ပေါင်းစပ်ထားသည့် ကမ္ဘာပေါ်တွင် မယှဉ်နိုင်သော ရှေးလက်ရာကောင်းဖြစ်သဖြင့် ဟောင်းငြားသော်လည်း မဆွေးမြည့်စေဘဲ နွေးထွေးစွာ ထိန်းသိမ်းစောင့်ရှောက်ကြရန် တိုက်တွန်းထားသည်။</p>
+    <div class="keypoints">
+      <h3>သင်ခန်းစာဆိုလိုရင်း (စာမေးပွဲအတွက် မဖြစ်မနေ မှတ်သားရန်)</h3>
+      <ul><li>ယမနေသားမှ ရုပ်သေးမင်းသားရုပ်လေးဖြစ်လာပုံ (ပန်းပု၊ ပန်းချီ၊ ရွှေချည်ထိုး၊ ဂီတ၊ ကြိုးဆွဲပညာ) အဆင့်ဆင့်ကို ဖော်ပြထားပုံ။</li><li>မြန်မာ့ရုပ်သေးသဘင်သည် ဖျော်ဖြေရေးသက်သက်မဟုတ်ဘဲ နိပါတ်တော်လာ ဇာတ်ခင်းများဖြင့် ဘဝသင်ခန်းစာ အပ်နှင်းပေးနေပုံ။</li><li>စေတနာဓာတ်နှင့် လက်ရာတတ် ပေါင်းစပ်ထားသော မြန်မာ့သုခုမလက်ရာသည် ကမ္ဘာတွင် မယှဉ်နိုင်အောင် တန်ဖိုးကြီးမြတ်ပုံ။</li><li>ရိုးရာရှေးလက်ရာကောင်းများသည် ခေတ်ဟောင်းသော်လည်း မဆွေးမြည့်စေဘဲ မျိုးဆက်သစ်တို့က နွေးထွေးစွာ ထိန်းသိမ်းစောင့်ရှောက်သင့်ပုံ။</li></ul>
+    </div>
+  </section>
+
+  <section id="vocab" class="card">
+    <h2>ခက်ဆစ်အဖွင့်နှင့် အဓိကဝေါဟာရများ</h2>
+    <div class="vocab-controls">
+      <input id="vocabSearch" type="search" placeholder="ခက်ဆစ် သို့မဟုတ် အဓိပ္ပာယ် ရှာဖွေရန်..." aria-label="ခက်ဆစ်ရှာဖွေရန်">
+      <button type="button" class="btn btn-outline" id="toggleFlash">အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်</button>
+    </div>
+    <div id="vocabGrid" class="vocab-grid"></div>
+  </section>
+
+  <section id="appreciation" class="card">
+    <h2>ကဗျာကောက်နုတ်ချက်၊ စကားပြေပြန်နှင့် စေတနာ</h2>
+    <div class="appreciation-box"><h3>၁။ အဆုံးသတ်အပိုဒ် ကောက်နုတ်ချက်နှင့် စကားပြေပြန်</h3><div class="poem-quote">စေတနာဓာတ်၊ လက်ရာတတ်၊ ပေါင်းစပ်ထားလို့ ဖိုးမဖြတ်သာ။
+ကမ္ဘာပေါ်တွင်၊ ကိုယ်စီထွင်၊ မယှဉ်နိုင်ကြ မြန်မာ့လက်ရာ။
+ရှေးလက်ရာကောင်း၊ ရိုးရာဟောင်း၊ ဟောင်းငြားပေမယ့် မဆွေးစေရာ။ ထွေးပါနွေးစွာ။</div><p>စကားပြေပြန် — မြန်မာ့ရုပ်သေးအနုပညာသည် အနုပညာရှင်တို့၏ မွန်မြတ်သော စေတနာစိတ်ထားနှင့် ကျွမ်းကျင်သော လက်မှုစွမ်းရည်တို့ ပေါင်းစပ်ဖန်တီးထားသောကြောင့် တန်ဖိုးမဖြတ်နိုင်အောင် မြင့်မြတ်လှသည်။ ကမ္ဘာပေါ်တွင် လူမျိုးတိုင်း ကိုယ်စီတီထွင်ကြသော်လည်း ဤမြန်မာ့လက်ရာကို မည်သူမျှ မယှဉ်ပြိုင်နိုင်ကြပေ။ ဘိုးဘွားတို့၏ ရှေးလက်ရာကောင်း၊ ရိုးရာအမွေအနှစ်ဟောင်းသည် အချိန်ကာလအားဖြင့် ဟောင်းနွမ်းသွားသော်လည်း ပျက်စီးပျောက်ကွယ် မဆွေးမြည့်သွားစေဘဲ နွေးထွေးမြတ်နိုးစွာ ထိန်းသိမ်းစောင့်ရှောက်ကြပါဟု တိုက်တွန်းဆိုလိုသည်။</p></div>
+  </section>
+
+  <section id="qa" class="card">
+    <h2>စာမေးပွဲပုံစံ မေးခွန်းနှင့် နမူနာအဖြေများ</h2>
+    <div style="margin-bottom:10px;">
+      <button type="button" class="btn btn-outline" id="toggleAllQa">နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်</button>
+    </div>
+    <div id="qaList"><details class="qa-item"><summary>1။ ‘ပဒေသာလက်ရာ’ ကဗျာမှ စာဆို၏ စေတနာကို သုံးသပ်ပါ။</summary><div class="qa-ans">စာဆို တက္ကသိုလ်တောသားသည် မြန်မာ့ရုပ်သေးသဘင်ပညာတွင် ပန်းပု၊ ပန်းချီ၊ ရွှေချည်ထိုး၊ ဂီတ၊ ကြိုးဆွဲနှင့် စာပေနိပါတ်တော် စသည့် သုခုမအနုပညာပေါင်းစုံ ပေါင်းစပ်ပါဝင်နေသဖြင့် ‘ပဒေသာလက်ရာ’ ဟု ဂုဏ်ပြုထားသည်။ ခေတ်သစ်တွင် တိမ်မြုပ်ပျောက်ကွယ်လုဖြစ်နေသော ဤတန်ဖိုးမဖြတ်နိုင်သည့် မြန်မာ့ရိုးရာအမွေအနှစ်ကို မျိုးဆက်သစ်လူငယ်များက တန်ဖိုးထားဂုဏ်ယူပြီး မဆွေးမြည့်မပျောက်ကွယ်အောင် နွေးထွေးစွာ ထိန်းသိမ်းစောင့်ရှောက်ကြစေလိုသော မွန်မြတ်သည့်စေတနာကို တွေ့ရသည်။</div></details><details class="qa-item"><summary>2။ ကဗျာစာဆိုသည် ရုပ်သေးမင်းသားလေး၏ အလှကို မည်သို့သရုပ်ဖော်ရေးဖွဲ့ထားသနည်း။</summary><div class="qa-ans">ပေါ့ပါးပျဉ်းတွဲသော ယမနေသားကို ပန်းပုဆရာက စိတ်ကူးကောင်းဈာန်ဝင်စွာဖြင့် ထုဆစ်လိုက်ရာ ရှုမဝသော မင်းသားရုပ်လေး ဖြစ်လာသည်။ ပန်းချီဆရာက ဆေးရောင်စုံခြယ်သ၍ မျက်ခုံးမျက်လုံးများ ရေးဆွဲလိုက်သဖြင့် ပြုံးပြက်ပြုနေသယောင် အသက်ဝင်လာသည်။ ထို့ပြင် ရွှေမျှင်ငွေမျှင်ဘော်ကြယ်များဖြင့် တော်နယ်ဝင် ရွှေချည်ထိုးဝတ်စုံကို ဆင်မြန်းပေးလိုက်ကာ ကြိုးဆွဲပညာဖြင့် ကော့ညွတ်ကွေးညက်စွာ ကပြနေပုံကို သရုပ်ဖော်ထားသည်။</div></details><details class="qa-item"><summary>3။ ‘စေတနာဓာတ် ... ထွေးပါနွေးစွာ’ ကဗျာ၏ ဆိုလိုရင်းကို စကားပြေပြန်ရေးပါ။</summary><div class="qa-ans">မွန်မြတ်သောစေတနာနှင့် ကျွမ်းကျင်သော လက်မှုစွမ်းရည်တို့ ပေါင်းစပ်ဖန်တီးထားသောကြောင့် တန်ဖိုးမဖြတ်နိုင်သော ဤမြန်မာ့ရုပ်သေးလက်ရာသည် ကမ္ဘာပေါ်တွင် မည်သူမျှမယှဉ်နိုင်သည့် အနုပညာဖြစ်သည်။ ဘိုးဘွားတို့၏ ရှေးရိုးရာလက်ရာကောင်းသည် ဟောင်းမြင်းသော်လည်း ပျက်ယွင်းမဆွေးမြည့်စေဘဲ နွေးထွေးစွာ ထိန်းသိမ်းစောင့်ရှောက်ကြပါဟု ဆိုလိုသည်။</div></details><details class="qa-item"><summary>4။ ရုပ်သေးရုပ်တစ်ရုပ် ကပြဖျော်ဖြေနိုင်ရန် မည်သည့်အနုပညာလက်ရာများ ပေါင်းစပ်ပါဝင်နေသနည်း။</summary><div class="qa-ans">(၁) ယမနေသားကို ရုပ်လုံးဖော်သည့် ပန်းပုပညာ၊ (၂) မျက်နှာအမူအရာ ခြယ်သသည့် ပန်းချီပညာ၊ (၃) ရွှေမျှင်ငွေမျှင်ဘော်ကြယ်တပ် ရွှေချည်ထိုးပညာ၊ (၄) နောက်ခံတေးနှင့် စည်းချက်တီးကွက်ဖန်တီးသည့် ဂီတပညာ၊ (၅) အသက်ဝင်အောင် လှုပ်ရှားကပြစေသည့် ကြိုးဆွဲပညာနှင့် (၆) နိပါတ်တော်ဇာတ်လမ်းများဖြင့် ဘဝသင်ခန်းစာပေးသည့် သဘင်စာပေပညာတို့ ပေါင်းစပ်ပါဝင်နေသည်။</div></details></div>
+  </section>
+
+  <section id="quiz-sec" class="card">
+    <h2>အလိုအလျောက် အမှတ်ပေး လေ့ကျင့်ခန်း (Interactive Quiz)</h2>
+    <div class="quiz-header">
+      <span class="score-pill" id="quizScore">ရမှတ် — ၀ / 6</span>
+      <button type="button" class="btn btn-outline" id="quizReset">ပြန်လည်ဖြေဆိုရန်</button>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <section id="scans">
+    <details class="scan-details">
+      <summary>မူရင်းသင်ရိုးစာမျက်နှာများ ကြည့်ရန် (သင်ရိုးစာမျက်နှာ ၁၀၁–၁၀၄ · စာမျက်နှာ 4 မျက်နှာ)</summary>
+      <div class="scan-list"><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 109</figcaption><img loading="lazy" src="../Centers/qa_pages/109.jpg" alt="ပဒေသာလက်ရာ စာမျက်နှာ 109"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 110</figcaption><img loading="lazy" src="../Centers/qa_pages/110.jpg" alt="ပဒေသာလက်ရာ စာမျက်နှာ 110"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 111</figcaption><img loading="lazy" src="../Centers/qa_pages/111.jpg" alt="ပဒေသာလက်ရာ စာမျက်နှာ 111"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 112</figcaption><img loading="lazy" src="../Centers/qa_pages/112.jpg" alt="ပဒေသာလက်ရာ စာမျက်နှာ 112"></figure></div>
+    </details>
+  </section>
+</div>
+
+<script>
+const VOCAB = [["ကော့ညွတ်ကွေးညက်", "လှပသော ကဟန်။"], ["ကြိုးဆွဲ", "ရုပ်သေးရုပ်လှုပ်ရှားကပြရန် ရုပ်သေးကြိုးကိုအလှုပ်အရှားပြုသည်။"], ["ကြိုးဆွဲပညာ", "ရုပ်သေးကပြသည့်အတတ်။"], ["ခြစ်သားထု", "ပန်းပုရုပ်ထုလုပ်သည်။"], ["စေတနာဓာတ်", "မွန်မြတ်သည့်စိတ်ထား။"], ["စည်းချက်ချ", "နရီမှန်မှန်စည်းဝါးတီးသည်။ အချိန်ကိုက်စည်းဝါးတီးသည်။"], ["ဈာန်များဝင်", "စိတ်ကူးကောင်းပေါ်လာသည်။"], ["ဆွေး", "ဟောင်းမြင်းပျက်ယွင်းသည်။"], ["တီးကွက်", "တီးမှုတ်သည့်အဆစ်အပိုင်း။"], ["တော်တော်မက်", "နှစ်သက်စွဲမက်ဖွယ်ကောင်းသည်။"], ["တော်နယ်ဝင်", "နန်းတော်နှင့်ဆိုင်သည်။ နန်းသုံးတော်ဝင်ဖြစ်သည်။"], ["ထွေးပါ", "ထိန်းသိမ်းစောင့်ရှောက်ပါ။"], ["နိပါတ်", "ငါးရာ့ငါးဆယ်ဇာတ်ဝတ္ထု။(ခင်းကျင်းပြသသောဇာတ်လမ်း)"], ["နောက်ခံတေး", "ကပြရန်သီဆိုပေးသည့်သီချင်း။"], ["ပြုံးပြက်ပြ", "(ရုပ်သေးရုပ်က) ပြောင်သလိုလိုပြုံးပြသည်။"], ["ဘော်ကြယ်", "ကြယ်ပုံပြုထားသောငွေပြားငယ်။"], ["ယမနေ", "ပေါ့ပါးလျက်ပျဉ်းတွဲသောသစ်ပင်၊သစ်သား။"], ["ရှေးလက်ရာ", "ဘိုးဘွားတို့ဖန်တီးခဲ့သည့်အနုပညာ။"], ["ရွှေချည်ထိုး", "ပိုး ဖဲ (စသည့်) ပိတ်စတွင်ရွှေချည်ဖြင့်ပုံဖော်သည်။"], ["ရွှေမျှင်ငွေမျှင်", "ရွှေ ငွေ သတ္တုများကို နန်းကြိုးမျှင်ပြုထားသော ချည်။"], ["လက်ရာတတ်", "ဖန်တီးနိုင်သော လက်မှုစွမ်းရည်။"], ["သဘင်ပညာ", "ဆို၊ က၊ ရေး၊ တီး ပညာ။"], ["သုခုမ", "သိမ်မွေ့ယဉ်ကျေးသောအနုပညာ။"], ["သင်ခန်းစာ", "ဆောင်ရန်ရှောင်ရန်နည်းလမ်း။"], ["အပ်နှင်းသ", "(ပရိသတ်ကို) အသိအမြင်ပေးသည်။"]];
+const QUIZ = [{"q": "‘ပဒေသာလက်ရာ’ ကဗျာသည် မည်သည့်ကဗျာအမျိုးအစားဖြစ်ပြီး မည်သူစပ်ဆိုခဲ့သနည်း။", "opts": ["လင်္ကာ — ဗန်းမော်ညိုနွဲ့", "သံပေါက် — တက္ကသိုလ်တောသား", "အချိုးတွဲ — ဇော်ဂျီ", "သံချို — ဦးကျော်လှ"], "ans": 1, "exp": "တက္ကသိုလ်တောသား (ဦးအောင်သောင်း) စပ်ဆိုခဲ့သော သံပေါက်ကဗျာ ဖြစ်သည်။"}, {"q": "မြန်မာ့ရုပ်သေးရုပ်များ ထုလုပ်ရာတွင် မည်သည့်သစ်သားကို အသုံးပြုကြောင်း ကဗျာ၌ ဖော်ပြထားသနည်း။", "opts": ["ကျွန်းသား", "ယမနေသား", "ပျဉ်းကတိုးသား", "ပိတောက်သား"], "ans": 1, "exp": "‘ယမနေသား၊ ထင်းခြစ်သား’ ဟု ပေါ့ပါးပျဉ်းတွဲသော ယမနေသားကို အသုံးပြုကြောင်း ဖော်ပြထားသည်။"}, {"q": "‘ဘော်ကြယ်’ ဟူသော ခက်ဆစ်၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["ရွှေချည်မျှင်", "ကြယ်ပုံပြုထားသောငွေပြားငယ်။", "ပန်းပုရုပ်", "လှပသောကဟန်"], "ans": 1, "exp": "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ဘော်ကြယ်’ : ကြယ်ပုံပြုထားသောငွေပြားငယ်။"}, {"q": "‘သုခုမ’ ၏ ခက်ဆစ်အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["သိမ်မွေ့ယဉ်ကျေးသောအနုပညာ။", "ဆို၊ က၊ ရေး၊ တီး ပညာ", "မွန်မြတ်သည့်စိတ်ထား", "ဟောင်းမြင်းပျက်ယွင်းသည်"], "ans": 0, "exp": "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘သုခုမ’ : သိမ်မွေ့ယဉ်ကျေးသောအနုပညာ။"}, {"q": "‘ထွေးပါ’ ဟူသော ခက်ဆစ်၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["ထိန်းသိမ်းစောင့်ရှောက်ပါ။", "ပွေ့ဖက်ပါ", "ကပြဖျော်ဖြေပါ", "ရွှေချည်ထိုးပါ"], "ans": 0, "exp": "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ထွေးပါ’ : ထိန်းသိမ်းစောင့်ရှောက်ပါ။"}, {"q": "‘နိပါတ်’ ဟူသည် မည်သည့်အရာကို ဆိုလိုသနည်း။", "opts": ["နောက်ခံတေးသီချင်း", "ငါးရာ့ငါးဆယ် ဇာတ်ဝတ္ထု", "ရုပ်သေးကြိုး", "တီးကွက်အဆစ်အပိုင်း"], "ans": 1, "exp": "နိပါတ်ဆိုသည်မှာ ငါးရာ့ငါးဆယ်ဇာတ်ဝတ္ထု (ခင်းကျင်းပြသသော ဇာတ်လမ်း) ဖြစ်သည်။"}];
+const STORE_KEY = "g12_mya_quiz_Myanmar_Poem08.html";
+
+const vocabGrid = document.getElementById('vocabGrid');
+const vocabSearch = document.getElementById('vocabSearch');
+const toggleFlash = document.getElementById('toggleFlash');
+let flashMode = false;
+
+function renderVocab() {
+  const q = vocabSearch.value.trim();
+  vocabGrid.replaceChildren();
+  vocabGrid.className = 'vocab-grid' + (flashMode ? ' flash-mode' : '');
+  const filtered = VOCAB.filter(([w, m]) => !q || w.includes(q) || m.includes(q));
+  if (!filtered.length) {
+    const p = document.createElement('p');
+    p.textContent = 'ရှာဖွေသော ခက်ဆစ် မတွေ့ပါ။';
+    vocabGrid.append(p);
+    return;
+  }
+  filtered.forEach(([w, m]) => {
+    const item = document.createElement('div');
+    item.className = 'vocab-item';
+    item.title = flashMode ? 'နှိပ်၍ အဓိပ္ပာယ်ကြည့်ရန်' : '';
+    const wd = document.createElement('div');
+    wd.className = 'vocab-word';
+    wd.textContent = w;
+    const mn = document.createElement('div');
+    mn.className = 'vocab-meaning';
+    mn.textContent = m;
+    item.append(wd, mn);
+    item.onclick = () => { if (flashMode) item.classList.toggle('revealed'); };
+    vocabGrid.append(item);
+  });
+}
+
+vocabSearch.addEventListener('input', renderVocab);
+toggleFlash.addEventListener('click', () => {
+  flashMode = !flashMode;
+  toggleFlash.textContent = flashMode ? 'အဓိပ္ပာယ်အားလုံး ပြန်ပြမည်' : 'အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်';
+  renderVocab();
+});
+
+const toggleAllQa = document.getElementById('toggleAllQa');
+let qaExpanded = false;
+toggleAllQa.addEventListener('click', () => {
+  qaExpanded = !qaExpanded;
+  document.querySelectorAll('#qaList details').forEach(d => { d.open = qaExpanded; });
+  toggleAllQa.textContent = qaExpanded ? 'နမူနာအဖြေအားလုံး ပိတ်ရန်' : 'နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်';
+});
+
+let answers = Array(QUIZ.length).fill(-1);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (Array.isArray(saved) && saved.length === QUIZ.length) answers = saved;
+} catch (e) {}
+
+function saveAnswers() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  box.replaceChildren();
+  let right = 0;
+  let done = 0;
+  QUIZ.forEach((item, idx) => {
+    const chosen = answers[idx];
+    if (chosen >= 0) {
+      done++;
+      if (chosen === item.ans) right++;
+    }
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (idx + 1) + '။ ' + item.q;
+    blk.append(title);
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-opt';
+      btn.textContent = optText;
+      if (chosen >= 0) {
+        btn.disabled = true;
+        if (oIdx === chosen && oIdx === item.ans) btn.classList.add('selected-good');
+        else if (oIdx === chosen && oIdx !== item.ans) btn.classList.add('selected-bad');
+        else if (oIdx === item.ans) btn.classList.add('reveal-good');
+      }
+      btn.onclick = () => {
+        answers[idx] = oIdx;
+        saveAnswers();
+        renderQuiz();
+      };
+      opts.append(btn);
+    });
+    blk.append(opts);
+    if (chosen >= 0) {
+      const fb = document.createElement('div');
+      const ok = chosen === item.ans;
+      fb.className = 'q-fb ' + (ok ? 'good' : 'bad');
+      fb.textContent = (ok ? '✓ မှန်ကန်ပါသည်။ ' : '✕ မှားယွင်းပါသည်။ ') + item.exp;
+      blk.append(fb);
+    }
+    box.append(blk);
+  });
+  document.getElementById('quizScore').textContent = 'ရမှတ် — ' + right + ' / ' + QUIZ.length + ' (ဖြေဆိုပြီး ' + done + '/' + QUIZ.length + ')';
+}
+
+document.getElementById('quizReset').addEventListener('click', () => {
+  answers = Array(QUIZ.length).fill(-1);
+  saveAnswers();
+  renderQuiz();
+});
+
+renderVocab();
+renderQuiz();
+</script>
+</body>
+</html>

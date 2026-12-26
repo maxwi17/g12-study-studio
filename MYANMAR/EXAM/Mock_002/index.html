@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ဒွါဒသမတန်း မြန်မာစာ အစမ်းစာမေးပွဲ (၂)</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+
+.exam-bar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px 16px; margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(23, 37, 84, 0.08);
+}
+.clock-badge {
+  font-size: 1.25rem; font-weight: 800; color: var(--brand);
+  background: var(--brand-soft); padding: 5px 14px; border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.sec-banner {
+  background: linear-gradient(90deg, #172554, #7c2d12);
+  color: #fff; border-radius: 14px; padding: 14px 20px; margin: 24px 0 14px;
+}
+.sec-banner h2 { margin: 0; font-size: 1.15rem; color: #fff; border: 0; padding: 0; }
+.sec-banner p { margin: 4px 0 0; font-size: 14px; opacity: 0.92; }
+.mark-pill {
+  display: inline-block; font-size: 13px; font-weight: 700;
+  background: var(--brand-soft); color: var(--brand);
+  border: 1px solid #f2cfbc; padding: 2px 10px; border-radius: 999px;
+}
+.written-q { white-space: pre-line; background: #fffbf5; border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 10px 0; }
+textarea.ans-box {
+  width: 100%; min-height: 135px; font: inherit; padding: 12px;
+  border: 1px solid var(--border); border-radius: 10px; margin-top: 8px;
+}
+.model-box {
+  background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px 16px; margin-top: 10px;
+}
+.model-box h4 { margin: 0 0 6px; color: #166534; }
+.student-echo {
+  background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; margin: 8px 0;
+  white-space: pre-wrap; font-size: 15px;
+}
+.score-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; font-weight: 700; }
+.score-row input[type=number] {
+  width: 90px; font: inherit; padding: 6px 10px; border: 1px solid var(--brand); border-radius: 8px;
+}
+.summary-hero {
+  background: linear-gradient(135deg, #14532d 0%, #172554 100%);
+  color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px;
+}
+.summary-hero h2 { margin: 0 0 8px; color: #fff; border: 0; padding: 0; }
+.exam-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.exam-nav a.cur { background: var(--brand); color: #fff; border-color: var(--brand); }
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../../brand/think-theme.css"><script src="../../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <a href="../../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="exam-nav"><a href="../Mock_001/index.html" class="">အစမ်း (1)</a><a href="../Mock_002/index.html" class="cur">အစမ်း (2)</a><a href="../Mock_003/index.html" class="">အစမ်း (3)</a><a href="../Mock_004/index.html" class="">အစမ်း (4)</a><a href="../Mock_005/index.html" class="">အစမ်း (5)</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">တက္ကသိုလ်ဝင်တန်း လေ့ကျင့်ခန်း အစမ်းစာမေးပွဲ · MOCK 002</div>
+    <h1>ဒွါဒသမတန်း မြန်မာစာ — အစမ်းစာမေးပွဲ (၂)</h1>
+    <div class="hero-meta">
+      <span>အဆင့် — အခြေခံမှ ကျွမ်းကျင်အဆင့် (Foundation–Mastery)</span>
+      <span>စုစုပေါင်း — ၁၀၀ မှတ်</span>
+      <span>ခွင့်ပြုချိန် — ၃ နာရီ (၁၈၀ မိနစ်)</span>
+    </div>
+  </header>
+
+  <div class="exam-bar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="btn" id="startBtn">စာမေးပွဲ စတင်ဖြေဆိုမည်</button>
+      <button type="button" class="btn btn-outline" id="pauseBtn" hidden>ခေတ္တရပ်မည်</button>
+      <button type="button" class="btn btn-outline" id="peekBtn">မေးခွန်းလွှာနှင့် နမူနာအဖြေ တိုက်ရိုက်ကြည့်မည်</button>
+    </div>
+    <div class="clock-badge" id="clock">180:00</div>
+  </div>
+
+  <section id="introCard" class="card">
+    <h2>မေးခွန်းလွှာ ဖွဲ့စည်းပုံ (၁၀၀ မှတ်)</h2>
+    <ul>
+      <li><strong>အပိုင်း (က) ဓမ္မဓိဋ္ဌာန်မေးခွန်းများ (၂၀ မှတ် — အလိုအလျောက် အမှတ်ပေး)</strong> — မေးခွန်း (၁) သတ်ပုံ (၅ မှတ်)၊ မေးခွန်း (၂) ခက်ဆစ် (၅ မှတ်)၊ မေးခွန်း (၃) ဝေါဟာရ၊ သဒ္ဒါနှင့် စာပေဗဟုသုတ (၁၀ မှတ်)။</li>
+      <li><strong>အပိုင်း (ခ) ရေးသားဖြေဆိုရန် မေးခွန်းများ (၈၀ မှတ် — နမူနာအဖြေနှင့် အမှတ်ပေးစည်းမျဉ်းစုံ)</strong> — မေးခွန်း (၄) အပြော/အရေး (၁၀ မှတ်)၊ မေးခွန်း (၅) မြန်မာစကားပြေ (၁၅ မှတ်)၊ မေးခွန်း (၆) မြန်မာကဗျာ (၁၅ မှတ်)၊ မေးခွန်း (၇) စကားပြေပြန် (၁၀ မှတ်)၊ မေးခွန်း (၈) ရေသည်ပြဇာတ် (၁၀ မှတ်)၊ မေးခွန်း (၉) စာစီစာကုံး (၂၀ မှတ်)။</li>
+    </ul>
+    <p style="color:var(--muted);">အထက်ပါ “စာမေးပွဲ စတင်ဖြေဆိုမည်” ခလုတ်ကို နှိပ်၍ ၃ နာရီအချိန်မှတ်ဖြင့် စတင်ဖြေဆိုနိုင်ပါသည်။ ဖြေဆိုပြီး အဖြေလွှာအပ်သည့်အခါ အပိုင်း (က) ၂၀ မှတ်ကို အလိုအလျောက် စစ်ဆေးပေးပြီး အပိုင်း (ခ) ၈၀ မှတ်အတွက် နမူနာအဖြေအပြည့်အစုံနှင့် အမှတ်ပေါင်းစနစ် ပြသပေးပါမည်။</p>
+  </section>
+
+  <form id="paper" hidden>
+    <div id="questionsBox"></div>
+    <div class="card" style="text-align:center;">
+      <button type="submit" class="btn" style="padding:12px 28px;font-size:16.5px;">အဖြေလွှာအပ်၍ ရမှတ်စစ်ဆေးမည်</button>
+    </div>
+  </form>
+
+  <section id="resultBox" hidden aria-live="polite"></section>
+</div>
+
+<script>
+const OBJ = [["သတ်ပုံ", "မှန်ကန်သော သတ်ပုံကို ရွေးပါ။", ["အဋ္ဌသာလိနီ", "အဌသာလိနီ", "အဋ္ဋသာလိနီ"], 0, "ဋ+ဌဆင့် ‘ဋ္ဌ’ ဖြင့် ‘အဋ္ဌသာလိနီ’ ဟု ပေါင်းသည်။"], ["သတ်ပုံ", "မှန်ကန်သော သတ်ပုံကို ရွေးပါ။", ["ဝိသုဒ္ဓိမက်", "ဝိသုဒ္ဓိမဂ်", "ဝိသုဒိမဂ်"], 1, "ဒ+ဓဆင့် ‘ဒ္ဓိ’ နှင့် ဂသတ် ‘မဂ်’ ဖြစ်သည်။"], ["သတ်ပုံ", "မှန်ကန်သော သတ်ပုံကို ရွေးပါ။", ["ပတိသန္ဓေ", "ပဋိသန္ဓေ", "ပဋိသန်ဓေ"], 1, "ဋသံလျင်းချိတ်နှင့် န+ဓဆင့် ‘ပဋိသန္ဓေ’ ဖြစ်သည်။"], ["သတ်ပုံ", "မှန်ကန်သော သတ်ပုံကို ရွေးပါ။", ["ဣန္ဒြေ", "အိန္ဒြေ", "ဣန်ဒြေ"], 0, "သီးခြားသရ ‘ဣ’ ဖြင့် ‘ဣန္ဒြေ’ ဟု ပေါင်းသည်။"], ["သတ်ပုံ", "မှန်ကန်သော သတ်ပုံကို ရွေးပါ။", ["စကြာဝဠာ", "စကြဝဠာ", "စကြဝလာ"], 1, "ရေးချမပါဘဲ ‘စကြဝဠာ’ (ဠကြီး) ဟု ပေါင်းသည်။"], ["ခက်ဆစ်", "‘မိုးခါးရေသောက်’ (ခေတ်) ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", ["အများနည်းတူလိုက်လျော၍ ပြုမူဆောင်ရွက်သည်။", "မိုးရေကိုသောက်သည်", "တုန်လှုပ်မှုမရှိ"], 0, "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘မိုးခါးရေသောက်’ : အများနည်းတူလိုက်လျော၍ ပြုမူဆောင်ရွက်သည်။"], ["ခက်ဆစ်", "‘နိဿရည်းကောင်း’ (စာဘူးတောင်း) ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", ["အဆုံးသတ်စကား", "နည်းမှီလိုက်နာအပ်သောလမ်းညွှန်ချက်။ လိုက်နာကျင့်သုံးအပ်သောပညာပေးနည်းနာ။", "ပြွန်ချောင်းအဝ"], 1, "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘နိဿရည်းကောင်း’ : နည်းမှီလိုက်နာအပ်သောလမ်းညွှန်ချက်။ လိုက်နာကျင့်သုံးအပ်သောပညာပေးနည်းနာ။"], ["ခက်ဆစ်", "‘ရွှေတလေး’ (ငါ့ကိုလွယ် အမယ်ကြီးနှင့်) သည် မည်သူ့ကို တင်စားခေါ်ဝေါ်သနည်း။", ["မိခင်", "ညီမလေး။ (တင်စားထားသောစကား။)", "ချစ်သူ"], 1, "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ရွှေတလေး’ : ညီမလေး။ (တင်စားထားသောစကား။)"], ["ခက်ဆစ်", "‘အာသာဝတီ’ (ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ) ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", ["သိကြားမင်းစံရာမြို့", "တာဝတိံသာနတ်ပြည် စိတ္တလတာ ဥယျာဉ်၌ရှိသည့် အနှစ်တစ်ထောင်မှ တစ်ကြိမ်သာပွင့်သော နွယ်နီနတ်ပန်း။", "သားမွေးအခင်း"], 1, "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘အာသာဝတီ’ : တာဝတိံသာနတ်ပြည် စိတ္တလတာ ဥယျာဉ်၌ရှိသည့် အနှစ်တစ်ထောင်မှ တစ်ကြိမ်သာပွင့်သော နွယ်နီနတ်ပန်း။"], ["ခက်ဆစ်", "‘ဥပ္ပဒ္ဒဝေါ’ (ရေသည်ပြဇာတ်) ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", ["မမျှော်လင့်ဘဲ ရုတ်တရက် ဖြစ်လာသော ဘေးအန္တရာယ်။", "တစ်ပါးတည်းသောမင်း", "အတိုင်းမသိတန်ဖိုးရှိရတနာ"], 0, "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ဥပ္ပဒ္ဒဝေါ’ : မမျှော်လင့်ဘဲ ရုတ်တရက် ဖြစ်လာသော ဘေးအန္တရာယ်။"], ["အပြော/သဒ္ဒါ", "ထိထိရောက်ရောက် စကားပြောဆိုရန် မရှိမဖြစ်အချက် (၃) ချက်မှာ အဘယ်နည်း။", ["စကားလုံးအသုံးအနှုန်း၊ အသံအနိမ့်အမြင့်၊ ကိုယ်ဟန်အမူအရာ", "စာလုံးပေါင်း၊ လက်ရေး၊ အချိန်", "နိဒါန်း၊ စာကိုယ်၊ နိဂုံး"], 0, "ထိထိရောက်ရောက် ပြောဆိုရန် စကားလုံးအသုံးအနှုန်း၊ အသံအနိမ့်အမြင့်နှင့် ကိုယ်ဟန်အမူအရာ ၃ ချက် လိုအပ်သည်။"], ["အပြော/သဒ္ဒါ", "ယဉ်ကျေးချေငံမှု လမ်းညွှန် (၆) ရပ်ကို ဖော်ထုတ်ခဲ့သော ပညာရှင်မှာ မည်သူနည်း။", ["ကောလားရစ်", "လိချ် (Leech)", "ဒေးလ်ကာနယ်ဂျီ"], 1, "အတ္ထဗေဒပညာရှင် လိချ် (Leech) ဖော်ထုတ်ခဲ့သည်။"], ["အပြော/သဒ္ဒါ", "“နင်အေးအေးဆေးဆေး နားပါ။ ပန်းကန်တွေ ငါဆေးလိုက်ပါ့မယ်” သည် မည်သည့်လမ်းညွှန်နည်း။", ["ရက်ရောမှုလမ်းညွှန်", "အသိအမှတ်ပြုမှုလမ်းညွှန်", "မိမိကိုယ်ကိုနှိမ့်ချမှုလမ်းညွှန်"], 0, "မိမိဝန်ပိခံ၍ တစ်ဖက်လူအတွက် ဆောင်ရွက်ပေးခြင်းသည် ရက်ရောမှုလမ်းညွှန် ဖြစ်သည်။"], ["စာပေဗဟုသုတ", "‘ခေတ်’ သုတစာပေကို ရေးသားခဲ့သူ တင်မောင်မြင့် (သိပ္ပံမောင်ဝ) ၏ အမည်ရင်းမှာ မည်သူနည်း။", ["ဦးသိန်းဟန်", "ဦးစိန်တင်", "ဦးဝင်းမောင်"], 1, "သိပ္ပံမောင်ဝ၏ အမည်ရင်းမှာ ဦးစိန်တင် ဖြစ်သည်။"], ["စာပေဗဟုသုတ", "‘မလုပ်မစား’ ဝတ္ထုတိုကို မည်သူရေးသားခဲ့သနည်း။", ["ပီမိုးနင်း", "ဒဂုန်ဦးစန်းငွေ", "မင်းယုဝေ"], 0, "ဆရာကြီး ပီမိုးနင်း ရေးသားခဲ့သည်။"], ["စာပေဗဟုသုတ", "‘ငါ့ကိုလွယ် အမယ်ကြီးနှင့်’ အိုင်ချင်းကဗျာကို မည်သူစပ်ဆိုခဲ့သနည်း။", ["နတ်ရှင်နောင်", "တောင်တွင်းရှင်ငြိမ်းမယ်", "မောင်းထောင်ဦးကျော်လှ"], 1, "ညောင်ရမ်းခေတ်စာဆို တောင်တွင်းရှင်ငြိမ်းမယ် စပ်ဆိုခဲ့သည်။"], ["စာပေဗဟုသုတ", "‘အညာမင်္ဂလာဆောင်’ လေးချိုးကြီးသည် သခင်ကိုယ်တော်မှိုင်း၏ မည်သည့်ကျမ်းမှ ကောက်နုတ်ထားသနည်း။", ["ဗိုလ်ဋီကာ", "ဒေါင်းဋီကာ", "မျောက်ဋီကာ"], 0, "၁၉၁၃ ခုနှစ်ထုတ် ‘ဗိုလ်ဋီကာ’ မှ ထုတ်နုတ်ထားသည်။"], ["စာပေဗဟုသုတ", "‘ပဒေသာလက်ရာ’ သံပေါက်ကဗျာတွင် ရုပ်သေးရုပ်ထုလုပ်ရန် မည်သည့်သစ်သားသုံးကြောင်း ဖော်ပြထားသနည်း။", ["ကျွန်းသား", "ယမနေသား", "ပိတောက်သား"], 1, "ပေါ့ပါးပျဉ်းတွဲသော ယမနေသားကို သုံးကြောင်း ဖော်ပြထားသည်။"], ["အရေးသဘော", "“စာရေးတတ်ခြင်းပညာထက် စာရေးရန်အကြောင်းမျိုးစုံကို ကုံလုံကြွယ်ဝအောင် စုဆောင်းတတ်သောပညာက ပိုမိုခဲယဉ်းလေသည်” ဟု မည်သူဆိုခဲ့သနည်း။", ["ဆရာကြီးဦးဉာဏ", "ဆရာဇော်ဂျီ", "ကောလားရစ်"], 0, "ဆရာကြီးဦးဉာဏ၏ အဆိုအမိန့် ဖြစ်သည်။"], ["အရေးသဘော", "“စကားပြေကောင်းဟူသည် စကားလုံးမှန်များကို သူ့နေရာနှင့်သူ မှန်မှန်ကန်ကန်ထားရှိခြင်းပင် ဖြစ်သည်” ဟု မည်သူဆိုခဲ့သနည်း။", ["လိချ်", "ကောလားရစ်", "သိပ္ပံမောင်ဝ"], 1, "ကောလားရစ် (Coleridge) က ဆိုခဲ့သည်။"]];
+const WRITTEN = [["မေးခွန်း (၄) — အပြောနှင့် အရေးသင်ခန်းစာ", 10, "(က) ‘စကားပြောကောင်းဖြစ်ရန် နည်းတို’ အရ စကားပြောကောင်းတစ်ဦးဖြစ်စေသည့် အဓိကနည်းလမ်းကို သာဓကနှင့်တကွ ရှင်းပြပါ။ (၅ မှတ်)\n(ခ) စည်းလုံးညီညွတ်မှုသဘော (Unity) နှင့် အဆက်အစပ်ပြေပြစ်မှုသဘော (Coherence) ကွာခြားပုံကို ရှင်းပြပါ။ (၅ မှတ်)", "(က) စကားပြောကောင်းဖြစ်ရန် အဓိကနည်းလမ်းမှာ မိမိချည်းစကားများများပြောနေခြင်းမဟုတ်ဘဲ တစ်ဖက်သားပြောသမျှကို စိတ်ပါလက်ပါ ဂရုစိုက်နားထောင်ပေးခြင်းနှင့် သူတို့အကြောင်းပြောပြရန် အားပေးခြင်းဖြစ်သည်။ သာဓက- နယူးယောက်ညစာစားပွဲ၌ ရုက္ခဗေဒပါရဂူကြီးပြောသမျှကို စိတ်ပါလက်ပါ နားထောင်ပေးရုံဖြင့် စာရေးသူအား ‘သိပ်စကားပြောကောင်းတဲ့လူ’ ဟု ချီးကျူးခံရခြင်း။ (၅ မှတ်)\n(ခ) စာတစ်ပုဒ်ရှိ အချက်အလက်အားလုံးသည် ပင်မရည်ရွယ်ချက်တစ်ခုတည်းအောက်၌ ပေါင်းစည်းနေခြင်းမှာ ‘စည်းလုံးညီညွတ်မှုသဘော’ ဖြစ်ပြီး၊ ထိုအချက်အလက်တစ်ခုနှင့်တစ်ခု ဆက်စပ်စကားများ၊ နာမ်စားများဖြင့် ချောမွေ့ပြေပြစ်စွာ ချိတ်ဆက်နေခြင်းမှာ ‘အဆက်အစပ်ပြေပြစ်မှုသဘော’ ဖြစ်သည်။ (၅ မှတ်)"], ["မေးခွန်း (၅) — မြန်မာစကားပြေ", 15, "‘မလုပ်မစား’ ဝတ္ထုတိုမှ အဓိကဇာတ်ဆောင် မောင်ရင်၏ စရိုက်နှင့် ဝတ္ထုမှရရှိသော ဘဝအသိအမြင်များကို ရှင်းလင်းရေးသားပါ။", "မောင်ရင်သည် ဖခင်ဦးရွှေသာအပေါ် ချစ်ခင်ရိုသေပြီး ကတိသစ္စာမြဲမြံသူ ဖြစ်သည်။ ဖခင်ကွယ်လွန်ခါနီး တောင်းခံခဲ့သည့် ‘မိမိလုပ်သောအလုပ်နှင့် ထိုက်တန်သည့်အစာကိုမှ စားရမည်’ ဟူသော ကတိကို အသက်တမျှစောင့်ထိန်းကာ ဗိုက်ဆာမွတ်သိပ်နေသော်လည်း အလုပ်မလုပ်ရသေးဘဲ ထမင်းမစားဘဲ ကိုယ်ကျင့်သိက္ခာကို ထိန်းသိမ်းခဲ့သည်။ ထို့ပြင် ဖခင်အတွက် ပူဆွေးသောကကို အလုပ်ဖြင့်ဖြေဖျောက်ကာ ဝီရိယကြီးစွာ ရေသယ်၊ ထင်းပေါက်လုပ်ကိုင်သဖြင့် သူကြီးမိသားစုက ကိတ္တိမသားအဖြစ် မွေးစားပြီး မယ်လုံနှင့်လက်ထပ်ပေးခဲ့သည်။ အောင်မြင်ချိန်တွင်လည်း ဖခင်ကျေးဇူးကို မမေ့ဘဲ နှစ်စဉ်ဆွမ်းကျွေးလှူဒါန်းခဲ့သည်။ (၉ မှတ်)\nအသိအမြင် — လူတိုင်းသည် အချောင်မစားဘဲ မိမိလုပ်အားနှင့်ထိုက်တန်သည့် အကျိုးကိုသာ ခံစားသင့်ကြောင်း၊ ကတိသစ္စာနှင့် လုံ့လဝီရိယရှိသူသည် မဆင်းရဲနိုင်ဘဲ ဘဝအောင်မြင်ကြောင်းနှင့် အလုပ်လုပ်ခြင်းသည် စိတ်ရောဂါ (သောက) အတွက် အကောင်းဆုံးဆေးဖြစ်ကြောင်း သိရှိရသည်။ (၆ မှတ်)"], ["မေးခွန်း (၆) — မြန်မာကဗျာ", 15, "‘ကမ္ဘောဇသို့’ ကဗျာတွင် ဇော်ဂျီသည် ပေါ်ကြိုပွဲတော်သွားရာ လမ်းခရီးအလှနှင့် ပွဲတော်သို့လာရောက်ကြသော တိုင်းရင်းသားတို့၏အလှကို မည်သို့သရုပ်ဖော်ထားသနည်း။", "ပေါ်ကြိုပွဲတော်သွားရာ ရှမ်းကုန်းမြေမြင့်လမ်းသည် ဘယ်ကွေ့ညာခွေ့ လိမ်ခွေကောက်နေသော တောတောင်ပေါက်လမ်းဖြစ်ပြီး လမ်းတစ်လျှောက်တွင် စွယ်တော်ပန်းနှင့် တောင်ပန်းများ ဖူးပွင့်နေကာ သီပေါဟော်အိုအိုနှင့် ပေါ်ကြိုစေတီထွတ်တို့ကို ဖူးမြင်ရပုံကို ‘တက်တိုင်းရွှင်ပျော်ပျော်နဲ့၊ သက်တိုင်းရွှင်ပျော်ပျော်နဲ့’ ဟု သွက်လက်စွာ ဖွဲ့ဆိုထားသည်။ (၇ မှတ်)\nတပေါင်းလ ပေါ်ကြိုပွဲတော်သို့ တောတောင်အနှံ့မှ တိုင်းရင်းသားများ ရောက်လာကြရာ ပလိုင်းလွယ်၍ နီပြာပြာသင်တိုင်းနှင့် ပန်းပွားများဆင်ထားသော ကချင်အမျိုးသမီးငယ်များ၊ မော်ရှမ်းတောင်သူများနှင့် နှင်းဆီပန်းအလား ချောမောနုညက်သော ပလောင်တိုင်းရင်းသူလေးများ၏ အလှအပြင် ကိုကချင်နှင့် မော်မြေသူရှမ်းပျိုဖြူတို့ အတူတကွ စေတီဦး၌ ဘုရားဖူးဆုတောင်းကြသည့် တိုင်းရင်းသားချစ်ကြည်ရေးမေတ္တာကိုပါ ဖော်ကျူးထားသည်။ (၈ မှတ်)"], ["မေးခွန်း (၇) — စကားပြေပြန်", 10, "အောက်ပါကဗျာကောက်နုတ်ချက်ကို ပြေပြစ်ရှင်းလင်းသော စကားပြေသို့ ပြန်ဆိုပါ။\n\n“စေတနာဓာတ်၊ လက်ရာတတ်၊ ပေါင်းစပ်ထားလို့ ဖိုးမဖြတ်သာ။\nကမ္ဘာပေါ်တွင်၊ ကိုယ်စီထွင်၊ မယှဉ်နိုင်ကြ မြန်မာ့လက်ရာ။\nရှေးလက်ရာကောင်း၊ ရိုးရာဟောင်း၊ ဟောင်းငြားပေမယ့် မဆွေးစေရာ။ ထွေးပါနွေးစွာ။”\n(ပဒေသာလက်ရာ — တက္ကသိုလ်တောသား)", "မြန်မာ့ရုပ်သေးအနုပညာသည် အနုပညာရှင်တို့၏ မွန်မြတ်သော စေတနာစိတ်ထားနှင့် ကျွမ်းကျင်သော လက်မှုစွမ်းရည်တို့ ပေါင်းစပ်ဖန်တီးထားသည့်အတွက် တန်ဖိုးမဖြတ်နိုင်အောင် မြင့်မြတ်လှသည်။ ကမ္ဘာပေါ်ရှိ လူမျိုးအသီးသီး ကိုယ်စီတီထွင်ဖန်တီးကြသော်လည်း ဤမြန်မာ့ရုပ်သေးလက်ရာကို မယှဉ်ပြိုင်နိုင်ကြပေ။ ဘိုးဘွားတို့၏ ရှေးလက်ရာကောင်း၊ ရိုးရာအမွေအနှစ်ဟောင်းသည် အချိန်ကာလအားဖြင့် ဟောင်းနွမ်းနေသော်လည်း ပျက်စီးပျောက်ကွယ် မဆွေးမြည့်သွားစေဘဲ နွေးထွေးမြတ်နိုးစွာ ထိန်းသိမ်းစောင့်ရှောက်ကြပါဟု ဆိုလိုသည်။ (၁၀ မှတ်)"], ["မေးခွန်း (၈) — မြန်မာပြဇာတ် (ရေသည်ပြဇာတ်)", 10, "အာလုပ်စကားဟူသည် အဘယ်နည်း။ ရေသည်ပြဇာတ်တွင် ပါရှိသော အာလုပ်အဖွဲ့အမျိုးအစားများကို ရှင်းလင်းတင်ပြပါ။", "အာလုပ်စကားဟူသည် စကားပြောသူက တစ်ဖက်သားကို ခေါ်ဝေါ်တိုင်တည်နှုတ်ဆက်ရာတွင် သုံးသောစကားဖြစ်သည်။ (၃ မှတ်)\nရေသည်ပြဇာတ်တွင် ဦးပုညသည် ဇာတ်ကောင်အဆင့်အတန်းနှင့် ခံစားချက်အလိုက် (၁) ချစ်ခင်ရင်းနှီး၍ ခေါ်ဝေါ်သော အာလုပ်စကား (ရေသည်လင်မယား အချင်းချင်း ကျီစယ်ခေါ်ဝေါ်ပုံ)၊ (၂) ရိုသေလေးစား၍ ခေါ်ဝေါ်သော အာလုပ်စကား (ဥဒယမင်းကြီးအား လျှောက်တင်ပုံ)၊ (၃) ဒေါသထွက်စိတ်ဆိုး၍ ခေါ်ဝေါ်သော အာလုပ်စကား စသည်ဖြင့် သဘာဝကျကျ ဖန်တီးထည့်သွင်းထားသည်။ (၇ မှတ်)"], ["မေးခွန်း (၉) — စာစီစာကုံး", 20, "‘မြန်မာ့ရိုးရာယဉ်ကျေးမှု ထိန်းသိမ်းစောင့်ရှောက်ရေး’ ဟူသော ခေါင်းစဉ်ဖြင့် စာစီစာကုံးတစ်ပုဒ် ရေးသားပါ။\n(ပေးထားချက် — နိဒါန်း၊ မြန်မာ့သုခုမအနုပညာနှင့် စာပေအမွေအနှစ်၊ မြန်မာ့လူမှုဓလေ့ကောင်းများ၊ မျိုးဆက်သစ်လူငယ်တို့ ထိန်းသိမ်းရမည့်တာဝန်၊ နိဂုံး)", "အမှတ်ပေးစည်းမျဉ်း (၂၀ မှတ်) — နိဒါန်း ၃ မှတ် (‘ယဉ်ကျေးမှုပျောက်လျှင် လူမျိုးပျောက်မည်’ ဖြင့် မိတ်ဆက်ခြင်း)၊ စာကိုယ်အချက်အလက် ၈ မှတ် (ပန်းဆယ်မျိုး၊ ရုပ်သေးသဘင်၊ စာပေနှင့် လူမှုဓလေ့ကောင်းများ၊ ထိန်းသိမ်းနည်းများ)၊ အစီအစဉ်နှင့် အဆက်အစပ် ၄ မှတ်၊ ရေးဟန်နှင့် သတ်ပုံ ၃ မှတ်၊ နိဂုံး ၂ မှတ်။ (နမူနာအပြည့်အစုံကို စာစီစာကုံးစင်တာတွင် ကြည့်ရှုနိုင်သည်။)"]];
+
+let started = false, paused = false, finished = false;
+let remainingSec = 180 * 60;
+let timerId = null;
+
+const clockEl = document.getElementById('clock');
+const startBtn = document.getElementById('startBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const peekBtn = document.getElementById('peekBtn');
+const introCard = document.getElementById('introCard');
+const paperForm = document.getElementById('paper');
+const questionsBox = document.getElementById('questionsBox');
+const resultBox = document.getElementById('resultBox');
+
+function formatClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function buildPaper() {
+  questionsBox.replaceChildren();
+
+  const banA = document.createElement('div');
+  banA.className = 'sec-banner';
+  banA.innerHTML = '<h2>အပိုင်း (က) — ဓမ္မဓိဋ္ဌာန်မေးခွန်းများ (၂၀ မှတ်)</h2><p>မေးခွန်း (၁) သတ်ပုံ (၅ မှတ်) · မေးခွန်း (၂) ခက်ဆစ် (၅ မှတ်) · မေးခွန်း (၃) ဝေါဟာရ၊ သဒ္ဒါနှင့် စာပေဗဟုသုတ (၁၀ မှတ်)</p>';
+  questionsBox.append(banA);
+
+  const groups = [
+    { title: 'မေးခွန်း (၁) သတ်ပုံ — ၅ မှတ်', start: 0, end: 5 },
+    { title: 'မေးခွန်း (၂) ခက်ဆစ် — ၅ မှတ်', start: 5, end: 10 },
+    { title: 'မေးခွန်း (၃) ဝေါဟာရ၊ သဒ္ဒါနှင့် စာပေဗဟုသုတ — ၁၀ မှတ်', start: 10, end: 20 }
+  ];
+
+  groups.forEach(g => {
+    const sec = document.createElement('section');
+    sec.className = 'card';
+    const h = document.createElement('h2');
+    h.textContent = g.title;
+    sec.append(h);
+    for (let i = g.start; i < g.end; i++) {
+      const [cat, q, opts] = OBJ[i];
+      const blk = document.createElement('div');
+      blk.className = 'q-block';
+      const qt = document.createElement('div');
+      qt.className = 'q-title';
+      qt.textContent = (i + 1) + '။ ' + q;
+      blk.append(qt);
+      opts.forEach((opt, j) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'check-item';
+        const r = document.createElement('input');
+        r.type = 'radio';
+        r.name = 'obj_' + i;
+        r.value = String(j);
+        lbl.append(r, document.createTextNode(opt));
+        blk.append(lbl);
+      });
+      sec.append(blk);
+    }
+    questionsBox.append(sec);
+  });
+
+  const banB = document.createElement('div');
+  banB.className = 'sec-banner';
+  banB.innerHTML = '<h2>အပိုင်း (ခ) — ရေးသားဖြေဆိုရန် မေးခွန်းများ (၈၀ မှတ်)</h2><p>မေးခွန်းအားလုံးကို ပြည့်စုံရှင်းလင်းစွာ ဖြေဆိုပါ။ အဖြေလွှာအပ်ပြီးလျှင် နမူနာအဖြေအပြည့်အစုံနှင့် တိုက်ဆိုင်စစ်ဆေးနိုင်ပါသည်။</p>';
+  questionsBox.append(banB);
+
+  WRITTEN.forEach(([title, marks, prompt], idx) => {
+    const sec = document.createElement('section');
+    sec.className = 'card';
+    const h = document.createElement('h2');
+    h.textContent = title + ' ';
+    const pill = document.createElement('span');
+    pill.className = 'mark-pill';
+    pill.textContent = marks + ' မှတ်';
+    h.append(pill);
+    const p = document.createElement('div');
+    p.className = 'written-q';
+    p.textContent = prompt;
+    const ta = document.createElement('textarea');
+    ta.className = 'ans-box';
+    ta.id = 'wr_' + idx;
+    ta.placeholder = 'ဤနေရာတွင် ဖြေဆိုရေးသားပါ...';
+    ta.setAttribute('aria-label', title);
+    sec.append(h, p, ta);
+    questionsBox.append(sec);
+  });
+}
+
+function startExam() {
+  if (started) return;
+  started = true;
+  introCard.hidden = true;
+  paperForm.hidden = false;
+  startBtn.disabled = true;
+  pauseBtn.hidden = false;
+  peekBtn.hidden = true;
+  buildPaper();
+  timerId = setInterval(() => {
+    if (paused || finished) return;
+    remainingSec = Math.max(0, remainingSec - 1);
+    clockEl.textContent = formatClock(remainingSec);
+    if (remainingSec === 0) finishExam();
+  }, 1000);
+}
+
+function finishExam() {
+  if (finished) return;
+  finished = true;
+  clearInterval(timerId);
+  pauseBtn.disabled = true;
+
+  let objScore = 0;
+  const objResults = OBJ.map(([cat, q, opts, ans, exp], i) => {
+    const sel = document.querySelector('input[name="obj_' + i + '"]:checked');
+    const chosen = sel ? Number(sel.value) : -1;
+    const ok = chosen === ans;
+    if (ok) objScore++;
+    return { i, q, opts, ans, chosen, ok, exp };
+  });
+
+  paperForm.querySelectorAll('input, textarea, button').forEach(el => el.disabled = true);
+
+  resultBox.hidden = false;
+  resultBox.replaceChildren();
+
+  const hero = document.createElement('div');
+  hero.className = 'summary-hero';
+  const h2 = document.createElement('h2');
+  h2.textContent = 'စာမေးပွဲ အဖြေစစ်ဆေးချက်နှင့် နမူနာအဖြေလွှာ';
+  const totalLine = document.createElement('p');
+  totalLine.id = 'grandTotal';
+  totalLine.style.cssText = 'font-size:1.2rem;font-weight:800;margin:6px 0;';
+  const gradeLine = document.createElement('p');
+  gradeLine.id = 'gradeBand';
+  gradeLine.style.margin = '0';
+  hero.append(h2, totalLine, gradeLine);
+  resultBox.append(hero);
+
+  // Section A review
+  const cardA = document.createElement('section');
+  cardA.className = 'card';
+  const hA = document.createElement('h2');
+  hA.textContent = 'အပိုင်း (က) အလိုအလျောက် စစ်ဆေးချက် — ' + objScore + ' / 20 မှတ်';
+  cardA.append(hA);
+  objResults.forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'q-fb ' + (r.ok ? 'good' : 'bad');
+    div.style.marginBottom = '8px';
+    const userTxt = r.chosen >= 0 ? r.opts[r.chosen] : 'မဖြေဆိုပါ';
+    div.textContent = (r.i + 1) + '။ ' + (r.ok ? '✓ ' : '✕ ') + r.q + ' — မိမိအဖြေ: ' + userTxt + ' | အဖြေမှန်: ' + r.opts[r.ans] + ' (' + r.exp + ')';
+    cardA.append(div);
+  });
+  resultBox.append(cardA);
+
+  // Section B review with model answers & self-scoring
+  const cardB = document.createElement('section');
+  cardB.className = 'card';
+  const hB = document.createElement('h2');
+  hB.textContent = 'အပိုင်း (ခ) နမူနာအဖြေများနှင့် မိမိကိုယ်ကို အမှတ်ပေးစစ်ဆေးရန် (၈၀ မှတ်)';
+  cardB.append(hB);
+
+  const scoreInputs = [];
+  WRITTEN.forEach(([title, marks, prompt, model], idx) => {
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const t = document.createElement('div');
+    t.className = 'q-title';
+    t.textContent = title + ' (' + marks + ' မှတ်)';
+    const userVal = (document.getElementById('wr_' + idx)?.value || '').trim();
+    const echo = document.createElement('div');
+    echo.className = 'student-echo';
+    echo.textContent = 'မိမိဖြေဆိုချက် — ' + (userVal || '(ရေးသားဖြေဆိုထားခြင်း မရှိပါ)');
+
+    const mbox = document.createElement('div');
+    mbox.className = 'model-box';
+    const mh = document.createElement('h4');
+    mh.textContent = 'နမူနာအဖြေနှင့် အမှတ်ပေးစည်းမျဉ်း';
+    const mp = document.createElement('div');
+    mp.style.whiteSpace = 'pre-line';
+    mp.textContent = model;
+    mbox.append(mh, mp);
+
+    const srow = document.createElement('div');
+    srow.className = 'score-row';
+    const slbl = document.createElement('label');
+    slbl.textContent = 'မိမိအဖြေကို နမူနာအဖြေနှင့် တိုက်ဆိုင်၍ ရမှတ်ထည့်ပါ (၀ မှ ' + marks + ' မှတ်) — ';
+    const inp = document.createElement('input');
+    inp.type = 'number';
+    inp.min = '0';
+    inp.max = String(marks);
+    inp.step = '1';
+    inp.value = '0';
+    inp.oninput = updateTotal;
+    scoreInputs.push({ inp, max: marks });
+    srow.append(slbl, inp);
+
+    blk.append(t, echo, mbox, srow);
+    cardB.append(blk);
+  });
+  resultBox.append(cardB);
+
+  function updateTotal() {
+    const wSum = scoreInputs.reduce((acc, item) => {
+      const v = Math.max(0, Math.min(item.max, Math.floor(Number(item.inp.value) || 0)));
+      return acc + v;
+    }, 0);
+    const total = objScore + wSum;
+    totalLine.textContent = 'စုစုပေါင်းရမှတ် — ' + total + ' / 100 မှတ် (အပိုင်း က: ' + objScore + '/20 + အပိုင်း ခ: ' + wSum + '/80)';
+    let band = 'ထပ်မံလေ့ကျင့်ရန် (< ၄၀ မှတ်)';
+    if (total >= 80) band = '★ ဂုဏ်ထူးအဆင့် (၈၀ မှတ်နှင့်အထက်) — အထူးကောင်းမွန်ပါသည်!';
+    else if (total >= 60) band = '✓ ကျွမ်းကျင်အဆင့် (၆၀–၇၉ မှတ်) — ကောင်းမွန်ပါသည်!';
+    else if (total >= 40) band = '✓ အောင်မြင်အဆင့် (၄၀–၅၉ မှတ်)';
+    gradeLine.textContent = 'အဆင့်သတ်မှတ်ချက် — ' + band;
+  }
+
+  updateTotal();
+  resultBox.scrollIntoView({ behavior: 'smooth' });
+}
+
+startBtn.onclick = startExam;
+pauseBtn.onclick = () => {
+  paused = !paused;
+  pauseBtn.textContent = paused ? 'ဆက်လက်ဖြေဆိုမည်' : 'ခေတ္တရပ်မည်';
+};
+peekBtn.onclick = () => {
+  startExam();
+  finishExam();
+};
+paperForm.onsubmit = e => {
+  e.preventDefault();
+  finishExam();
+};
+</script>
+</body>
+</html>

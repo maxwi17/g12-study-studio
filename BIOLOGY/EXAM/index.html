@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Myanmar Grade 12 Biology — Exam Hall Hub (Mock 001–007)</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#eef5f3;color:#18332e;font:16px/1.65 system-ui,"Noto Sans Myanmar",sans-serif}
+    header{background:linear-gradient(110deg,#145b43,#176b59);color:#fff;padding:28px 18px;box-shadow:0 3px 14px #145b4328}
+    .wrap{max-width:1080px;margin:auto}
+    .back-link{display:inline-flex;align-items:center;gap:6px;background:#ffffff1c;border:1px solid #ffffff38;color:#fff;text-decoration:none;padding:6px 13px;border-radius:9px;font-size:13.5px;font-weight:700;margin-bottom:14px;transition:background .15s}
+    .back-link:hover{background:#ffffff30}
+    main{max-width:1080px;margin:22px auto;padding:0 16px 64px}
+    h1{margin:6px 0 4px;font-size:clamp(25px,4vw,38px);letter-spacing:-.01em}
+    h2{margin:0 0 10px;font-size:21px;color:#145b43}
+    h3{margin:8px 0 4px;font-size:18px;color:#145b43}
+    .muted{color:#4d6b63}
+    .small{font-size:13.5px}
+    .mm{color:#2f544a;font-size:14.5px}
+    .badge{display:inline-block;background:#daf2e8;color:#145b43;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:.02em}
+    .badge.hdr{background:#ffffff24;color:#e6fff6}
+    .badge.found{background:#e0f2fe;color:#075985}
+    .badge.std{background:#dcfce7;color:#166534}
+    .badge.adv{background:#fef3c7;color:#92400e}
+    .badge.dist{background:#fce7f3;color:#9d174d}
+    .badge.pred{background:#e7e5ff;color:#3730a3}
+    .badge.svg-tag{background:#fef3c7;color:#92400e}
+    .badge.saved{background:#d1fae5;color:#065f46}
+    .card{background:#fff;border:1px solid #d1e4dd;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 2px 10px #145b430b}
+    .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+    .stat{background:#f2f9f6;padding:14px;border-radius:11px;border:1px solid #d4e8e0}
+    .stat strong{display:block;font-size:22px;color:#145b43}
+    .highlight-banner{margin-top:14px;padding:15px 17px;border-radius:12px;background:linear-gradient(110deg,#edf9f3,#f4f3ff);border:1px solid #b5dccb}
+    .paper-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(305px,1fr));gap:16px;margin-top:14px}
+    .paper-card{background:#fff;border:1px solid #d1e4dd;border-radius:14px;padding:19px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 8px #145b4309;transition:border-color .15s,box-shadow .15s,transform .15s}
+    .paper-card:hover{border-color:#176b59;box-shadow:0 6px 16px #145b4316;transform:translateY(-1px)}
+    .paper-card.featured{border:2px solid #176b59;background:linear-gradient(180deg,#f4fcf8,#ffffff)}
+    .meta-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+    .bp-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+    .bp-pill{font-size:12px;font-weight:600;color:#145b43;background:#eef8f4;border:1px solid #cde4db;border-radius:7px;padding:3px 9px}
+    .bp-pill.dme{background:#e7e5ff;color:#3730a3;border-color:#c7d2fe}
+    .score-box{margin-top:12px;padding:9px 12px;border-radius:9px;background:#f4faf7;border:1px solid #d6e9e2;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .score-box strong{color:#145b43}
+    .actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:13px;padding-top:12px;border-top:1px solid #e3f0eb}
+    .btn{display:inline-block;background:#176b59;color:#fff;text-decoration:none;padding:9px 15px;border-radius:9px;font-weight:700;font-size:14px;transition:background .15s}
+    .btn:hover{background:#145b43}
+    .btn.pred{background:#145b43}
+    .btn.pred:hover{background:#0f4734}
+    .centers-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+    .center-link{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 15px;background:#f2f9f6;border:1px solid #cbe2d9;border-radius:10px;color:#145b43;text-decoration:none;font-weight:700;font-size:14px;transition:background .15s,border-color .15s}
+    .center-link:hover{background:#e1f3eb;border-color:#176b59}
+    .center-link.featured-center{background:#e7f6ee;border-color:#176b59}
+    .center-link span{font-size:12px;font-weight:700;color:#176b59;white-space:nowrap}
+    footer{text-align:center;margin-top:26px}
+  </style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="back-link" href="../index.html">← Back to Biology Home</a>
+      <div><span class="badge hdr">MYANMAR GRADE 12 BIOLOGY • 7 FULL 100-MARK MOCK PAPERS</span></div>
+      <h1>Biology Examination Hall</h1>
+      <p style="margin:4px 0 0;opacity:.93">Mock Examinations 001–007 (featuring 2025–2026 Exam-Format Prediction Sets A &amp; B) • 3 Hours • 100 Marks Each</p>
+      <p style="margin:4px 0 0;opacity:.88;font-size:14.5px">မြန်မာနိုင်ငံ တက္ကသိုလ်ဝင်စာမေးပွဲ ဇီဝဗေဒ အစမ်းစာမေးပွဲခန်းမ (၇ စုံ)</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Official 2025–2026 DME Biology Blueprint / တရားဝင်စာမေးပွဲဖွဲ့စည်းပုံ</h2>
+      <p style="margin:0 0 6px">The official Myanmar Grade 12 Biology matriculation paper spans all <b>6 chapters</b> (Introduction to Biology, Molecular Biology, Transport System, Diseases in Plants &amp; Animals, Coordination &amp; Response, and Biodiversity &amp; Conservation) for <b>3 hours</b> and <b>100 marks</b>.</p>
+      <p class="mm" style="margin:0">Mock 006 နှင့် Mock 007 သည် ၂၀၂၅–၂၀၂၆ တရားဝင် DME ပုံစံအတိုင်း <b>အပိုင်း (A) ၃၀ မှတ် + မေးခွန်း ၄ (၆ ပုဒ်လုံးဖြေ) ၃၀ မှတ် + မေးခွန်း ၅ (ကြိုက်ရာ ၄ ပုဒ်ဖြေ) ၄၀ မှတ် = စုစုပေါင်း ၁၀၀ မှတ်</b> ဖြစ်ပြီး ပုံမေးခွန်း (Labels &amp; Caption SVG Diagrams) များပါဝင်ပါသည်။</p>
+
+      <div class="summary-grid">
+        <div class="stat">Total Mock Papers<strong>7 Papers</strong><span class="small muted">Mock 001–005 + Predictions A &amp; B</span></div>
+        <div class="stat">Official DME Blueprint<strong>30 + 30 + 40</strong><span class="small muted">Sec A (30) + Q4 (30) + Q5 Best 4 (40)</span></div>
+        <div class="stat">Embedded Diagrams<strong>4 SVG Plates</strong><span class="small muted">Labels &amp; Caption in Mock 006 &amp; 007</span></div>
+        <div class="stat">Papers Attempted<strong id="attemptedCount">0 / 7</strong><span class="small muted" id="savedNote">Saved locally in browser</span></div>
+      </div>
+
+      <div class="highlight-banner small">
+        <b>Featured 2025–2026 National Exam Prediction Papers (Mock 006 &amp; Mock 007):</b>
+        Both papers strictly mirror the real DME <b>30 + 30 + 40 = 100 marks</b> structure with <b>0 duplicate Section A items</b> across all 7 Biology mocks, clean unlabelled numbered <b>SVG "Labels &amp; Caption" diagram questions</b> (Transpiration Pull Apparatus, Human Heart, DNA Replication Fork, and Human Nervous System Organization), automatic Best-4 / Manual-4 scoring for Q5, and full Distinction-level marking schemes.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>All Seven Biology Mock Examinations</h2>
+      <p class="small muted" style="margin:0">Build mastery progressively from Mock 001–005, then sit the full 3-hour Official 2025–2026 DME Prediction Sets (<b>Mock 006</b> &amp; <b>Mock 007</b>) under exam conditions. Aim for <b>80+ / 100</b> for Distinction (ဂုဏ်ထူး).</p>
+      <div class="paper-grid" id="paperGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2>High-Yield Practice Centers / စာမေးပွဲအကြို လေ့ကျင့်ရေးစင်တာများ</h2>
+      <p class="small muted" style="margin:0">Sharpen diagram labelling, rapid-fire Section A recall, definitions, comparisons, and structured written answers before starting a 3-hour exam.</p>
+      <div class="centers-bar">
+        <a class="center-link featured-center" href="../Centers/Biology_Diagram_Center.html">Biology Diagram Center <span>Labels &amp; SVGs →</span></a>
+        <a class="center-link featured-center" href="../Centers/Biology_SectionA_Arena.html">Biology Section A Arena <span>Speed Drill →</span></a>
+        <a class="center-link" href="../Centers/Biology_Definition_Center.html">Definition Center <span>Open →</span></a>
+        <a class="center-link" href="../Centers/Biology_Comparison_Center.html">Comparison Center <span>Open →</span></a>
+        <a class="center-link" href="../Centers/Biology_Process_Center.html">Process &amp; Pathways Center <span>Open →</span></a>
+        <a class="center-link" href="../Centers/Biology_Written_Answer_Center.html">Written Answer Center <span>Open →</span></a>
+      </div>
+    </section>
+
+    <footer class="small muted">
+      Myanmar Grade 12 Biology Exam Hall Hub • 7 Full 100-Mark Mock Papers • Official 2025–2026 DME Blueprint (30 + 30 + 40 = 100)
+    </footer>
+  </main>
+
+  <script>
+    const PAPERS = [
+      {
+        num: 'MOCK 001',
+        scoreKey: 'bio-mock001-score',
+        stateKey: null,
+        href: 'Mock_001/index.html',
+        diff: 'Foundation',
+        diffClass: 'found',
+        btnClass: '',
+        featured: false,
+        blueprint: ['Objective: 40m', 'Written: 60m', '100 Marks'],
+        title: 'Mock 001 — Foundation',
+        mm: 'ဇီဝဗေဒ အစမ်းစာမေးပွဲ (၀၀၁) — အခြေခံအဆင့်',
+        desc: 'Core Grade 12 fundamentals across Chapters 1–6: cell structure, DNA vs RNA, xylem/phloem, blood functions, malaria control, reflex arcs, and levels of biodiversity.'
+      },
+      {
+        num: 'MOCK 002',
+        scoreKey: 'bio-mock002-score',
+        stateKey: null,
+        href: 'Mock_002/index.html',
+        diff: 'Foundation–Mastery',
+        diffClass: 'found',
+        btnClass: '',
+        featured: false,
+        blueprint: ['Objective: 40m', 'Written: 60m', '100 Marks'],
+        title: 'Mock 002 — Foundation to Mastery',
+        mm: 'ဇီဝဗေဒ အစမ်းစာမေးပွဲ (၀၀၂) — အခြေခံမှ ကျွမ်းကျင်အဆင့်',
+        desc: 'Strengthens fluency in aquaculture, protein synthesis codons, pulmonary vs systemic vessels, abiotic plant stress, phototropism, synapses, and habitat fragmentation.'
+      },
+      {
+        num: 'MOCK 003',
+        scoreKey: 'bio-mock003-score',
+        stateKey: null,
+        href: 'Mock_003/index.html',
+        diff: 'Mastery',
+        diffClass: 'std',
+        btnClass: '',
+        featured: false,
+        blueprint: ['Objective: 40m', 'Written: 60m', '100 Marks'],
+        title: 'Mock 003 — Mastery Paper',
+        mm: 'ဇီဝဗေဒ အစမ်းစာမေးပွဲ (၀၀၃) — ကျွမ်းကျင်အဆင့်',
+        desc: 'Comprehensive syllabus mastery covering ecological organization, RNA splicing (introns/exons), transpiration pull, atherosclerosis, plant & endocrine hormones, and endemic species.'
+      },
+      {
+        num: 'MOCK 004',
+        scoreKey: 'bio-mock004-score',
+        stateKey: null,
+        href: 'Mock_004/index.html',
+        diff: 'Mastery–Distinction',
+        diffClass: 'adv',
+        btnClass: '',
+        featured: false,
+        blueprint: ['Objective: 40m', 'Written: 60m', '100 Marks'],
+        title: 'Mock 004 — Mastery to Distinction',
+        mm: 'ဇီဝဗေဒ အစမ်းစာမေးပွဲ (၀၀၄) — ကျွမ်းကျင်မှ ဂုဏ်ထူးအဆင့်',
+        desc: 'Bridges to distinction-level precision across osmosis, blood clotting (platelets/fibrin), malaria vectors, insulin/glucagon, sensory-motor reflex pathways, and invasive species.'
+      },
+      {
+        num: 'MOCK 005',
+        scoreKey: 'bio-mock005-score',
+        stateKey: null,
+        href: 'Mock_005/index.html',
+        diff: 'Distinction',
+        diffClass: 'dist',
+        btnClass: '',
+        featured: false,
+        blueprint: ['Objective: 40m', 'Written: 60m', '100 Marks'],
+        title: 'Mock 005 — Distinction Capstone',
+        mm: 'ဇီဝဗေဒ အစမ်းစာမေးပွဲ (၀၀၅) — ဂုဏ်ထူးအဆင့်',
+        desc: 'High-accuracy distinction synthesis across gene flow, plasmid vectors, cohesion-tension water transport, eye anatomy, abscisic acid, and in situ vs ex situ conservation.'
+      },
+      {
+        num: 'MOCK 006',
+        scoreKey: 'bio-mock006-score',
+        stateKey: 'bio-mock006-state',
+        href: 'Mock_006/index.html',
+        diff: 'Official 2025–2026 DME Blueprint • Set A',
+        diffClass: 'pred',
+        btnClass: 'pred',
+        featured: true,
+        hasSvg: true,
+        blueprint: ['Sec A: 30m', 'Q4 All: 30m', 'Q5 Any 4: 40m', '2 SVG Diagrams'],
+        title: 'Mock 006 — 2025–2026 National Exam Prediction (Set A)',
+        mm: '၂၀၂၅–၂၀၂၆ နိုင်ငံလုံးဆိုင်ရာ ခန့်မှန်းမေးခွန်း (Set A) — တရားဝင် DME ၃၀+၃၀+၄၀ ပုံစံ',
+        desc: 'Official 30 + 30 + 40 = 100 marks DME prediction paper with embedded numbered SVG "Labels & Caption" diagrams (Q4c Transpiration Pull Apparatus & Q5c Human Heart), PCR, signs vs symptoms, hydroponics, Golden Rice, atherosclerosis, plant hormones, and Myanmar Protected Areas.'
+      },
+      {
+        num: 'MOCK 007',
+        scoreKey: 'bio-mock007-score',
+        stateKey: 'bio-mock007-state',
+        href: 'Mock_007/index.html',
+        diff: 'Official 2025–2026 DME Blueprint • Set B',
+        diffClass: 'pred',
+        btnClass: 'pred',
+        featured: true,
+        hasSvg: true,
+        blueprint: ['Sec A: 30m', 'Q4 All: 30m', 'Q5 Any 4: 40m', '2 SVG Diagrams'],
+        title: 'Mock 007 — 2025–2026 National Exam Prediction (Set B)',
+        mm: '၂၀၂၅–၂၀၂၆ နိုင်ငံလုံးဆိုင်ရာ ခန့်မှန်းမေးခွန်း (Set B) — တရားဝင် DME ၃၀+၃၀+၄၀ ပုံစံ',
+        desc: 'Official 30 + 30 + 40 = 100 marks DME prediction paper with embedded numbered SVG "Labels & Caption" diagrams (Q4b DNA Replication Fork & Q5e Organization of Human Nervous System), jute vs cotton, xylem vs phloem, translation & mismatch repair, circulation, malaria lifecycle, and biodiversity threats.'
+      }
+    ];
+
+    function calcMockStateScore(st) {
+      let q4 = 0;
+      const q4Ids = ['4a','4b','4c','4d','4e','4f'];
+      const q5Ids = ['5a','5b','5c','5d','5e','5f'];
+      if (st.selfMarks) {
+        q4Ids.forEach(id => {
+          const n = Number(st.selfMarks[id]);
+          if (!isNaN(n)) q4 += n;
+        });
+        let q5Entries = q5Ids.map(id => {
+          const raw = st.selfMarks[id];
+          const has = raw !== undefined && raw !== '' && !isNaN(Number(raw));
+          return { id, val: has ? Number(raw) : 0, has, picked: !!(st.q5Picked && st.q5Picked[id]) };
+        });
+        let chosen = st.q5Mode === 'manual'
+          ? q5Entries.filter(e => e.picked).slice(0, 4)
+          : q5Entries.filter(e => e.has).sort((a, b) => b.val - a.val).slice(0, 4);
+        let q5 = chosen.reduce((acc, e) => acc + e.val, 0);
+        q4 = Math.min(30, Math.round(q4 * 10) / 10);
+        q5 = Math.min(40, Math.round(q5 * 10) / 10);
+        return { q4, q5, secB: Math.round((q4 + q5) * 10) / 10 };
+      }
+      return { q4: 0, q5: 0, secB: 0 };
+    }
+
+    function readScoreInfo(paper) {
+      let scoreText = 'Not attempted yet';
+      let attempted = false;
+      try {
+        if (paper.stateKey) {
+          const rawSt = localStorage.getItem(paper.stateKey);
+          if (rawSt) {
+            const st = JSON.parse(rawSt);
+            if (st && st.gradedA && st.scoreA !== null) {
+              attempted = true;
+              const { q4, q5, secB } = calcMockStateScore(st);
+              const tot = Math.round((st.scoreA + secB) * 10) / 10;
+              scoreText = secB > 0
+                ? `Total: ${tot}/100 (A: ${st.scoreA}/30 · Q4: ${q4}/30 · Q5: ${q5}/40)`
+                : `Sec A: ${st.scoreA}/30 (Section B self-mark pending)`;
+              return { attempted, scoreText };
+            }
+            if (st && (st.startedAt || (st.tf && Object.keys(st.tf).length) || (st.written && Object.keys(st.written).length))) {
+              return { attempted: true, scoreText: 'In progress (saved locally)' };
+            }
+          }
+        }
+        const rawScore = localStorage.getItem(paper.scoreKey);
+        if (rawScore !== null && String(rawScore).trim() !== '') {
+          attempted = true;
+          const clean = String(rawScore).trim();
+          scoreText = /^\d+(\.\d+)?$/.test(clean) ? `Saved score: ${clean} / 100` : `Saved: ${clean}`;
+        }
+      } catch (e) {
+        scoreText = 'Local storage unavailable';
+      }
+      return { attempted, scoreText };
+    }
+
+    function renderHub() {
+      let count = 0;
+      const html = PAPERS.map(p => {
+        const info = readScoreInfo(p);
+        if (info.attempted) count++;
+        const pillsHtml = p.blueprint.map(b => `<span class="bp-pill ${p.featured ? 'dme' : ''}">${b}</span>`).join('');
+        return `
+          <article class="paper-card ${p.featured ? 'featured' : ''}">
+            <div>
+              <div class="meta-row">
+                <span class="badge">${p.num}</span>
+                <span class="badge ${p.diffClass}">${p.diff}</span>
+                ${p.hasSvg ? '<span class="badge svg-tag">Labels &amp; Caption SVG</span>' : ''}
+                ${info.attempted ? '<span class="badge saved">Saved</span>' : ''}
+              </div>
+              <h3>${p.title}</h3>
+              <p class="mm" style="margin:2px 0 8px">${p.mm}</p>
+              <p class="small muted" style="margin:0">${p.desc}</p>
+              <div class="bp-row">${pillsHtml}</div>
+            </div>
+            <div>
+              <div class="score-box">
+                <span class="muted">Progress:</span>
+                <strong>${info.scoreText}</strong>
+              </div>
+              <div class="actions">
+                <span class="small muted">3 Hours · 100 Marks</span>
+                <a class="btn ${p.btnClass}" href="${p.href}">Open ${p.num} →</a>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+      document.getElementById('paperGrid').innerHTML = html;
+      document.getElementById('attemptedCount').textContent = `${count} / ${PAPERS.length}`;
+      document.getElementById('savedNote').textContent = count > 0
+        ? `${count} paper${count > 1 ? 's' : ''} with local progress`
+        : 'Start any paper to track scores';
+    }
+
+    renderHub();
+  </script>
+</body>
+</html>

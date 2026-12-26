@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physics Definitions, Laws &amp; Comparison Tables Center — Myanmar Grade 12</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-mid: #163b5e;
+      --blue: #1d5b8c;
+      --blue-hover: #164870;
+      --blue-soft: #e7f1fa;
+      --blue-tint: #f2f7fc;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #d7e2ee;
+      --ink: #17273b;
+      --muted: #52677f;
+      --kw-bg: #fff3c4;
+      --kw-ink: #6e3f00;
+      --green-bg: #e7f8ee;
+      --green-bd: #9cdbb5;
+      --green-ink: #136034;
+      --red-bg: #fdecec;
+      --red-bd: #f2a9a9;
+      --red-ink: #991b1b;
+      --purple-bg: #f1ebfe;
+      --purple-ink: #5521b5;
+      --teal-bg: #e3f6f5;
+      --teal-ink: #0f5c5c;
+      --shadow: 0 3px 12px rgba(15, 41, 66, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Myanmar", "Padauk", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    [lang="my"], .mm {
+      font-family: "Noto Sans Myanmar", "Padauk", system-ui, sans-serif;
+      line-height: 1.85;
+    }
+
+    /* Top Nav Strip */
+    .topbar {
+      background: #0b1f33;
+      color: #d6e6f5;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-link {
+      color: #d6e6f5;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.08);
+      font-weight: 600;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .studio-tag { opacity: 0.82; font-weight: 500; }
+
+    /* Hero Header */
+    header.hero {
+      background: linear-gradient(120deg, var(--navy) 0%, var(--navy-mid) 52%, var(--blue) 100%);
+      color: #fff;
+      padding: 28px 16px 26px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #e6f2ff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    header.hero h1 {
+      margin: 10px 0 4px;
+      font-size: clamp(23px, 3.8vw, 35px);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub { margin: 4px 0 0; color: #dcebf9; font-size: 15px; }
+    .hero-mm { margin: 4px 0 0; color: #c7dff5; font-size: 14.5px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 11px;
+      margin-top: 18px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .stat-pill strong { display: block; font-size: 21px; line-height: 1.2; color: #fff; }
+    .stat-pill span { font-size: 12px; color: #cde2f7; }
+
+    /* Sticky Tabs */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244, 247, 251, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all .15s;
+    }
+    .tab-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15, 41, 66, 0.2);
+    }
+    .tab-count {
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .tab-btn.active .tab-count { background: rgba(255,255,255,0.2); color: #fff; }
+
+    main { max-width: 1180px; margin: 20px auto 56px; padding: 0 16px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Controls Card */
+    .controls-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box { flex: 1 1 280px; }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: #fbfdff;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--blue); background: #fff; }
+    .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .btn:hover { border-color: var(--blue); color: var(--blue); }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.primary:hover { background: var(--blue-hover); color: #fff; }
+    .btn.active-toggle { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    .chapter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid #e7eef6;
+    }
+    .chip {
+      border: 1px solid #d4e0ec;
+      background: #f6f9fd;
+      color: #294563;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .14s;
+    }
+    .chip:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .chip.bookmark-chip.active { background: #b45309; border-color: #b45309; color: #fff; }
+
+    .result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Definition Cards */
+    .def-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 16px;
+    }
+    .d-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 17px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .d-card:hover { border-color: #8bb4db; }
+    .d-card.bookmarked { border-left: 4px solid #d97706; }
+    .d-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .d-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ch-badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .type-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: #41566e;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .type-badge.law { background: var(--purple-bg); color: var(--purple-ink); }
+    .type-badge.principle { background: var(--teal-bg); color: var(--teal-ink); }
+    .star-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #8fa3b8;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .star-btn.saved { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+
+    .d-title { margin: 0; font-size: 17px; color: var(--navy); line-height: 1.3; }
+    .d-mm-title { margin: -4px 0 0; font-size: 13.8px; color: var(--blue); font-weight: 700; }
+
+    .d-body {
+      background: #f8fbff;
+      border: 1px solid #e1ebf5;
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    mark.kw {
+      background: var(--kw-bg);
+      color: var(--kw-ink);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .d-mm-exp {
+      margin: 8px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed #d5e2ef;
+      font-size: 13.8px;
+      color: #2f465e;
+    }
+    .d-note {
+      font-size: 12.8px;
+      color: #164b75;
+      background: #edf5fd;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-top: auto;
+    }
+
+    /* Recall Mode */
+    .recall-mask { position: relative; cursor: pointer; }
+    .recall-hidden .recall-secret {
+      filter: blur(8px);
+      user-select: none;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    .recall-overlay { display: none; }
+    .recall-hidden .recall-overlay {
+      display: flex;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 41, 66, 0.06);
+      border: 1.5px dashed var(--blue);
+      border-radius: 10px;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13.5px;
+      text-align: center;
+      padding: 12px;
+    }
+
+    /* Comparison Tables (Tab 2) */
+    .toc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      background: #f5f9fe;
+      border: 1px solid #d9e5f2;
+      color: var(--navy);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all .14s;
+    }
+    .toc-link:hover { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+
+    .comp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      overflow: hidden;
+      scroll-margin-top: 72px;
+    }
+    .comp-head {
+      background: linear-gradient(90deg, #102d4a, #1d5b8c);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .comp-head h3 { margin: 0; font-size: 17px; }
+    .comp-head .comp-mm { font-size: 13.5px; color: #d2e6f9; width: 100%; margin: 2px 0 0; }
+    .comp-ch-tag {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    table.cmp-table th {
+      background: #eef4fb;
+      color: var(--navy);
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      border-bottom: 2px solid #cbd9e8;
+    }
+    table.cmp-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e7eef6;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    table.cmp-table tbody tr:nth-child(even) { background: #fafcff; }
+    table.cmp-table td:first-child { font-weight: 700; color: var(--navy); background: #f6f9fd; width: 20%; }
+    .comp-foot {
+      background: #fff9e8;
+      border-top: 1px solid #f4dc9b;
+      color: #7b4a00;
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+    .sub-table-title {
+      padding: 10px 16px;
+      background: #f0f6fc;
+      border-top: 2px solid #cddceb;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 14px;
+    }
+    .bit-0 { color: #64748b; font-weight: 700; font-family: monospace; }
+    .bit-1 { color: #0f6234; background: #dcfce7; padding: 1px 6px; border-radius: 5px; font-weight: 800; font-family: monospace; }
+
+    /* Quiz Styles */
+    .quiz-header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .quiz-progress-bar {
+      height: 10px;
+      background: #e2ebf4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), #2a85c7);
+      transition: width .25s ease;
+    }
+    .quiz-list { display: flex; flex-direction: column; gap: 14px; }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .q-card.correct { border-color: var(--green-bd); }
+    .q-card.wrong { border-color: var(--red-bd); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .q-text { font-size: 16px; font-weight: 700; color: var(--navy); margin: 0 0 4px; }
+    .q-mm { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+    .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
+    .opt-btn {
+      text-align: left;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fbfdff;
+      color: var(--ink);
+      font-size: 14.3px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      transition: all .14s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-tint); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e5eff9;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .opt-btn.is-correct { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-ink); }
+    .opt-btn.is-correct .opt-letter { background: #16a34a; color: #fff; }
+    .opt-btn.is-wrong { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-ink); }
+    .opt-btn.is-wrong .opt-letter { background: #dc2626; color: #fff; }
+    .q-feedback {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13.8px;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.good { background: var(--green-bg); border: 1px solid var(--green-bd); color: var(--green-ink); }
+    .q-feedback.bad { background: var(--red-bg); border: 1px solid var(--red-bd); color: var(--red-ink); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 38px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      background: #eef3f9;
+    }
+
+    @media (max-width: 640px) {
+      .def-grid { grid-template-columns: 1fr; }
+      .opt-grid { grid-template-columns: 1fr; }
+      .tab-btn { flex: 1 1 auto; justify-content: center; font-size: 13px; padding: 8px 11px; }
+    }
+  </style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a class="nav-link" href="../EXAM/index.html">&larr; Physics Exam Dashboard</a>
+        <a class="nav-link" href="Physics_SectionB_Written_Center.html">Section B Written &amp; Diagrams &rarr;</a>
+        <a class="nav-link" href="Physics_Formula_Units_Center.html">Formulas &amp; SI Units Center &rarr;</a>
+      </div>
+      <span class="studio-tag">Think Education &bull; Myanmar Grade 12 Physics</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="hero-badge">MYANMAR GRADE 12 PHYSICS &bull; DEFINITIONS, LAWS &amp; COMPARISON CENTER (2025–2026)</span>
+      <h1>Physics Definitions, Laws &amp; Comparison Tables Center</h1>
+      <p class="hero-sub">86 Exact Matriculation Definitions &amp; Laws (All 13 Chapters) &bull; 15 Section-B Side-by-Side Tables &bull; 25-Item Concept Quiz</p>
+      <p class="hero-mm" lang="my">မြန်မာနိုင်ငံ တက္ကသိုလ်ဝင်တန်း ရူပဗေဒ အခန်း (၁) မှ (၁၃) အထိ အဓိပ္ပာယ်ဖွင့်ဆိုချက် (၈၆) ခု၊ နိယာမများ၊ နှိုင်းယှဉ်ဇယား (၁၅) ခုနှင့် စစ်ဆေးရေးစင်တာ</p>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong id="statDefs">86</strong><span>Exact Definitions &amp; Laws</span></div>
+        <div class="stat-pill"><strong id="statBookmarks">0</strong><span>Bookmarked Items</span></div>
+        <div class="stat-pill"><strong id="statTables">15</strong><span>Section B Comparison Tables</span></div>
+        <div class="stat-pill"><strong id="statBestQuiz">0 / 25</strong><span>Best Quiz Score (Local)</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Center Sections">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="defs">Definitions &amp; Laws <span class="tab-count" id="tabDefCount">86</span></button>
+      <button class="tab-btn" data-tab="tables">Comparison Tables <span class="tab-count" id="tabTblCount">15</span></button>
+      <button class="tab-btn" data-tab="quiz">Concepts &amp; Laws Quiz <span class="tab-count">25 MCQs</span></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 1: DEFINITIONS & LAWS -->
+    <section class="tab-panel active" id="panel-defs">
+      <div class="controls-card">
+        <div class="controls-row">
+          <div class="search-box">
+            <input type="search" id="defSearch" placeholder="Search definition, law, keyword, or Burmese term (e.g. Lenz, Avalanche, Thermostat, Fresnel, Induction coil)..." aria-label="Search definitions">
+          </div>
+          <div class="toggle-group">
+            <button class="btn" id="recallToggleBtn" type="button">Flashcard Recall Mode: OFF</button>
+            <button class="btn" id="revealAllBtn" type="button" style="display:none">Reveal All Cards</button>
+          </div>
+        </div>
+        <div class="chapter-chips" id="chapterChips"></div>
+      </div>
+
+      <div class="result-bar">
+        <span id="defResultText">Showing 86 of 86 definitions &amp; laws</span>
+        <span id="recallHint" style="display:none;color:#1d5b8c;font-weight:700">Recall Mode Active: Recite the definition aloud, then tap the card to check exam keywords!</span>
+      </div>
+
+      <div class="def-grid" id="defGrid"></div>
+    </section>
+
+    <!-- TAB 2: 15 COMPARISON TABLES -->
+    <section class="tab-panel" id="panel-tables">
+      <div class="toc-card">
+        <h2 style="margin:0;font-size:19px;color:var(--navy)">15 High-Yield Matriculation Comparison Tables (Section B Distinctions)</h2>
+        <p class="mm" lang="my" style="margin:3px 0 0;font-size:14px;color:var(--muted)">အပိုင်း (B) တွင် မကြာခဏမေးလေ့ရှိသော နှိုင်းယှဉ်ချက်ဇယား (၁၅) ခုကို အလွယ်တကူ ကျက်မှတ်နိုင်ရန် စုစည်းပေးထားပါသည်။</p>
+        <div class="toc-grid" id="tocGrid"></div>
+      </div>
+
+      <div id="tablesHost"></div>
+    </section>
+
+    <!-- TAB 3: 25-ITEM QUIZ -->
+    <section class="tab-panel" id="panel-quiz">
+      <div class="quiz-header-card">
+        <div class="controls-row">
+          <div>
+            <h2 style="margin:0;font-size:20px;color:var(--navy)">25-Item Definitions, Laws &amp; Concepts Auto-Graded Quiz</h2>
+            <p class="mm" lang="my" style="margin:3px 0 0;color:var(--muted);font-size:14px">အဓိပ္ပာယ်ဖွင့်ဆိုချက်များ၊ နိယာမများနှင့် နှိုင်းယှဉ်ချက်သဘောတရားများ စစ်ဆေးရေး (မေးခွန်း ၂၅ ပုဒ်)</p>
+          </div>
+          <div class="toggle-group">
+            <span style="font-weight:800;color:var(--navy);font-size:15px" id="quizScoreLive">Score: 0 / 25</span>
+            <button class="btn primary" id="quizResetBtn" type="button">Restart Quiz</button>
+          </div>
+        </div>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)">
+          <span id="quizAnsweredText">Answered: 0 / 25</span>
+          <span id="quizBestBanner">Personal Best: 0 / 25</span>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quizList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Myanmar Grade 12 Physics — Definitions, Laws &amp; Comparison Tables Center</strong><br>
+    Part of G12 Study Studio &bull; Offline-ready &bull; Bookmarks &amp; Best Scores saved locally in your browser.
+  </footer>
+
+  <script>
+    const CHAPTER_NAMES = {
+      1: 'Ch 1: Rotational Motion',
+      2: 'Ch 2: Forces in Circular Motion',
+      3: 'Ch 3: Fluid Dynamics',
+      4: 'Ch 4: Energy Sources',
+      5: 'Ch 5: Heat & Thermodynamics',
+      6: 'Ch 6: Sound',
+      7: 'Ch 7: Light & Optical Instruments',
+      8: 'Ch 8: Interference & Diffraction',
+      9: 'Ch 9: Capacitors',
+      10: 'Ch 10: Electrical Energy & Power',
+      11: 'Ch 11: Electromagnetism & AC',
+      12: 'Ch 12: Digital Electronics & Comm.',
+      13: 'Ch 13: Modern Physics'
+    };
+
+    const DEFINITIONS = [
+      // CHAPTER 1 (6)
+      {
+        id: 'D01', ch: 1, type: 'Definition',
+        title: 'Rigid Body', mmTitle: 'မာကျောသောဝတ္ထု (Rigid Body)',
+        def: 'A body that does <mark class="kw">not deform or change its shape</mark> under the action of external forces, meaning the <mark class="kw">distance between any two particles</mark> within it remains constant.',
+        mm: 'ပြင်ပအားသက်ရောက်သော်လည်း ပုံသဏ္ဌာန်မပြောင်းလဲဘဲ အတွင်းရှိ အမှုန်နှစ်ခုကြား အကွာအဝေး အမြဲတည်မြဲနေသော ဝတ္ထုဖြစ်သည်။',
+        note: 'Exam Keyword: All particles of a rigid body rotating about a fixed axis share the exact same angular velocity ω.'
+      },
+      {
+        id: 'D02', ch: 1, type: 'Definition',
+        title: 'Uniform Circular Motion', mmTitle: 'တစ်သမတ်တည်း စက်ဝိုင်းရွေ့လျားမှု',
+        def: 'The motion of an object moving in a circular path at <mark class="kw">constant speed</mark>, while its <mark class="kw">velocity direction continuously changes</mark> (so α = 0, a_T = 0, but a_c ≠ 0).',
+        mm: 'စက်ဝိုင်းပတ်လမ်းအတိုင်း အမြန်နှုန်းပမာဏကိန်းသေဖြင့် ရွေ့လျားသော်လည်း ဦးတည်ရာအမြဲပြောင်းလဲနေသဖြင့် ဗဟိုချဉ်းအရှိန်ရှိသော ရွေ့လျားမှုဖြစ်သည်။',
+        note: 'Exam Keyword: Uniform circular motion is an ACCELERATED motion because velocity is a vector.'
+      },
+      {
+        id: 'D03', ch: 1, type: 'Definition',
+        title: 'Angular Displacement (θ) & One Radian', mmTitle: 'ထောင့်အရွေ့ နှင့် ၁ ရေဒီယန်',
+        def: 'Angular displacement is the <mark class="kw">angle swept out by the radius vector</mark> of a rotating object (θ = s/r). <mark class="kw">One radian</mark> is the angle subtended at the centre of a circle by an <mark class="kw">arc equal in length to its radius</mark>.',
+        mm: 'အချင်းဝက်နှင့် အလျားတူညီသော စက်ဝိုင်းပိုင်းမျဉ်းက ဗဟိုတွင်ခံဆောင်ထားသော ထောင့်ကို ၁ ရေဒီယန် (1 rad ≈ 57.3°) ဟုခေါ်သည်။',
+        note: 'SI Unit: radian (rad); 1 revolution = 2π rad = 360°.'
+      },
+      {
+        id: 'D04', ch: 1, type: 'Definition',
+        title: 'Angular Velocity (ω)', mmTitle: 'ထောင့်အလျင်',
+        def: 'The <mark class="kw">rate of change of angular displacement</mark> with respect to time (ω = Δθ/Δt), directed along the axis of rotation according to the <mark class="kw">right-hand rule</mark>.',
+        mm: 'အချိန်တစ်ယူနစ်အတွင်း ပြောင်းလဲသော ထောင့်အရွေ့နှုန်းဖြစ်ပြီး ညာလက်နည်းဥပဒေအရ လည်ပတ်ဝင်ရိုးတစ်လျှောက် ဦးတည်သည်။',
+        note: 'SI Unit: rad s⁻¹. Vector quantity.'
+      },
+      {
+        id: 'D05', ch: 1, type: 'Definition',
+        title: 'Angular Acceleration (α)', mmTitle: 'ထောင့်အရှိန်',
+        def: 'The <mark class="kw">rate of change of angular velocity</mark> with respect to time (α = Δω/Δt). It is <mark class="kw">zero</mark> for uniform circular motion and non-zero when rotation speeds up or slows down.',
+        mm: 'အချိန်တစ်ယူနစ်အတွင်း ပြောင်းလဲသော ထောင့်အလျင်နှုန်းဖြစ်ပြီး အမြန်နှုန်းတိုးလျှင် ω နှင့် တစ်ဖက်တည်းကျသည်။',
+        note: 'SI Unit: rad s⁻². Related to tangential acceleration by a_T = rα.'
+      },
+      {
+        id: 'D06', ch: 1, type: 'Definition',
+        title: 'Centripetal Acceleration (a_c) & Tangential Acceleration (a_T)', mmTitle: 'ဗဟိုချဉ်းအရှိန် နှင့် မျဉ်းထိအရှိန်',
+        def: '<mark class="kw">Centripetal acceleration</mark> (a_c = v²/r) is directed <mark class="kw">radially inward toward the centre</mark> due to change in direction of velocity; <mark class="kw">tangential acceleration</mark> (a_T = rα) acts along the tangent due to <mark class="kw">change in speed</mark>.',
+        mm: 'ဗဟိုချဉ်းအရှိန်သည် ဦးတည်ရာပြောင်းလဲမှုကြောင့် ဗဟိုသို့ဦးတည်ပြီး မျဉ်းထိအရှိန်သည် အမြန်နှုန်းပြောင်းလဲမှုကြောင့် မျဉ်းထိအတိုင်း သက်ရောက်သည်။',
+        note: 'a_c and a_T are always mutually perpendicular (90°).'
+      },
+
+      // CHAPTER 2 (6)
+      {
+        id: 'D07', ch: 2, type: 'Definition',
+        title: 'Centripetal Force (F_c)', mmTitle: 'ဗဟိုချဉ်းအား',
+        def: 'The <mark class="kw">net inward force</mark> acting on a body moving in a circular path, always directed <mark class="kw">toward the centre of the circle</mark> and perpendicular to the instantaneous velocity (F_c = mv²/r).',
+        mm: 'စက်ဝိုင်းပတ်လမ်းအတိုင်း ရွေ့လျားနေသော ဝတ္ထုကို ဗဟိုသို့အမြဲဆွဲထားသော အားဖြစ်သည်။',
+        note: 'Centripetal force does ZERO work because it is always perpendicular to displacement!'
+      },
+      {
+        id: 'D08', ch: 2, type: 'Definition',
+        title: 'Centrifugal Force (F_cf)', mmTitle: 'ဗဟိုခွာအား (အတုအယောင်အား)',
+        def: 'An <mark class="kw">apparent (fictitious) outward force</mark> experienced only by an observer inside a <mark class="kw">rotating (non-inertial) reference frame</mark>, arising from the body’s inertia to move in a straight line.',
+        mm: 'လည်ပတ်နေသော ရည်ညွှန်းဘောင်အတွင်းမှသာ ခံစားရသော အပြင်ဘက်သို့တွန်းသည့် အတုအယောင်အားဖြစ်ပြီး တကယ့်ရုပ်ပိုင်းဆိုင်ရာအား မဟုတ်ပါ။',
+        note: 'Classic Section A/B question: Centrifugal force is NOT a real force in an inertial frame.'
+      },
+      {
+        id: 'D09', ch: 2, type: 'Concept',
+        title: 'Banking of Roads', mmTitle: 'ကွေ့လမ်းစောင်းတည်ဆောက်ခြင်း',
+        def: 'The practice of <mark class="kw">raising the outer edge</mark> of a curved road above the inner edge so that the <mark class="kw">horizontal component of the normal reaction force</mark> (N sin θ) supplies the required centripetal force without relying on friction.',
+        mm: 'ကွေ့လမ်း၏ အပြင်ဘက်အနားကို အတွင်းဘက်ထက် မြှင့်ထားခြင်းဖြင့် ပွတ်မှုအားကို အားမကိုးဘဲ လုံခြုံစွာကွေ့နိုင်ရန် ပြုလုပ်ခြင်းဖြစ်သည်။',
+        note: 'Ideal banking condition: tan θ = v² / (rg) (independent of vehicle mass).'
+      },
+      {
+        id: 'D10', ch: 2, type: 'Principle',
+        title: 'Principle of a Centrifuge', mmTitle: 'ဗဟိုခွာခွဲထုတ်စက် (Centrifuge) သဘောတရား',
+        def: 'When a liquid mixture is spun at very high angular speed, <mark class="kw">denser particles require a larger centripetal force</mark> than the liquid can provide, so they migrate <mark class="kw">outward to the bottom of the tube</mark>, separating components by density.',
+        mm: 'အလျင်မြင့်လည်ပတ်ချိန်တွင် သိပ်သည်းဆပိုများသော အမှုန်များသည် အပြင်ဘက်ဖန်ပြွန်အောက်ခြေသို့ စုပုံသွားသဖြင့် အရောအနှောများကို ခွဲထုတ်နိုင်သည်။',
+        note: 'Used in cream separators, blood plasma separation, and spin-dryers.'
+      },
+      {
+        id: 'D11', ch: 2, type: 'Concept',
+        title: 'Critical Speed in a Vertical Circle', mmTitle: 'ဒေါင်လိုက်စက်ဝိုင်း အနိမ့်ဆုံးအမြန်နှုန်း',
+        def: 'The <mark class="kw">minimum speed at the highest point</mark> of a vertical circle required to keep a body on its circular path without falling or the string going slack, where <mark class="kw">tension becomes zero</mark> and gravity alone supplies centripetal force (v_min = √(gr)).',
+        mm: 'ဒေါင်လိုက်စက်ဝိုင်းအထိပ်ဆုံးတွင် ကြိုးမလျော့ဘဲ ဆက်လည်နိုင်ရန် လိုအပ်သော အနိမ့်ဆုံးအမြန်နှုန်း v_min = √(gr) ဖြစ်သည်။',
+        note: 'At the top: T = mv²/r − mg; at the bottom: T = mv²/r + mg (maximum tension).'
+      },
+      {
+        id: 'D12', ch: 2, type: 'Concept',
+        title: 'Conical Pendulum', mmTitle: 'ကတော့ပုံချိန်သီး',
+        def: 'A bob suspended by a light string that revolves in a <mark class="kw">horizontal circle at constant speed</mark> so the string sweeps out a cone; the <mark class="kw">horizontal component of tension</mark> (T sin θ) provides centripetal force while T cos θ balances weight mg.',
+        mm: 'ကြိုးဖြင့်ချိတ်ထားသော အလေးတုံးသည် ရေပြင်ညီစက်ဝိုင်းအတိုင်း လည်ပတ်ရာတွင် ကြိုးတင်းအား၏ ရေပြင်ညီအစိတ်အပိုင်းက ဗဟိုချဉ်းအားပေးသည်။',
+        note: 'tan θ = v² / (rg), identical in form to a frictionless banked curve.'
+      },
+
+      // CHAPTER 3 (7)
+      {
+        id: 'D13', ch: 3, type: 'Definition',
+        title: 'Laminar Flow & Turbulent Flow', mmTitle: 'ညီညာစီးဆင်းမှု နှင့် မငြိမ်မသက်စီးဆင်းမှု',
+        def: '<mark class="kw">Laminar (streamline) flow</mark> is smooth, orderly fluid motion in which layers glide past one another along <mark class="kw">non-crossing streamlines</mark>. <mark class="kw">Turbulent flow</mark> is irregular, chaotic flow characterized by <mark class="kw">eddies and whirlpools</mark> above a critical speed.',
+        mm: 'Laminar flow တွင် အရည်လွှာများ မျဉ်းပြိုင်ညီညာစွာ စီးဆင်းပြီး Turbulent flow တွင် ဝဲများဖြင့် ရှုပ်ထွေးစွာ စီးဆင်းသည်။',
+        note: 'Bernoulli’s equation applies ONLY to steady, incompressible, non-viscous laminar flow.'
+      },
+      {
+        id: 'D14', ch: 3, type: 'Principle',
+        title: 'Equation of Continuity', mmTitle: 'စီးဆင်းမှုဆက်စပ်ညီမျှခြင်း',
+        def: 'For a steady, incompressible fluid flowing through a pipe of varying cross-section, the <mark class="kw">volume flow rate remains constant</mark> everywhere (A₁v₁ = A₂v₂), which expresses the <mark class="kw">conservation of mass</mark>.',
+        mm: 'မဖိသိပ်နိုင်သော အရည်စီးဆင်းမှုတွင် ပိုက်ဖြတ်ပိုင်းဧရိယာနှင့် အလျင်တို့၏ မြှောက်လဒ် (Av) သည် နေရာတိုင်းတွင် ကိန်းသေဖြစ်ပြီး ဒြပ်ထုတည်မြဲမှုနိယာမကို ဖော်ပြသည်။',
+        note: 'Narrower pipe ⇒ faster flow speed.'
+      },
+      {
+        id: 'D15', ch: 3, type: 'Principle',
+        title: 'Bernoulli’s Principle', mmTitle: 'ဘာနူးလီနိယာမ',
+        def: 'For an ideal (steady, incompressible, non-viscous) fluid in streamline flow, the <mark class="kw">sum of pressure energy, kinetic energy per unit volume, and potential energy per unit volume</mark> is constant (P + ½ρv² + ρgh = const). Thus, <mark class="kw">where fluid speed increases, pressure decreases</mark>.',
+        mm: 'စံပြအရည်စီးဆင်းမှုတွင် စီးဆင်းအလျင်မြန်သောနေရာ၌ ဖိအားနည်းပြီး အလျင်နှေးသောနေရာ၌ ဖိအားများသည်။ ၎င်းသည် စွမ်းအင်တည်မြဲမှုနိယာမဖြစ်သည်။',
+        note: 'Applications: airplane wing lift (aerofoil), atomizer/perfume sprayer, Venturi meter, curved spin ball.'
+      },
+      {
+        id: 'D16', ch: 3, type: 'Definition',
+        title: 'Viscosity & Coefficient of Viscosity (η)', mmTitle: 'စေးပျစ်မှု နှင့် စေးပျစ်မှုကိန်း',
+        def: '<mark class="kw">Viscosity</mark> is the <mark class="kw">internal friction</mark> of a fluid that opposes relative motion between adjacent fluid layers. The <mark class="kw">coefficient of viscosity (η)</mark> is the tangential force per unit area required to maintain a <mark class="kw">unit velocity gradient</mark> (η = Fl / Av).',
+        mm: 'အရည်/ဓာတ်ငွေ့လွှာများအကြား ရွေ့လျားမှုကို ခုခံသော အတွင်းပွတ်မှုအားကို စေးပျစ်မှုဟုခေါ်သည်။',
+        note: 'SI Unit: Pa·s (1 Pa·s = 10 poise). Heating decreases liquid viscosity but increases gas viscosity.'
+      },
+      {
+        id: 'D17', ch: 3, type: 'Law',
+        title: 'Stokes’ Law & Terminal Velocity', mmTitle: 'စတုတ်စ်နိယာမ နှင့် အမြင့်ဆုံးကိန်းသေအလျင်',
+        def: '<mark class="kw">Stokes’ law</mark> states that the viscous drag on a small sphere moving smoothly through a fluid is F = 6πηrv. <mark class="kw">Terminal velocity</mark> is the <mark class="kw">constant maximum velocity</mark> reached when downward weight equals upward buoyant force plus viscous drag (net force = 0).',
+        mm: 'ကျဆင်းနေသော စက်လုံး၏ အလေးချိန်သည် ပေါလောတွန်းအားနှင့် စေးပျစ်ခုခံအားပေါင်းလဒ်နှင့် ညီမျှချိန်တွင် ရရှိသော ကိန်းသေအလျင်ကို Terminal velocity ခေါ်သည်။',
+        note: 'Equilibrium at terminal velocity: W = F_B + F_v ⇒ a = 0.'
+      },
+      {
+        id: 'D18', ch: 3, type: 'Definition',
+        title: 'Surface Tension, Cohesion & Adhesion', mmTitle: 'မျက်နှာပြင်တင်းအား၊ ကိုဟီးရှင်း နှင့် အက်ဟီးရှင်း',
+        def: '<mark class="kw">Surface tension (γ = F/l)</mark> is the property of a liquid surface to behave like a <mark class="kw">stretched elastic membrane</mark> minimizing its surface area due to unbalanced cohesive forces. <mark class="kw">Cohesion</mark> is attraction between <mark class="kw">like molecules</mark>; <mark class="kw">adhesion</mark> is attraction between <mark class="kw">unlike molecules</mark>.',
+        mm: 'မျက်နှာပြင်တင်းအားကြောင့် မိုးရေစက်များ လုံးဝန်းပြီး အင်းဆက်ပိုးမွှားများ ရေပေါ်လျှောက်နိုင်သည်။ တူညီသောမော်လီကျူးဆွဲအား = Cohesion၊ မတူညီသောမော်လီကျူးဆွဲအား = Adhesion။',
+        note: 'Adding soap/detergent or raising temperature DECREASES surface tension.'
+      },
+      {
+        id: 'D19', ch: 3, type: 'Definition',
+        title: 'Capillarity (Capillary Action)', mmTitle: 'ဆံခြည်မျှင်ပိုက်အတွင်း အရည်တက်/ကျခြင်း',
+        def: 'The <mark class="kw">rise or depression of a liquid</mark> inside a very narrow tube (capillary) dipped into the liquid, caused by <mark class="kw">surface tension and the balance between adhesion and cohesion</mark>.',
+        mm: 'အလွန်ကျဉ်းသော ဆံခြည်မျှင်ပိုက်အတွင်း အရည်မျက်နှာပြင်တက်ခြင်း (ရေ-ဖန်) သို့မဟုတ် ကျဆင်းခြင်း (ပြဒါး-ဖန်) ဖြစ်စဉ်ဖြစ်သည်။',
+        note: 'Adhesion > Cohesion ⇒ concave meniscus & rise (water); Cohesion > Adhesion ⇒ convex meniscus & depression (mercury).'
+      },
+
+      // CHAPTER 4 (6)
+      {
+        id: 'D20', ch: 4, type: 'Definition',
+        title: 'Renewable Energy Sources', mmTitle: 'ပြန်လည်ပြည့်ဖြိုးမြဲ စွမ်းအင်အရင်းအမြစ်များ',
+        def: 'Natural energy resources that are <mark class="kw">continuously replenished by nature</mark> within a short human timescale and <mark class="kw">cannot be exhausted</mark> by use, such as solar, wind, hydro, biomass, tidal, and geothermal energy.',
+        mm: 'သဘာဝအလျောက် အချိန်တိုအတွင်း ပြန်လည်ပြည့်ဖြိုးလာပြီး သုံးစွဲ၍မကုန်ခန်းနိုင်သော စွမ်းအင်အရင်းအမြစ်များဖြစ်သည်။',
+        note: 'Low greenhouse gas emissions during operation; sustainable long-term.'
+      },
+      {
+        id: 'D21', ch: 4, type: 'Definition',
+        title: 'Non-Renewable Energy Sources', mmTitle: 'ပြန်လည်မပြည့်ဖြိုးနိုင်သော စွမ်းအင်အရင်းအမြစ်များ',
+        def: 'Finite energy resources formed over <mark class="kw">millions of years</mark> that <mark class="kw">cannot be replenished once depleted</mark>, including fossil fuels (coal, petroleum, natural gas) and nuclear fuels (uranium).',
+        mm: 'နှစ်သန်းပေါင်းများစွာကြာမှ ဖြစ်ပေါ်လာပြီး တစ်ကြိမ်သုံးပြီးလျှင် အလွယ်တကူ ပြန်မဖြည့်နိုင်သော ကျောက်မီးသွေး၊ ရေနံ၊ သဘာဝဓာတ်ငွေ့နှင့် ယူရေနီယမ်တို့ ဖြစ်သည်။',
+        note: 'High energy density, but fossil fuel combustion causes CO₂ emission, acid rain & global warming.'
+      },
+      {
+        id: 'D22', ch: 4, type: 'Principle',
+        title: 'Photovoltaic Effect & Solar Irradiance', mmTitle: 'ဖိုတိုဗို့တေးအစ် အကျိုးသက်ရောက်မှု နှင့် နေရောင်ခြည်ပြင်းအား',
+        def: 'The <mark class="kw">photovoltaic effect</mark> is the direct conversion of <mark class="kw">sunlight into DC electricity</mark> in a semiconductor p–n junction (solar cell). <mark class="kw">Solar irradiance (I)</mark> is the solar power incident per unit area (W m⁻²).',
+        mm: 'ဆိုလာဆဲလ် (p–n junction) ပေါ်သို့ နေရောင်ခြည်ကျရောက်သောအခါ လျှပ်စစ်ဓာတ်အား (DC) အဖြစ် တိုက်ရိုက်ပြောင်းလဲပေးသော ဖြစ်စဉ်ဖြစ်သည်။',
+        note: 'Solar constant outside Earth’s atmosphere ≈ 1360 W m⁻²; at Earth’s surface ≈ 1000 W m⁻².'
+      },
+      {
+        id: 'D23', ch: 4, type: 'Concept',
+        title: 'Wind Energy & Hydropower Energy Conversion', mmTitle: 'လေစွမ်းအင် နှင့် ရေအားလျှပ်စစ် စွမ်းအင်ပြောင်းလဲမှု',
+        def: 'A <mark class="kw">wind turbine</mark> converts <mark class="kw">kinetic energy of moving air</mark> into mechanical rotation and then electrical energy (P = ½ηρAv³). <mark class="kw">Hydropower</mark> converts <mark class="kw">gravitational potential energy</mark> of stored water into kinetic and electrical energy (P = ηρgQh).',
+        mm: 'လေစွမ်းအင်သည် လေ၏အရွေ့စွမ်းအင်ကို လျှပ်စစ်သို့ပြောင်းပြီး ရေအားလျှပ်စစ်သည် ဆည်ရေ၏ အတည်စွမ်းအင်ကို လျှပ်စစ်သို့ပြောင်းသည်။',
+        note: 'Always write the exact energy transformation chain in Section B answers!'
+      },
+      {
+        id: 'D24', ch: 4, type: 'Definition',
+        title: 'Geothermal Energy & Biomass Energy', mmTitle: 'ဘူမိအပူစွမ်းအင် နှင့် ဇီဝလောင်စာစွမ်းအင်',
+        def: '<mark class="kw">Geothermal energy</mark> is thermal energy extracted from <mark class="kw">hot rocks and underground steam</mark> inside Earth’s crust. <mark class="kw">Biomass energy</mark> is chemical energy stored in <mark class="kw">organic plant and animal matter</mark> (wood, agricultural waste, biogas).',
+        mm: 'ကမ္ဘာ့အတွင်းပိုင်း အပူချိန်မြင့်ကျောက်လွှာနှင့် ရေနွေးငွေ့မှရသော စွမ်းအင် = Geothermal၊ အပင်နှင့် တိရစ္ဆာန်အကြွင်းအကျန်မှရသော စွမ်းအင် = Biomass။',
+        note: 'Geothermal provides steady 24/7 baseload power regardless of weather.'
+      },
+      {
+        id: 'D25', ch: 4, type: 'Concept',
+        title: 'Greenhouse Effect & Environmental Impacts', mmTitle: 'ဖန်လုံအိမ်အာနိသင် နှင့် သဘာဝပတ်ဝန်းကျင်သက်ရောက်မှု',
+        def: 'The <mark class="kw">greenhouse effect</mark> is the trapping of <mark class="kw">outgoing infrared radiation</mark> by atmospheric gases (CO₂, CH₄, H₂O vapour), warming Earth. Burning fossil fuels enhances this effect, causing <mark class="kw">global warming, acid rain (SO₂, NOₓ), and climate change</mark>.',
+        mm: 'လေထုအတွင်းရှိ CO₂ စသော ဓာတ်ငွေ့များက ကမ္ဘာမှပြန်ထွက်သော အနီအောက်ရောင်ခြည်အပူကို ပိတ်လှောင်ထားခြင်းကြောင့် ကမ္ဘာကြီးပူနွေးလာသည်။',
+        note: 'Nuclear power produces no CO₂ during generation, but requires safe long-term radioactive waste disposal.'
+      },
+
+      // CHAPTER 5 (7)
+      {
+        id: 'D26', ch: 5, type: 'Definition',
+        title: 'Thermal Conduction & Thermal Conductivity (k)', mmTitle: 'အပူစီးကူးခြင်း နှင့် အပူစီးကူးကိန်း',
+        def: '<mark class="kw">Conduction</mark> is heat transfer through a medium (chiefly solids) via <mark class="kw">molecular vibrations and free-electron collisions</mark> <mark class="kw">without bulk movement</mark> of matter. <mark class="kw">Thermal conductivity (k)</mark> measures how rapidly a material conducts heat (SI unit: W m⁻¹ K⁻¹).',
+        mm: 'အစိုင်အခဲများတွင် မော်လီကျူးတုန်ခါမှုနှင့် လွတ်လပ်အီလက်ထရွန်များမှတစ်ဆင့် ဒြပ်ဝတ္ထုမရွေ့လျားဘဲ အပူစီးကူးခြင်းဖြစ်သည်။',
+        note: 'Metals have high k due to free electrons; air, wool, and glass are poor conductors (insulators).'
+      },
+      {
+        id: 'D27', ch: 5, type: 'Definition',
+        title: 'Thermal Convection (Natural & Forced)', mmTitle: 'အပူသယ်ဆောင်ခြင်း (Convection)',
+        def: 'Heat transfer in <mark class="kw">fluids (liquids and gases)</mark> by the <mark class="kw">actual bulk movement of heated fluid</mark>. <mark class="kw">Natural convection</mark> arises from buoyancy/density differences (sea & land breezes); <mark class="kw">forced convection</mark> uses a pump or fan.',
+        mm: 'အရည်နှင့် ဓာတ်ငွေ့များတွင် ပူ၍ပေါ့သွားသော အလွှာများအပေါ်တက်ပြီး အေးသောအလွှာများအောက်ဆင်းကာ အပူသယ်ဆောင်ခြင်းဖြစ်သည်။',
+        note: 'Convection CANNOT occur in solids or in a vacuum.'
+      },
+      {
+        id: 'D28', ch: 5, type: 'Law',
+        title: 'Thermal Radiation, Blackbody & Stefan–Boltzmann Law', mmTitle: 'အပူဖြာထွက်ခြင်း၊ ဘလက်ဘော်ဒီ နှင့် စတီဖန်-ဘို့ဇ်မန်းနိယာမ',
+        def: '<mark class="kw">Radiation</mark> is heat transfer by <mark class="kw">electromagnetic (infrared) waves</mark> requiring <mark class="kw">no material medium</mark>. A <mark class="kw">blackbody</mark> is an ideal absorber and emitter (e = 1). <mark class="kw">Stefan–Boltzmann Law</mark>: radiant power emitted is proportional to the <mark class="kw">fourth power of absolute temperature</mark> (H = eσAT⁴).',
+        mm: 'ကြားခံနယ်မလိုဘဲ လျှပ်စစ်သံလိုက်လှိုင်းဖြင့် အပူဖြာထွက်ခြင်းဖြစ်ပြီး ဖြာထွက်အပူနှုန်းသည် ပကတိအပူချိန်လေးထပ် (T⁴) နှင့် တိုက်ရိုက်အချိုးကျသည်။',
+        note: 'Good absorbers (dull black) are good emitters; shiny silver surfaces are poor emitters and good reflectors.'
+      },
+      {
+        id: 'D29', ch: 5, type: 'Law',
+        title: 'Zeroth & First Law of Thermodynamics', mmTitle: 'သာမိုဒိုင်းနမစ် သုညနိယာမ နှင့် ပထမနိယာမ',
+        def: '<mark class="kw">Zeroth Law</mark>: If A and B are each in thermal equilibrium with C, they are in thermal equilibrium with each other (defines temperature). <mark class="kw">First Law</mark>: <mark class="kw">ΔU = Q − W</mark>, expressing <mark class="kw">conservation of energy</mark> for thermodynamic systems.',
+        mm: 'ပထမနိယာမသည် စွမ်းအင်တည်မြဲမှုနိယာမဖြစ်ပြီး စနစ်သို့ပေးသောအပူ Q သည် အတွင်းစွမ်းအင်ပြောင်းလဲမှု ΔU နှင့် လုပ်ဆောင်သောအလုပ် W တို့၏ ပေါင်းလဒ်ဖြစ်သည်။',
+        note: 'For a complete cyclic process, ΔU = 0 so Q_net = W_net.'
+      },
+      {
+        id: 'D30', ch: 5, type: 'Definition',
+        title: 'Four Thermodynamic Processes', mmTitle: 'သာမိုဒိုင်းနမစ် ဖြစ်စဉ် (၄) မျိုး',
+        def: '<mark class="kw">Isobaric</mark> (constant pressure P, W = PΔV), <mark class="kw">Isochoric</mark> (constant volume V, W = 0), <mark class="kw">Isothermal</mark> (constant temperature T, ΔU = 0), and <mark class="kw">Adiabatic</mark> (no heat transfer Q = 0, ΔU = −W).',
+        mm: 'ဖိအားကိန်းသေ (Isobaric)၊ ထုထည်ကိန်းသေ (Isochoric)၊ အပူချိန်ကိန်းသေ (Isothermal) နှင့် အပူမဝင်မထွက်သော (Adiabatic) ဖြစ်စဉ် (၄) မျိုးဖြစ်သည်။',
+        note: 'On a P–V diagram, the adiabatic curve is always STEEPER than the isothermal curve.'
+      },
+      {
+        id: 'D31', ch: 5, type: 'Law',
+        title: 'Second Law of Thermodynamics', mmTitle: 'သာမိုဒိုင်းနမစ် ဒုတိယနိယာမ',
+        def: '<mark class="kw">Kelvin–Planck statement</mark>: No cyclic heat engine can convert <mark class="kw">100% of absorbed heat into work</mark> without rejecting some heat to a colder reservoir. <mark class="kw">Clausius statement</mark>: Heat cannot spontaneously flow from a <mark class="kw">colder body to a hotter body</mark> without external work.',
+        mm: 'အပူအားလုံးကို ၁၀၀% အလုပ်အဖြစ် ပြောင်းနိုင်သော အပူအင်ဂျင်မရှိနိုင်ဘဲ ပြင်ပအလုပ်မပါဘဲ အအေးမှအပူသို့ အပူအလိုအလျောက် မစီးနိုင်ပါ။',
+        note: 'Both statements are logically equivalent and set the natural direction of heat flow.'
+      },
+      {
+        id: 'D32', ch: 5, type: 'Principle',
+        title: 'Heat Engine & Carnot’s Theorem', mmTitle: 'အပူအင်ဂျင် နှင့် ကားနော့သီအိုရမ်',
+        def: 'A <mark class="kw">heat engine</mark> absorbs heat Q_H from a hot reservoir, converts part into mechanical work W, and rejects Q_C to a cold reservoir. <mark class="kw">Carnot’s theorem</mark>: No engine operating between T_H and T_C can be more efficient than a <mark class="kw">reversible Carnot engine</mark> (η_C = 1 − T_C/T_H).',
+        mm: 'ပေးထားသော အပူချိန်နှစ်ခုအကြား ပြန်လှန်နိုင်သော ကားနော့အင်ဂျင်ထက် စွမ်းရည်ပိုကောင်းသော အင်ဂျင်မရှိနိုင်ပါ။',
+        note: 'Carnot cycle consists of 2 isothermal and 2 adiabatic reversible processes.'
+      },
+
+      // CHAPTER 6 (6)
+      {
+        id: 'D33', ch: 6, type: 'Definition',
+        title: 'Sound Wave (Mechanical Longitudinal Wave)', mmTitle: 'အသံလှိုင်း (စက်မှုအလျားလိုက်လှိုင်း)',
+        def: 'Sound is a <mark class="kw">mechanical longitudinal wave</mark> consisting of alternating <mark class="kw">compressions and rarefactions</mark> where medium particles vibrate <mark class="kw">parallel to the direction of wave propagation</mark>.',
+        mm: 'ကြားခံနယ်ရှိ အမှုန်များသည် လှိုင်းသွားရာဦးတည်ချက်နှင့် မျဉ်းပြိုင်တုန်ခါပြီး ဖိသိပ်ပိုင်းနှင့် ကျဲပိုင်းများဖြင့် သွားသော စက်မှုလှိုင်းဖြစ်သည်။',
+        note: 'Sound CANNOT travel through a vacuum; v_solid > v_liquid > v_gas.'
+      },
+      {
+        id: 'D34', ch: 6, type: 'Definition',
+        title: 'Pitch, Loudness & Quality (Timbre)', mmTitle: 'အသံအနိမ့်အမြင့်၊ အသံကျယ်လောင်မှု နှင့် အသံအရည်အသွေး',
+        def: '<mark class="kw">Pitch</mark> depends on <mark class="kw">frequency</mark>; <mark class="kw">loudness</mark> depends on <mark class="kw">intensity (amplitude²)</mark> and ear sensitivity; <mark class="kw">quality (timbre)</mark> depends on the <mark class="kw">waveform (number and relative intensities of overtones/harmonics)</mark>.',
+        mm: 'Pitch သည် ကြိမ်နှုန်းပေါ်၊ Loudness သည် အသံပြင်းအား (လှိုင်းအကျယ်) ပေါ်၊ Quality သည် လှိုင်းပုံသဏ္ဌာန် (Overtones) ပေါ် မူတည်သည်။',
+        note: 'Frequent Section A matching question: Pitch ↔ Frequency, Loudness ↔ Amplitude/Intensity, Quality ↔ Waveform.'
+      },
+      {
+        id: 'D35', ch: 6, type: 'Definition',
+        title: 'Sound Intensity, Threshold of Hearing & Pain', mmTitle: 'အသံပြင်းအား နှင့် အကြားအာရုံကန့်သတ်ချက်များ',
+        def: '<mark class="kw">Sound intensity (I = P/A)</mark> is the sound energy flowing per second per unit area perpendicular to wave travel (W m⁻²). <mark class="kw">Threshold of hearing</mark> is I₀ = 10⁻¹² W m⁻² (<mark class="kw">0 dB</mark>); <mark class="kw">threshold of pain</mark> is 1 W m⁻² (<mark class="kw">120 dB</mark>).',
+        mm: 'လူနားကြားနိုင်သော အနိမ့်ဆုံးပြင်းအား I₀ = 10⁻¹² W m⁻² (0 dB) နှင့် နာကျင်စေသောအဆင့် 1 W m⁻² (120 dB) ဖြစ်သည်။',
+        note: 'Every +10 dB increase represents a ×10 increase in physical intensity I.'
+      },
+      {
+        id: 'D36', ch: 6, type: 'Definition',
+        title: 'Echo & Reverberation', mmTitle: 'ပဲ့တင်သံ နှင့် အသံထပ်ဟိန်းခြင်း',
+        def: 'An <mark class="kw">echo</mark> is the <mark class="kw">distinct repetition of sound</mark> heard after reflection from a distant surface (time delay ≥ 0.1 s, minimum distance ≈ 17 m in air). <mark class="kw">Reverberation</mark> is the <mark class="kw">persistence of sound</mark> due to multiple rapid reflections in an enclosed hall.',
+        mm: 'အနည်းဆုံး 0.1 s ခြား၍ ပြန်ကြားရသော ရှင်းလင်းသည့် အလင်းပြန်အသံ = Echo၊ ခန်းမအတွင်း ထပ်ခါတလဲလဲ ပြန်ဟပ်၍ အသံဆက်ကျန်နေခြင်း = Reverberation။',
+        note: 'Curtains, carpets, and acoustic panels absorb sound to reduce excessive reverberation.'
+      },
+      {
+        id: 'D37', ch: 6, type: 'Definition',
+        title: 'Infrasound, Audible Sound & Ultrasound (SONAR)', mmTitle: 'အင်ဖရာဆောင်း၊ ကြားနိုင်အသံ နှင့် အာထရာဆောင်း',
+        def: '<mark class="kw">Audible range</mark> for humans is <mark class="kw">20 Hz to 20,000 Hz (20 kHz)</mark>. Frequencies <mark class="kw">below 20 Hz</mark> are <mark class="kw">infrasound</mark> (earthquakes, elephants); frequencies <mark class="kw">above 20 kHz</mark> are <mark class="kw">ultrasound</mark> (medical scanning, SONAR, bats, flaw detection).',
+        mm: 'လူကြားနိုင်သော ကြိမ်နှုန်းမှာ 20 Hz – 20 kHz ဖြစ်ပြီး 20 Hz အောက် = Infrasound၊ 20 kHz အထက် = Ultrasound ဖြစ်သည်။',
+        note: 'SONAR = SOund Navigation And Ranging; uses d = vt/2.'
+      },
+      {
+        id: 'D38', ch: 6, type: 'Definition',
+        title: 'Doppler Effect', mmTitle: 'ဒေါ့ပလာ အကျိုးသက်ရောက်မှု',
+        def: 'The <mark class="kw">apparent change in frequency (or pitch)</mark> of a wave detected by an observer due to <mark class="kw">relative motion between the wave source and the observer</mark>.',
+        mm: 'အသံရင်းမြစ်နှင့် နားထောင်သူတို့ အချင်းချင်းနီးကပ်လာလျှင် ကြိမ်နှုန်းမြင့်လာပြီး ဝေးကွာသွားလျှင် ကြိမ်နှုန်းနိမ့်သွားသော ဖြစ်စဉ်ဖြစ်သည်။',
+        note: 'Applications: police radar speed traps, blood flow measurement (Doppler ultrasound), redshift of galaxies.'
+      },
+
+      // CHAPTER 7 (6)
+      {
+        id: 'D39', ch: 7, type: 'Law',
+        title: 'Refraction of Light & Snell’s Law', mmTitle: 'အလင်းယိုင်ခြင်း နှင့် စနဲလ်နိယာမ',
+        def: '<mark class="kw">Refraction</mark> is the bending of light when it passes obliquely from one optical medium to another due to a <mark class="kw">change in speed</mark>. <mark class="kw">Snell’s law</mark>: n₁ sin θ₁ = n₂ sin θ₂, and the incident ray, refracted ray, and normal lie in the same plane.',
+        mm: 'အလင်းသည် သိပ်သည်းဆမတူသော ကြားခံနယ်တစ်ခုမှ တစ်ခုသို့ဖြတ်သန်းရာတွင် အလျင်ပြောင်းလဲမှုကြောင့် လမ်းကြောင်းကွေးယိုင်သွားခြင်းဖြစ်သည်။',
+        note: 'During refraction, speed v and wavelength λ change, while frequency f remains CONSTANT.'
+      },
+      {
+        id: 'D40', ch: 7, type: 'Definition',
+        title: 'Refractive Index (n)', mmTitle: 'အလင်းယိုင်ညွှန်းကိန်း',
+        def: 'The <mark class="kw">ratio of the speed of light in vacuum (c) to the speed of light in the medium (v)</mark>, i.e., n = c/v (always ≥ 1, dimensionless).',
+        mm: 'လေဟာနယ်အတွင်း အလင်းအလျင် (c) နှင့် ကြားခံနယ်အတွင်း အလင်းအလျင် (v) တို့၏ အချိုးဖြစ်သည်။',
+        note: 'Higher n means optically denser medium and slower light speed (e.g., water 1.33, glass 1.5, diamond 2.42).'
+      },
+      {
+        id: 'D41', ch: 7, type: 'Definition',
+        title: 'Critical Angle (θ_c) & Total Internal Reflection (TIR)', mmTitle: 'စံထောင့် နှင့် အတွင်းလုံးဝအလင်းပြန်ခြင်း',
+        def: '<mark class="kw">Critical angle</mark> is the angle of incidence in the <mark class="kw">denser medium</mark> for which the angle of refraction in the rarer medium is <mark class="kw">90°</mark>. <mark class="kw">TIR</mark> occurs when light travelling from denser to rarer medium strikes at <mark class="kw">θ_i > θ_c</mark> and reflects completely back.',
+        mm: 'သိပ်သည်းသောကြားခံနယ်မှ ကျဲသောကြားခံနယ်သို့သွားရာတွင် ကျရောက်ထောင့်သည် စံထောင့်ထက်ကြီးလျှင် အလင်းအားလုံး အတွင်းသို့ပြန်ကန်ထွက်သည်။',
+        note: 'Two mandatory conditions for TIR: (1) Denser → Rarer medium; (2) Angle of incidence > Critical angle.'
+      },
+      {
+        id: 'D42', ch: 7, type: 'Principle',
+        title: 'Optical Fibre Principle', mmTitle: 'အလင်းမျှင် (Optical Fibre) လုပ်ဆောင်မှုသဘောတရား',
+        def: 'An optical fibre consists of a high-refractive-index glass <mark class="kw">core</mark> surrounded by a lower-index <mark class="kw">cladding</mark> (n_core > n_cladding), guiding light pulses over long distances via repeated <mark class="kw">total internal reflection</mark> with minimal loss.',
+        mm: 'အလင်းယိုင်ညွှန်းကိန်းမြင့်သော အတွင်းအူတိုင် (Core) ကို နိမ့်သောအကာ (Cladding) ဖြင့်ပတ်ထားပြီး TIR ဖြင့် အချက်အလက်များကို အလင်းအလျင်နီးပါး ပို့ဆောင်သည်။',
+        note: 'Applications: high-speed telecommunications, medical endoscopes.'
+      },
+      {
+        id: 'D43', ch: 7, type: 'Concept',
+        title: 'Accommodation & Eye Defects (Myopia & Hyperopia)', mmTitle: 'မျက်လုံးချိန်ညှိခြင်း၊ အဝေးမှုန် နှင့် အနီးမှုန်',
+        def: '<mark class="kw">Accommodation</mark> is the ability of ciliary muscles to change the eye lens focal length. <mark class="kw">Myopia (short-sightedness)</mark>: distant image forms <mark class="kw">in front of retina</mark>, corrected by a <mark class="kw">concave (diverging) lens</mark>. <mark class="kw">Hyperopia (long-sightedness)</mark>: near image forms <mark class="kw">behind retina</mark>, corrected by a <mark class="kw">convex (converging) lens</mark>.',
+        mm: 'အဝေးမှုန် (Myopia) ကို အခွက်မှန်ဘီလူး (Concave) ဖြင့်ပြုပြင်ပြီး အနီးမှုန် (Hyperopia) ကို အခုံးမှန်ဘီလူး (Convex) ဖြင့် ပြုပြင်သည်။',
+        note: 'Normal human eye: Near point = 25 cm, Far point = infinity.'
+      },
+      {
+        id: 'D44', ch: 7, type: 'Concept',
+        title: 'Compound Microscope vs. Astronomical Telescope', mmTitle: 'ပေါင်းစပ်အဏုကြည့်မှန်ပြောင်း နှင့် နက္ခတ်ကြည့်မှန်ပြောင်း',
+        def: 'A <mark class="kw">compound microscope</mark> uses two short-focal-length convex lenses (f_o < f_e) to view tiny nearby objects, producing a <mark class="kw">virtual, inverted, highly magnified</mark> final image. An <mark class="kw">astronomical telescope</mark> uses a long-focal-length objective (f_o ≫ f_e) to view distant objects.',
+        mm: 'အဏုကြည့်မှန်ပြောင်းတွင် f_o < f_e ဖြစ်ပြီး နက္ခတ်ကြည့်မှန်ပြောင်းတွင် f_o ≫ f_e ဖြစ်သည်။ နှစ်မျိုးလုံးတွင် အပြီးသတ်ပုံရိပ်သည် ပုံရိပ်ယောင်ပြောင်းပြန်ဖြစ်သည်။',
+        note: 'Telescope normal adjustment: M = f_o / f_e, tube length L = f_o + f_e.'
+      },
+
+      // CHAPTER 8 (6)
+      {
+        id: 'D45', ch: 8, type: 'Principle',
+        title: 'Wavefront & Huygens’ Principle', mmTitle: 'လှိုင်းမျက်နှာပြင် နှင့် ဟွိုင်ဂင်နိယာမ',
+        def: 'A <mark class="kw">wavefront</mark> is the locus of all points in a medium vibrating in the <mark class="kw">same phase</mark>. <mark class="kw">Huygens’ principle</mark>: Every point on a primary wavefront acts as a source of <mark class="kw">secondary spherical wavelets</mark>, and the <mark class="kw">forward tangent envelope</mark> gives the new wavefront.',
+        mm: 'တူညီသောအဆင့် (Same phase) ဖြင့် တုန်ခါနေသော အမှတ်များဆက်ထားသည့် မျက်နှာပြင်ကို Wavefront ခေါ်သည်။',
+        note: 'Rays are always perpendicular to wavefronts.'
+      },
+      {
+        id: 'D46', ch: 8, type: 'Principle',
+        title: 'Principle of Superposition', mmTitle: 'လှိုင်းထပ်ပေါင်းခြင်းနိယာမ',
+        def: 'When two or more waves overlap at the same point in space, the <mark class="kw">resultant displacement</mark> at any instant is the <mark class="kw">algebraic (vector) sum of the individual displacements</mark> produced by each wave.',
+        mm: 'လှိုင်းနှစ်ခု သို့မဟုတ် နှစ်ခုထက်ပို၍ ထပ်ဆုံသောအခါ ရလဒ်အရွေ့သည် လှိုင်းတစ်ခုချင်းစီ၏ အရွေ့များ၏ ပေါင်းလဒ်ဖြစ်သည်။',
+        note: 'Explains both interference and diffraction patterns.'
+      },
+      {
+        id: 'D47', ch: 8, type: 'Definition',
+        title: 'Coherent Sources', mmTitle: 'ကိုဟီးရန့် အလင်းရင်းမြစ်များ',
+        def: 'Two wave sources that emit waves of the <mark class="kw">same frequency (wavelength)</mark> and maintain a <mark class="kw">constant phase difference</mark> over time—an essential condition for a sustained, stationary interference pattern.',
+        mm: 'ကြိမ်နှုန်းတူညီပြီး အဆင့်ခြားနားချက် (Phase difference) အမြဲကိန်းသေရှိသော အလင်းရင်းမြစ်နှစ်ခုကို Coherent sources ဟုခေါ်သည်။',
+        note: 'Two independent light bulbs are INCOHERENT, so they cannot produce observable interference fringes.'
+      },
+      {
+        id: 'D48', ch: 8, type: 'Definition',
+        title: 'Interference of Light (Constructive & Destructive)', mmTitle: 'အလင်းလှိုင်းချင်းထပ်ဆုံခြင်း (Interference)',
+        def: 'The redistribution of light intensity caused by the <mark class="kw">superposition of coherent waves</mark>. <mark class="kw">Constructive interference</mark> (bright fringe) occurs when waves arrive <mark class="kw">in phase</mark> (path diff = mλ); <mark class="kw">destructive interference</mark> (dark fringe) occurs <mark class="kw">out of phase</mark> (path diff = (m+½)λ).',
+        mm: 'ကိုဟီးရန့်အလင်းလှိုင်းနှစ်ခု ထပ်ဆုံရာတွင် အဆင့်တူလျှင် တောက်ပစင်း (Constructive) နှင့် အဆင့်ဆန့်ကျင်လျှင် မှောင်စင်း (Destructive) ဖြစ်ပေါ်သည်။',
+        note: 'Energy is NOT destroyed in dark fringes; it is redistributed to the bright fringes (conservation of energy).'
+      },
+      {
+        id: 'D49', ch: 8, type: 'Definition',
+        title: 'Diffraction of Light', mmTitle: 'အလင်းကွေ့ပျံ့ခြင်း (Diffraction)',
+        def: 'The <mark class="kw">bending and spreading of waves</mark> around the edges of an obstacle or through a <mark class="kw">narrow aperture</mark> whose size is comparable to the <mark class="kw">wavelength (λ)</mark>, caused by interference of secondary wavelets from a single wavefront.',
+        mm: 'အလင်းလှိုင်းအလျားနှင့် နီးစပ်သော အပေါက်ကျဉ်း သို့မဟုတ် အတားအဆီးအနားစွန်းကို ဖြတ်သန်းရာတွင် အလင်းကွေ့ပျံ့သွားသော ဖြစ်စဉ်ဖြစ်သည်။',
+        note: 'Single-slit diffraction gives a broad central bright maximum (twice as wide as secondary maxima).'
+      },
+      {
+        id: 'D50', ch: 8, type: 'Definition',
+        title: 'Diffraction Grating', mmTitle: 'ကွေ့ပျံ့ဇကာ (Diffraction Grating)',
+        def: 'An optical plate ruled with a <mark class="kw">very large number of equally spaced parallel slits</mark> (e.g., thousands of lines per cm) that produces <mark class="kw">very sharp, bright, widely separated spectral lines</mark> (d sin θ = mλ) for accurate wavelength measurement.',
+        mm: 'အကွာအဝေးတူညီသော အလွန်ကျဉ်းသည့် ပြိုင်အပေါက်ထောင်ပေါင်းများစွာ ပါဝင်ပြီး လှိုင်းအလျားကို တိကျစွာတိုင်းတာနိုင်သော ကိရိယာဖြစ်သည်။',
+        note: 'Grating spacing d = 1 / N (where N is lines per metre).'
+      },
+      {
+        id: 'D83', ch: 8, type: 'Concept',
+        title: 'Fresnel Diffraction vs. Fraunhofer Diffraction', mmTitle: 'ဖရက်စနယ်လ် (Fresnel) နှင့် ဖရောင်းဟိုဖာ (Fraunhofer) အလင်းကွေ့ပျံ့ခြင်း',
+        def: 'In <mark class="kw">Fresnel (near-field) diffraction</mark>, the light source or screen is at a <mark class="kw">finite distance</mark> from the aperture, so the incident and diffracted wavefronts are <mark class="kw">curved (spherical or cylindrical)</mark> and no lenses are required. In <mark class="kw">Fraunhofer (far-field) diffraction</mark>, both source and screen are effectively at <mark class="kw">infinite distance</mark> (using convex lenses), so wavefronts are <mark class="kw">plane</mark> and fringes are sharp and easy to analyse.',
+        mm: 'Fresnel diffraction တွင် အလင်းရင်းမြစ် သို့မဟုတ် ဖန်သားပြင်သည် အပေါက်နှင့် အကွာအဝေးအကန့်အသတ်အတွင်းရှိ၍ လှိုင်းမျက်နှာပြင်ကွေးပြီး မှန်ဘီလူးမလိုပါ။ Fraunhofer diffraction တွင် မှန်ဘီလူးခုံးသုံး၍ အနန္တအကွာအဝေးသဘောဖန်တီးကာ ပြင်ညီလှိုင်းမျက်နှာပြင် (Plane wavefront) ရရှိသည်။',
+        note: '2025–2026 Section B High-Yield: Contrast source/screen distance, wavefront shape (curved vs. plane), and use of convex lenses.'
+      },
+
+      // CHAPTER 9 (6)
+      {
+        id: 'D51', ch: 9, type: 'Definition',
+        title: 'Capacitor & Capacitance (1 Farad)', mmTitle: 'လျှပ်သို နှင့် လျှပ်သိုစွမ်းရည် (၁ ဖာရဒ်)',
+        def: 'A <mark class="kw">capacitor</mark> is a device consisting of two conductors separated by an insulator (dielectric) that <mark class="kw">stores electric charge and electrostatic energy</mark>. <mark class="kw">Capacitance</mark> is C = Q/V. <mark class="kw">One farad</mark> is the capacitance when a charge of <mark class="kw">1 C raises the potential by 1 V</mark>.',
+        mm: 'လျှပ်စစ်ဓာတ်နှင့် စွမ်းအင်ကို သိုလှောင်သောကိရိယာကို လျှပ်သိုခေါ်ပြီး ၁ ကူလောင်းဓာတ်ဖြည့်ရာတွင် ဗို့အား ၁ ဗို့တက်ပါက စွမ်းရည် 1 Farad ဖြစ်သည်။',
+        note: 'SI Unit: farad (F = C V⁻¹). Practical capacitors are in μF, nF, or pF.'
+      },
+      {
+        id: 'D52', ch: 9, type: 'Concept',
+        title: 'Factors Affecting Parallel-Plate Capacitance', mmTitle: 'ပြိုင်ပြားလျှပ်သိုစွမ်းရည်အပေါ် သက်ရောက်သောအချက်များ',
+        def: 'From C = κε₀A/d, capacitance is <mark class="kw">directly proportional to plate area A</mark>, <mark class="kw">directly proportional to dielectric constant κ</mark>, and <mark class="kw">inversely proportional to plate separation d</mark>.',
+        mm: 'ပြားဧရိယာကြီးလေ၊ လျှပ်ကာကိန်း κ များလေ စွမ်းရည်များပြီး ပြားနှစ်ခုကြားအကွာအဝေး d နီးလေ စွမ်းရည်ပိုများသည်။',
+        note: 'C does NOT depend on applied voltage V or stored charge Q.'
+      },
+      {
+        id: 'D53', ch: 9, type: 'Definition',
+        title: 'Dielectric & Dielectric Constant (κ)', mmTitle: 'လျှပ်ကာပစ္စည်း နှင့် လျှပ်ကာကိန်း',
+        def: 'A <mark class="kw">dielectric</mark> is an insulating material placed between capacitor plates that becomes <mark class="kw">polarized</mark> in an electric field, reducing internal field and increasing capacitance. The <mark class="kw">dielectric constant</mark> is the dimensionless ratio <mark class="kw">κ = C / C₀</mark>.',
+        mm: 'လျှပ်သိုပြားနှစ်ခုကြား ထည့်သွင်းသော လျှပ်ကာပစ္စည်းဖြစ်ပြီး ၎င်းကြောင့် လျှပ်သိုစွမ်းရည် κ ဆတိုးလာပြီး ပြားနှစ်ခုမထိစေရန်လည်း ကာကွယ်သည်။',
+        note: 'Three functions of a dielectric: (1) mechanical support, (2) increases C by κ, (3) increases maximum safe working voltage.'
+      },
+      {
+        id: 'D54', ch: 9, type: 'Definition',
+        title: 'Dielectric Strength & Dielectric Breakdown', mmTitle: 'လျှပ်ကာခံနိုင်အား နှင့် လျှပ်ကာပျက်စီးခြင်း',
+        def: '<mark class="kw">Dielectric strength</mark> is the <mark class="kw">maximum electric field (V m⁻¹)</mark> an insulating material can withstand without losing its insulating property. Exceeding it causes <mark class="kw">dielectric breakdown</mark>, where a spark/discharge suddenly conducts across the plates.',
+        mm: 'လျှပ်ကာပစ္စည်း မပျက်စီးဘဲ ခံနိုင်သည့် အမြင့်ဆုံးလျှပ်စစ်စက်ကွင်းပြင်းအားကို Dielectric strength ခေါ်ပြီး ကျော်လွန်လျှင် မီးပွားကူး၍ ပျက်စီးသည်။',
+        note: 'Air breaks down at ~3 × 10⁶ V m⁻¹ (lightning!).'
+      },
+      {
+        id: 'D55', ch: 9, type: 'Concept',
+        title: 'Series vs. Parallel Capacitor Rules', mmTitle: 'တန်းဆက် နှင့် ပြိုင်ဆက် လျှပ်သိုစည်းမျဉ်းများ',
+        def: 'In <mark class="kw">series</mark>, every capacitor carries the <mark class="kw">same charge Q</mark>, voltages add (V = ΣV_i), and 1/C_s = Σ(1/C_i) (decreases total C). In <mark class="kw">parallel</mark>, all share the <mark class="kw">same voltage V</mark>, charges add (Q = ΣQ_i), and C_p = ΣC_i (increases total C).',
+        mm: 'တန်းဆက်တွင် Q တူပြီး C_s လျော့နည်းသည်။ ပြိုင်ဆက်တွင် V တူပြီး C_p တိုးပွားသည်။',
+        note: 'Exact mathematical opposite of series/parallel resistors.'
+      },
+      {
+        id: 'D56', ch: 9, type: 'Concept',
+        title: 'Energy Stored in a Capacitor', mmTitle: 'လျှပ်သိုအတွင်း သိုလှောင်စွမ်းအင်',
+        def: 'The <mark class="kw">work done in charging a capacitor</mark> against electrostatic repulsion is stored as <mark class="kw">electrostatic potential energy in the electric field</mark> between the plates: W = ½QV = ½CV² = Q²/(2C).',
+        mm: 'လျှပ်သိုအားသွင်းရာတွင် ပြုလုပ်သောအလုပ်သည် ပြားနှစ်ခုကြားရှိ လျှပ်စစ်စက်ကွင်းအတွင်း စွမ်းအင် W = ½CV² အဖြစ် သိုလှောင်ထားသည်။',
+        note: 'Used in camera flashes, cardiac defibrillators, and power-supply smoothing filters.'
+      },
+
+      // CHAPTER 10 (6)
+      {
+        id: 'D57', ch: 10, type: 'Definition',
+        title: 'Electrical Energy & Electrical Power', mmTitle: 'လျှပ်စစ်စွမ်းအင် နှင့် လျှပ်စစ်ပါဝါ',
+        def: '<mark class="kw">Electrical energy (W = VIt)</mark> is the total work done by an electric current in moving charges through a potential difference. <mark class="kw">Electrical power (P = W/t = VI)</mark> is the <mark class="kw">rate of electrical energy consumption or transfer</mark> (SI unit: watt, W = J s⁻¹).',
+        mm: 'တစ်စက္ကန့်အတွင်း အသုံးပြုသော လျှပ်စစ်စွမ်းအင်နှုန်းကို လျှပ်စစ်ပါဝါ (Watt) ဟုခေါ်သည်။',
+        note: 'A 100 W bulb converts 100 J of electrical energy into light and heat every second.'
+      },
+      {
+        id: 'D58', ch: 10, type: 'Law',
+        title: 'Joule’s Law of Heating', mmTitle: 'ဂျူးလ်၏ အပူထွက်နိယာမ',
+        def: 'The heat (H) produced in a conductor by an electric current is <mark class="kw">directly proportional to the square of the current (I²)</mark>, the <mark class="kw">resistance (R)</mark> of the conductor, and the <mark class="kw">time (t)</mark> for which the current flows: H = I²Rt / J.',
+        mm: 'လျှပ်ကူးကြိုးတွင် ထွက်ပေါ်သောအပူသည် လျှပ်စီးနှစ်ထပ် (I²)၊ ခုခံမှု (R) နှင့် အချိန် (t) တို့နှင့် တိုက်ရိုက်အချိုးကျသည်။',
+        note: 'Heating elements (nichrome wire) have high resistance and high melting point.'
+      },
+      {
+        id: 'D59', ch: 10, type: 'Definition',
+        title: 'One Kilowatt-Hour (1 kWh / 1 Unit)', mmTitle: '၁ ကီလိုဝပ်နာရီ (လျှပ်စစ် ၁ ယူနစ်)',
+        def: 'The <mark class="kw">commercial unit of electrical energy</mark> consumed when an electrical appliance rated at <mark class="kw">1 kilowatt (1000 W) operates for 1 hour (3600 s)</mark>, equal to <mark class="kw">3.6 × 10⁶ J</mark>.',
+        mm: 'ပါဝါ ၁ ကီလိုဝပ်ရှိ စက်ကို ၁ နာရီကြာ အသုံးပြုသော လျှပ်စစ်စွမ်းအင် 3.6×10⁶ J ကို 1 kWh (၁ ယူနစ်) ဟုခေါ်သည်။',
+        note: 'Never write that kWh is a unit of power—it is strictly a unit of ENERGY.'
+      },
+      {
+        id: 'D60', ch: 10, type: 'Concept',
+        title: 'Live, Neutral & Earth Wires in Domestic Wiring', mmTitle: 'အိမ်သုံးလျှပ်စစ် Live၊ Neutral နှင့် Earth ကြိုးများ',
+        def: '<mark class="kw">Live (L, brown/red)</mark> carries alternating high potential (~220 V); <mark class="kw">Neutral (N, blue/black)</mark> completes the circuit at ~0 V; <mark class="kw">Earth (E, green/yellow)</mark> connects metal casings to ground to <mark class="kw">prevent electric shock</mark> if a live fault occurs.',
+        mm: 'Live ကြိုးတွင် 220 V ဗို့အားရှိပြီး ခလုတ်နှင့်ဖျူ့စ်ကို Live ကြိုး၌သာ တပ်ရသည်။ Earth ကြိုးသည် သတ္တုကိုယ်ထည်မှ ဓာတ်လိုက်ခြင်းကို ကာကွယ်သည်။',
+        note: 'Household appliances are ALWAYS wired in PARALLEL so each gets full 220 V and operates independently.'
+      },
+      {
+        id: 'D61', ch: 10, type: 'Definition',
+        title: 'Safety Fuse & Circuit Breaker (MCB)', mmTitle: 'ဘေးကင်းရေးဖျူ့စ် နှင့် ဆားကစ်ဘရိတ်ကာ',
+        def: 'A <mark class="kw">fuse</mark> is a short thin wire of <mark class="kw">low melting point and high resistance</mark> connected in <mark class="kw">series with the live wire</mark> that melts and breaks the circuit if current exceeds a safe limit. An <mark class="kw">MCB</mark> is an automatic electromagnetic/thermal switch that trips and can be reset.',
+        mm: 'လျှပ်စီးအလွန်အကျွံစီးလျှင် အရည်ပျော်ပြတ်တောက်၍ မီးလောင်မှုနှင့် စက်ပျက်စီးမှုကို ကာကွယ်ပေးသော ကြိုးပါးကို ဖျူ့စ်ဟုခေါ်သည်။',
+        note: 'Must ALWAYS be placed in the LIVE wire, never in the neutral or earth wire.'
+      },
+      {
+        id: 'D62', ch: 10, type: 'Definition',
+        title: 'Short Circuit & Overloading', mmTitle: 'ရှော့ဖြစ်ခြင်း နှင့် ဝန်အားလွန်ခြင်း',
+        def: 'A <mark class="kw">short circuit</mark> happens when damaged insulation allows the <mark class="kw">live and neutral wires to touch directly</mark>, causing near-zero resistance and dangerously huge current. <mark class="kw">Overloading</mark> occurs when too many high-power appliances are plugged into one socket/circuit.',
+        mm: 'Live နှင့် Neutral ကြိုးတိုက်ရိုက်ထိ၍ လျှပ်စီးအလွန်များစွာစီးခြင်း = Short circuit၊ ပလပ်ပေါက်တစ်ခုတည်းတွင် ပါဝါမြင့်စက်များစွာတပ်သုံးခြင်း = Overloading။',
+        note: 'Both cause excessive I²Rt heating and fire hazards unless interrupted by a fuse/MCB.'
+      },
+      {
+        id: 'D84', ch: 10, type: 'Concept',
+        title: 'Thermostat (Bimetallic Strip in an Electric Iron)', mmTitle: 'အပူချိန်ထိန်းခလုတ် (မီးပူအတွင်းရှိ သတ္တုနှစ်ထပ်ပြား)',
+        def: 'A <mark class="kw">thermostat</mark> is an automatic temperature-regulating switch containing a <mark class="kw">bimetallic strip</mark> (two bonded metals such as <mark class="kw">brass and iron/invar</mark> with different coefficients of thermal expansion). When the electric iron reaches the selected temperature, the metal with higher expansion elongates more and <mark class="kw">bends the strip away from the contact</mark>, breaking the heating circuit; as it cools, the strip straightens and reconnects power.',
+        mm: 'မီးပူအတွင်းရှိ Thermostat သည် အပူချဲ့ကိန်းမတူသော သတ္တုနှစ်မျိုး (ဥပမာ ကြေးဝါနှင့်သံ) ကပ်ထားသည့် Bimetallic strip ဖြစ်သည်။ သတ်မှတ်အပူချိန်ရောက်လျှင် ကွေးသွားပြီး လျှပ်စစ်ပတ်လမ်းဖြတ်တောက်ကာ အေးသွားလျှင် ပြန်ဆက်ပေးသည်။',
+        note: '2025–2026 Section B High-Yield: Pair with the role of MICA sheets inside an electric iron (electrical insulator + good thermal conductor).'
+      },
+
+      // CHAPTER 11 (7)
+      {
+        id: 'D63', ch: 11, type: 'Definition',
+        title: 'Magnetic Flux (Φ_B) & One Weber', mmTitle: 'သံလိုက်စီး နှင့် ၁ ဝီဘာ',
+        def: '<mark class="kw">Magnetic flux</mark> is the measure of total magnetic field lines passing <mark class="kw">perpendicularly through a surface</mark> (Φ_B = BA cos θ). <mark class="kw">One weber (1 Wb)</mark> is the magnetic flux through an area of <mark class="kw">1 m²</mark> held perpendicular to a uniform magnetic field of <mark class="kw">1 tesla</mark>.',
+        mm: '1 tesla သံလိုက်စက်ကွင်းကို ဧရိယာ 1 m² မျက်နှာပြင်က ထောင့်မှန်ဖြတ်သွားသော သံလိုက်စီးကို 1 weber (1 Wb = 1 T m²) ဟုခေါ်သည်။',
+        note: 'Scalar quantity; maximum when plane is perpendicular to B (θ = 0°), zero when parallel (θ = 90°).'
+      },
+      {
+        id: 'D64', ch: 11, type: 'Definition',
+        title: 'Electromagnetic Induction', mmTitle: 'လျှပ်စစ်သံလိုက်ညှို့ခြင်း',
+        def: 'The phenomenon of <mark class="kw">inducing an electromotive force (EMF) and electric current</mark> in a conductor or closed coil whenever the <mark class="kw">magnetic flux linked with it changes</mark> with time.',
+        mm: 'ကွိုင်တစ်ခုကိုဖြတ်သန်းသော သံလိုက်စီးပြောင်းလဲတိုင်း ထိုကွိုင်အတွင်း ညှို့ဝင် EMF နှင့် လျှပ်စီးဖြစ်ပေါ်သော ဖြစ်စဉ်ဖြစ်သည်။',
+        note: 'Discovered by Michael Faraday (1831). Stationary constant flux produces ZERO induced EMF.'
+      },
+      {
+        id: 'D65', ch: 11, type: 'Law',
+        title: 'Faraday’s Law of Electromagnetic Induction', mmTitle: 'ဖာရာဒေး၏ လျှပ်စစ်သံလိုက်ညှို့ခြင်းနိယာမ',
+        def: 'The <mark class="kw">magnitude of the induced EMF</mark> in a circuit is <mark class="kw">directly proportional to the rate of change of magnetic flux</mark> linked with the circuit: |ε| = N |ΔΦ_B / Δt|.',
+        mm: 'ညှို့ဝင်လျှပ်စစ်တွန်းအားပမာဏသည် ကွိုင်အပတ်ရေ (N) နှင့် သံလိုက်စီးပြောင်းလဲနှုန်းတို့နှင့် တိုက်ရိုက်အချိုးကျသည်။',
+        note: 'Induced EMF increases if you move the magnet faster, use a stronger magnet, or add more coil turns.'
+      },
+      {
+        id: 'D66', ch: 11, type: 'Law',
+        title: 'Lenz’s Law', mmTitle: 'လန့်ဇ်နိယာမ',
+        def: 'The <mark class="kw">direction of an induced EMF (and induced current)</mark> is always such that it <mark class="kw">opposes the change in magnetic flux</mark> that produced it (indicated by the minus sign in ε = −N ΔΦ_B/Δt).',
+        mm: 'ညှို့ဝင်လျှပ်စီး၏ ဦးတည်ရာသည် ၎င်းကိုဖြစ်ပေါ်စေသော သံလိုက်စီးပြောင်းလဲမှုကို အမြဲဆန့်ကျင်ဘက်ပြုသည်။',
+        note: 'MUST MEMORIZE: Lenz’s law is a direct consequence of the LAW OF CONSERVATION OF ENERGY!'
+      },
+      {
+        id: 'D67', ch: 11, type: 'Definition',
+        title: 'Alternating Current (AC) & RMS Value', mmTitle: 'ပြန်လှန်လျှပ်စီး (AC) နှင့် RMS တန်ဖိုး',
+        def: '<mark class="kw">Alternating current (AC)</mark> periodically <mark class="kw">reverses its direction</mark> and varies sinusoidally with time. The <mark class="kw">RMS (root-mean-square) value</mark> of AC is the steady <mark class="kw">equivalent DC value that produces the same heating effect</mark> in a given resistor over a full cycle (I_rms = I₀/√2).',
+        mm: 'ဦးတည်ရာနှင့် ပမာဏအချိန်မှန်ပြောင်းလဲနေသော လျှပ်စီးကို AC ခေါ်ပြီး တူညီသောအပူထုတ်ပေးနိုင်သည့် DC တန်ဖိုးကို RMS တန်ဖိုးဟုခေါ်သည်။',
+        note: 'Myanmar mains frequency is 50 Hz (reverses direction 100 times per second), V_rms = 220–230 V.'
+      },
+      {
+        id: 'D68', ch: 11, type: 'Principle',
+        title: 'Transformer Principle & Core Losses', mmTitle: 'ထရန်စဖော်မာ သဘောတရား နှင့် ဆုံးရှုံးမှုများ',
+        def: 'A transformer steps AC voltage up or down via <mark class="kw">mutual induction</mark> between primary and secondary coils wound on a <mark class="kw">laminated soft-iron core</mark>. <mark class="kw">Laminating the core</mark> minimizes <mark class="kw">eddy current heat loss</mark>; soft iron reduces <mark class="kw">hysteresis loss</mark>.',
+        mm: 'ထရန်စဖော်မာသည် အပြန်အလှန်ညှို့ခြင်း (Mutual induction) ဖြင့် AC ဗို့အားကို တင်/ချပေးပြီး အလွှာလိုက်သံပျော့အူတိုင် (Laminated soft-iron core) က Eddy current နှင့် Hysteresis ဆုံးရှုံးမှုကို လျှော့ချပေးသည်။',
+        note: 'Four transformer energy losses: copper (I²R) loss, eddy current loss, hysteresis loss, and flux leakage.'
+      },
+      {
+        id: 'D69', ch: 11, type: 'Principle',
+        title: 'High-Voltage AC Power Transmission', mmTitle: 'ဗို့အားမြင့် AC ဓာတ်အားပို့လွှတ်ခြင်းသဘောတရား',
+        def: 'Electrical power is stepped up to <mark class="kw">very high voltage</mark> before long-distance transmission so that the <mark class="kw">line current I = P/V becomes very small</mark>, drastically reducing cable heat loss (<mark class="kw">P_loss = I²R</mark>).',
+        mm: 'ခရီးဝေးဓာတ်အားပို့လွှတ်ရာတွင် ဗို့အားမြှင့်ပေးခြင်းဖြင့် လျှပ်စီး I နည်းသွားပြီး ကြိုးပူဆုံးရှုံးမှု (I²R) အလွန်လျော့နည်းသွားသည်။',
+        note: 'AC is preferred over DC for grid distribution because transformers easily step AC voltage up and down.'
+      },
+      {
+        id: 'D85', ch: 11, type: 'Concept',
+        title: 'Induction Coil', mmTitle: 'ညှို့ကွိုင် (Induction Coil)',
+        def: 'An <mark class="kw">induction coil</mark> is an electromagnetic device that converts a <mark class="kw">low-voltage DC supply</mark> (such as a 12 V car battery) into <mark class="kw">very high-voltage intermittent pulses</mark> via <mark class="kw">mutual induction</mark>. Rapidly breaking the primary circuit causes a sudden collapse of magnetic flux through a many-turn secondary coil (<mark class="kw">N_s ≫ N_p</mark>), inducing a huge EMF (thousands of volts) to fire the spark plug.',
+        mm: 'Induction coil သည် ဗို့အားနိမ့် DC (ဥပမာ ၁၂ ဗို့ ကားဘက်ထရီ) မှ ပင်မကွိုင်လျှပ်စီးကို ရုတ်တရက်ဖြတ်တောက်ခြင်းဖြင့် ဒုတိယကွိုင်တွင် ဗို့အားအလွန်မြင့်မားသော ညှို့ဝင် EMF ထုတ်ပေးသော ကိရိယာဖြစ်သည်။',
+        note: '2025–2026 Section B High-Yield: A capacitor across the make-and-break switch reduces sparking and makes the magnetic flux collapse even faster.'
+      },
+
+      // CHAPTER 12 (7)
+      {
+        id: 'D70', ch: 12, type: 'Definition',
+        title: 'Semiconductor p–n Junction Diode & Rectification', mmTitle: 'တစ်ပိုင်းလျှပ်ကူး ဒိုင်အုတ် နှင့် AC မှ DC ပြောင်းခြင်း',
+        def: 'A <mark class="kw">p–n junction diode</mark> allows current to flow easily in <mark class="kw">forward bias</mark> (p to +, n to −) and blocks current in <mark class="kw">reverse bias</mark>. <mark class="kw">Rectification</mark> is the conversion of <mark class="kw">AC into unidirectional DC</mark> using diodes (half-wave or bridge full-wave).',
+        mm: 'Forward bias တွင် လျှပ်စီးစီးခွင့်ပြုပြီး Reverse bias တွင် တားဆီးပေးသောကြောင့် ဒိုင်အုတ်ကို AC မှ DC ပြောင်းရာ (Rectification) တွင် အသုံးပြုသည်။',
+        note: 'Typical forward voltage drop: ~0.7 V for silicon diode, ~0.3 V for germanium diode.'
+      },
+      {
+        id: 'D71', ch: 12, type: 'Definition',
+        title: 'Zener Diode & Light-Emitting Diode (LED)', mmTitle: 'ဇီနာဒိုင်အုတ် နှင့် LED မီးသီး',
+        def: 'A <mark class="kw">Zener diode</mark> is heavily doped to operate safely in <mark class="kw">reverse breakdown</mark> as a <mark class="kw">voltage regulator (stabilizer)</mark>. An <mark class="kw">LED</mark> operates in <mark class="kw">forward bias</mark>, converting electrical energy directly into visible/IR light via electron–hole recombination.',
+        mm: 'Zener diode ကို Reverse bias ဖြင့် ဗို့အားထိန်းညှိရန်သုံးပြီး LED ကို Forward bias ဖြင့် အလင်းထုတ်လွှတ်ရန် အသုံးပြုသည်။',
+        note: 'Always connect a current-limiting series resistor R_s = (V_s − V_L)/I with an LED!'
+      },
+      {
+        id: 'D72', ch: 12, type: 'Definition',
+        title: 'Transducers (LDR, Photodiode & Thermistor)', mmTitle: 'အာရုံခံကိရိယာများ (LDR, Photodiode, Thermistor)',
+        def: 'A <mark class="kw">transducer</mark> converts one form of energy into another (often an electrical signal). An <mark class="kw">LDR</mark>’s resistance <mark class="kw">decreases as light intensity increases</mark>; an <mark class="kw">NTC thermistor</mark>’s resistance <mark class="kw">decreases as temperature rises</mark>; a <mark class="kw">photodiode</mark> detects light in reverse bias.',
+        mm: 'LDR သည် အလင်းများလေ ခုခံမှုနည်းလေဖြစ်ပြီး NTC Thermistor သည် အပူချိန်မြင့်လေ ခုခံမှုနည်းလေဖြစ်သည်။',
+        note: 'LDR is used in automatic street lights; thermistor is used in fire alarms and digital thermometers.'
+      },
+      {
+        id: 'D73', ch: 12, type: 'Definition',
+        title: 'Analog Signal vs. Digital Signal', mmTitle: 'အန်နာလော့ အချက်ပြလှိုင်း နှင့် ဒစ်ဂျစ်တယ် အချက်ပြလှိုင်း',
+        def: 'An <mark class="kw">analog signal</mark> varies <mark class="kw">continuously</mark> with time and can take an infinite number of values. A <mark class="kw">digital signal</mark> consists of <mark class="kw">discrete binary levels (0 / LOW and 1 / HIGH)</mark>, offering high noise immunity and easy storage/processing.',
+        mm: 'Analog သည် တန်ဖိုးအဆက်မပြတ်ပြောင်းလဲပြီး Digital သည် 0 နှင့် 1 ဟူသော တိကျသည့် အဆင့်နှစ်ခုဖြင့်သာ ဖော်ပြသည်။',
+        note: 'Digital signals can be regenerated cleanly by repeaters without accumulating noise.'
+      },
+      {
+        id: 'D74', ch: 12, type: 'Definition',
+        title: 'Logic Gates & Universal Gates (NAND, NOR)', mmTitle: 'လောဂျစ်ဂိတ်များ နှင့် အထွေထွေသုံးဂိတ်များ',
+        def: '<mark class="kw">Logic gates</mark> are electronic circuits performing Boolean operations on binary inputs (0/1). Basic gates are <mark class="kw">NOT, AND, OR</mark>. <mark class="kw">NAND and NOR</mark> are called <mark class="kw">universal gates</mark> because ANY other logic gate or digital circuit can be constructed using only NAND gates (or only NOR gates).',
+        mm: 'NAND နှင့် NOR ဂိတ်တစ်မျိုးတည်းဖြင့် အခြားမည်သည့် လောဂျစ်ဂိတ်ကိုမဆို တည်ဆောက်နိုင်သဖြင့် Universal gates ဟုခေါ်သည်။',
+        note: 'See Tab 2 (Table 13) for the complete truth table of all 6 gates!'
+      },
+      {
+        id: 'D75', ch: 12, type: 'Definition',
+        title: 'Modulation (AM & FM)', mmTitle: 'လှိုင်းတင်ပို့ခြင်း (AM နှင့် FM)',
+        def: '<mark class="kw">Modulation</mark> is the process of superimposing a low-frequency message (audio) signal onto a <mark class="kw">high-frequency carrier wave</mark> for long-distance wireless transmission. <mark class="kw">AM</mark> varies carrier <mark class="kw">amplitude</mark>; <mark class="kw">FM</mark> varies carrier <mark class="kw">frequency</mark>.',
+        mm: 'ကြိမ်နှုန်းနိမ့်အသံလှိုင်းကို ကြိမ်နှုန်းမြင့်သယ်ဆောင်လှိုင်း (Carrier wave) ပေါ်တင်၍ ပို့လွှတ်ခြင်းကို Modulation ခေါ်သည်။',
+        note: 'FM gives much better sound quality and noise immunity than AM, though its line-of-sight range is shorter.'
+      },
+      {
+        id: 'D76', ch: 12, type: 'Concept',
+        title: 'Basic Elements of a Communication System', mmTitle: 'ဆက်သွယ်ရေးစနစ်၏ အခြေခံအစိတ်အပိုင်းများ',
+        def: 'A complete communication system consists of: <mark class="kw">Information Source → Input Transducer → Transmitter (Modulator/Amplifier) → Transmission Channel (wire/fibre/air) → Receiver (Demodulator) → Output Transducer</mark>.',
+        mm: 'အချက်အလက်ရင်းမြစ် → ထုတ်လွှင့်စက် (Transmitter) → ပို့ဆောင်လမ်းကြောင်း (Channel) → ဖမ်းယူစက် (Receiver) ဟူ၍ အဆင့်ဆင့်ပါဝင်သည်။',
+        note: 'Demodulation (detection) at the receiver recovers the original message signal from the carrier wave.'
+      },
+      {
+        id: 'D86', ch: 12, type: 'Definition',
+        title: 'Avalanche Breakdown (vs. Zener Breakdown)', mmTitle: 'အာဗာလန်ချ် ပြိုကွဲမှု (Avalanche Breakdown)',
+        def: '<mark class="kw">Avalanche breakdown</mark> is a reverse-bias breakdown mechanism in lightly or moderately doped p–n junctions at <mark class="kw">high reverse voltage (&gt; 6 V)</mark>: minority charge carriers accelerated by the strong electric field collide with crystal atoms and knock valence electrons free (<mark class="kw">impact ionization</mark>), triggering a rapid cumulative <mark class="kw">chain multiplication</mark> of carriers and a sharp rise in reverse current.',
+        mm: 'Reverse bias ဗို့အားအလွန်မြင့်လာချိန် (> 6 V) တွင် အရှိန်ပြင်းလာသော လျှပ်စစ်သယ်ဆောင်အမှုန်များက အက်တမ်များကို ဝင်တိုက်၍ အီလက်ထရွန်အသစ်များ ဆင့်ကဲထွက်ပေါ်ကာ (Impact ionization) Reverse current ရုတ်တရက်အလွန်များလာခြင်းကို Avalanche breakdown ဟုခေါ်သည်။',
+        note: '2025–2026 Section B High-Yield: Zener breakdown dominates in heavily doped thin junctions (< 5–6 V via quantum tunnelling); Avalanche breakdown dominates at higher reverse voltages (> 6 V via impact ionization). Both can destroy an ordinary diode if current is not limited by a series resistor.'
+      },
+
+      // CHAPTER 13 (6)
+      {
+        id: 'D77', ch: 13, type: 'Definition',
+        title: 'Planck’s Quantum Hypothesis & Photon', mmTitle: 'ပလန့်ခ်၏ ကွမ်တမ်အဆိုပြုချက် နှင့် ဖိုတွန်',
+        def: 'Electromagnetic radiation is emitted and absorbed in <mark class="kw">discrete packets (quanta) of energy</mark> called <mark class="kw">photons</mark>, each carrying energy <mark class="kw">E = hf = hc/λ</mark> and travelling at speed c with zero rest mass.',
+        mm: 'အလင်းစွမ်းအင်သည် တစ်ဆက်တည်းမဟုတ်ဘဲ ဖိုတွန် (Photon) ခေါ် စွမ်းအင်ထုပ်ငယ်များအဖြစ်သာ ထုတ်လွှတ်/စုပ်ယူပြီး တစ်လုံးစွမ်းအင် E = hf ဖြစ်သည်။',
+        note: 'Higher frequency (UV, X-ray, gamma) = higher energy per photon.'
+      },
+      {
+        id: 'D78', ch: 13, type: 'Definition',
+        title: 'Photoelectric Effect, Work Function & Threshold Frequency', mmTitle: 'ဖိုတိုအီလက်ထရစ် အကျိုးသက်ရောက်မှု၊ အလုပ်ဖန်ရှင် နှင့် စံကြိမ်နှုန်း',
+        def: 'The <mark class="kw">photoelectric effect</mark> is the instantaneous emission of electrons from a clean metal surface when illuminated by light of frequency <mark class="kw">f ≥ f₀</mark>. <mark class="kw">Threshold frequency (f₀)</mark> is the minimum frequency needed; <mark class="kw">work function (φ = hf₀)</mark> is the minimum energy to liberate an electron.',
+        mm: 'စံကြိမ်နှုန်း (f₀) ထက်မြင့်သော အလင်းကျရောက်ချိန်တွင် သတ္တုမျက်နှာပြင်မှ အီလက်ထရွန်များ ချက်ချင်းထွက်ပေါ်ခြင်းဖြစ်ပြီး အလင်း၏အမှုန်သဘာဝကို သက်သေပြသည်။',
+        note: 'Increasing light intensity increases the NUMBER of photoelectrons (photocurrent), NOT their maximum kinetic energy!'
+      },
+      {
+        id: 'D79', ch: 13, type: 'Principle',
+        title: 'Wave–Particle Duality & de Broglie Hypothesis', mmTitle: 'လှိုင်း-အမှုန် နှစ်မျိုးသဘာဝ နှင့် ဒီဘရွိုင်းအဆိုပြုချက်',
+        def: 'Both radiation and matter exhibit <mark class="kw">dual wave and particle properties</mark>. According to <mark class="kw">de Broglie</mark>, every moving particle of momentum p = mv has an associated <mark class="kw">matter-wave wavelength λ = h / p = h / (mv)</mark>.',
+        mm: 'အလင်းသာမက ရွေ့လျားနေသော အီလက်ထရွန်စသည့် အမှုန်တိုင်းတွင် လှိုင်းဂုဏ်သတ္တိရှိပြီး လှိုင်းအလျား λ = h/mv ဖြစ်သည်။',
+        note: 'Verified experimentally by electron diffraction (Davisson–Germer experiment) and used in electron microscopes.'
+      },
+      {
+        id: 'D80', ch: 13, type: 'Definition',
+        title: 'Radioactivity & Half-Life (T_½)', mmTitle: 'ရေဒီယိုသတ္တိကြွခြင်း နှင့် သက်တမ်းဝက်',
+        def: '<mark class="kw">Radioactivity</mark> is the <mark class="kw">spontaneous, random disintegration</mark> of unstable atomic nuclei accompanied by the emission of α, β, or γ radiation. <mark class="kw">Half-life (T_½)</mark> is the time taken for <mark class="kw">half of the original radioactive nuclei</mark> in a sample to decay.',
+        mm: 'မတည်ငြိမ်သော နျူကလိယပ်စ်များ အလိုအလျောက်ပြိုကွဲ၍ α, β, γ ရောင်ခြည်ထုတ်လွှတ်ခြင်းဖြစ်ပြီး မူလအရေအတွက် တစ်ဝက်ကျန်ရန်ကြာချိန်ကို သက်တမ်းဝက်ခေါ်သည်။',
+        note: 'Half-life is UNAFFECTED by temperature, pressure, or chemical reactions.'
+      },
+      {
+        id: 'D81', ch: 13, type: 'Definition',
+        title: 'Nuclear Fission vs. Nuclear Fusion', mmTitle: 'နျူကလီးယားကွဲထွက်ခြင်း နှင့် ပေါင်းစည်းခြင်း',
+        def: '<mark class="kw">Nuclear fission</mark> is the splitting of a <mark class="kw">heavy nucleus</mark> (e.g., U-235) into lighter nuclei upon neutron absorption, releasing energy and neutrons. <mark class="kw">Nuclear fusion</mark> is the combining of <mark class="kw">light nuclei</mark> (e.g., hydrogen isotopes) at ultra-high temperature into a heavier nucleus, powering stars.',
+        mm: 'လေးလံသောနျူကလိယပ်စ်ကွဲထွက်ခြင်း = Fission (နျူကလီးယားဓာတ်ပေါင်းဖို)၊ ပေါ့ပါးသောနျူကလိယပ်စ်ပေါင်းစည်းခြင်း = Fusion (နေနှင့်ကြယ်များ)။',
+        note: 'In both fission and fusion, energy is released because total mass decreases (E = Δm c²).'
+      },
+      {
+        id: 'D82', ch: 13, type: 'Principle',
+        title: 'Einstein’s Postulates of Special Relativity', mmTitle: 'အိုင်းစတိုင်း၏ အထူးနှိုင်းရသီအိုရီ အခြေခံမူနှစ်ရပ်',
+        def: '(1) <mark class="kw">Principle of Relativity</mark>: The laws of physics have the <mark class="kw">same form in all inertial reference frames</mark>. (2) <mark class="kw">Constancy of Speed of Light</mark>: The speed of light in vacuum (<mark class="kw">c = 3×10⁸ m s⁻¹</mark>) is the same for all inertial observers regardless of source or observer motion.',
+        mm: '(၁) ရူပဗေဒနိယာမများသည် အီနားရှားရည်ညွှန်းဘောင်အားလုံးတွင် တူညီသည်။ (၂) လေဟာနယ်အတွင်း အလင်းအလျင် c သည် ကြည့်ရှုသူအားလုံးအတွက် အမြဲကိန်းသေဖြစ်သည်။',
+        note: 'Direct consequences: Time dilation (moving clocks run slower), Length contraction (moving objects shorten along motion), and E = mc².'
+      }
+    ];
+
+    const COMPARISON_TABLES = [
+      {
+        id: 'tbl-1', num: 1, ch: 'Ch 1',
+        title: 'Uniform vs. Non-Uniform Circular Motion',
+        mm: 'တစ်သမတ်တည်း စက်ဝိုင်းရွေ့လျားမှု နှင့် မတူညီသော စက်ဝိုင်းရွေ့လျားမှု',
+        headers: ['Feature', 'Uniform Circular Motion', 'Non-Uniform Circular Motion'],
+        rows: [
+          ['Linear Speed (v) & Angular Speed (ω)', 'Constant in magnitude', 'Changes with time (speeds up or slows down)'],
+          ['Angular Acceleration (α)', 'Zero (α = 0)', 'Non-zero (α ≠ 0)'],
+          ['Tangential Acceleration (a_T)', 'Zero (a_T = 0)', 'Non-zero (a_T = rα)'],
+          ['Centripetal Acceleration (a_c)', 'Non-zero, constant magnitude (a_c = v²/r)', 'Non-zero, magnitude varies with speed (a_c = v²/r)'],
+          ['Resultant Acceleration (a)', 'a = a_c (directed strictly toward centre)', 'a = √(a_c² + a_T²) (inclined to radius)'],
+          ['Example', 'Tip of a clock hand, satellite in circular orbit', 'Car speeding up around a curve, stone in vertical circle']
+        ],
+        tip: 'Section B Tip: Always state clearly that BOTH motions have centripetal acceleration a_c ≠ 0 because the direction of velocity constantly changes.'
+      },
+      {
+        id: 'tbl-2', num: 2, ch: 'Ch 2',
+        title: 'Centripetal Force vs. Centrifugal Force',
+        mm: 'ဗဟိုချဉ်းအား နှင့် ဗဟိုခွာအား နှိုင်းယှဉ်ချက်',
+        headers: ['Feature', 'Centripetal Force (F_c)', 'Centrifugal Force (F_cf)'],
+        rows: [
+          ['Nature of Force', 'Real physical force (caused by tension, gravity, friction, or normal force)', 'Fictitious / apparent (pseudo) force due to inertia'],
+          ['Direction', 'Radially INWARD, toward the centre of the circle', 'Radially OUTWARD, away from the centre'],
+          ['Reference Frame', 'Exists in an inertial (stationary) frame of reference', 'Appears ONLY in a non-inertial (rotating) reference frame'],
+          ['Magnitude', 'F_c = mv²/r = mrω²', 'F_cf = mv²/r = mrω² (equal magnitude in rotating frame)'],
+          ['Role in Motion', 'Keeps the object moving in its circular path', 'Felt by a passenger pushed outward during a sharp turn'],
+          ['Action–Reaction Pair?', 'NOT a Newton’s 3rd law pair with centrifugal force', 'Not a real interaction force between two bodies']
+        ],
+        tip: 'Section B Tip: Explicitly contrast "Real force in inertial frame" vs. "Apparent/fictitious force in rotating frame" for full marks.'
+      },
+      {
+        id: 'tbl-3', num: 3, ch: 'Ch 3',
+        title: 'Laminar Flow vs. Turbulent Flow',
+        mm: 'ညီညာစီးဆင်းမှု (Laminar) နှင့် မငြိမ်မသက်စီးဆင်းမှု (Turbulent)',
+        headers: ['Feature', 'Laminar (Streamline) Flow', 'Turbulent Flow'],
+        rows: [
+          ['Fluid Path', 'Smooth, orderly parallel layers (streamlines never cross)', 'Irregular, chaotic paths with eddies and whirlpools'],
+          ['Flow Velocity', 'Low velocity (below critical velocity); steady at any fixed point', 'High velocity (above critical velocity); fluctuates unpredictably'],
+          ['Energy Dissipation', 'Minimal energy loss; low fluid resistance', 'High energy loss as heat and sound'],
+          ['Applicability of Laws', 'Equation of continuity & Bernoulli’s equation apply well', 'Simple Bernoulli’s equation does NOT apply'],
+          ['Examples', 'Slow blood flow in capillaries, honey pouring gently', 'Fast river rapids, smoke rising high from incense, jet wake']
+        ],
+        tip: 'Section B Tip: Mention "non-crossing streamlines below critical speed" vs. "eddies and whirlpools above critical speed".'
+      },
+      {
+        id: 'tbl-4', num: 4, ch: 'Ch 3',
+        title: 'Cohesion vs. Adhesion',
+        mm: 'ကိုဟီးရှင်းအား နှင့် အက်ဟီးရှင်းအား',
+        headers: ['Feature', 'Cohesive Force (Cohesion)', 'Adhesive Force (Adhesion)'],
+        rows: [
+          ['Definition', 'Intermolecular attraction between LIKE molecules (same substance)', 'Intermolecular attraction between UNLIKE molecules (different substances)'],
+          ['Example of Pair', 'Water–water or mercury–mercury molecules', 'Water–glass, glue–paper, or ink–paper molecules'],
+          ['Wetting Effect', 'Strong cohesion (Cohesion > Adhesion) ⇒ liquid does NOT wet glass (mercury)', 'Strong adhesion (Adhesion > Cohesion) ⇒ liquid WETS glass (water)'],
+          ['Meniscus Shape in Glass', 'Convex (curved upward at centre) — angle of contact θ > 90°', 'Concave (curved downward at centre) — angle of contact θ < 90°'],
+          ['Capillary Effect', 'Causes capillary DEPRESSION (mercury drops in glass tube)', 'Causes capillary RISE (water climbs in glass tube)']
+        ],
+        tip: 'Section B Tip: Water in clean glass (Adhesion > Cohesion, concave, rises) vs. Mercury in glass (Cohesion > Adhesion, convex, depresses).'
+      },
+      {
+        id: 'tbl-5', num: 5, ch: 'Ch 4',
+        title: 'Renewable vs. Non-Renewable Energy Sources',
+        mm: 'ပြန်လည်ပြည့်ဖြိုးမြဲ စွမ်းအင် နှင့် ပြန်လည်မပြည့်ဖြိုးနိုင်သော စွမ်းအင်',
+        headers: ['Feature', 'Renewable Energy Sources', 'Non-Renewable Energy Sources'],
+        rows: [
+          ['Replenishment', 'Continuously replenished naturally in a short time; inexhaustible', 'Finite reserves formed over millions of years; exhausted once used'],
+          ['Examples', 'Solar, wind, hydro, biomass, tidal, geothermal', 'Coal, crude oil (petroleum), natural gas, nuclear uranium'],
+          ['Environmental Impact', 'Clean; very low or zero greenhouse gas emissions during use', 'Fossil fuels emit CO₂, SO₂, NOₓ (global warming & acid rain); nuclear leaves radioactive waste'],
+          ['Availability / Reliability', 'Often intermittent/weather-dependent (solar, wind), except hydro & geothermal', 'Continuous, on-demand high energy density supply'],
+          ['Initial vs. Fuel Cost', 'High setup cost, near-zero ongoing fuel cost', 'Established infrastructure, ongoing fuel extraction & rising cost']
+        ],
+        tip: 'Section B Tip: Give at least 3 clear examples of each and mention environmental impact + replenishment timescale.'
+      },
+      {
+        id: 'tbl-6', num: 6, ch: 'Ch 5',
+        title: 'Conduction vs. Convection vs. Radiation',
+        mm: 'အပူစီးကူးခြင်း၊ အပူသယ်ဆောင်ခြင်း နှင့် အပူဖြာထွက်ခြင်း',
+        headers: ['Feature', 'Conduction', 'Convection', 'Radiation'],
+        rows: [
+          ['Medium Required?', 'Yes — mainly solids (metals best)', 'Yes — fluids (liquids & gases only)', 'NO medium required (travels through vacuum)'],
+          ['Mechanism', 'Molecular vibrations & free-electron collisions', 'Bulk circulation of fluid due to density differences', 'Electromagnetic (infrared) waves'],
+          ['Bulk Matter Motion', 'No movement of medium particles from place to place', 'Actual upward/downward movement of fluid currents', 'No movement of matter'],
+          ['Speed of Transfer', 'Slow (faster in metals, very slow in insulators)', 'Moderate', 'Fastest — travels at speed of light (3 × 10⁸ m s⁻¹)'],
+          ['Governing Formula', 'H = kA(T₂ − T₁)/l', 'H = qA(T_s − T_f)', 'H = eσAT⁴ (net: eσA(T⁴ − T₀⁴))'],
+          ['Everyday Example', 'Metal spoon handle heating up in hot soup', 'Boiling water currents, sea & land breezes', 'Sunlight warming Earth, heat from a campfire']
+        ],
+        tip: 'Section B Tip: A vacuum flask (thermos) stops conduction & convection via the vacuum wall and stops radiation via silvered glass walls!'
+      },
+      {
+        id: 'tbl-7', num: 7, ch: 'Ch 5',
+        title: 'Isobaric, Isochoric, Isothermal & Adiabatic Processes',
+        mm: 'သာမိုဒိုင်းနမစ် ဖြစ်စဉ် (၄) မျိုး နှိုင်းယှဉ်ဇယား',
+        headers: ['Property', 'Isobaric', 'Isochoric (Isovolumetric)', 'Isothermal', 'Adiabatic'],
+        rows: [
+          ['Constant Quantity', 'Pressure (P = const)', 'Volume (V = const, ΔV = 0)', 'Temperature (T = const, ΔT = 0)', 'No heat exchange (Q = 0)'],
+          ['Gas Law Relation', 'V / T = const (Charles’)', 'P / T = const (Gay-Lussac’s)', 'PV = const (Boyle’s)', 'PV^γ = const'],
+          ['Internal Energy (ΔU)', 'ΔU = Q − PΔV', 'ΔU = Q', 'ΔU = 0', 'ΔU = −W'],
+          ['Work Done (W)', 'W = P(V_f − V_i)', 'W = 0 (zero work)', 'W = Q = nRT ln(V_f/V_i)', 'W = −ΔU'],
+          ['P–V Diagram Shape', 'Horizontal straight line', 'Vertical straight line', 'Smooth hyperbola', 'Steeper hyperbola than isotherm']
+        ],
+        tip: 'Section B Tip: Memorize the zero-term for each: Isochoric ⇒ W=0; Isothermal ⇒ ΔU=0; Adiabatic ⇒ Q=0!'
+      },
+      {
+        id: 'tbl-8', num: 8, ch: 'Ch 8',
+        title: 'Interference vs. Diffraction of Light',
+        mm: 'အလင်းလှိုင်းချင်းထပ်ဆုံခြင်း (Interference) နှင့် အလင်းကွေ့ပျံ့ခြင်း (Diffraction)',
+        headers: ['Feature', 'Interference (Double Slit)', 'Diffraction (Single Slit)'],
+        rows: [
+          ['Origin', 'Superposition of waves from TWO separate coherent sources/slits', 'Superposition of secondary wavelets from different parts of the SAME wavefront/slit'],
+          ['Fringe Width', 'All bright and dark fringes have EQUAL width (Δy = λD/d)', 'Central bright fringe is TWICE as wide (2λD/a) as secondary fringes'],
+          ['Brightness of Maxima', 'All bright fringes have nearly EQUAL maximum intensity', 'Central maximum is brightest; secondary maxima fade rapidly'],
+          ['Darkness of Minima', 'Minima are completely dark (zero intensity for equal amplitudes)', 'Minima are not always perfectly dark; lower contrast'],
+          ['Equation for m ≠ 0', 'd sin θ = mλ gives BRIGHT fringes', 'a sin θ = mλ gives DARK fringes']
+        ],
+        tip: 'Section B Tip: Examiners love the 4-point table: Origin, Fringe width, Intensity of maxima, and Bright/Dark formula contrast.'
+      },
+      {
+        id: 'tbl-9', num: 9, ch: 'Ch 9',
+        title: 'Series vs. Parallel Connection of Capacitors',
+        mm: 'တန်းဆက် နှင့် ပြိုင်ဆက် လျှပ်သိုချိတ်ဆက်မှု နှိုင်းယှဉ်ချက်',
+        headers: ['Property', 'Capacitors in Series', 'Capacitors in Parallel'],
+        rows: [
+          ['Charge (Q)', 'SAME charge on every capacitor (Q = Q₁ = Q₂ = ...)', 'Total charge equals sum of branch charges (Q = Q₁ + Q₂ + ...)'],
+          ['Potential Difference (V)', 'Total voltage divides across capacitors (V = V₁ + V₂ + ...)', 'SAME voltage across every capacitor (V = V₁ = V₂ = ...)'],
+          ['Equivalent Capacitance', '1/C_s = 1/C₁ + 1/C₂ + ... (C_s is SMALLER than smallest C)', 'C_p = C₁ + C₂ + ... (C_p is LARGER than largest C)'],
+          ['Voltage Distribution', 'Smaller capacitor gets LARGER voltage (V ∝ 1/C)', 'All capacitors share the full supply voltage V'],
+          ['Practical Purpose', 'Used to divide high voltage safely across capacitors', 'Used to obtain a large total capacitance & energy storage']
+        ],
+        tip: 'Section B Tip: For n identical capacitors of value C: Series C_s = C/n, Parallel C_p = nC, so ratio C_p / C_s = n².'
+      },
+      {
+        id: 'tbl-10', num: 10, ch: 'Ch 10',
+        title: 'Domestic Circuits (Lighting, Heating & Power) + Live, Neutral & Earth Wires',
+        mm: 'အိမ်သုံးလျှပ်စစ်ဆားကစ်များ နှင့် Live၊ Neutral၊ Earth ကြိုးများ နှိုင်းယှဉ်ချက်',
+        headers: ['Feature', 'Lighting Circuit', 'Heating Circuit', 'Power (Ring/Socket) Circuit'],
+        rows: [
+          ['Typical Appliances', 'LED bulbs, tube lights, small ceiling fans', 'Electric cooker, iron, water heater, kettle', 'Wall sockets for TV, fridge, AC, washing machine'],
+          ['Typical Fuse / MCB Rating', '5 A (or 6 A)', '15 A – 30 A (high current)', '13 A – 15 A (ring main up to 30 A)'],
+          ['Wire Thickness', 'Thin copper wire (low current)', 'Thick copper wire (low resistance, high current)', 'Medium-thick copper wire (3-pin earthed sockets)'],
+          ['Connection Type', 'Parallel (so each lamp gets 220 V independently)', 'Parallel with dedicated heavy-duty switch', 'Parallel ring/radial circuit with earth protection']
+        ],
+        subTable: {
+          title: 'Domestic 3-Wire Color Code & Safety Roles',
+          headers: ['Wire Name', 'Standard Color (New / Old)', 'Potential', 'Function & Safety Rule'],
+          rows: [
+            ['Live Wire (L)', 'Brown (Old: Red)', '~220 V AC (oscillating)', 'Delivers current from mains; switches & fuses MUST be in Live wire'],
+            ['Neutral Wire (N)', 'Blue (Old: Black)', '~0 V (earthed at substation)', 'Completes the return path back to the power supply'],
+            ['Earth Wire (E)', 'Green & Yellow stripes (Old: Green)', '0 V (connected to ground)', 'Safety wire tied to metal appliance case; diverts fault current to blow fuse']
+          ]
+        },
+        tip: 'Section B Tip: Never place a switch or fuse in the Neutral wire—if switched off, the appliance would still remain live at 220 V!'
+      },
+      {
+        id: 'tbl-11', num: 11, ch: 'Ch 11',
+        title: 'Step-Up vs. Step-Down Transformer',
+        mm: 'ဗို့အားတင် (Step-up) နှင့် ဗို့အားချ (Step-down) ထရန်စဖော်မာ',
+        headers: ['Feature', 'Step-Up Transformer', 'Step-Down Transformer'],
+        rows: [
+          ['Number of Turns', 'Secondary turns GREATER than primary (N_s > N_p)', 'Secondary turns FEWER than primary (N_s < N_p)'],
+          ['Output Voltage', 'Increases AC voltage (V_s > V_p)', 'Decreases AC voltage (V_s < V_p)'],
+          ['Output Current (Ideal)', 'Decreases current (I_s < I_p) since P = VI', 'Increases current (I_s > I_p) since P = VI'],
+          ['Coil Wire Thickness', 'Primary coil uses thicker wire (larger I_p); secondary thinner', 'Secondary coil uses thicker wire (larger I_s); primary thinner'],
+          ['Main Application', 'Power stations (stepping up to high kV for low-loss grid transmission)', 'Local substations (to 220 V) & phone/laptop AC adapters']
+        ],
+        tip: 'Section B Tip: Remember that a transformer changes voltage and current in OPPOSITE ratios while keeping frequency f unchanged and power nearly constant.'
+      },
+      {
+        id: 'tbl-12', num: 12, ch: 'Ch 12',
+        title: 'Analog vs. Digital Signals (+ AM vs. FM Comparison)',
+        mm: 'အန်နာလော့ နှင့် ဒစ်ဂျစ်တယ် အချက်ပြလှိုင်း (+ AM နှင့် FM နှိုင်းယှဉ်ချက်)',
+        headers: ['Feature', 'Analog Signal', 'Digital Signal'],
+        rows: [
+          ['Signal Form', 'Continuous waveform with infinite possible values', 'Discrete binary pulses with only two states: 0 (LOW) and 1 (HIGH)'],
+          ['Noise Immunity', 'Easily distorted by noise; noise amplifies with repeaters', 'High noise immunity; clean pulse regeneration at repeaters'],
+          ['Storage & Processing', 'Harder to compress, encrypt, or store without degradation', 'Easily stored, encrypted, compressed, and processed by computers'],
+          ['Bandwidth Needed', 'Generally narrower bandwidth', 'Requires wider bandwidth for high-bit-rate transmission'],
+          ['Examples', 'Human voice, traditional AM/FM radio, vinyl record', 'Computer data, CD/MP3, mobile 4G/5G, optical fibre internet']
+        ],
+        subTable: {
+          title: 'Amplitude Modulation (AM) vs. Frequency Modulation (FM)',
+          headers: ['Feature', 'AM (Amplitude Modulation)', 'FM (Frequency Modulation)'],
+          rows: [
+            ['Modulated Parameter', 'Carrier AMPLITUDE varies; frequency constant', 'Carrier FREQUENCY varies; amplitude constant'],
+            ['Noise / Static Interference', 'High (lightning & electrical noise alter amplitude)', 'Very low (limiter circuits clip amplitude noise)'],
+            ['Bandwidth & Audio Quality', 'Narrower bandwidth (2f_m); lower fidelity', 'Wider bandwidth; high-fidelity stereo audio'],
+            ['Transmission Range', 'Long range (ionosphere sky-wave reflection)', 'Shorter range (line-of-sight VHF/UHF propagation)']
+          ]
+        },
+        tip: 'Section B Tip: Mention "noise immunity & clean regeneration" for Digital, and "constant amplitude gives low noise" for FM.'
+      },
+      {
+        id: 'tbl-13', num: 13, ch: 'Ch 12',
+        title: 'Complete Logic Gates Truth Table (NOT, AND, OR, NAND, NOR, XOR)',
+        mm: 'လောဂျစ်ဂိတ် (၆) မျိုးလုံး၏ အမှန်တရားဇယား (Complete Truth Table)',
+        headers: ['Inputs (A, B)', 'AND (A·B)', 'OR (A+B)', 'NAND ¬(A·B)', 'NOR ¬(A+B)', 'XOR (A⊕B)'],
+        rows: [
+          ['A = 0,  B = 0', '<span class="bit-0">0</span>', '<span class="bit-0">0</span>', '<span class="bit-1">1</span>', '<span class="bit-1">1</span>', '<span class="bit-0">0</span>'],
+          ['A = 0,  B = 1', '<span class="bit-0">0</span>', '<span class="bit-1">1</span>', '<span class="bit-1">1</span>', '<span class="bit-0">0</span>', '<span class="bit-1">1</span>'],
+          ['A = 1,  B = 0', '<span class="bit-0">0</span>', '<span class="bit-1">1</span>', '<span class="bit-1">1</span>', '<span class="bit-0">0</span>', '<span class="bit-1">1</span>'],
+          ['A = 1,  B = 1', '<span class="bit-1">1</span>', '<span class="bit-1">1</span>', '<span class="bit-0">0</span>', '<span class="bit-0">0</span>', '<span class="bit-0">0</span>']
+        ],
+        subTable: {
+          title: 'Single-Input NOT Gate (Inverter) & Quick Memory Rules',
+          headers: ['Gate', 'Boolean Expression', 'Key Output Rule (When Output = 1)'],
+          rows: [
+            ['NOT (Inverter)', 'Y = ¬A (Ā)', 'Input 0 → Output 1;  Input 1 → Output 0'],
+            ['AND', 'Y = A · B', 'Output is 1 ONLY when ALL inputs are 1'],
+            ['OR', 'Y = A + B', 'Output is 1 when AT LEAST ONE input is 1'],
+            ['NAND (Universal)', 'Y = ¬(A · B)', 'Exact opposite of AND (0 only when both inputs are 1)'],
+            ['NOR (Universal)', 'Y = ¬(A + B)', 'Exact opposite of OR (1 only when both inputs are 0)'],
+            ['XOR (Exclusive-OR)', 'Y = A ⊕ B = ĀB + AḂ', 'Output is 1 ONLY when the two inputs are DIFFERENT']
+          ]
+        },
+        tip: 'Section B Tip: Tie the two inputs of a NAND or NOR gate together to make a NOT gate!'
+      },
+      {
+        id: 'tbl-14', num: 14, ch: 'Ch 13',
+        title: 'Alpha (α), Beta (β) & Gamma (γ) Rays Comparison',
+        mm: 'အယ်လ်ဖာ (α)၊ ဘီတာ (β) နှင့် ဂမ်မာ (γ) ရောင်ခြည်များ နှိုင်းယှဉ်ဇယား',
+        headers: ['Property', 'Alpha (α) Particles', 'Beta (β⁻) Particles', 'Gamma (γ) Rays'],
+        rows: [
+          ['Physical Nature', 'Helium-4 nuclei (⁴₂He: 2 protons + 2 neutrons)', 'Fast-moving electrons (⁰₋₁e)', 'High-energy electromagnetic waves (photons)'],
+          ['Electric Charge', '+2e (positively charged)', '−1e (negatively charged)', '0 (electrically neutral)'],
+          ['Rest Mass', 'Heavy (~4 u ≈ 6.64 × 10⁻²⁷ kg)', 'Very light (~1/1836 u ≈ 9.11 × 10⁻³¹ kg)', 'Zero rest mass'],
+          ['Typical Speed', 'Slowest (~5% – 10% of c)', 'Fast (up to ~90% of c)', 'Speed of light in vacuum (c = 3 × 10⁸ m s⁻¹)'],
+          ['Ionizing Power', 'HIGHEST (strongest — heavy & +2e charge)', 'Moderate (~1/100 of α)', 'LOWEST (weakest)'],
+          ['Penetrating Power', 'LOWEST (stopped by sheet of paper or few cm of air)', 'Moderate (stopped by few mm of aluminium)', 'HIGHEST (reduced only by thick lead or concrete)'],
+          ['Deflection in E & B Fields', 'Small deflection toward NEGATIVE plate', 'Large deflection toward POSITIVE plate (opposite to α)', 'UNDEFLECTED (straight line — no charge)']
+        ],
+        tip: 'Section B Tip: Notice the inverse relationship — Ionizing power: α > β > γ, whereas Penetrating power: γ > β > α!'
+      },
+      {
+        id: 'tbl-15', num: 15, ch: 'Ch 8',
+        title: 'Fresnel Diffraction vs. Fraunhofer Diffraction',
+        mm: 'ဖရက်စနယ်လ် (Fresnel) နှင့် ဖရောင်းဟိုဖာ (Fraunhofer) အလင်းကွေ့ပျံ့ခြင်း နှိုင်းယှဉ်ဇယား',
+        headers: ['Feature', 'Fresnel Diffraction (Near-Field)', 'Fraunhofer Diffraction (Far-Field)'],
+        rows: [
+          ['Distance of Source & Screen', 'Source and/or screen are at a FINITE distance from the slit/obstacle', 'Both source and screen are effectively at INFINITE distance from the slit'],
+          ['Shape of Wavefronts', 'Incident and diffracted wavefronts are CURVED (spherical or cylindrical)', 'Incident and diffracted wavefronts are PLANE (flat, parallel rays)'],
+          ['Use of Lenses', 'NO lenses are required to observe the pattern', 'Convex lenses are used to collimate incident light and focus diffracted rays'],
+          ['Pattern Appearance & Stability', 'Pattern shape and size change as screen distance changes; harder to analyse', 'Well-defined, sharp, stationary fringe pattern governed by simple a sin θ = mλ'],
+          ['Typical Exam Example', 'Shadow edges of a straight edge, needle, or circular disc close to screen', 'Single-slit and diffraction grating experiments in the physics laboratory']
+        ],
+        tip: 'Section B Tip: Always contrast (1) Finite vs. Infinite distance, (2) Spherical/cylindrical vs. Plane wavefronts, and (3) No lens vs. Convex lenses!'
+      }
+    ];
+
+    const QUIZ = [
+      {
+        ch: 1,
+        q: 'In uniform circular motion, which statement about acceleration is TRUE?',
+        mm: 'တစ်သမတ်တည်း စက်ဝိုင်းရွေ့လျားမှုတွင် အရှိန်နှင့်ပတ်သက်၍ မည်သည့်အချက် မှန်ကန်သနည်း။',
+        opts: ['Both a_c and a_T are zero', 'a_T = 0, but a_c is non-zero and directed toward the centre', 'a_c = 0, but a_T is non-zero', 'Acceleration is directed radially outward'],
+        ans: 1,
+        exp: 'Speed is constant so a_T = 0, but velocity direction changes continuously so centripetal acceleration a_c = v²/r ≠ 0 points toward the centre.',
+        expMm: 'အမြန်နှုန်းကိန်းသေဖြစ်၍ a_T = 0 ဖြစ်သော်လည်း ဦးတည်ရာပြောင်းလဲနေသဖြင့် ဗဟိုသို့ဦးတည်သော a_c ရှိသည်။'
+      },
+      {
+        ch: 2,
+        q: 'Which statement accurately describes centrifugal force?',
+        mm: 'ဗဟိုခွာအား (Centrifugal force) နှင့်ပတ်သက်၍ မှန်ကန်သော ဖော်ပြချက်ကို ရွေးပါ။',
+        opts: ['A real force that pulls an object toward the centre', 'An apparent (fictitious) outward force experienced only in a rotating reference frame', 'The Newton’s 3rd law reaction force to centripetal force', 'The force provided by gravity on a flat road'],
+        ans: 1,
+        exp: 'Centrifugal force is a fictitious (pseudo) outward force observed only inside a non-inertial rotating frame.',
+        expMm: 'ဗဟိုခွာအားသည် လည်ပတ်နေသော ရည်ညွှန်းဘောင်အတွင်းမှသာ ခံစားရသည့် အတုအယောင်အားဖြစ်သည်။'
+      },
+      {
+        ch: 2,
+        q: 'Why is the outer edge of a curved highway raised above the inner edge (banking)?',
+        mm: 'ကွေ့လမ်း၏ အပြင်ဘက်အနားကို အတွင်းဘက်ထက် မြှင့်တည်ဆောက် (Banking) ရခြင်း အကြောင်းရင်းမှာ အဘယ်နည်း။',
+        opts: ['To increase the weight of the vehicle', 'So the horizontal component of the normal force supplies centripetal force without relying on friction', 'To increase static friction between tire and road', 'To eliminate centripetal acceleration'],
+        ans: 1,
+        exp: 'Banking tilts the normal reaction N so its horizontal component N sin θ supplies the inward centripetal force.',
+        expMm: 'လမ်းစောင်းထားခြင်းဖြင့် ထောင့်မှန်တုံ့ပြန်အား၏ ရေပြင်ညီအစိတ်အပိုင်း (N sinθ) က ပွတ်မှုအားမလိုဘဲ ဗဟိုချဉ်းအား ပေးနိုင်သည်။'
+      },
+      {
+        ch: 3,
+        q: 'Bernoulli’s principle is a direct statement of which fundamental conservation law for an ideal fluid?',
+        mm: 'ဘာနူးလီနိယာမ (Bernoulli’s principle) သည် မည်သည့်အခြေခံတည်မြဲမှုနိယာမကို ဖော်ပြသနည်း။',
+        opts: ['Conservation of electric charge', 'Conservation of energy per unit volume', 'Conservation of angular momentum', 'Law of thermal equilibrium'],
+        ans: 1,
+        exp: 'Bernoulli’s equation (P + ½ρv² + ρgh = const) expresses conservation of energy per unit volume in steady, non-viscous, incompressible flow.',
+        expMm: 'ဘာနူးလီနိယာမသည် စံပြအရည်စီးဆင်းမှုအတွက် စွမ်းအင်တည်မြဲမှုနိယာမဖြစ်သည်။'
+      },
+      {
+        ch: 3,
+        q: 'Why does mercury form a convex meniscus and experience capillary depression in a clean glass tube?',
+        mm: 'ဖန်ဆံခြည်မျှင်ပိုက်အတွင်း ပြဒါးသည် ခုံးနေသောမျက်နှာပြင်ဖြစ်ပြီး အောက်သို့နိမ့်ဆင်းရခြင်း အကြောင်းရင်းမှာ အဘယ်နည်း။',
+        opts: ['Adhesion between mercury and glass is greater than cohesion in mercury', 'Cohesion among mercury molecules is greater than adhesion to glass', 'Mercury has zero surface tension', 'Mercury has lower density than water'],
+        ans: 1,
+        exp: 'Because cohesive force among mercury atoms exceeds adhesive force with glass (θ > 90°), mercury pulls away from glass, forming a convex meniscus and depression.',
+        expMm: 'ပြဒါးမော်လီကျူးအချင်းချင်းဆွဲအား (Cohesion) သည် ဖန်နှင့်ဆွဲအား (Adhesion) ထက် ပိုကြီးသောကြောင့် ဖြစ်သည်။'
+      },
+      {
+        ch: 3,
+        q: 'How does increasing temperature generally affect the viscosity of liquids vs. gases?',
+        mm: 'အပူချိန်မြင့်တက်လာသောအခါ အရည်နှင့် ဓာတ်ငွေ့တို့၏ စေးပျစ်မှု (Viscosity) မည်သို့ပြောင်းလဲသနည်း။',
+        opts: ['Increases for both liquids and gases', 'Decreases for both liquids and gases', 'Decreases for liquids, but increases for gases', 'Increases for liquids, but decreases for gases'],
+        ans: 2,
+        exp: 'Heating weakens intermolecular cohesion in liquids (lowering viscosity) but increases molecular collision rate in gases (raising viscosity).',
+        expMm: 'အပူချိန်မြင့်လျှင် အရည်၏စေးပျစ်မှု လျော့နည်းပြီး ဓာတ်ငွေ့၏စေးပျစ်မှု တိုးလာသည်။'
+      },
+      {
+        ch: 4,
+        q: 'Which of the following lists contains ONLY renewable energy sources?',
+        mm: 'အောက်ပါတို့အနက် ပြန်လည်ပြည့်ဖြိုးမြဲ (Renewable) စွမ်းအင်များချည်းသာ ပါဝင်သောအစုကို ရွေးပါ။',
+        opts: ['Solar, wind, natural gas', 'Geothermal, biomass, hydropower', 'Coal, wind, tidal', 'Uranium, solar, hydropower'],
+        ans: 1,
+        exp: 'Geothermal, biomass, and hydropower are all renewable; natural gas, coal, and uranium are non-renewable.',
+        expMm: 'ဘူမိအပူ၊ ဇီဝလောင်စာနှင့် ရေအားလျှပ်စစ်တို့သည် ပြန်လည်ပြည့်ဖြိုးမြဲစွမ်းအင်များ ဖြစ်ကြသည်။'
+      },
+      {
+        ch: 5,
+        q: 'Which mode of heat transfer requires NO material medium and transfers heat at the speed of light?',
+        mm: 'ကြားခံနယ်မလိုဘဲ အလင်းအလျင်ဖြင့် အပူကူးပြောင်းသော နည်းလမ်းမှာ အဘယ်နည်း။',
+        opts: ['Conduction', 'Natural convection', 'Forced convection', 'Thermal radiation'],
+        ans: 3,
+        exp: 'Thermal radiation transfers energy via electromagnetic (infrared) waves even through vacuum at c = 3 × 10⁸ m s⁻¹.',
+        expMm: 'အပူဖြာထွက်ခြင်း (Radiation) သည် လေဟာနယ်ကိုဖြတ်၍ အလင်းအလျင်ဖြင့် သွားနိုင်သည်။'
+      },
+      {
+        ch: 5,
+        q: 'In which thermodynamic process is the change in internal energy of an ideal gas equal to zero (ΔU = 0), so Q = W?',
+        mm: 'မည်သည့်သာမိုဒိုင်းနမစ်ဖြစ်စဉ်တွင် စံပြဓာတ်ငွေ့၏ အတွင်းစွမ်းအင်ပြောင်းလဲမှု သုည (ΔU = 0) ဖြစ်ပြီး Q = W ဖြစ်သနည်း။',
+        opts: ['Isobaric process', 'Isochoric process', 'Isothermal process', 'Adiabatic process'],
+        ans: 2,
+        exp: 'For an ideal gas, internal energy U depends only on temperature T; at constant T (isothermal), ΔU = 0 ⇒ Q = W.',
+        expMm: 'အပူချိန်ကိန်းသေ (Isothermal) ဖြစ်စဉ်တွင် ΔT = 0 ဖြစ်သဖြင့် ΔU = 0 နှင့် Q = W ဖြစ်သည်။'
+      },
+      {
+        ch: 5,
+        q: 'What does the Kelvin–Planck statement of the Second Law of Thermodynamics declare impossible?',
+        mm: 'သာမိုဒိုင်းနမစ် ဒုတိယနိယာမ (Kelvin–Planck) အရ မဖြစ်နိုင်သောအရာမှာ အဘယ်နည်း။',
+        opts: ['Heat flowing from hot to cold', 'A cyclic heat engine with 100% thermal efficiency (zero rejected heat)', 'Compressing a gas adiabatically', 'Reversible Carnot cycles'],
+        ans: 1,
+        exp: 'No cyclic heat engine can absorb heat from a single reservoir and convert 100% of it into work without rejecting some heat Q_C.',
+        expMm: 'အပူကို အအေးဘက်သို့ လုံးဝမစွန့်ထုတ်ဘဲ ၁၀၀% အလုပ်အဖြစ်ပြောင်းနိုင်သော အပူအင်ဂျင် မဖြစ်နိုင်ပါ။'
+      },
+      {
+        ch: 6,
+        q: 'Which physical wave properties correspond respectively to the Pitch, Loudness, and Quality (Timbre) of a musical note?',
+        mm: 'ဂီတသံ၏ Pitch၊ Loudness နှင့် Quality တို့သည် မည်သည့်လှိုင်းဂုဏ်သတ္တိများနှင့် အစဉ်အတိုင်း သက်ဆိုင်သနည်း။',
+        opts: ['Amplitude, frequency, speed', 'Frequency, intensity/amplitude, waveform (overtones)', 'Wavelength, speed, frequency', 'Speed, overtones, amplitude'],
+        ans: 1,
+        exp: 'Pitch depends on frequency, loudness depends on intensity (amplitude²), and quality (timbre) depends on waveform/overtones.',
+        expMm: 'Pitch ↔ ကြိမ်နှုန်း၊ Loudness ↔ အသံပြင်းအား/လှိုင်းအကျယ်၊ Quality ↔ လှိုင်းပုံသဏ္ဌာန် (Overtones) ဖြစ်သည်။'
+      },
+      {
+        ch: 6,
+        q: 'Sound waves with frequencies above 20,000 Hz (20 kHz), used in medical imaging and SONAR, are called:',
+        mm: 'ဆေးပညာစစ်ဆေးခြင်းနှင့် SONAR တို့တွင်သုံးသော 20,000 Hz အထက် အသံလှိုင်းများကို မည်သို့ခေါ်သနည်း။',
+        opts: ['Infrasound', 'Audible sound', 'Ultrasound', 'Supersonic shockwaves'],
+        ans: 2,
+        exp: 'Human audible range is 20 Hz – 20 kHz; frequencies above 20 kHz are ultrasound (below 20 Hz are infrasound).',
+        expMm: '20 kHz အထက် အသံလှိုင်းများကို အာထရာဆောင်း (Ultrasound) ဟုခေါ်သည်။'
+      },
+      {
+        ch: 7,
+        q: 'What two conditions are BOTH required for Total Internal Reflection (TIR) to occur?',
+        mm: 'အတွင်းလုံးဝအလင်းပြန်ခြင်း (TIR) ဖြစ်ပေါ်ရန် လိုအပ်သော အခြေအနေနှစ်ခုလုံးကို မှန်ကန်စွာဖော်ပြထားသည်ကို ရွေးပါ။',
+        opts: ['Rarer to denser medium AND θ_i < θ_c', 'Denser to rarer medium AND θ_i > θ_c', 'Denser to rarer medium AND θ_i < θ_c', 'Any two media AND θ_i = 90°'],
+        ans: 1,
+        exp: 'TIR requires light to travel from optically denser to rarer medium (n₁ > n₂) at an incidence angle greater than the critical angle (θ_i > θ_c).',
+        expMm: 'သိပ်သည်းသောကြားခံနယ်မှ ကျဲသောကြားခံနယ်သို့သွားရမည်ဖြစ်ပြီး ကျရောက်ထောင့်သည် စံထောင့်ထက် ကြီးရမည်။'
+      },
+      {
+        ch: 7,
+        q: 'In a person with myopia (short-sightedness), where does the image of a distant object form, and which lens corrects it?',
+        mm: 'အဝေးမှုန် (Myopia) ရှိသူတွင် အဝေးမှဝတ္ထု၏ပုံရိပ် မည်သည့်နေရာ၌ဖြစ်ပေါ်ပြီး မည်သည့်မှန်ဘီလူးဖြင့် ပြုပြင်ရသနည်း။',
+        opts: ['Behind the retina; corrected with a convex lens', 'In front of the retina; corrected with a concave (diverging) lens', 'On the retina; corrected with a plane glass', 'In front of the retina; corrected with a convex lens'],
+        ans: 1,
+        exp: 'In myopia, parallel rays focus in front of the retina; a diverging (concave) lens diverges rays slightly so they focus cleanly onto the retina.',
+        expMm: 'အဝေးမှုန်တွင် ပုံရိပ်သည် မြင်လွှာရှေ့၌ဖြစ်ပေါ်ပြီး အခွက်မှန်ဘီလူး (Concave lens) ဖြင့် ပြုပြင်ရသည်။'
+      },
+      {
+        ch: 8,
+        q: 'What is the essential condition for two light sources to be COHERENT?',
+        mm: 'အလင်းရင်းမြစ်နှစ်ခု ကိုဟီးရန့် (Coherent) ဖြစ်ရန် မရှိမဖြစ်လိုအပ်သော အခြေအနေမှာ အဘယ်နည်း။',
+        opts: ['They must be placed 1 metre apart', 'They must emit waves of the same frequency with a constant phase difference', 'They must be two independent filament bulbs of equal wattage', 'They must emit white light'],
+        ans: 1,
+        exp: 'Coherent sources have identical frequency/wavelength and a constant phase difference over time.',
+        expMm: 'ကြိမ်နှုန်းတူညီပြီး အဆင့်ခြားနားချက် (Phase difference) အမြဲကိန်းသေရှိရမည်။'
+      },
+      {
+        ch: 8,
+        q: 'How does the central bright fringe in single-slit diffraction compare with the bright fringes in Young’s double-slit interference?',
+        mm: 'အပေါက်တစ်ခုကွေ့ပျံ့မှု၏ အလယ်တောက်ပစင်းသည် အပေါက်နှစ်ပေါက် Interference အစင်းများနှင့် မည်သို့ကွာခြားသနည်း။',
+        opts: ['It is narrower than secondary fringes', 'It is twice as wide as secondary diffraction fringes, whereas double-slit fringes are all equally wide', 'It is completely dark', 'All diffraction fringes have equal intensity'],
+        ans: 1,
+        exp: 'In single-slit diffraction, the central maximum has width 2λD/a (twice the secondary maxima) and brightest intensity; in double-slit interference, fringes are equally spaced (λD/d).',
+        expMm: 'Single-slit တွင် အလယ်တောက်ပစင်းသည် ကျန်အစင်းများထက် ၂ ဆကျယ်ပြီး အတောက်ပဆုံးဖြစ်သည်။'
+      },
+      {
+        ch: 9,
+        q: 'A parallel-plate capacitor is charged and then DISCONNECTED from the battery. If a dielectric slab (κ > 1) is inserted between the plates, what happens?',
+        mm: 'အားသွင်းပြီး ဘက်ထရီဖြုတ်ထားသော လျှပ်သိုပြားနှစ်ခုကြား လျှပ်ကာပစ္စည်း (κ > 1) ထည့်လိုက်လျှင် မည်သို့ဖြစ်မည်နည်း။',
+        opts: ['Q stays constant, C increases κ times, and V decreases by factor κ', 'V stays constant and Q decreases', 'C decreases and V increases', 'Both Q and V double'],
+        ans: 0,
+        exp: 'When isolated from the battery, charge Q cannot escape (constant). Inserting dielectric multiplies C by κ, so V = Q/C drops to V₀/κ.',
+        expMm: 'ဘက်ထရီဖြုတ်ထားသဖြင့် Q ကိန်းသေဖြစ်နေပြီး C သည် κ ဆတိုးကာ ဗို့အား V သည် κ ဆလျော့နည်းသွားသည်။'
+      },
+      {
+        ch: 10,
+        q: 'In domestic electrical wiring, in which wire MUST switches and safety fuses always be connected?',
+        mm: 'အိမ်သုံးလျှပ်စစ်သွယ်တန်းရာတွင် ခလုတ်နှင့် ဖျူ့စ်တို့ကို မည်သည့်ကြိုး၌ အမြဲတပ်ဆင်ရမည်နည်း။',
+        opts: ['Neutral wire (blue)', 'Earth wire (green/yellow)', 'Live wire (brown/red)', 'Either live or neutral wire'],
+        ans: 2,
+        exp: 'Placing switches and fuses in the LIVE wire isolates the appliance from high potential (~220 V) whenever opened or blown.',
+        expMm: 'ခလုတ်ပိတ်ချိန် သို့မဟုတ် ဖျူ့စ်ပြတ်ချိန်တွင် 220 V ဗို့အားလုံးဝပြတ်တောက်စေရန် Live ကြိုး၌သာ တပ်ဆင်ရသည်။'
+      },
+      {
+        ch: 11,
+        q: 'Lenz’s law (the negative sign in ε = −N ΔΦ_B/Δt) is a direct consequence of which fundamental law of physics?',
+        mm: 'လန့်ဇ်နိယာမ (Lenz’s law) သည် ရူပဗေဒ၏ မည်သည့်အခြေခံနိယာမမှ တိုက်ရိုက်ဆင်းသက်လာသနည်း။',
+        opts: ['Law of conservation of energy', 'Hooke’s law', 'Snell’s law', 'Boyle’s law'],
+        ans: 0,
+        exp: 'If induced current aided the flux change, energy would be created from nothing! Mechanical work must be done against the opposing magnetic force to generate electrical energy.',
+        expMm: 'ညှို့ဝင်လျှပ်စီးက ဆန့်ကျင်ဘက်ပြုသဖြင့် ပြင်ပစက်မှုအလုပ်မှ လျှပ်စစ်စွမ်းအင်အဖြစ် ပြောင်းလဲရခြင်းသည် စွမ်းအင်တည်မြဲမှုနိယာမဖြစ်သည်။'
+      },
+      {
+        ch: 11,
+        q: 'Why is the soft-iron core of a practical transformer constructed from thin insulated sheets (laminations)?',
+        mm: 'ထရန်စဖော်မာ၏ သံပျော့အူတိုင်ကို ပါးလွှာသောလျှပ်ကာသုတ်အလွှာများ (Laminations) ထပ်၍ တည်ဆောက်ရခြင်းအကြောင်းရင်းမှာ အဘယ်နည်း။',
+        opts: ['To allow DC operation', 'To minimize eddy current heating losses', 'To increase flux leakage', 'To decrease mutual induction'],
+        ans: 1,
+        exp: 'Insulated laminations break up circular paths inside the iron core, greatly reducing induced eddy currents and I²R core heat loss.',
+        expMm: 'အလွှာလိုက်ပြုလုပ်ခြင်းဖြင့် အူတိုင်အတွင်းဖြစ်ပေါ်သော Eddy current နှင့် အပူဆုံးရှုံးမှုကို အလွန်လျှော့ချနိုင်သည်။'
+      },
+      {
+        ch: 12,
+        q: 'Which pair of logic gates are called "Universal Gates" because either one alone can build any other gate?',
+        mm: 'မည်သည့်လောဂျစ်ဂိတ်နှစ်မျိုးကို အထွေထွေသုံးဂိတ်များ (Universal Gates) ဟု ခေါ်သနည်း။',
+        opts: ['AND and OR', 'NOT and XOR', 'NAND and NOR', 'AND and XOR'],
+        ans: 2,
+        exp: 'Any Boolean function (NOT, AND, OR, XOR) can be constructed exclusively from NAND gates or exclusively from NOR gates.',
+        expMm: 'NAND နှင့် NOR ဂိတ်များသည် အခြားဂိတ်အားလုံးကို တည်ဆောက်နိုင်သဖြင့် Universal gates များဖြစ်ကြသည်။'
+      },
+      {
+        ch: 12,
+        q: 'For an XOR gate (Y = A ⊕ B), when is the output equal to 1 (HIGH)?',
+        mm: 'XOR ဂိတ်တွင် အထွက်တန်ဖိုး (Output) သည် မည်သည့်အခါ 1 (HIGH) ဖြစ်သနည်း။',
+        opts: ['Only when both inputs are 1', 'Only when both inputs are 0', 'When the two inputs are DIFFERENT (0,1 or 1,0)', 'Whenever at least one input is 1'],
+        ans: 2,
+        exp: 'Exclusive-OR outputs 1 exclusively when A ≠ B (0,1 or 1,0), and outputs 0 when A = B (0,0 or 1,1).',
+        expMm: 'XOR ဂိတ်သည် အဝင်နှစ်ခုမတူညီသောအခါ (0,1 သို့မဟုတ် 1,0) တွင်သာ အထွက် 1 ရရှိသည်။'
+      },
+      {
+        ch: 12,
+        q: 'In what bias condition is a Zener diode normally operated when used as a voltage regulator?',
+        mm: 'ဇီနာဒိုင်အုတ် (Zener diode) ကို ဗို့အားထိန်းညှိကိရိယာအဖြစ် အသုံးပြုရာတွင် မည်သည့် Bias ဖြင့် တပ်ဆင်ရသနည်း။',
+        opts: ['Forward bias', 'Reverse bias (in the Zener breakdown region)', 'Zero bias (unconnected)', 'Alternating AC only'],
+        ans: 1,
+        exp: 'A Zener diode is connected in reverse bias so that once voltage reaches V_Z, it holds a nearly constant output voltage across the load.',
+        expMm: 'Zener diode ကို Reverse bias ဖြင့်တပ်ဆင်မှသာ Zener breakdown ဗို့အား (V_Z) တွင် ဗို့အားကိန်းသေထိန်းပေးနိုင်သည်။'
+      },
+      {
+        ch: 13,
+        q: 'In the photoelectric effect, increasing the INTENSITY (brightness) of incident light (with f > f₀ fixed) increases:',
+        mm: 'ဖိုတိုအီလက်ထရစ်ဖြစ်စဉ်တွင် ကြိမ်နှုန်း f > f₀ ကို ကိန်းသေထား၍ အလင်းပြင်းအား (Intensity) တိုးမြှင့်ပါက မည်သည့်အရာ တိုးလာသနည်း။',
+        opts: ['The maximum kinetic energy K_max of each photoelectron', 'The stopping potential V_s', 'The number of photoelectrons emitted per second (photocurrent)', 'The work function φ of the metal'],
+        ans: 2,
+        exp: 'Higher intensity at fixed frequency means more photons per second, liberating more electrons per second (higher photocurrent), while K_max depends only on frequency f.',
+        expMm: 'အလင်းပြင်းအားတိုးလျှင် ဖိုတွန်အရေအတွက်များလာသဖြင့် ထွက်လာသော အီလက်ထရွန်အရေအတွက် (Photocurrent) တိုးလာသည်။ K_max မပြောင်းပါ။'
+      },
+      {
+        ch: 13,
+        q: 'Which ranking correctly orders alpha (α), beta (β), and gamma (γ) rays by PENETRATING power (highest to lowest)?',
+        mm: 'အယ်လ်ဖာ (α)၊ ဘီတာ (β) နှင့် ဂမ်မာ (γ) ရောင်ခြည်များကို ထိုးဖောက်နိုင်စွမ်း (Penetrating power) အများဆုံးမှ အနည်းဆုံးသို့ စီပါ။',
+        opts: ['α > β > γ', 'γ > β > α', 'β > γ > α', 'α > γ > β'],
+        ans: 1,
+        exp: 'Penetrating power is γ > β > α (gamma requires thick lead, paper stops alpha). Ionizing power is the reverse: α > β > γ.',
+        expMm: 'ထိုးဖောက်နိုင်စွမ်းမှာ γ > β > α ဖြစ်ပြီး အိုင်းယွန်းပြုစွမ်းမှာ ပြောင်းပြန် (α > β > γ) ဖြစ်သည်။'
+      }
+    ];
+
+    // State
+    const STORAGE_BOOKMARKS = 'phy_deflaws_bookmarks';
+    const STORAGE_QUIZ_BEST = 'phy_deflaws_quiz_best';
+
+    let bookmarks = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_BOOKMARKS) || '[]');
+      if (Array.isArray(saved)) bookmarks = new Set(saved);
+    } catch (e) {}
+
+    let activeChapter = 'all';
+    let recallMode = false;
+    let revealedSet = new Set();
+    let quizAnswers = {};
+    let bestQuizScore = 0;
+    try {
+      bestQuizScore = Number(localStorage.getItem(STORAGE_QUIZ_BEST) || 0) || 0;
+    } catch (e) {}
+
+    function saveBookmarks() {
+      try { localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify([...bookmarks])); } catch (e) {}
+      document.getElementById('statBookmarks').textContent = bookmarks.size;
+      const bmChip = document.querySelector('[data-ch="bookmarked"]');
+      if (bmChip) bmChip.textContent = `★ Bookmarked (${bookmarks.size})`;
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // TAB 1: DEFINITIONS & LAWS
+    function buildChapterChips() {
+      const counts = {};
+      DEFINITIONS.forEach(d => { counts[d.ch] = (counts[d.ch] || 0) + 1; });
+      const host = document.getElementById('chapterChips');
+      let html = `<button class="chip active" data-ch="all" type="button">All (${DEFINITIONS.length})</button>`;
+      html += `<button class="chip bookmark-chip" data-ch="bookmarked" type="button">★ Bookmarked (${bookmarks.size})</button>`;
+      for (let c = 1; c <= 13; c++) {
+        html += `<button class="chip" data-ch="${c}" type="button">Ch ${c} (${counts[c] || 0})</button>`;
+      }
+      host.innerHTML = html;
+      host.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeChapter = chip.dataset.ch;
+          host.querySelectorAll('.chip').forEach(el => el.classList.remove('active'));
+          chip.classList.add('active');
+          renderDefs();
+        });
+      });
+    }
+
+    function renderDefs() {
+      const q = document.getElementById('defSearch').value.trim().toLowerCase();
+      const filtered = DEFINITIONS.filter(d => {
+        if (activeChapter === 'bookmarked' && !bookmarks.has(d.id)) return false;
+        if (activeChapter !== 'all' && activeChapter !== 'bookmarked' && String(d.ch) !== activeChapter) return false;
+        if (!q) return true;
+        const hay = `${d.id} ch${d.ch} ${CHAPTER_NAMES[d.ch]} ${d.type} ${d.title} ${d.mmTitle} ${d.def} ${d.mm} ${d.note}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById('defResultText').textContent =
+        `Showing ${filtered.length} of ${DEFINITIONS.length} definitions & laws` +
+        (activeChapter !== 'all' && activeChapter !== 'bookmarked' ? ` — ${CHAPTER_NAMES[activeChapter]}` : '');
+
+      const grid = document.getElementById('defGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><strong>No matching definitions or laws found.</strong><br>Try clearing your search or selecting All chapters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(d => {
+        const isSaved = bookmarks.has(d.id);
+        const isHidden = recallMode && !revealedSet.has(d.id);
+        const typeCls = d.type === 'Law' ? 'law' : (d.type === 'Principle' ? 'principle' : '');
+        return `
+          <article class="d-card ${isSaved ? 'bookmarked' : ''}" data-id="${d.id}">
+            <div class="d-head">
+              <div class="d-badges">
+                <span class="ch-badge">${CHAPTER_NAMES[d.ch]}</span>
+                <span class="type-badge ${typeCls}">${d.type}</span>
+              </div>
+              <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-star="${d.id}" title="${isSaved ? 'Remove bookmark' : 'Bookmark item'}" aria-label="Bookmark ${d.title}">
+                ${isSaved ? '★' : '☆'}
+              </button>
+            </div>
+            <h3 class="d-title">${d.title}</h3>
+            <p class="d-mm-title mm" lang="my">${d.mmTitle}</p>
+            <div class="recall-mask ${isHidden ? 'recall-hidden' : ''}" data-reveal="${d.id}">
+              <div class="recall-secret">
+                <div class="d-body">
+                  <div>${d.def}</div>
+                  <p class="d-mm-exp mm" lang="my">${d.mm}</p>
+                </div>
+              </div>
+              <div class="recall-overlay">Tap to Reveal Exact Definition &amp; Keywords</div>
+            </div>
+            <div class="d-note"><b>Exam Note:</b> ${d.note}</div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-star]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.star;
+          if (bookmarks.has(id)) bookmarks.delete(id); else bookmarks.add(id);
+          saveBookmarks();
+          renderDefs();
+        });
+      });
+
+      grid.querySelectorAll('[data-reveal]').forEach(el => {
+        el.addEventListener('click', () => {
+          if (!recallMode) return;
+          const id = el.dataset.reveal;
+          if (revealedSet.has(id)) revealedSet.delete(id); else revealedSet.add(id);
+          renderDefs();
+        });
+      });
+    }
+
+    document.getElementById('defSearch').addEventListener('input', renderDefs);
+
+    document.getElementById('recallToggleBtn').addEventListener('click', () => {
+      recallMode = !recallMode;
+      revealedSet.clear();
+      const btn = document.getElementById('recallToggleBtn');
+      btn.textContent = `Flashcard Recall Mode: ${recallMode ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('active-toggle', recallMode);
+      document.getElementById('revealAllBtn').style.display = recallMode ? 'inline-block' : 'none';
+      document.getElementById('recallHint').style.display = recallMode ? 'inline' : 'none';
+      renderDefs();
+    });
+
+    document.getElementById('revealAllBtn').addEventListener('click', () => {
+      DEFINITIONS.forEach(d => revealedSet.add(d.id));
+      renderDefs();
+    });
+
+    // TAB 2: 14 COMPARISON TABLES
+    function renderComparisonTables() {
+      document.getElementById('tocGrid').innerHTML = COMPARISON_TABLES.map(t =>
+        `<a class="toc-link" href="#${t.id}">${t.num}. ${t.title} <span style="color:var(--blue);font-size:11.5px">(${t.ch})</span></a>`
+      ).join('');
+
+      document.getElementById('tablesHost').innerHTML = COMPARISON_TABLES.map(t => {
+        const subHtml = t.subTable ? `
+          <div class="sub-table-title">${t.subTable.title}</div>
+          <div class="table-wrap">
+            <table class="cmp-table">
+              <thead><tr>${t.subTable.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${t.subTable.rows.map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : '';
+
+        return `
+          <article class="comp-card" id="${t.id}">
+            <div class="comp-head">
+              <h3>Table ${t.num}: ${t.title}</h3>
+              <span class="comp-ch-tag">${t.ch}</span>
+              <p class="comp-mm mm" lang="my">${t.mm}</p>
+            </div>
+            <div class="table-wrap">
+              <table class="cmp-table">
+                <thead><tr>${t.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+                <tbody>
+                  ${t.rows.map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+            ${subHtml}
+            <div class="comp-foot"><b>${t.tip}</b></div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // TAB 3: 25-ITEM QUIZ
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function updateQuizSummary() {
+      const total = QUIZ.length;
+      const answered = Object.keys(quizAnswers).length;
+      let score = 0;
+      Object.entries(quizAnswers).forEach(([idx, chosen]) => {
+        if (QUIZ[Number(idx)].ans === chosen) score++;
+      });
+      if (score > bestQuizScore) {
+        bestQuizScore = score;
+        try { localStorage.setItem(STORAGE_QUIZ_BEST, String(bestQuizScore)); } catch (e) {}
+      }
+      document.getElementById('quizScoreLive').textContent = `Score: ${score} / ${total}`;
+      document.getElementById('quizAnsweredText').textContent = `Answered: ${answered} / ${total} (${Math.round((answered / total) * 100)}%)`;
+      document.getElementById('quizProgressFill').style.width = `${(answered / total) * 100}%`;
+      document.getElementById('quizBestBanner').textContent = `Personal Best: ${bestQuizScore} / ${total}`;
+      document.getElementById('statBestQuiz').textContent = `${bestQuizScore} / ${total}`;
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById('quizList');
+      list.innerHTML = QUIZ.map((item, idx) => {
+        const chosen = quizAnswers[idx];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = isAnswered && chosen === item.ans;
+        return `
+          <article class="q-card ${isAnswered ? (isCorrect ? 'correct' : 'wrong') : ''}">
+            <div class="q-top">
+              <span class="ch-badge">${CHAPTER_NAMES[item.ch]}</span>
+              <span class="type-badge">Question ${idx + 1} / ${QUIZ.length}</span>
+            </div>
+            <p class="q-text">${idx + 1}. ${item.q}</p>
+            <p class="q-mm mm" lang="my">${item.mm}</p>
+            <div class="opt-grid">
+              ${item.opts.map((opt, oi) => {
+                let cls = '';
+                if (isAnswered) {
+                  if (oi === item.ans) cls = 'is-correct';
+                  else if (oi === chosen) cls = 'is-wrong';
+                }
+                return `
+                  <button class="opt-btn ${cls}" type="button" data-q="${idx}" data-o="${oi}" ${isAnswered ? 'disabled' : ''}>
+                    <span class="opt-letter">${LETTERS[oi]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="q-feedback ${isAnswered ? 'show ' + (isCorrect ? 'good' : 'bad') : ''}">
+              <strong>${isCorrect ? '✓ Correct!' : '✗ Incorrect — Correct answer: ' + LETTERS[item.ans] + ' (' + item.opts[item.ans] + ')'}</strong><br>
+              ${item.exp}<br>
+              <span class="mm" lang="my">${item.expMm}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qi = Number(btn.dataset.q);
+          const oi = Number(btn.dataset.o);
+          if (quizAnswers[qi] !== undefined) return;
+          quizAnswers[qi] = oi;
+          renderQuiz();
+          updateQuizSummary();
+        });
+      });
+    }
+
+    document.getElementById('quizResetBtn').addEventListener('click', () => {
+      quizAnswers = {};
+      renderQuiz();
+      updateQuizSummary();
+    });
+
+    // Initial render
+    document.getElementById('statDefs').textContent = DEFINITIONS.length;
+    document.getElementById('tabDefCount').textContent = DEFINITIONS.length;
+    document.getElementById('statTables').textContent = COMPARISON_TABLES.length;
+    document.getElementById('tabTblCount').textContent = COMPARISON_TABLES.length;
+    saveBookmarks();
+    buildChapterChips();
+    renderDefs();
+    renderComparisonTables();
+    renderQuiz();
+    updateQuizSummary();
+  </script>
+</body>
+</html>

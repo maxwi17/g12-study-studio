@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 4 | Vector Algebra</title>
+<style>
+body{font:16.5px/1.68 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7fc;color:#172554;margin:0}
+main{max-width:900px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:26px 24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.15)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe}
+.topnav,.bottomnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:14px 0;font-weight:600}
+.topnav a,.bottomnav a{color:#1d4ed8;text-decoration:none;background:#fff;border:1px solid #dbe4f0;padding:8px 14px;border-radius:10px}
+.topnav a:hover,.bottomnav a:hover{border-color:#1d4ed8;background:#eff6ff}
+section,article{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:22px;margin:16px 0}
+h2{margin:0 0 12px;font-size:22px;color:#172554;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+h3{margin:16px 0 8px;font-size:18px;color:#1e3a8a}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.formula-box p,.formula-box li{margin:5px 0}
+.formula-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.formula-table th,.formula-table td{border:1px solid #dbe4f0;padding:9px 11px;text-align:left;vertical-align:top}
+.formula-table th{background:#eff6ff;color:#172554;font-weight:700}
+.formula-table tr:nth-child(even) td{background:#f8fafc}
+.my-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 14px;margin:10px 0;color:#1e3a8a;font-size:15.5px}
+.trap-box{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:10px;padding:14px 16px;margin:12px 0}
+.trap-box ul{margin:6px 0 0;padding-left:20px}
+.trap-box li{margin:6px 0}
+.ex-card{background:#fbfdff;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:14px 0}
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+.badge-f{background:#dcfce7;color:#166534}
+.badge-m{background:#dbeafe;color:#1d4ed8}
+.badge-d{background:#fef3c7;color:#92400e}
+.steps{margin:8px 0 0;padding-left:20px}
+.steps li{margin:6px 0}
+details{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fff}
+summary{cursor:pointer;font-weight:650;color:#1d4ed8}
+button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #94a3b8;border-radius:8px}
+button{background:#1d4ed8;color:#fff;border-color:#1d4ed8;cursor:pointer;font-weight:600;margin:4px 6px 4px 0}
+button:hover{background:#1e40af}
+button.sec{background:#fff;color:#172554;border-color:#94a3b8}
+button.sec:hover{background:#f1f5f9}
+input[type=text],input:not([type]){width:min(100%,320px)}
+textarea{width:100%;box-sizing:border-box}
+svg{width:100%;max-width:380px;display:block;margin:10px 0}
+small{color:#475569}
+output{display:block;margin-top:8px}
+.q-item{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px 16px;margin:12px 0}
+.q-item label{display:block;font-weight:600;margin-bottom:6px}
+.q-fb{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:15px}
+.q-fb.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.q-fb.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+.q-fb.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.score-box{font-weight:700;font-size:18px;margin-top:12px;color:#172554}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+code{background:#eff6ff;padding:2px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+@media(max-width:600px){main{padding:12px}section,article{padding:16px}}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<main>
+<header>
+  <h1>Chapter 4 — Vector Algebra</h1>
+  <p>3D Vectors, Dot & Cross Products, Projections, Volumes & Proofs · Foundation / Mastery / Distinction</p>
+</header>
+
+<nav class="topnav" aria-label="Chapter navigation">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="../Centers/Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="../Centers/Mathematics_Common_Mistakes_Center.html">Common Mistakes</a>
+</nav>
+
+<p><small>Aligned with Myanmar Grade 12 Mathematics Textbook (Ch 4, pp. 42–68). Verified supplementary worked examples and drills.</small></p>
+
+<section>
+  <h2>Learning Objectives / သင်ယူမှုရည်ရွယ်ချက်</h2>
+  <p>Perform 3D vector operations, compute dot products and projections, apply cross products to areas and normals, evaluate scalar triple products for volumes and coplanarity, and write geometric vector proofs.</p>
+  <div class="my-note" lang="my">3D Vector တွက်ချက်မှုများ၊ Scalar Product နှင့် Projection များ၊ Vector Product ဖြင့် Area ရှာခြင်း၊ Scalar Triple Product ဖြင့် Volume နှင့် Coplanarity စစ်ဆေးခြင်း၊ Vector ဖြင့် ဂျီဩမေတြီသက်သေပြခြင်းများကို ကျွမ်းကျင်စေရန်။</div>
+</section>
+
+
+<section>
+  <h2>4.1 3D Vectors, Position Vectors &amp; Unit Vectors</h2>
+  <p>In 3D space, a vector <code>a = (a₁, a₂, a₃) = a₁i + a₂j + a₃k</code> has magnitude <code>|a| = √(a₁² + a₂² + a₃²)</code>. The displacement vector from <code>A(x₁, y₁, z₁)</code> to <code>B(x₂, y₂, z₂)</code> is <code>AB = OB − OA = (x₂ − x₁, y₂ − y₁, z₂ − z₁)</code>.</p>
+  <div class="formula-box">
+    <p><strong>Unit Vector in direction of <code>a ≠ 0</code>:</strong> <code>â = a / |a|</code> (satisfies <code>|â| = 1</code>).</p>
+    <p><strong>Parallel Vectors:</strong> Nonzero <code>a</code> and <code>b</code> are parallel iff <code>b = λa</code> for some scalar <code>λ ≠ 0</code>.</p>
+    <p><strong>Collinear Points A, B, C:</strong> <code>AB = λ AC</code> for some scalar <code>λ</code>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>4.2 Dot (Scalar) Product &amp; Projections</h2>
+  <table class="formula-table">
+    <thead><tr><th>Concept</th><th>Formula</th><th>Key Use / မှတ်ချက်</th></tr></thead>
+    <tbody>
+      <tr><td>Dot Product</td><td><code>a · b = a₁b₁ + a₂b₂ + a₃b₃ = |a||b| cos θ</code></td><td>Result is a <strong>scalar</strong> (real number). Note <code>a · a = |a|²</code>.</td></tr>
+      <tr><td>Angle Between Vectors</td><td><code>cos θ = (a · b) / (|a||b|)</code> (<code>0 ≤ θ ≤ π</code>)</td><td>Acute if <code>a · b &gt; 0</code>; obtuse if <code>a · b &lt; 0</code>; perpendicular (orthogonal) if <code>a · b = 0</code>.</td></tr>
+      <tr><td>Scalar Projection of <code>a</code> onto <code>b</code></td><td><code>comp_b(a) = (a · b) / |b| = a · b̂</code></td><td>Signed length of shadow of <code>a</code> along <code>b</code>.</td></tr>
+      <tr><td>Vector Projection of <code>a</code> onto <code>b</code></td><td><code>proj_b(a) = [(a · b) / |b|²] b = (a · b̂) b̂</code></td><td>Vector parallel to <code>b</code> forming the orthogonal component of <code>a</code>.</td></tr>
+    </tbody>
+  </table>
+  <div class="my-note" lang="my"><code>proj_b(a)</code> ရှာတဲ့အခါ အောက်ခြေမှာ <code>|b|²</code> နဲ့စားပြီး <code>b</code> vector နဲ့ပြန်မြှောက်ရပါတယ်။ <code>a</code> ကို <code>b</code> ပေါ်ချတာမို့ ပိုင်းခြေမှာ အမြဲတမ်း <code>b</code> ပါပါတယ်။</div>
+</section>
+
+<section>
+  <h2>4.3 Cross (Vector) Product, Areas &amp; Scalar Triple Product</h2>
+  <div class="formula-box">
+    <p><strong>Cross Product:</strong> <code>a × b = (a₂b₃ − a₃b₂, &nbsp;a₃b₁ − a₁b₃, &nbsp;a₁b₂ − a₂b₁)</code> = determinant of <code>[[i, j, k], [a₁, a₂, a₃], [b₁, b₂, b₃]]</code>.</p>
+    <p><strong>Properties:</strong> <code>a × b ⊥ a</code> and <code>a × b ⊥ b</code>; &nbsp;<code>b × a = −(a × b)</code> (anti-commutative); &nbsp;<code>|a × b| = |a||b| sin θ</code>; &nbsp;<code>a × b = 0 ⇔ a ∥ b</code>.</p>
+    <p><strong>Area of Parallelogram (adjacent sides <code>a, b</code>):</strong> <code>Area = |a × b|</code>.</p>
+    <p><strong>Area of Triangle ABC:</strong> <code>Area = ½ |AB × AC|</code>.</p>
+    <p><strong>Scalar Triple Product (Box Product):</strong> <code>[a b c] = a · (b × c) = det [[a₁,a₂,a₃],[b₁,b₂,b₃],[c₁,c₂,c₃]]</code>.</p>
+    <p><strong>Volume of Parallelepiped:</strong> <code>V = |a · (b × c)|</code>. &nbsp;<strong>Volume of Tetrahedron:</strong> <code>V = (1/6)|a · (b × c)|</code>.</p>
+    <p><strong>Coplanarity Test:</strong> Vectors <code>a, b, c</code> are coplanar iff <code>a · (b × c) = 0</code>.</p>
+  </div>
+  <div class="my-note" lang="my">Vector Product <code>a × b</code> ရဲ့အဖြေက <code>a</code> ရော <code>b</code> ပါ နှစ်ခုစလုံးနဲ့ ထောင့်မှန်ကျတဲ့ <strong>Vector အသစ်</strong> ဖြစ်ပါတယ်။ Scalar Triple Product <code>a · (b × c)</code> ရဲ့ absolute value က Parallelepiped ရဲ့ Volume ဖြစ်ပြီး 0 ဖြစ်ရင် vector ၃ ခုက ပြင်ညီတစ်ခုတည်း (coplanar) မှာ ရှိပါတယ်။</div>
+</section>
+
+
+<section>
+  <h2>Step-by-Step Worked Examples / အဆင့်ဆင့်တွက်ချက်ပြသခြင်း</h2>
+  <p>Study all six Matriculation-grade worked examples from Foundation to Distinction before attempting the self-check practice.</p>
+  <div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 1: Dot Product, Angle &amp; Projections</strong></div><p><strong>Problem:</strong> For a = (1, 2, 2) and b = (2, −1, 2), find a · b, cos θ, the scalar projection of a onto b, and the vector projection proj_b(a).</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Compute magnitudes: |a| = √(1² + 2² + 2²) = 3; |b| = √(2² + (−1)² + 2²) = 3.</li><li>Dot product: a · b = (1)(2) + (2)(−1) + (2)(2) = 2 − 2 + 4 = 4.</li><li>Angle cosine: cos θ = (a · b)/(|a||b|) = 4 / (3 × 3) = 4/9 (θ ≈ 63.6°).</li><li>Scalar projection of a onto b: comp_b(a) = (a · b)/|b| = 4/3.</li><li>Vector projection of a onto b: proj_b(a) = [(a · b)/|b|²] b = (4/9)(2, −1, 2) = (8/9, −4/9, 8/9).</li></ol><p><strong>Final Answer:</strong> a · b = 4; cos θ = 4/9; comp_b(a) = 4/3; proj_b(a) = (8/9, −4/9, 8/9).</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Scalar projection က number (4/3) ဖြစ်ပြီး Vector projection က vector (8/9, −4/9, 8/9) ဖြစ်ပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 2: Cross Product &amp; Unit Normal Vector</strong></div><p><strong>Problem:</strong> Find a × b for a = (1, 2, −1) and b = (2, 0, 1), and find a unit vector perpendicular to both a and b.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Set up the 3×3 determinant for a × b: i(2·1 − (−1)·0) − j(1·1 − (−1)·2) + k(1·0 − 2·2).</li><li>Simplify components: a × b = (2, −3, −4).</li><li>Verify orthogonality: a · (a × b) = 2 − 6 + 4 = 0 ✓; b · (a × b) = 4 + 0 − 4 = 0 ✓.</li><li>Magnitude: |a × b| = √(2² + (−3)² + (−4)²) = √(4 + 9 + 16) = √29.</li><li>Unit normal vector: u = ±(1/√29)(2, −3, −4).</li></ol><p><strong>Final Answer:</strong> a × b = (2, −3, −4); unit normal = ±(2/√29, −3/√29, −4/√29).</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Cross product ရပြီးရင် a နဲ့ b နှစ်ခုလုံးကို dot product တွက်စစ်ကြည့်လို့ 0 ရရင် တွက်တာ 100% မှန်ပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 3: Area of a Triangle &amp; Parallelogram in 3D</strong></div><p><strong>Problem:</strong> Find the area of triangle ABC with vertices A(1, 0, 2), B(3, 1, 2), and C(1, 3, 5).</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Form two adjacent edge vectors from A: AB = B − A = (2, 1, 0) and AC = C − A = (0, 3, 3).</li><li>Compute cross product: AB × AC = (1·3 − 0·3, 0·0 − 2·3, 2·3 − 1·0) = (3, −6, 6).</li><li>Parallelogram area = |AB × AC| = √(3² + (−6)² + 6²) = √(9 + 36 + 36) = √81 = 9.</li><li>Triangle area = ½ |AB × AC| = 9/2 = 4.5 square units.</li></ol><p><strong>Final Answer:</strong> Triangle area = 9/2 square units (parallelogram area = 9).</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Triangle area ရှာတဲ့အခါ 1/2 နဲ့မြှောက်ဖို့ မမေ့ပါနဲ့။ Vertices တွေကို တိုက်ရိုက် cross မလုပ်ဘဲ AB, AC edge vector အရင်ရှာရပါမယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 4: Scalar Triple Product &amp; Volume of a Parallelepiped</strong></div><p><strong>Problem:</strong> Find the volume of the parallelepiped determined by u = (2, 1, 0), v = (1, 3, −1), and w = (0, 2, 4).</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>First compute v × w = (3·4 − (−1)·2, (−1)·0 − 1·4, 1·2 − 3·0) = (14, −4, 2).</li><li>Take dot product with u: u · (v × w) = (2)(14) + (1)(−4) + (0)(2) = 28 − 4 + 0 = 24.</li><li>Volume of parallelepiped: V = |u · (v × w)| = |24| = 24 cubic units.</li><li>(Bonus: The tetrahedron spanned by u, v, w has volume V/6 = 24/6 = 4 cubic units.)</li></ol><p><strong>Final Answer:</strong> 24 cubic units.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Scalar triple product အနုတ်ထွက်ရင် Volume အတွက် absolute value ယူရပါမယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 5: Coplanarity Condition Using Scalar Triple Product</strong></div><p><strong>Problem:</strong> Find the value of λ so that the vectors a = (1, 2, −1), b = (2, λ, 1), and c = (3, 1, 2) are coplanar.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Vectors a, b, c are coplanar iff their scalar triple product a · (b × c) = 0.</li><li>Compute b × c = (2λ − 1, 3 − 4, 2 − 3λ) = (2λ − 1, −1, 2 − 3λ).</li><li>Dot with a = (1, 2, −1): 1(2λ − 1) + 2(−1) + (−1)(2 − 3λ) = 0.</li><li>Expand: 2λ − 1 − 2 − 2 + 3λ = 0 ⇒ 5λ − 5 = 0 ⇒ λ = 1.</li></ol><p><strong>Final Answer:</strong> λ = 1.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Coplanar ဖြစ်တယ်ဆိုတာ Parallelepiped ရဲ့ Volume = 0 (ပြားနေတာ) လို့ မှတ်ထားပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 6: Geometric Vector Proof (Diagonals of a Rhombus)</strong></div><p><strong>Problem:</strong> Use vectors to prove that the diagonals of a rhombus are perpendicular to each other.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Let OABC be a rhombus with adjacent side vectors OA = a and OC = b. Because all sides of a rhombus have equal length, |a| = |b|.</li><li>The two diagonal vectors are OB = a + b and CA = a − b.</li><li>Compute their dot product: OB · CA = (a + b) · (a − b) = a · a − a · b + b · a − b · b.</li><li>Since dot product is commutative (a · b = b · a), this simplifies to |a|² − |b|².</li><li>Because |a| = |b|, we get |a|² − |b|² = 0, so OB · CA = 0.</li><li>Since both diagonals are nonzero, OB ⊥ CA. Thus the diagonals of any rhombus are perpendicular.</li></ol><p><strong>Final Answer:</strong> Proved: (a + b) · (a − b) = |a|² − |b|² = 0 ⇒ diagonals are perpendicular.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Geometric proof တွေမှာ a · b = b · a နဲ့ a · a = |a|² ကို အသုံးချပြီး အတိုဆုံးနဲ့ အရှင်းဆုံး သက်သေပြနိုင်ပါတယ်။</div></details></div>
+</section>
+
+
+<section>
+  <h2>Interactive 3D Vector Calculator (Dot, Cross, Projection &amp; Area)</h2>
+  <p>Enter any two 3D vectors <code>a</code> and <code>b</code> to inspect dot product, angle, projections, cross product, and parallelogram/triangle areas.</p>
+  <div class="ctrl-row">
+    <strong>a:</strong>
+    <label>a₁ <input type="number" id="va1" value="2" step="1" style="width:68px"></label>
+    <label>a₂ <input type="number" id="va2" value="1" step="1" style="width:68px"></label>
+    <label>a₃ <input type="number" id="va3" value="0" step="1" style="width:68px"></label>
+  </div>
+  <div class="ctrl-row">
+    <strong>b:</strong>
+    <label>b₁ <input type="number" id="vb1" value="0" step="1" style="width:68px"></label>
+    <label>b₂ <input type="number" id="vb2" value="3" step="1" style="width:68px"></label>
+    <label>b₃ <input type="number" id="vb3" value="3" step="1" style="width:68px"></label>
+  </div>
+  <output id="v_out" class="formula-box" aria-live="polite"></output>
+</section>
+
+
+
+
+<section>
+  <h2>Common Exam Traps / မှားလေ့ရှိသောအချက်များ</h2>
+  <div class="trap-box">
+    <ul>
+  <li><strong>Confusing dot and cross output types:</strong> <code>a · b</code> is a single number (scalar), whereas <code>a × b</code> is a 3D vector.</li>
+  <li><strong>Sign error in the j-component of cross product:</strong> Remember the alternating cofactor signs <code>+i, −j, +k</code> (or cyclic order <code>a₃b₁ − a₁b₃</code>).</li>
+  <li><strong>Reversing order in cross product:</strong> <code>b × a = −(a × b)</code> — cross product is NOT commutative!</li>
+  <li><strong>Using vertices directly for triangle area:</strong> Always form edge vectors <code>AB = B − A</code> and <code>AC = C − A</code> first, then take <code>½|AB × AC|</code>.</li>
+  <li><strong>Forgetting |b|² in vector projection:</strong> <code>proj_b(a) = [(a · b)/|b|²] b</code>, NOT <code>[(a · b)/|b|] b</code>.</li>
+</ul>
+  </div>
+</section>
+
+<section>
+  <h2>Interactive Self-Check Practice / လေ့ကျင့်ခန်း (12 Questions)</h2>
+  <p>Enter exact integers, decimals, or fractions (e.g., <code>-1/3</code>, <code>32/3</code>, <code>2.5</code>). Full worked solutions appear when you check your answers.</p>
+  <div class="ctrl-row">
+    <label for="level"><strong>Difficulty filter:</strong></label>
+    <select id="level">
+      <option value="All">All Levels (12)</option>
+      <option value="Foundation">Foundation (4)</option>
+      <option value="Mastery">Mastery (4)</option>
+      <option value="Distinction">Distinction (4)</option>
+    </select>
+  </div>
+  <div id="questions"></div>
+  <div class="ctrl-row">
+    <button id="grade" type="button">Check Answers</button>
+    <button id="reveal" type="button" class="sec">Show All Solutions</button>
+    <button id="reset" type="button" class="sec">Reset</button>
+  </div>
+  <output id="score" class="score-box" aria-live="polite"></output>
+</section>
+
+<nav class="bottomnav" aria-label="Adjacent chapters">
+  <a href="Mathematics_Chapter3.html">← Chapter 3</a>
+  <a href="../index.html">Mathematics Home</a>
+  <a href="Mathematics_Chapter5.html">Chapter 5 →</a>
+</nav>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function calc(){
+  const vals=['va1','va2','va3','vb1','vb2','vb3'].map(k=>Number($(k).value));
+  if(!vals.every(Number.isFinite)){$('v_out').textContent='Enter six valid numbers.';return;}
+  const [x,y,z,u,v,w]=vals;
+  const dot=x*u+y*v+z*w;
+  const c=[y*w-z*v,z*u-x*w,x*v-y*u];
+  const ma=Math.hypot(x,y,z), mb=Math.hypot(u,v,w), mc=Math.hypot(...c);
+  const ang=(ma&&mb)?(Math.acos(Math.max(-1,Math.min(1,dot/(ma*mb))))*180/Math.PI).toFixed(2)+'°':'undefined';
+  const comp=mb?(dot/mb).toFixed(3):'undefined';
+  const proj=mb?`(${(dot*u/(mb*mb)).toFixed(2)}, ${(dot*v/(mb*mb)).toFixed(2)}, ${(dot*w/(mb*mb)).toFixed(2)})`:'undefined';
+  $('v_out').innerHTML=`|a| = ${ma.toFixed(3)}, |b| = ${mb.toFixed(3)} &nbsp;|&nbsp; <strong>a · b = ${dot}</strong> &nbsp;|&nbsp; Angle θ = <strong>${ang}</strong><br>`
+    +`<strong>a × b = (${c.join(', ')})</strong> &nbsp;|&nbsp; Parallelogram Area = <strong>${mc.toFixed(3)}</strong> &nbsp;|&nbsp; Triangle Area = <strong>${(mc/2).toFixed(3)}</strong><br>`
+    +`Scalar projection comp<sub>b</sub>(a) = ${comp} &nbsp;|&nbsp; Vector projection proj<sub>b</sub>(a) = ${proj}`;
+}
+['va1','va2','va3','vb1','vb2','vb3'].forEach(k=>$(k).oninput=calc);
+calc();
+})();
+(()=>{
+const Q=[{"tier": "Foundation", "q": "Find the magnitude of vector a = (2, −3, 6).", "ans": "7", "sol": "|a| = √(4 + 9 + 36) = √49 = 7."}, {"tier": "Foundation", "q": "Compute the scalar product (3, −1, 2) · (2, 4, 5).", "ans": "12", "sol": "3(2) + (−1)(4) + 2(5) = 6 − 4 + 10 = 12."}, {"tier": "Foundation", "q": "Find the z-component of (1, 2, 0) × (0, 3, 1).", "ans": "3", "sol": "z-component = a₁b₂ − a₂b₁ = 1(3) − 2(0) = 3."}, {"tier": "Foundation", "q": "Find the angle in degrees between (1, 0, 1) and (1, 0, −1).", "ans": "90", "sol": "Dot product = 1 + 0 − 1 = 0 ⇒ vectors are orthogonal ⇒ θ = 90°."}, {"tier": "Mastery", "q": "Find the scalar projection of a = (4, −1, 2) onto b = (1, 2, 2).", "ans": "2", "sol": "a · b = 4 − 2 + 4 = 6; |b| = √(1 + 4 + 4) = 3. Scalar projection = 6/3 = 2."}, {"tier": "Mastery", "q": "Find k if (2, k, −3) is perpendicular to (3, −2, 4).", "ans": "-3", "sol": "Dot product = 6 − 2k − 12 = 0 ⇒ −2k = 6 ⇒ k = −3."}, {"tier": "Mastery", "q": "Find the area of the parallelogram spanned by a = (2, 1, 0) and b = (0, 3, 3).", "ans": "9", "sol": "a × b = (3, −6, 6); Area = √(9 + 36 + 36) = √81 = 9."}, {"tier": "Mastery", "q": "Find the angle in degrees between a = (1, 1, 0) and b = (0, 1, 1).", "ans": "60", "sol": "a · b = 1, |a| = |b| = √2 ⇒ cos θ = 1/2 ⇒ θ = 60°."}, {"tier": "Distinction", "q": "Find the area of triangle ABC with A(1, 0, 0), B(5, 0, 0), C(1, 3, 4).", "ans": "10", "sol": "AB = (4, 0, 0), AC = (0, 3, 4); AB × AC = (0, −16, 12); |AB × AC| = 20; Triangle area = 20/2 = 10."}, {"tier": "Distinction", "q": "Find the volume of the parallelepiped spanned by (2, 0, 1), (1, 3, 0), and (0, 1, 2).", "ans": "13", "sol": "det = 2(6 − 0) − 0 + 1(1 − 0) = 12 + 1 = 13 cubic units."}, {"tier": "Distinction", "q": "Find λ if vectors (1, 2, −1), (2, λ, 1), and (3, 1, 2) are coplanar.", "ans": "1", "sol": "Scalar triple product = 5λ − 5 = 0 ⇒ λ = 1."}, {"tier": "Distinction", "q": "If |a| = 3, |b| = 4, and a · b = 6, find |a + b|².", "ans": "37", "sol": "|a + b|² = |a|² + 2(a · b) + |b|² = 9 + 12 + 16 = 37."}];
+const $=id=>document.getElementById(id);
+function parseNum(s){
+  s=String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'');
+  if(!s)return NaN;
+  const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  const parts=s.split('/');
+  if(parts.length===2&&re.test(parts[0])&&re.test(parts[1])){
+    const den=Number(parts[1]);
+    return den!==0?Number(parts[0])/den:NaN;
+  }
+  return parts.length===1&&re.test(s)?Number(s):NaN;
+}
+function normText(s){
+  return String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'').toLowerCase();
+}
+function isMatch(userVal,ans){
+  const u=normText(userVal);
+  if(!u)return false;
+  const accepted=Array.isArray(ans)?ans:[ans];
+  for(const k of accepted){
+    if(u===normText(k))return true;
+    const un=parseNum(userVal),kn=parseNum(k);
+    if(Number.isFinite(un)&&Number.isFinite(kn)){
+      const tol=Math.max(1e-4,1e-6*Math.abs(kn));
+      if(Math.abs(un-kn)<=tol)return true;
+    }
+  }
+  return false;
+}
+function badgeClass(t){return t==='Foundation'?'badge-f':t==='Mastery'?'badge-m':'badge-d';}
+function render(){
+  const lvl=$('level').value;
+  $('questions').replaceChildren();
+  Q.forEach((q,i)=>{
+    if(lvl!=='All'&&lvl!==q.tier)return;
+    const art=document.createElement('div');
+    art.className='q-item';
+    const lbl=document.createElement('label');
+    lbl.setAttribute('for','q'+i);
+    lbl.innerHTML=`<span class="badge ${badgeClass(q.tier)}">${q.tier}</span> Q${i+1}. ${q.q}`;
+    const inp=document.createElement('input');
+    inp.id='q'+i;
+    inp.type='text';
+    inp.autocomplete='off';
+    inp.placeholder=q.placeholder||'Enter integer, decimal, or fraction (e.g. 3/2)';
+    const out=document.createElement('output');
+    out.id='f'+i;
+    art.append(lbl,inp,out);
+    $('questions').append(art);
+  });
+  $('score').textContent='';
+}
+$('grade').onclick=()=>{
+  let okCount=0,total=0;
+  Q.forEach((q,i)=>{
+    const inp=$('q'+i);
+    if(!inp)return;
+    total++;
+    const ok=isMatch(inp.value,q.ans);
+    if(ok)okCount++;
+    const fb=$('f'+i);
+    fb.className='q-fb '+(ok?'ok':'err');
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>${ok?'Correct / မှန်သည်':'Review / ပြန်လေ့လာပါ'}</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+  const pct=total?Math.round((okCount/total)*100):0;
+  $('score').textContent=`Score: ${okCount} / ${total} (${pct}%)`;
+};
+$('reveal').onclick=()=>{
+  Q.forEach((q,i)=>{
+    const fb=$('f'+i);
+    if(!fb)return;
+    fb.className='q-fb info';
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>Worked Solution</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+};
+$('level').onchange=render;
+$('reset').onclick=render;
+render();
+})();
+</script>
+</body>
+</html>

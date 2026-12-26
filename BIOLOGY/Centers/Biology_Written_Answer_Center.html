@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biology Written Answer Center</title>
+<style>
+body{font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Myanmar','Myanmar Text',sans-serif;background:#eef5f2;color:#17352c;margin:0}
+main{max-width:880px;margin:auto;padding:18px}
+section{background:white;border-radius:14px;padding:20px;margin:16px 0;border:1px solid #d4e4de}
+button,select,input,textarea{font:inherit;padding:10px;border:1px solid #a5bdb4;border-radius:8px}
+button{background:#176c57;color:white;cursor:pointer;margin:4px 4px 4px 0;border-color:#176c57;font-weight:600}
+button:hover:not(:disabled){background:#125645}
+textarea{width:100%;box-sizing:border-box;min-height:150px}
+a{color:#176c57}
+label{display:block;margin:8px 0}
+small{color:#48675e}
+button:disabled{opacity:.4;cursor:not-allowed}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
+.controls select,.controls input{width:100%;box-sizing:border-box}
+.badge{display:inline-block;background:#e3f4ee;color:#0f513f;border:1px solid #b5dcd0;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;margin-left:8px;vertical-align:middle}
+.badge-official{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.model-box{background:#f7fbf9;border:1px solid #cce2da;border-radius:12px;padding:16px;margin-top:14px}
+.answer-text{white-space:pre-line;margin:10px 0 14px;color:#132d25}
+.checklist-box{background:#ffffff;border:1px solid #d5e6df;border-radius:10px;padding:12px 14px;margin:12px 0}
+.checklist-hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.checklist-hdr strong{color:#0f513f;font-size:14.5px}
+.checklist-score{font-size:13px;font-weight:700;color:#176c57;background:#e6f5ef;padding:2px 10px;border-radius:999px}
+.check-item{display:flex;align-items:flex-start;gap:9px;margin:6px 0;font-size:14.5px;cursor:pointer}
+.check-item input{margin-top:4px;width:auto;padding:0;accent-color:#176c57}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<main>
+  <a href="../index.html">← Biology home</a>
+  <h1>Written Answer Center</h1>
+  <p>မေးခွန်းကို အရင်ဖတ်ပြီး English လို ကိုယ်တိုင်ဖြေပါ။ ပြီးမှ model answer နှင့် exam marking-point checklist ဖြင့် တိုက်စစ်ပါ။</p>
+  <p><small>71 model written answers (55 chapter core prompts + 16 Official 2025–2026 Section B 5-mark &amp; 10-mark answers with marking checklists) aligned with Grade 12 Myanmar Biology Chapters 1–6.</small></p>
+  <section>
+    <div class="controls">
+      <label>Question Set
+        <select id="setFilter">
+          <option value="all">All questions (71)</option>
+          <option value="official">2025–2026 Official Section B (16)</option>
+          <option value="core">Chapter Core Prompts (55)</option>
+        </select>
+      </label>
+      <label>Chapter
+        <select id="chapter"><option value="0">All chapters</option></select>
+      </label>
+      <label>Search
+        <input id="search" placeholder="Find a question or topic">
+      </label>
+    </div>
+    <p id="progress" style="margin:10px 0 0;font-weight:600;color:#176c57"></p>
+  </section>
+  <section id="work">
+    <div><small id="meta"></small><span id="badge" class="badge badge-official" hidden></span></div>
+    <h2 id="question"></h2>
+    <label>Your answer<textarea id="response" placeholder="Write your structured English answer here..."></textarea></label>
+    <button id="reveal">Reveal model answer &amp; marking checklist</button>
+    <div id="model" class="model-box" hidden>
+      <h3 style="margin-top:0">Model answer / key points</h3>
+      <div id="answer" class="answer-text"></div>
+      <div id="checklistWrap" class="checklist-box" hidden>
+        <div class="checklist-hdr">
+          <strong>Exam Marking-Point Checklist</strong>
+          <span id="checklistScore" class="checklist-score"></span>
+        </div>
+        <div id="checklistHost"></div>
+      </div>
+      <p><small>အဓိကအချက်တွေ ပါဝင်လား၊ scientific terms မှန်လား၊ မေးထားတာကို ဖြေထားလား စစ်ပါ။</small></p>
+      <label>Self-assessment
+        <select id="rating">
+          <option value="">Not assessed</option>
+          <option value="practice">Need more practice</option>
+          <option value="partial">Partly correct</option>
+          <option value="ready">Confident</option>
+        </select>
+      </label>
+    </div>
+    <p><a id="lesson">Review chapter lesson</a></p>
+    <button id="prev">Previous</button>
+    <button id="next">Next</button>
+  </section>
+  <p id="empty" hidden>No matching questions.</p>
+</main>
+<script>
+const data = [
+  {
+    "ch": 1,
+    "q": "Explain gene expression. (2 practice marks)",
+    "a": "DNA sequence is transcribed into RNA; mRNA is translated into protein. Some functional RNAs are not translated."
+  },
+  {
+    "ch": 1,
+    "q": "Explain hydroponic culture. (8 practice marks)",
+    "a": "Soil-free cultivation; mineral nutrient solution; optional inert root support; reduced water use; examples include lettuce and tomatoes."
+  },
+  {
+    "ch": 1,
+    "q": "Describe economic value of livestock. (8 practice marks)",
+    "a": "Meat, dairy, fibre, fertilizer, labour, land management, breeding, sports and pets."
+  },
+  {
+    "ch": 1,
+    "q": "Explain integrated fish farming. (2 practice marks)",
+    "a": "Fish production is linked with crop or livestock production; byproducts or wastes from one subsystem become useful inputs for another."
+  },
+  {
+    "ch": 1,
+    "q": "Describe uses of wool. (2 practice marks)",
+    "a": "Clothing, blankets, carpets, insulation, upholstery and industrial applications."
+  },
+  {
+    "ch": 1,
+    "q": "Compare positive and negative feedback. (4 practice marks)",
+    "a": "Positive feedback accelerates production; negative feedback slows it as output accumulates."
+  },
+  {
+    "ch": 2,
+    "q": "Compare DNA and RNA.",
+    "a": "DNA: deoxyribose, thymine, usually double stranded. RNA: ribose, uracil, usually single stranded."
+  },
+  {
+    "ch": 2,
+    "q": "Explain semiconservative replication.",
+    "a": "Each daughter DNA molecule contains one parental strand and one newly synthesized strand."
+  },
+  {
+    "ch": 2,
+    "q": "Explain transcription and translation.",
+    "a": "Transcription makes RNA from DNA; translation uses mRNA codons to assemble a polypeptide at a ribosome."
+  },
+  {
+    "ch": 2,
+    "q": "Describe mRNA modification.",
+    "a": "5′ cap, poly-A tail, removal of introns and joining of exons."
+  },
+  {
+    "ch": 2,
+    "q": "Explain the significance of Golden Rice.",
+    "a": "Beta-carotene in the grain is a precursor of vitamin A."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.1 Structure of transport tissues",
+    "a": "Xylem carries water and mineral ions; phloem transports organic solutes. Sieve tubes are living cells associated with companion cells."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.2 Movement of water in a plant",
+    "a": "Water moves through cell walls in the apoplastic pathway and through connected cytoplasm in the symplastic pathway. The Casparian strip blocks apoplastic movement at the endodermis."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.3 Transpiration",
+    "a": "Water evaporates from mesophyll cells and diffuses out through stomata. Cohesion and adhesion help maintain the water column. High humidity reduces the water vapour gradient."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.4 Translocation",
+    "a": "Sucrose moves through phloem from a source to a sink. Loading sugar lowers water potential, drawing water in and generating pressure."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.5 Transport system in animals",
+    "a": "Large multicellular animals require mass transport because diffusion alone cannot supply distant cells rapidly enough."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.6 Circulatory system",
+    "a": "Open circulation bathes tissues in circulating fluid; closed circulation keeps blood within vessels. Double circulation passes through the heart twice per complete circuit."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.7.1 Structure of the heart",
+    "a": "The right side pumps blood to the lungs; the left side pumps to the body. Valves prevent backflow. The left ventricle has a thicker muscular wall."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.7.2 Blood vessels",
+    "a": "Arteries carry blood away from the heart; veins return blood. Thin capillary walls permit exchange."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.7.3 Components of blood",
+    "a": "Plasma transports dissolved substances; erythrocytes carry oxygen; leucocytes defend the body; platelets assist clotting."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.7.4 Clotting of blood",
+    "a": "Thrombin converts fibrinogen into fibrin. Fibrin forms a mesh that traps blood cells."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.7.5–3.7.6 Cardiac cycle and control",
+    "a": "Atrial systole, ventricular systole and diastole coordinate pumping. The sinoatrial node initiates electrical impulses."
+  },
+  {
+    "ch": 3,
+    "q": "Explain: 3.8 Lymphatic system",
+    "a": "Lymphatic vessels collect excess tissue fluid and return it to the bloodstream. Lymph nodes help immune defence."
+  },
+  {
+    "ch": 4,
+    "q": "Explain: 4.1.1 Disease causing factors",
+    "a": "Biotic factors include pathogens; abiotic factors include unfavourable environmental conditions."
+  },
+  {
+    "ch": 4,
+    "q": "Explain: 4.1.2 Signs and symptoms of diseases",
+    "a": "Signs are observable evidence of a pathogen; symptoms are changes in the affected plant, such as wilting or chlorosis."
+  },
+  {
+    "ch": 4,
+    "q": "Explain: 4.1.3 Types of pathogens",
+    "a": "Plant pathogens include fungi, bacteria, viruses and nematodes. The textbook illustrates rust, citrus canker, mosaic disease and root-knot disease."
+  },
+  {
+    "ch": 4,
+    "q": "Explain: 4.1.4 Control of plant diseases",
+    "a": "Biological, physical and chemical control methods reduce plant disease."
+  },
+  {
+    "ch": 4,
+    "q": "Explain: 4.2.1 Non-infectious diseases",
+    "a": "Cardiovascular diseases affect the heart and blood vessels. Atherosclerosis narrows arteries through plaque accumulation. Risk factors may be modifiable or non-modifiable."
+  },
+  {
+    "ch": 4,
+    "q": "Explain: 4.2.2 Infectious diseases: malaria",
+    "a": "Malaria is caused by Plasmodium and transmitted by infected female Anopheles mosquitoes. The parasite passes through liver and red blood cell stages. Prevention includes reducing mosquito bites and breeding sites."
+  },
+  {
+    "ch": 5,
+    "q": "What is a tropism?",
+    "a": "A directional growth response to a stimulus."
+  },
+  {
+    "ch": 5,
+    "q": "Name the three phases of growth.",
+    "a": "Meristematic, elongation and maturation."
+  },
+  {
+    "ch": 5,
+    "q": "Which regulator promotes fruit ripening?",
+    "a": "Ethylene."
+  },
+  {
+    "ch": 5,
+    "q": "What distinguishes dormancy from seed death?",
+    "a": "A dormant seed remains viable."
+  },
+  {
+    "ch": 5,
+    "q": "Where are cotyledons in hypogeal germination?",
+    "a": "Below the soil."
+  },
+  {
+    "ch": 5,
+    "q": "Which plants flower regardless of day length?",
+    "a": "Day-neutral plants."
+  },
+  {
+    "ch": 5,
+    "q": "What environmental factor regulates photomorphogenesis?",
+    "a": "Light."
+  },
+  {
+    "ch": 5,
+    "q": "Name the two components of the CNS.",
+    "a": "Brain and spinal cord."
+  },
+  {
+    "ch": 5,
+    "q": "Which neuron carries impulses from receptors toward the CNS?",
+    "a": "Sensory neuron."
+  },
+  {
+    "ch": 5,
+    "q": "What carries a signal across a chemical synapse?",
+    "a": "Neurotransmitters."
+  },
+  {
+    "ch": 5,
+    "q": "Which structure controls pupil size?",
+    "a": "Iris."
+  },
+  {
+    "ch": 5,
+    "q": "Which hormone lowers blood glucose?",
+    "a": "Insulin."
+  },
+  {
+    "ch": 6,
+    "q": "1. Explain Levels of Biodiversity.",
+    "a": "Ecosystem diversity concerns variation among habitats and ecological communities. Species diversity includes species richness (number of species) and relative abundance. Genetic diversity is variation in genetic information within a species."
+  },
+  {
+    "ch": 6,
+    "q": "2. Explain Importance of Biodiversity.",
+    "a": "Biodiversity supports ecosystem productivity, nutrient cycling, soil formation, freshwater protection, climate stability, food and medicines."
+  },
+  {
+    "ch": 6,
+    "q": "3. Explain Forest Diversity.",
+    "a": "Myanmar has diverse habitats from tropical coral reefs to alpine habitats. Forests store carbon, stabilize soil and regulate water flow. The textbook lists mixed deciduous forest as the largest forest type by share (38%)."
+  },
+  {
+    "ch": 6,
+    "q": "4. Explain Endangered Species.",
+    "a": "The textbook uses the IUCN Red Data Book to introduce threatened species. Examples listed include Asian elephant, Eld’s deer, Irrawaddy dolphin, green peafowl and Burmese star tortoise. Black orchid is a plant example."
+  },
+  {
+    "ch": 6,
+    "q": "5. Explain Habitat Destruction.",
+    "a": "Land-use change, deforestation, dams, mining and pollution can destroy or fragment habitats. Fragmentation divides a habitat into smaller areas. Agricultural expansion and replacement of local crop varieties threaten agrobiodiversity."
+  },
+  {
+    "ch": 6,
+    "q": "6. Explain Invasive Alien Species.",
+    "a": "Introduced species can threaten native species. The textbook illustrates water hyacinth and golden apple snails. Introductions may be intentional or accidental."
+  },
+  {
+    "ch": 6,
+    "q": "7. Explain Genetic Pollution.",
+    "a": "The textbook discusses loss of wild plant genetic identity through gene transfer from crop plants, including concerns about gene flow from genetically engineered crops."
+  },
+  {
+    "ch": 6,
+    "q": "8. Explain Overexploitation.",
+    "a": "Overharvesting removes resources faster than they can recover. Examples include overfishing, overlogging and overhunting."
+  },
+  {
+    "ch": 6,
+    "q": "9. Explain Climate Change.",
+    "a": "Changes in climate alter habitats and species distributions. Rising ocean temperatures and shrinking Arctic sea ice affect marine biodiversity."
+  },
+  {
+    "ch": 6,
+    "q": "10. Explain Human Overpopulation.",
+    "a": "Population growth increases demand for land, food, water and energy, placing pressure on ecosystems and increasing pollution."
+  },
+  {
+    "ch": 6,
+    "q": "11. Explain Wildlife Trade.",
+    "a": "Wildlife trade includes live organisms and products. Illegal trade threatens species and can increase risks of zoonotic disease transmission. Pangolins are a textbook example; CITES is discussed as a protection measure."
+  },
+  {
+    "ch": 6,
+    "q": "12. Explain Reasons for Conservation.",
+    "a": "Narrowly utilitarian reasons concern useful products; broadly utilitarian reasons concern ecosystem services; ethical utilitarian reasons recognize the intrinsic value of living species."
+  },
+  {
+    "ch": 6,
+    "q": "13. Explain Conservation Methods.",
+    "a": "In situ conservation protects species in natural habitats. Ex situ conservation protects them outside natural habitats through captive breeding, seed banks and botanical gardens. Seed storage preserves plant genetic resources; captive breeding may support reintroduction but has costs and limitations."
+  },
+  {
+    "ch": 6,
+    "q": "14. Explain Protected Areas in Myanmar.",
+    "a": "Textbook categories: scientific reserve, national park, marine national park, nature reserve, wildlife sanctuary and community forest. Examples include Tanintharyi Nature Reserve, Natma Taung National Park, Lampi Island Marine National Park, Popa Mountain Park and Chatthin Wildlife Sanctuary."
+  },
+  {
+    "ch": 1,
+    "official": true,
+    "marks": 5,
+    "badge": "2025–2026 Official Section B · 5 Marks",
+    "q": "Describe the botanical features, cultivation, and agricultural importance of jute and cotton fibres in Myanmar. (5 marks)",
+    "a": "Plant fibres are mostly elongated, thick-walled sclerenchymatous cells that provide strength and flexibility. Two major natural fibre crops in Myanmar agriculture are cotton and jute:\n\n1. Cotton (Gossypium spp.):\n• Fibre type & properties: A surface (seed-coat epidermal) fibre composed almost entirely of pure cellulose. It is soft, lightweight, breathable, and absorbs moisture well.\n• Cultivation & uses in Myanmar: Cultivated mainly as a vital cash crop in Myanmar’s warm central Dry Zone (such as Sagaing, Mandalay, and Magway regions). Used primarily to manufacture breathable summer clothing, textiles, medical gauze/bandages, while cottonseed provides edible oil and livestock feed cake.\n\n2. Jute (Corchorus spp.):\n• Fibre type & properties: A bast (stem/phloem) fibre strengthened by both cellulose and lignin, making it long, coarse, durable, and biodegradable (often called the \"golden fibre\").\n• Cultivation & uses in Myanmar: Grown in warm, humid monsoon lowlands with alluvial soils (such as Ayeyarwady and Bago regions). Widely used to produce gunny sacks for storing and transporting rice and pulses, heavy ropes, twine, matting, and eco-friendly packaging.\n\n3. Agricultural & Economic Value:\nBoth crops generate rural employment, supply domestic textile and agricultural packaging industries, earn export income, and provide renewable, biodegradable alternatives to synthetic plastics.",
+    "checklist": [
+      "Identifies plant fibres as thick-walled sclerenchymatous cells and names Cotton (Gossypium spp.) & Jute (Corchorus spp.).",
+      "Describes cotton as a seed-coat (surface) pure-cellulose fibre grown in Myanmar’s Dry Zone for breathable summer textiles/medical cotton.",
+      "Describes jute as a stem/bast fibre (cellulose + lignin) grown in humid monsoon lowlands for gunny sacks, ropes, and packaging.",
+      "Notes useful by-products or applications (e.g., cottonseed oil/cake, rice/pulse storage sacks).",
+      "Highlights rural livelihood, industrial, and biodegradable sustainability value in Myanmar agriculture."
+    ]
+  },
+  {
+    "ch": 1,
+    "official": true,
+    "marks": 5,
+    "badge": "2025–2026 Official Section B · 5 Marks",
+    "q": "Explain the cultivation requirements, main farming steps, and economic importance of rice (Oryza sativa) in Myanmar agriculture. (5 marks)",
+    "a": "Rice (Oryza sativa, family Poaceae) is the single most important staple cereal crop in Myanmar and across Asia.\n\n1. Climatic & Soil Requirements:\n• Thrives in warm tropical monsoon climates with high rainfall or reliable irrigation.\n• Grows best in fertile alluvial and clay-loam soils that retain standing water in bunded paddy fields (e.g., Ayeyarwady Delta, Bago, Yangon, and irrigated river valleys).\n\n2. Key Cultivation Stages:\n• Nursery & land preparation: Healthy seeds are germinated in prepared seedbeds while main paddy fields are ploughed, puddled, and levelled.\n• Planting & field care: Young seedlings are transplanted into flooded paddies (or direct-seeded), followed by careful water level control, fertilization, weeding, and pest/disease management.\n• Harvesting & processing: Mature golden panicles are harvested, threshed, dried, and milled into white or brown rice.\n\n3. Nutritional & Economic Importance:\n• Food security: Supplies the primary daily carbohydrate energy for Myanmar’s population and more than half of the world’s people.\n• Economic backbone: Employs millions of rural farming families and serves as a major agricultural export commodity.\n• Valuable by-products: Rice bran yields cooking oil and nutritious livestock feed; rice straw provides cattle fodder and mulch; rice husks are used as biofuel and poultry bedding.",
+    "checklist": [
+      "States the botanical name Oryza sativa (cereal grass crop) and its status as Myanmar’s staple food.",
+      "Specifies warm tropical monsoon climate, abundant water/irrigation, and water-retentive alluvial/clayey soils.",
+      "Outlines key cultivation steps (nursery/seedling raising, ploughing/puddling, transplanting, field care, harvesting & milling).",
+      "Explains national food security, rural employment, and export revenue importance.",
+      "Mentions useful agricultural by-products (rice bran oil/feed, straw fodder, husk fuel)."
+    ]
+  },
+  {
+    "ch": 1,
+    "official": true,
+    "marks": 5,
+    "badge": "2026 Official Exam · Section B · 5 Marks",
+    "q": "Discuss the biomedical roles of medicinal leeches and spider silk as animal-based therapeutic resources. (No diagram required) (5 marks)",
+    "a": "Animals provide unique bioactive compounds and structural biomaterials used in modern medicine and pharmacognosy (zootherapy). Two remarkable textbook examples are medicinal leeches and spider silk:\n\n1. Medicinal Leeches (Hirudo medicinalis):\n• Active bioactive compound: Leech saliva contains hirudin, a potent natural anticoagulant that prevents blood clot formation, together with vasodilators (widening small vessels) and mild local anaesthetics.\n• Clinical applications: Used in modern reconstructive and microsurgery—such as reattaching severed fingers, ears, or delicate skin flaps—where arteries supply blood faster than damaged veins can drain it. By painlessly drawing off pooled blood and releasing hirudin, leeches relieve venous congestion and keep capillary circulation open until new veins heal.\n\n2. Spider Silk:\n• Material properties: A natural protein fibre combining extraordinary tensile strength (stronger than steel weight-for-weight), high elasticity, lightweight structure, biodegradability, and high biocompatibility (triggering minimal immune rejection).\n• Biomedical applications: Used in clinical research and specialized medical applications including ultra-fine surgical sutures (for delicate eye, nerve, and vascular microsurgery), artificial ligaments and tendons, wound dressings, and biocompatible scaffolds for tissue regeneration.\n\n3. Modern Biotechnology Link:\nBecause harvesting large quantities directly from wild animals is impractical, recombinant DNA technology is also used to manufacture sterile recombinant hirudin and synthetic spider silk proteins safely and sustainably.",
+    "checklist": [
+      "Explains that medicinal leeches (Hirudo medicinalis) secrete hirudin, a powerful natural anticoagulant (plus vasodilators/anaesthetics).",
+      "Describes clinical use of leeches in microsurgery/reconstructive surgery to relieve venous congestion and maintain blood flow in reattached tissues.",
+      "Identifies spider silk as a protein biomaterial with high tensile strength, elasticity, biodegradability, and biocompatibility.",
+      "Gives specific biomedical applications of spider silk (ultra-fine surgical sutures, artificial tendons/ligaments, tissue scaffolds/wound dressings).",
+      "Written clearly in structured prose without relying on a diagram (optional bonus: notes recombinant production for sterile supply)."
+    ]
+  },
+  {
+    "ch": 2,
+    "official": true,
+    "marks": 5,
+    "badge": "2025 Official Exam · Section B · 5 Marks",
+    "q": "Explain the proofreading role of DNA polymerase and the DNA mismatch repair enzyme mechanism during DNA replication. (5 marks)",
+    "a": "Maintaining extraordinary accuracy during DNA replication (reducing final errors to roughly 1 in 10⁹–10¹⁰ base pairs) is essential to prevent harmful mutations. Cells achieve this through two sequential error-correction systems:\n\n1. Proofreading by DNA Polymerase (During Replication):\n• As DNA polymerase adds nucleotides in the 5′→3′ direction, it immediately verifies whether each newly added base pairs accurately with the template strand (A–T, C–G).\n• If a mismatched nucleotide is inserted, DNA polymerase stalls, uses its built-in 3′→5′ exonuclease activity to excise the incorrect nucleotide, replaces it with the correct complementary nucleotide, and resumes synthesis.\n\n2. Post-Replication DNA Mismatch Repair (MMR) Mechanism:\nOccasional mispaired bases that escape initial proofreading distort the DNA double helix and are fixed immediately after replication by mismatch repair enzymes in four steps:\n• Recognition: A mismatch repair enzyme complex detects the structural bulge caused by a non-complementary base pair and distinguishes the newly synthesized daughter strand from the original parental template strand.\n• Excision: Endonuclease and exonuclease enzymes cut the sugar-phosphate backbone and remove a short stretch of the new strand containing the mismatched nucleotide.\n• Resynthesis: DNA polymerase fills the resulting gap with the correct complementary nucleotides using the undamaged parental strand as a template.\n• Sealing: DNA ligase catalyzes the final phosphodiester bond to seal the nick in the sugar-phosphate backbone, restoring an intact double helix.",
+    "checklist": [
+      "Explains why error correction is required to preserve genetic fidelity and prevent mutations.",
+      "Describes proofreading by DNA polymerase using its 3′→5′ exonuclease activity during synthesis.",
+      "Describes mismatch recognition of helical distortion and identification of the newly synthesized strand.",
+      "Describes excision of the mismatched segment by nuclease enzymes.",
+      "Names DNA polymerase (gap resynthesis) and DNA ligase (sealing the phosphodiester nick) to complete repair."
+    ]
+  },
+  {
+    "ch": 2,
+    "official": true,
+    "marks": 10,
+    "badge": "2025 & 2026 Official Exams · Section B · 10 Marks",
+    "q": "Give a complete, structured account of the three stages of translation (Initiation, Elongation, and Termination) in polypeptide synthesis. (No diagram required) (10 marks)",
+    "a": "Translation is the cytoplasmic process by which a ribosome decodes the 5′→3′ sequence of codons on mature messenger RNA (mRNA) to assemble a specific sequence of amino acids into a polypeptide chain. It requires mRNA, aminoacyl-tRNA molecules (each bearing a 3-base anticodon and its matching amino acid), ribosomes (containing A [aminoacyl], P [peptidyl], and E [exit] binding sites), enzymes, and energy (GTP/ATP).\n\n1. Initiation:\n• The small ribosomal subunit binds near the 5′ end of the mature mRNA and scans downstream until it locates the universal start codon AUG.\n• An initiator tRNA carrying the amino acid methionine—bearing the complementary anticodon UAC—hydrogen-bonds to the AUG start codon.\n• The large ribosomal subunit then attaches to complete the functional translation initiation complex, positioning the initiator tRNA inside the P-site while leaving the adjacent A-site empty and ready for the second mRNA codon.\n\n2. Elongation (Repeating 3-Step Cycle):\nAmino acids are added sequentially from the N-terminus to the C-terminus through three repeating sub-steps:\n• (a) Codon recognition: A charged aminoacyl-tRNA whose anticodon is complementary to the mRNA codon exposed in the A-site enters and base-pairs at the A-site (requiring GTP).\n• (b) Peptide bond formation: Peptidyl transferase activity in the large ribosomal subunit catalyzes the formation of a covalent peptide bond between the amino acid (or growing polypeptide) attached to the P-site tRNA and the newly arrived amino acid in the A-site. As a result, the growing polypeptide chain transfers onto the A-site tRNA.\n• (c) Translocation: The ribosome shifts exactly one codon (three nucleotides) along the mRNA in the 5′→3′ direction. The tRNA holding the lengthened polypeptide moves from the A-site into the P-site, the now-uncharged tRNA from the P-site moves into the E-site and exits into the cytoplasm to be recharged, and a fresh mRNA codon is exposed in the A-site for the next cycle.\n\n3. Termination:\n• Elongation continues until one of the three stop (nonsense) codons—UAA, UAG, or UGA—enters the ribosomal A-site.\n• Because no tRNA carries an anticodon complementary to stop codons, a specialized protein called a release factor binds directly to the A-site instead.\n• Binding of the release factor stimulates hydrolysis of the bond linking the completed polypeptide to the tRNA in the P-site, releasing the finished polypeptide chain to fold into its functional 3D protein structure.\n• Finally, the translation complex disassembles into the mRNA strand, free tRNA, release factor, and separate small and large ribosomal subunits, ready for another round of translation.",
+    "checklist": [
+      "Defines translation accurately (mRNA decoded 5′→3′ at ribosomes into a polypeptide) and lists key components (mRNA, tRNA, ribosomes, A/P/E sites).",
+      "Initiation: small ribosomal subunit binds mRNA and locates start codon AUG.",
+      "Initiation: initiator tRNA (anticodon UAC carrying methionine) pairs with AUG.",
+      "Initiation: large ribosomal subunit joins with initiator tRNA in the P-site and empty A-site.",
+      "Elongation step 1: complementary aminoacyl-tRNA binds the exposed codon in the A-site (codon recognition).",
+      "Elongation step 2: peptide bond forms between P-site chain and A-site amino acid (peptidyl transferase), transferring chain to A-site tRNA.",
+      "Elongation step 3: ribosome translocates one codon (3 bases) 5′→3′; peptidyl-tRNA shifts A→P and empty tRNA exits via E-site.",
+      "Termination: stops when a stop codon (UAA, UAG, or UGA) reaches the A-site.",
+      "Termination: release factor protein binds the A-site (no tRNA binds) and hydrolyzes/releases the completed polypeptide.",
+      "Termination: ribosomal subunits, mRNA, and tRNA dissociate cleanly (written without diagram)."
+    ]
+  },
+  {
+    "ch": 2,
+    "official": true,
+    "marks": 5,
+    "badge": "2025–2026 Official Section B · 5 Marks",
+    "q": "State and explain three key characteristics of the genetic code, and specify the functions of start and stop codons. (5 marks)",
+    "a": "The genetic code is the biological rulebook translating 3-base mRNA sequences (codons) into the 20 amino acids of proteins. With 4 RNA bases (A, U, C, G), there are 4³ = 64 possible codons (61 sense codons and 3 stop codons).\n\n1. Three Key Characteristics:\n• Triplet, Non-overlapping, and Commaless: Three consecutive mRNA nucleotides form one codon read sequentially in the 5′→3′ direction without gaps (\"commas\") and without any single base being shared between adjacent codons.\n• Degenerate (Redundant) yet Unambiguous: Most amino acids are specified by more than one codon (e.g., proline is coded by CCU, CCC, CCA, and CCG), which buffers organisms against harmful point mutations. However, the code is unambiguous because each individual sense codon specifies only one unique amino acid.\n• Nearly Universal: Virtually all living organisms—from bacteria and plants to humans—interpret the same codons as the exact same amino acids. This universality allows recombinant genes (such as human insulin genes in bacteria) to be expressed across species.\n\n2. Start Codon:\n• AUG acts as the universal initiation codon; it sets the correct reading frame, signals the ribosome where to begin translation, and codes for the amino acid methionine (Met).\n\n3. Stop (Nonsense / Termination) Codons:\n• UAA, UAG, and UGA do not specify any amino acid; when any of these reaches the ribosomal A-site, a release factor binds and terminates polypeptide synthesis.",
+    "checklist": [
+      "States that 3 bases form a triplet codon (64 total: 61 sense + 3 stop) and explains non-overlapping/commaless reading.",
+      "Explains degeneracy (multiple codons per amino acid, buffering mutations) alongside unambiguity (one codon = one amino acid).",
+      "Explains near-universality across living organisms (enabling cross-species genetic engineering).",
+      "Identifies AUG as the start codon initiating translation and coding for methionine.",
+      "Names all three stop codons (UAA, UAG, UGA) and explains their role in terminating translation."
+    ]
+  },
+  {
+    "ch": 3,
+    "official": true,
+    "marks": 10,
+    "badge": "2025–2026 Official Section B · 10 Marks",
+    "q": "Explain how water moves across root tissues via the apoplast, symplast, and transmembrane pathways, and state five biological benefits of transpiration in plants. (10 marks)",
+    "a": "Part A: Lateral Movement of Water Across the Root\nSoil water enters root hair cells by osmosis down a water potential gradient (from higher water potential in dilute soil solution to lower water potential in concentrated vacuolar sap). Water then travels across the root cortex to the central xylem cylinder through three pathways:\n\n1. Apoplast Pathway (Non-living Route):\n• Water moves rapidly by mass flow and diffusion through the continuous meshwork of permeable cellulose cell walls and intercellular spaces without crossing any plasma membranes.\n• This pathway offers the least resistance across the cortex.\n\n2. Symplast Pathway (Living Cytoplasmic Route):\n• Water enters the living protoplast across the plasma membrane and moves from cell to cell through the continuous cytoplasm connected by microscopic cytoplasmic channels called plasmodesmata.\n\n3. Transmembrane Pathway (Cell-to-Cell Across Membranes):\n• Water passes repeatedly out of one cell, across the cell wall and selectively permeable plasma membrane (often aided by aquaporin water channels), into the cytoplasm and vacuole (across the tonoplast) of the adjacent cell.\n\n4. Regulation at the Endodermis (Casparian Strip):\n• At the innermost cortical layer (endodermis), radial and transverse cell walls contain a waterproof waxy suberin band called the Casparian strip.\n• This barrier completely blocks the apoplast pathway, forcing all water and dissolved mineral ions to cross selectively permeable endodermal plasma membranes (symplast/transmembrane routes). The plant can therefore filter out toxins and selectively regulate mineral entry before water moves into the xylem vessels.\n\nPart B: Five Biological Benefits of Transpiration\n1. Transpiration Pull (Ascent of Sap): Evaporation from spongy mesophyll walls generates negative tension that pulls unbroken water columns (via cohesion and adhesion) from roots to the tallest leaves.\n2. Mineral Ion Transport: The continuous transpiration stream carries essential dissolved mineral nutrients (e.g., nitrates, magnesium, potassium) from the soil to growing shoots and leaves.\n3. Evaporative Cooling: Latent heat absorbed during water evaporation cools sunlit leaf surfaces, preventing heat stress and enzyme denaturation.\n4. Maintenance of Cell Turgidity & Growth: Steady water delivery keeps cells turgid, providing mechanical support for herbaceous stems and leaves and driving cell enlargement.\n5. Support for Photosynthesis & Gas Exchange: Transpiration supplies water as a direct raw material for photosynthesis and keeps mesophyll cell surfaces moist so CO₂ can dissolve and diffuse efficiently into cells.",
+    "checklist": [
+      "Explains initial osmotic water uptake into root hair cells down a water potential gradient.",
+      "Describes the apoplast pathway (fast movement through non-living cellulose cell walls & intercellular spaces).",
+      "Describes the symplast pathway (movement through living cytoplasm connected via plasmodesmata).",
+      "Describes the transmembrane pathway (repeatedly crossing plasma membranes/cell walls and vacuoles).",
+      "Explains the Casparian strip (waxy suberin in endodermis) blocking apoplast flow to enforce selective membrane control into xylem.",
+      "Benefit 1: Generates transpiration pull (cohesion-tension) to lift water upward.",
+      "Benefit 2: Transports dissolved mineral ions from roots to leaves and growing regions.",
+      "Benefit 3: Provides evaporative cooling to prevent overheating and enzyme damage.",
+      "Benefit 4: Maintains cell turgidity for support and cell expansion/growth.",
+      "Benefit 5: Supplies water for photosynthesis and keeps mesophyll surfaces moist for gas exchange."
+    ]
+  },
+  {
+    "ch": 3,
+    "official": true,
+    "marks": 5,
+    "badge": "2025–2026 Official Section B · 5 Marks",
+    "q": "Compare open, closed, and single circulatory systems in animals, giving structural features and named examples for each. (5 marks)",
+    "a": "Large multicellular animals require internal transport systems to deliver oxygen and nutrients rapidly and remove metabolic wastes. Animal circulatory systems differ in vessel confinement and circuit design:\n\n1. Open Circulatory System:\n• Structure & flow: A tubular muscular heart pumps circulating fluid (haemolymph) through short open-ended vessels into open body cavities (sinuses / haemocoel), where the fluid directly bathes organs and tissues before draining back into the heart through small openings (ostia).\n• Characteristics & examples: Operates at low hydrostatic pressure with relatively slow circulation and limited directional control. Found in arthropods (e.g., insects such as grasshoppers, crustaceans) and most molluscs.\n\n2. Closed Circulatory System:\n• Structure & flow: Blood remains strictly enclosed within a continuous network of vessels (arteries, arterioles, capillaries, venules, and veins) separated from interstitial tissue fluid; material exchange occurs across thin capillary walls.\n• Characteristics & examples: Sustains high blood pressure, rapid circulation, and selective regulation of blood flow to active organs via vasoconstriction/vasodilation. Found in annelids (e.g., earthworms) and all vertebrates.\n\n3. Single Circulatory System (Closed):\n• Structure & flow: A closed system in which blood passes through the heart only ONCE during each complete circuit of the body: Two-chambered heart (1 atrium, 1 ventricle) → Gill capillaries (gas exchange) → Systemic body capillaries → Heart.\n• Characteristics & examples: Characteristic of bony and cartilaginous fishes. Because blood loses considerable pressure while squeezing through narrow gill capillaries, it flows more slowly to the rest of the body than in the double circulatory system of birds and mammals (where the heart repumps oxygenated blood at high pressure).",
+    "checklist": [
+      "Defines open circulatory system (haemolymph pumped into open haemocoel/sinuses bathing organs directly) with examples (insects/arthropods, most molluscs).",
+      "Notes low pressure and slower flow in open systems.",
+      "Defines closed circulatory system (blood confined continuously inside arteries, capillaries, veins) with examples (earthworms, all vertebrates).",
+      "Explains high pressure, faster transport, and regulated distribution in closed systems.",
+      "Defines single circulatory system (blood passes through a 2-chambered heart once per circuit: heart → gills → body → heart; pressure drop at gills) in fish."
+    ]
+  },
+  {
+    "ch": 3,
+    "official": true,
+    "marks": 5,
+    "badge": "2025–2026 Official Section B · 5 Marks",
+    "q": "Compare the structure and function of arteries and veins in mammals, explaining how each structural feature is adapted to its role. (5 marks)",
+    "a": "Both arteries and veins share a three-layered wall structure (inner endothelium/tunica intima, middle smooth muscle and elastic layer/tunica media, and outer fibrous connective coat/tunica externa), yet each is specialized for very different blood pressures and roles:\n\n1. Direction of Flow & Blood Type:\n• Arteries carry blood AWAY from the heart at high, pulsatile pressure (mostly oxygenated blood, except the pulmonary artery carrying deoxygenated blood to the lungs).\n• Veins carry blood TOWARD the heart at low, steady pressure (mostly deoxygenated blood, except the pulmonary veins carrying oxygenated blood from the lungs).\n\n2. Wall Thickness, Elastic Fibres & Smooth Muscle:\n• Arteries have thick, tough walls rich in elastic fibres and smooth muscle. Elastic tissue stretches during ventricular systole and recoils during diastole to maintain high pressure and smooth out pulses; smooth muscle regulates vessel diameter (vasoconstriction/vasodilation).\n• Veins have much thinner walls with far less smooth muscle and elastic tissue because venous blood pressure is low and does not require strong recoil.\n\n3. Lumen Diameter:\n• Arteries possess a relatively narrow lumen to help sustain high blood pressure and fast flow.\n• Veins possess a wide lumen to minimize frictional resistance so low-pressure blood returns smoothly to the heart.\n\n4. Presence of Valves:\n• Arteries have NO internal valves along their length (only semilunar valves at the heart exits) because high forward pressure prevents backflow.\n• Veins contain internal pocket (semilunar) valves along their length to prevent backflow of slow-moving blood, assisted by surrounding skeletal muscle contractions.",
+    "checklist": [
+      "Contrasts direction of blood flow and pressure (arteries away at high pulsatile pressure; veins toward heart at low steady pressure; notes pulmonary exception).",
+      "Compares wall thickness and middle layer (thick elastic & muscular walls in arteries for stretch/recoil vs thin walls in veins).",
+      "Compares lumen size (narrow lumen in arteries to sustain pressure vs wide lumen in veins to lower resistance).",
+      "Contrasts valves (absent along arteries vs internal pocket/semilunar valves in veins preventing backflow).",
+      "Links each structural difference clearly to its physiological function (including skeletal muscle pump aid in veins)."
+    ]
+  },
+  {
+    "ch": 4,
+    "official": true,
+    "marks": 10,
+    "badge": "2025–2026 Official Section B · 10 Marks",
+    "q": "Explain the formation of an atheroma and progression to atherosclerosis, describe the cause and symptoms of angina, and outline major medical and surgical treatments for cardiovascular disease. (10 marks)",
+    "a": "1. Formation of an Atheroma & Progression to Atherosclerosis:\n• Endothelial injury: Chronic risk factors such as high blood pressure (hypertension), tobacco smoke toxins, elevated LDL cholesterol, or high blood glucose damage the delicate inner endothelial lining of arteries.\n• Atheroma (plaque) buildup: White blood cells (macrophages) enter the damaged arterial wall, engulf oxidized lipids and cholesterol, and accumulate alongside proliferating smooth muscle cells and fibrous connective tissue to form a fatty fibrous swelling called an atheroma beneath the endothelium.\n• Atherosclerosis: Over time, plaques enlarge, harden (calcify), and narrow the arterial lumen. The artery loses elasticity, blood pressure rises further, and blood flow to downstream tissues becomes restricted. If an atheroma ruptures, platelets adhere to the exposed surface and trigger blood clotting (thrombosis), which can completely block a coronary artery (myocardial infarction / heart attack) or a cerebral artery (stroke).\n\n2. Angina — Cause & Symptoms:\n• Cause: When atherosclerosis partially narrows the coronary arteries supplying cardiac muscle, blood flow may suffice at rest but becomes insufficient during physical exertion or emotional stress. Oxygen-starved heart muscle switches temporarily to anaerobic respiration, producing lactic acid that irritates cardiac nerve endings.\n• Symptoms: Characterized by tight, squeezing, or burning chest pain/discomfort (often radiating to the left arm, shoulder, neck, back, or jaw), shortness of breath, sweating, and fatigue. Stable angina pain typically eases with rest or vasodilator medication.\n\n3. Medical (Pharmacological) Treatments:\n• Statins: Inhibit cholesterol synthesis in the liver, lowering blood LDL cholesterol and slowing further atheroma growth.\n• Antihypertensives (e.g., beta-blockers, ACE inhibitors, diuretics): Reduce blood pressure and cardiac workload, limiting further endothelial damage.\n• Anticoagulants (e.g., warfarin) & Platelet inhibitory drugs (e.g., low-dose aspirin): Reduce blood clotting tendency and prevent dangerous thrombi over plaques.\n\n4. Surgical Interventions & Preventive Care:\n• Coronary angioplasty and stenting: A catheter with an inflatable balloon widens the narrowed coronary artery, and a tiny wire-mesh stent is left in place to keep the lumen open.\n• Coronary Artery Bypass Graft (CABG): A healthy blood vessel taken from the leg (saphenous vein) or chest wall is grafted to reroute oxygenated blood around the blocked coronary artery segment.\n• Lifestyle management: Stopping smoking, eating a balanced diet low in saturated/trans fats and salt, regular aerobic exercise, and managing diabetes and weight.",
+    "checklist": [
+      "Identifies endothelial damage triggers (hypertension, smoking, high LDL cholesterol, diabetes).",
+      "Explains atheroma formation (macrophages accumulating lipids/cholesterol, smooth muscle, and fibrous tissue under endothelium).",
+      "Explains atherosclerosis progression (narrowed lumen, reduced elasticity, elevated blood pressure, risk of plaque rupture & thrombus).",
+      "Explains the physiological cause of angina (partially blocked coronary arteries restricting O₂ during exertion → anaerobic respiration/lactic acid).",
+      "Lists accurate angina symptoms (constricting chest pain radiating to arm/shoulder/jaw, breathlessness, relieved by rest).",
+      "Explains statins (lower blood LDL cholesterol and slow plaque formation).",
+      "Explains antihypertensives (reduce high blood pressure & vessel damage).",
+      "Explains anticoagulants (warfarin) and/or platelet inhibitors (low-dose aspirin) to prevent thrombosis.",
+      "Describes coronary angioplasty with stent insertion to widen and prop open narrowed arteries.",
+      "Describes coronary artery bypass graft (CABG) surgery and supportive preventive lifestyle measures."
+    ]
+  },
+  {
+    "ch": 5,
+    "official": true,
+    "marks": 5,
+    "badge": "2025–2026 Official Section B · 5 Marks",
+    "q": "Distinguish between plant growth and plant development, and explain photomorphogenesis and its biological importance. (5 marks)",
+    "a": "1. Differences Between Plant Growth and Development:\n• Plant Growth: An irreversible, quantitative increase in physical size, cell number, cell volume, and dry mass. It is driven by mitotic cell division in meristems followed by cell enlargement/elongation, and can be measured directly (e.g., stem length, leaf area, or dry weight).\n• Plant Development: The qualitative sequence of structural and functional changes an organism undergoes throughout its life cycle—including cell differentiation into specialized tissues (xylem, phloem, epidermis), organ formation (morphogenesis: roots, leaves, flowers), maturation, reproduction, and senescence. While growth adds quantity, development adds form, specialization, and life-stage progression.\n\n2. Photomorphogenesis:\n• Definition: Light-mediated control of plant form, structure, and developmental transitions—distinct from photosynthesis (which uses light as an energy source).\n• Mechanism: Specialized light-absorbing photoreceptor proteins—most notably phytochrome (sensing red and far-red light) and blue-light receptors (cryptochrome/phototropin)—detect light quality, intensity, and duration, triggering gene-expression changes.\n\n3. Biological Importance of Photomorphogenesis:\n• Seed germination: Ensures small, light-sensitive seeds germinate only when close enough to the soil surface to reach sunlight.\n• De-etiolation (greening): Transforms pale, elongated, dark-grown seedlings into sturdy green plants with short strong stems, expanded leaves, and mature chlorophyll-rich chloroplasts.\n• Shade avoidance & seasonal timing: Guides leaf orientation, stem elongation out of shade, and photoperiodic flowering so plants maximize light capture and reproduce during favourable seasons.",
+    "checklist": [
+      "Defines plant growth as an irreversible, quantitative increase in size/cell number/dry mass (via division and elongation).",
+      "Defines plant development as qualitative structural and functional changes (differentiation, morphogenesis, flowering, senescence).",
+      "Defines photomorphogenesis as light-regulated developmental change distinct from photosynthesis.",
+      "Names key photoreceptors involved (especially phytochrome sensing red/far-red light, plus blue-light receptors).",
+      "States key biological benefits (controlled seed germination, de-etiolation/greening, leaf expansion, shade avoidance/flowering)."
+    ]
+  },
+  {
+    "ch": 5,
+    "official": true,
+    "marks": 10,
+    "badge": "2025–2026 Official Section B · 10 Marks",
+    "q": "Compare the somatic and autonomic divisions of the peripheral nervous system, and explain the antagonistic roles of the sympathetic and parasympathetic systems with physiological examples. (10 marks)",
+    "a": "The Peripheral Nervous System (PNS) consists of cranial and spinal nerves linking the Central Nervous System (brain and spinal cord) to sensory receptors and effectors. Its motor (efferent) output is divided into the Somatic Nervous System and the Autonomic Nervous System:\n\n1. Somatic Nervous System (SNS) vs Autonomic Nervous System (ANS):\n• Control level: The SNS governs voluntary, conscious body movements (as well as rapid somatic reflexes), whereas the ANS governs involuntary, unconscious visceral functions that maintain internal homeostasis.\n• Effector organs: The SNS innervates skeletal muscles exclusively; the ANS innervates cardiac muscle, smooth muscle (blood vessels, airways, gut), and exocrine/endocrine glands.\n• Pathway & response: The SNS uses a single motor neuron extending directly from the CNS to skeletal muscle, releasing acetylcholine with an always-excitatory effect. The ANS uses a two-neuron chain (preganglionic and postganglionic neurons synapsing in an autonomic ganglion) and can either excite or inhibit target organs.\n\n2. Sympathetic Nervous System (\"Fight-or-Flight\" Division):\n• Role & neurotransmitter: Dominant during emergency, danger, stress, or intense physical activity; prepares the body for peak energy expenditure. Most sympathetic postganglionic fibres release noradrenaline (norepinephrine) at effector organs (and stimulate adrenal medulla secretion of adrenaline).\n• Key physiological effects:\n  – Accelerates heart rate and increases contraction force & blood pressure.\n  – Dilates bronchioles to boost oxygen uptake into the lungs.\n  – Dilates pupils to admit more light and sharpen distant vision.\n  – Stimulates glycogen breakdown (glycogenolysis) in the liver to raise blood glucose.\n  – Redirects blood toward active skeletal muscles while inhibiting salivation, gut peristalsis, and digestion.\n\n3. Parasympathetic Nervous System (\"Rest-and-Digest\" Division):\n• Role & neurotransmitter: Dominant during calm, resting, and recovery states; conserves energy and promotes maintenance activities. Parasympathetic postganglionic fibres release acetylcholine at target organs.\n• Key physiological effects:\n  – Slows heart rate and lowers blood pressure to resting levels.\n  – Constricts bronchioles back to normal resting diameter.\n  – Constricts pupils for close focus and protection from bright light.\n  – Stimulates salivation, digestive enzyme secretion, gut peristalsis, and nutrient absorption/glycogen storage.\n\n4. Antagonistic Dual Control:\nMost internal organs receive dual innervation from both sympathetic and parasympathetic nerves acting in opposite (antagonistic) directions, allowing rapid, fine-tuned homeostatic control across changing external demands.",
+    "checklist": [
+      "Places SNS and ANS accurately within the motor output of the Peripheral Nervous System (PNS).",
+      "Contrasts voluntary control of skeletal muscles (SNS) vs involuntary control of cardiac muscle, smooth muscle, and glands (ANS).",
+      "Notes structural/pathway difference (single motor neuron in SNS vs two-neuron chain with ganglia in ANS).",
+      "Identifies the sympathetic division as \"fight-or-flight\" active under stress/exercise.",
+      "Names noradrenaline (norepinephrine) as the main sympathetic postganglionic neurotransmitter.",
+      "Lists at least 3 accurate sympathetic effects (↑ heart rate/BP, bronchodilation, pupil dilation, ↑ blood glucose, ↓ digestion).",
+      "Identifies the parasympathetic division as \"rest-and-digest\" active during calm/recovery.",
+      "Names acetylcholine as the parasympathetic postganglionic neurotransmitter.",
+      "Lists at least 3 accurate parasympathetic effects (↓ heart rate, bronchoconstriction, pupil constriction, ↑ salivation/digestion/peristalsis).",
+      "Explains antagonistic dual innervation maintaining dynamic homeostatic balance."
+    ]
+  },
+  {
+    "ch": 1,
+    "official": true,
+    "marks": 5,
+    "badge": "2025–2026 Official Section B · 5 Marks (Ch 1 / Ch 5)",
+    "q": "Compare negative feedback and positive feedback mechanisms in biological regulation, and include a clean text/word diagram illustrating each. (5 marks)",
+    "a": "Living organisms regulate metabolic pathways and internal conditions using two contrasting feedback control loops:\n\n1. Negative Feedback Mechanism (Stabilizing / Homeostatic):\n• Principle: Accumulation of an end product or rise in a physiological variable INHIBITS or reverses the earlier step that produced it, returning the system back toward its normal set point.\n• Importance: Maintains internal stability (homeostasis) and prevents wasteful overproduction (e.g., insulin lowering high blood glucose, or end-product inhibition of Enzyme 1 in a metabolic pathway).\n\nText/Word Diagram — Negative Feedback (Blood Glucose Homeostasis):\n[High Blood Glucose]\n        ↓\n[Pancreas (Beta cells) secretes Insulin]\n        ↓\n[Liver & Muscle Cells absorb glucose → store as Glycogen]\n        ↓\n[Blood Glucose drops back to normal] ──(−) Inhibits──▶ [Pancreas slows Insulin secretion]\n\n2. Positive Feedback Mechanism (Amplifying / Self-Accelerating):\n• Principle: The output or product STIMULATES and accelerates the original process even further, driving the change rapidly to a decisive completion rather than maintaining a steady baseline.\n• Examples: Blood clotting cascade after vessel injury, oxytocin amplifying uterine contractions during childbirth, and ethylene stimulating further ripening in fruits.\n\nText/Word Diagram — Positive Feedback (Blood Clotting):\n[Blood Vessel Wall Damaged]\n        ↓\n[Platelets adhere to injury site & release clotting signals]\n        ↓\n[Chemicals attract & activate MORE platelets] ──(+) Amplifies──▶ [Faster Platelet Aggregation]\n        ↓\n[Rapid Fibrin Mesh & Clot seals wound until bleeding stops]",
+    "checklist": [
+      "Defines negative feedback accurately (output inhibits/reverses stimulus to restore set point and maintain homeostasis).",
+      "Defines positive feedback accurately (output amplifies/accelerates process toward rapid completion).",
+      "Gives accurate biological examples for both (e.g., blood glucose/insulin or enzyme inhibition for negative; blood clotting or childbirth/oxytocin for positive).",
+      "Includes a clear, logical text/word flow diagram showing negative (−) inhibition loop.",
+      "Includes a clear, logical text/word flow diagram showing positive (+) amplification loop."
+    ]
+  },
+  {
+    "ch": 6,
+    "official": true,
+    "marks": 5,
+    "badge": "2025–2026 Official Section B · 5 Marks",
+    "q": "Outline the role of protected areas in Myanmar biodiversity conservation, with particular focus on Nature Reserves and Community Forests. (5 marks)",
+    "a": "Protected areas are the cornerstone of in-situ biodiversity conservation in Myanmar, safeguarding native ecosystems, endemic species, watersheds, and genetic resources within their natural habitats. Under Myanmar’s conservation framework, protected area categories include Scientific Reserves, National Parks, Marine National Parks, Wildlife Sanctuaries, Nature Reserves, and Community Forests.\n\n1. Nature Reserves:\n• Purpose & management: Strictly protected natural landscapes designated to conserve intact primary forests, critical wildlife corridors, and threatened native flora and fauna with minimal human disturbance. Extractive activities are heavily restricted, prioritizing ecosystem preservation and scientific monitoring.\n• Myanmar example: Tanintharyi Nature Reserve protects rich southern lowland evergreen rainforests and endangered species such as Asian elephants, Indochinese tigers, Malayan tapirs, and hornbills.\n\n2. Community Forests:\n• Purpose & management: Forest areas co-managed through active local village participation and shared stewardship (under long-term community management certificates).\n• Conservation & livelihood roles: Local communities collaborate to guard forests against illegal logging and wildfires, plant native tree seedlings to restore degraded land, and sustainably harvest non-timber forest products (firewood, bamboo, medicinal herbs) for household needs.\n\n3. Complementary Conservation Value:\nCombining strict Nature Reserves (which preserve undisturbed core ecosystems) with participatory Community Forests (which create protective buffer zones and empower local livelihoods) achieves durable, equitable biodiversity conservation across Myanmar.",
+    "checklist": [
+      "Explains protected areas as in-situ conservation safeguarding ecosystems and endangered species in natural habitats (mentions Myanmar categories).",
+      "Defines Nature Reserves accurately (strictly protected areas with minimal human disturbance conserving intact habitats/rare species).",
+      "Provides a correct Myanmar Nature Reserve example (e.g., Tanintharyi Nature Reserve).",
+      "Defines Community Forests accurately (co-managed by local villages for forest protection, replanting, fire prevention, and sustainable harvest).",
+      "Explains how strict Nature Reserves and participatory Community Forests complement each other for sustainable conservation."
+    ]
+  },
+  {
+    "ch": 6,
+    "official": true,
+    "marks": 5,
+    "badge": "2025–2026 Official Section B · 5 Marks",
+    "q": "Define habitat fragmentation, identify its major contributing factors, and explain its ecological impacts on biodiversity. (5 marks)",
+    "a": "1. Definition:\nHabitat fragmentation is the division of a once-large, continuous natural ecosystem into smaller, isolated habitat patches separated by human-modified landscapes such as farmland, roads, or settlements.\n\n2. Major Contributing Factors:\n• Deforestation and commercial timber logging that clear interior forest tracts.\n• Agricultural expansion and conversion of diverse forests into monoculture plantations (such as oil palm or rubber).\n• Linear infrastructure construction—highways, railways, power transmission corridors, and hydroelectric dams/reservoirs—that physically slice habitats apart.\n• Rapid urbanization, industrial zones, and open-cast mining operations.\n\n3. Ecological Impacts on Biodiversity:\n• Loss of core habitat & edge effects: Smaller patches have a much higher perimeter-to-area ratio, exposing sensitive interior species to harsh edge conditions (higher temperature, wind drying, invasive alien species, and easier access for poachers).\n• Disrupted migration & dispersal: Barriers prevent animals from moving seasonally for food, water, or breeding sites, severely harming wide-ranging species (e.g., Asian elephants and tigers).\n• Genetic isolation & local extinction: Trapping wildlife in tiny isolated subpopulations increases inbreeding, erodes genetic diversity, and heightens vulnerability to disease, environmental shocks, and local extinction. Establishing vegetated wildlife corridors helps reconnect fragmented patches.",
+    "checklist": [
+      "Defines habitat fragmentation accurately (splitting continuous habitat into smaller, isolated patches).",
+      "Lists at least 3–4 major human contributing factors (deforestation/logging, agriculture/monoculture, roads/dams, urbanization/mining).",
+      "Explains increased edge effects and loss of core interior habitat.",
+      "Explains blocked migration/dispersal corridors affecting wide-ranging wildlife.",
+      "Explains small isolated populations suffering inbreeding, reduced genetic diversity, and elevated extinction risk."
+    ]
+  },
+  {
+    "ch": 6,
+    "official": true,
+    "marks": 10,
+    "badge": "2025–2026 Official Section B · 10 Marks",
+    "q": "Explain overexploitation with both Myanmar and global examples, and discuss the major reasons why biodiversity conservation is essential. (10 marks)",
+    "a": "Part A: Overexploitation (Definition & Examples)\nOverexploitation occurs when humans harvest, hunt, fish, or collect wild biological resources faster than natural reproduction and growth can replenish populations, driving species toward severe decline or extinction.\n\n1. Myanmar Examples:\n• Illegal poaching & wildlife trafficking: Heavy hunting of pangolins (Manis spp.) for overlapping keratin scales and meat, endemic Burmese star tortoises (Geochelone platynota) for illegal pet and food markets, as well as Asian elephants (for ivory/skin), tigers, and Eld’s deer.\n• Unsustainable forest harvesting: Excessive illegal logging of slow-growing precious hardwoods (such as teak Tectona grandis and rosewood/tamalan) and over-collection of rare native Myanmar orchids and wild medicinal plants.\n• Overfishing: Destructive fishing gear and excessive harvesting depleting freshwater and coastal fish stocks while threatening Irrawaddy dolphins as bycatch.\n\n2. Global Examples:\n• Industrial marine overfishing: Severe depletion of North Atlantic cod, bluefin tuna, and global shark populations targeted for shark-fin trade.\n• Global wildlife poaching & historical extinctions: Poaching of African and Asian rhinoceroses for horns and elephants for ivory; historical overhunting that drove the passenger pigeon and dodo to complete extinction.\n\nPart B: Five Major Reasons Why Biodiversity Conservation Is Essential\n1. Essential Ecosystem Services: Biodiverse ecosystems regulate climate (carbon sequestration), purify air and water, pollinate crops, cycle soil nutrients, prevent soil erosion, and buffer floods and coastal storms (e.g., mangrove forests).\n2. Food Security & Economic Value: Agriculture, fisheries, forestry, natural fibres, and ecotourism depend directly on wild species; wild crop relatives supply disease-resistance and drought-tolerance genes vital for breeding resilient future crops.\n3. Medicinal & Pharmacological Resources: Many life-saving medicines originate from wild plants, fungi, and animals (e.g., quinine from Cinchona, digitalis from foxglove, morphine, anticancer compounds), and destroying unstudied habitats risks losing undiscovered cures.\n4. Genetic Diversity & Ecological Resilience: Broad genetic and species diversity equips ecosystems and populations to adapt to climate change, emerging pathogens, and environmental disturbances.\n5. Ethical, Cultural & Educational Value: Every species holds intrinsic value and a right to exist; natural heritage enriches human culture, scientific discovery, recreation, and our moral responsibility to pass a thriving planet to future generations.",
+    "checklist": [
+      "Defines overexploitation accurately (harvesting wild species faster than natural reproduction can replenish them).",
+      "Gives accurate Myanmar fauna examples (e.g., pangolins, Burmese star tortoise Geochelone platynota, elephants/tigers/Eld’s deer).",
+      "Gives accurate Myanmar flora/fisheries examples (e.g., teak/rosewood overlogging, wild orchids/medicinal plants, overfishing).",
+      "Gives accurate global examples of overexploitation (e.g., marine overfishing of cod/tuna/sharks, rhino/elephant poaching, passenger pigeon/dodo).",
+      "Reason 1: Ecosystem services (pollination, nutrient cycling, water purification, carbon storage/climate & flood control).",
+      "Reason 2: Economic & food security value (fisheries, timber, ecotourism, wild crop relatives for breeding).",
+      "Reason 3: Medicinal/pharmacological value (existing natural drugs and undiscovered bioactive cures).",
+      "Reason 4: Genetic diversity & resilience against climate change, pests, and disease.",
+      "Reason 5: Ethical, cultural, aesthetic, and scientific/intergenerational value.",
+      "Clear, well-organized 10-mark structure integrating both overexploitation and conservation rationale."
+    ]
+  }
+];
+const $ = id => document.getElementById(id);
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('bioWrittenV1') || '{}'); } catch (e) {}
+let ids = [], pos = 0;
+for (let n = 1; n <= 6; n++) $('chapter').add(new Option('Chapter ' + n, n));
+function save() {
+  try { localStorage.setItem('bioWrittenV1', JSON.stringify(saved)); } catch (e) {}
+}
+function filter() {
+  const chVal = +$('chapter').value;
+  const setVal = $('setFilter').value;
+  const term = $('search').value.toLowerCase().trim();
+  ids = data.map((q, i) => i).filter(i => {
+    const q = data[i];
+    if (chVal && q.ch !== chVal) return false;
+    if (setVal === 'official' && !q.official) return false;
+    if (setVal === 'core' && q.official) return false;
+    if (term && !(q.q.toLowerCase().includes(term) || q.a.toLowerCase().includes(term))) return false;
+    return true;
+  });
+  pos = 0;
+  render();
+}
+function renderChecklist(i, q) {
+  const wrap = $('checklistWrap');
+  const host = $('checklistHost');
+  if (!Array.isArray(q.checklist) || !q.checklist.length) {
+    wrap.hidden = true;
+    host.innerHTML = '';
+    return;
+  }
+  wrap.hidden = false;
+  const checks = Array.isArray(saved[i]?.checks) ? saved[i].checks : [];
+  const updateScore = () => {
+    const cur = Array.isArray(saved[i]?.checks) ? saved[i].checks : [];
+    const met = cur.filter(Boolean).length;
+    $('checklistScore').textContent = 'Marking points met: ' + met + ' / ' + q.checklist.length;
+  };
+  host.innerHTML = '';
+  q.checklist.forEach((pt, idx) => {
+    const lbl = document.createElement('label');
+    lbl.className = 'check-item';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = Boolean(checks[idx]);
+    cb.onchange = () => {
+      const next = Array.isArray(saved[i]?.checks) ? saved[i].checks.slice() : [];
+      next[idx] = cb.checked;
+      update('checks', next);
+      updateScore();
+    };
+    const span = document.createElement('span');
+    span.textContent = pt;
+    lbl.appendChild(cb);
+    lbl.appendChild(span);
+    host.appendChild(lbl);
+  });
+  updateScore();
+}
+function render() {
+  const officialTotal = data.filter(q => q.official).length;
+  $('progress').textContent = ids.length + ' matching questions (' + officialTotal + ' Official 2025–2026 Section B) · ' + data.filter((q, i) => saved[i]?.rating === 'ready').length + '/' + data.length + ' confident';
+  $('work').hidden = !ids.length;
+  $('empty').hidden = !!ids.length;
+  if (!ids.length) return;
+  const i = ids[pos], q = data[i];
+  $('meta').textContent = 'Chapter ' + q.ch + ' · Question ' + (pos + 1) + ' of ' + ids.length;
+  if (q.badge) {
+    $('badge').textContent = q.badge;
+    $('badge').hidden = false;
+  } else {
+    $('badge').hidden = true;
+  }
+  $('question').textContent = q.q;
+  $('answer').textContent = q.a;
+  $('response').value = saved[i]?.response || '';
+  $('rating').value = saved[i]?.rating || '';
+  $('model').hidden = true;
+  $('lesson').href = '../Chapters/Biology_Chapter' + q.ch + '.html';
+  $('prev').disabled = pos === 0;
+  $('next').disabled = pos === ids.length - 1;
+  renderChecklist(i, q);
+}
+function update(k, v) {
+  const i = ids[pos];
+  saved[i] = { ...saved[i], [k]: v };
+  save();
+}
+$('response').oninput = () => update('response', $('response').value);
+$('rating').onchange = () => {
+  update('rating', $('rating').value);
+  const officialTotal = data.filter(q => q.official).length;
+  $('progress').textContent = ids.length + ' matching questions (' + officialTotal + ' Official 2025–2026 Section B) · ' + data.filter((q, i) => saved[i]?.rating === 'ready').length + '/' + data.length + ' confident';
+};
+$('reveal').onclick = () => { $('model').hidden = !$('model').hidden; };
+$('prev').onclick = () => { if (pos > 0) { pos--; render(); } };
+$('next').onclick = () => { if (pos < ids.length - 1) { pos++; render(); } };
+$('setFilter').onchange = filter;
+$('chapter').onchange = filter;
+$('search').oninput = filter;
+filter();
+</script>
+</body>
+</html>

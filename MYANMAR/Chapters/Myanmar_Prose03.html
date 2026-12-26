@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ခေတ် — ဒွါဒသမတန်း မြန်မာစာ</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="သင်ခန်းစာ လမ်းညွှန်">
+    <a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="nav-pair"><a href="Myanmar_Prose02.html">← စကားပြေ (၂) သစ္စာနှင့်ပညာ</a><a href="Myanmar_Prose04.html">စကားပြေ (၄) မလုပ်မစား →</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">အပိုင်း (၂) · အခန်း (၁) · မြန်မာစကားပြေရွေးချယ်ချက် (၃)</div>
+    <h1>ခေတ်</h1>
+    <div class="hero-meta">
+      <span>စာရေးသူ/စာဆို — တင်မောင်မြင့် (သိပ္ပံမောင်ဝ / ဦးစိန်တင်)</span>
+      <span>ခေတ်/အမျိုးအစား — ကိုလိုနီခေတ် (၂၀ ရာစု) (သုတစာပေ)</span>
+      <span>သင်ရိုးစာမျက်နှာ — ၃၁–၃၆</span>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="အပိုင်းအလိုက် သွားရန်">
+    <a href="#overview">အနှစ်ချုပ်</a>
+    <a href="#vocab">ခက်ဆစ်</a>
+    <a href="#appreciation">စာပေအနုပညာ</a>
+    <a href="#qa">မေးခွန်းနှင့်အဖြေ</a>
+    <a href="#quiz-sec">လေ့ကျင့်ခန်း Quiz</a>
+    <a href="#scans">မူရင်းစာမျက်နှာ</a>
+  </nav>
+
+  <section id="overview" class="card">
+    <h2>သင်ခန်းစာ အနှစ်ချုပ်နှင့် အဓိကအချက်များ</h2>
+    <p>‘ခေတ်’ သုတစာပေကို ခေတ်စမ်းစာပေ ဦးဆောင်သူတစ်ဦးဖြစ်သည့် တင်မောင်မြင့် (သိပ္ပံမောင်ဝ — အမည်ရင်း ဦးစိန်တင်) က ရေးသားခဲ့သည်။ ဦးစိန်တင်သည် မြန်မာစာပေသမိုင်းတွင် ပထမဆုံး မြန်မာစာဂုဏ်ထူးဘွဲ့ (B.A. Hons) ရရှိခဲ့သူဖြစ်ပြီး အိုင်စီအက်စ် (I.C.S) အရာရှိအဖြစ် နိုင်ငံ့တာဝန်ထမ်းဆောင်ခဲ့သည်။</p><p>ဤစာပေတွင် ‘ခေတ်’ ဟူသော ဝေါဟာရ၏ အဓိပ္ပာယ်အမျိုးမျိုး (ဇာတိခေတ်၊ အာဏာခေတ်၊ ဝိသယခေတ် စသည့် ကျမ်းဂန်လာခေတ်များနှင့် ယနေ့ခေတ်သုံး အချိန်ကာလအပိုင်းအခြား) ကို ရှင်းလင်းဖွင့်ဆိုထားသည်။ ထို့ပြင် ‘ခေတ်စားသည်’ (ယခုခဏကလေးတွင် ထင်ပေါ်၍ လူကြိုက်များသည်) နှင့် ‘ခေတ်ဆန်သည်’ (ယခုကာလနှင့်ဆိုင်သော အရာအမျိုးမျိုးကို နှစ်သက်လိုက်နာသည်) တို့၏ သဘောကို သာဓကများဖြင့် တင်ပြထားသည်။</p><p>စာရေးသူသည် ‘ကောင်းသောခေတ်ဆန်ခြင်း’ နှင့် ‘ဆိုးသောခေတ်ဆန်ခြင်း’ ဟူ၍ နှစ်မျိုးခွဲခြားပြသပြီး အဝတ်အစားနှင့် စာပေအရေးအသားတို့တွင် ခေတ်ဆန်လွန်းအားကြီးပါက (‘တန်လျှင်ဆေး၊ လွန်လျှင်ဘေး’) မကောင်းကြောင်း၊ စာအရေးအသားတွင် ကြေးနန်းစာထက်ပင် တိုတောင်းအောင် ရေးသားခြင်းက အဓိပ္ပာယ်ပေါ်လွင်မှုကို နှောင့်ယှက်ကြောင်း ထောက်ပြကာ ကောင်းသောခေတ်ဆန်ခြင်းကိုသာ တီထွင်ကြရန် အကြံပြုထားသည်။</p>
+    <div class="keypoints">
+      <h3>သင်ခန်းစာဆိုလိုရင်း (စာမေးပွဲအတွက် မဖြစ်မနေ မှတ်သားရန်)</h3>
+      <ul><li>ခေတ်စားသည်ဆိုသည်မှာ တစ်စုံတစ်ခုသောအရာသည် ယခုခဏကလေးတွင် ထင်ပေါ်၍ လူကြိုက်များသည်ကို ဆိုလိုသည်။</li><li>ခေတ်ဆန်သည်ဆိုသည်မှာ ယခုကာလနှင့်ဆိုင်သော အရာအမျိုးမျိုးကို နှစ်သက်ခြင်းဖြစ်ပြီး ‘ကောင်းသောခေတ်ဆန်ခြင်း’ နှင့် ‘ဆိုးသောခေတ်ဆန်ခြင်း’ နှစ်မျိုးရှိသည်။</li><li>လောကတွင် မည်သည့်အရာမဆို ‘တန်လျှင်ဆေး၊ လွန်လျှင်ဘေး’ ဖြစ်သဖြင့် ခေတ်ဆန်ခြင်း မလွန်သွားစေရန် သတိပြုရမည်။</li><li>တင်မောင်မြင့် (သိပ္ပံမောင်ဝ) ၏ စကားပြေအရေးအသားသည် ဝါကျတိုများဖြင့် ကျစ်လျစ်ပြေပြစ်ပြီး ဆန်းသစ်မှုရှိသည်။</li></ul>
+    </div>
+  </section>
+
+  <section id="vocab" class="card">
+    <h2>ခက်ဆစ်အဖွင့်နှင့် အဓိကဝေါဟာရများ</h2>
+    <div class="vocab-controls">
+      <input id="vocabSearch" type="search" placeholder="ခက်ဆစ် သို့မဟုတ် အဓိပ္ပာယ် ရှာဖွေရန်..." aria-label="ခက်ဆစ်ရှာဖွေရန်">
+      <button type="button" class="btn btn-outline" id="toggleFlash">အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်</button>
+    </div>
+    <div id="vocabGrid" class="vocab-grid"></div>
+  </section>
+
+  <section id="appreciation" class="card">
+    <h2>သိပ္ပံမောင်ဝ၏ ခေတ်စမ်းစကားပြေဟန် လေ့လာချက်</h2>
+    <div class="appreciation-box"><h3>၁။ ဝါကျတိုကျစ်လျစ်ဟန်နှင့် ထိမိသော ဆုံးမချက်</h3><div class="poem-quote">“လောကမှာ မည်သည့်အရာမှာမဆို တန်လျှင်ဆေးဖြစ်၏။ လွန်လျှင်ဘေးဖြစ်လေသည်။ ခေတ်ဆန်ခြင်းကား ကောင်းပါ၏။ ခေတ်ဆန်လွန်းခြင်းကား မကောင်း။ ... ခေတ်ဆန်သူတို့ သတိထားကြပါကုန်။ ခေတ်တီထွင်သူတို့ သတိထားကြပါကုန်။”</div><p>တင်မောင်မြင့် (သိပ္ပံမောင်ဝ) သည် ရှေးရိုးဝါကျရှည်ကြီးများကို ရှောင်၍ ဝါကျတို၊ ဝါကျရိုးများဖြင့် အတွေးအမြင်ကို ရှင်းလင်းထိမိစွာ တင်ပြသည်။ ထပ်တလဲလဲ သတိပေးအဆုံးသတ်ပုံက စာဖတ်သူ၏ စိတ်ထဲတွင် စွဲကျန်စေသည်။</p></div><div class="appreciation-box"><h3>၂။ ကျမ်းဂန်လာ ခေတ် (၃) မျိုး ဗဟုသုတ</h3><p>(၁) ဇာတိခေတ် — စကြဝဠာတစ်သောင်း။ (၂) အာဏာခေတ် — စကြဝဠာကုဋေတစ်သိန်း။ (၃) ဝိသယခေတ် — စကြဝဠာအနန္တ။ ဤသို့ ကျမ်းဂန်လာဝေါဟာရမှ မျက်မှောက်ခေတ် အသုံးအနှုန်းအထိ နှိုင်းယှဉ်ရှင်းပြထားသဖြင့် ဗဟုသုတကြွယ်ဝသည်။</p></div>
+  </section>
+
+  <section id="qa" class="card">
+    <h2>စာမေးပွဲပုံစံ မေးခွန်းနှင့် နမူနာအဖြေများ</h2>
+    <div style="margin-bottom:10px;">
+      <button type="button" class="btn btn-outline" id="toggleAllQa">နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်</button>
+    </div>
+    <div id="qaList"><details class="qa-item"><summary>1။ ‘ခေတ်’ စကားပြေတွင် တင်မောင်မြင့်သည် ‘ခေတ်’၊ ‘ခေတ်စား’ နှင့် ‘ခေတ်ဆန်’ တို့ကို မည်သို့ ဖွင့်ဆိုရှင်းပြထားသနည်း။</summary><div class="qa-ans">‘ခေတ်’ သည် မူလက နယ်ပယ်အပိုင်းအခြား (ဇာတိခေတ်၊ အာဏာခေတ်၊ ဝိသယခေတ်) ကို ဆိုလိုရာမှ အချိန်ကာလအပိုင်းအခြားအဖြစ် အဓိပ္ပာယ်ကျယ်ပြန့်လာကြောင်း ဖော်ပြသည်။ ‘ခေတ်စားသည်’ ဆိုသည်မှာ တစ်စုံတစ်ခုသောအရာသည် ယခုခဏကလေးတွင် ထင်ပေါ်၍ လူကြိုက်များခြင်းဖြစ်ပြီး၊ ‘ခေတ်ဆန်သည်’ ဆိုသည်မှာ ယခုကာလနှင့်ဆိုင်သော အရာအမျိုးမျိုးကို နှစ်သက်လိုက်နာခြင်းဖြစ်ကြောင်း ရှင်းပြထားသည်။</div></details><details class="qa-item"><summary>2။ ကောင်းသောခေတ်ဆန်ခြင်းနှင့် ဆိုးသောခေတ်ဆန်ခြင်း နှစ်မျိုးကွာခြားပုံကို တင်ပြပါ။</summary><div class="qa-ans">ကောင်းသောခေတ်ဆန်ခြင်းသည် ခေတ်နှင့်အညီ တိုးတက်ကောင်းမွန်၍ အကျိုးရှိသော အသစ်အဆန်းများကို သင့်တင့်လျောက်ပတ်စွာ ဖန်တီးလိုက်နာခြင်း ဖြစ်သည်။ ဆိုးသောခေတ်ဆန်ခြင်းမူကား မိမိယဉ်ကျေးမှုနှင့် မလျော်ညီဘဲ အပေါ်ယံပကာသနလိုက်ခြင်း၊ အဝတ်အစားနှင့် စာပေအရေးအသားတို့တွင် အလွန်အကျွံ ခေတ်ဆန်လွန်း၍ အဓိပ္ပာယ်နှင့် သဘာဝကို ပျက်ပြားစေခြင်း ဖြစ်သည်။</div></details><details class="qa-item"><summary>3။ ‘ခေတ်’ စကားပြေမှ တင်မောင်မြင့်၏ ဝါကျအသုံးနှင့် စကားပြေရေးဟန်ကို လေ့လာတင်ပြပါ။</summary><div class="qa-ans">တင်မောင်မြင့် (သိပ္ပံမောင်ဝ) သည် ခေတ်စမ်းစကားပြေဟန်အတိုင်း ဝါကျတိုများကို အသုံးပြု၍ အကြောင်းအရာကို ရှင်းလင်းပြတ်သားစွာ ရေးသားသည်။ ‘ခေတ်ဆန်ခြင်းကား ကောင်းပါ၏။ ခေတ်ဆန်လွန်းခြင်းကား မကောင်း။’ ကဲ့သို့ အဆက်အစပ်ကောင်းမွန်ပြီး စကားလုံးကျစ်လျစ်ကာ ဆန်းသစ်ထိမိသော ဝါကျဖွဲ့ဟန်ကို တွေ့ရသည်။</div></details><details class="qa-item"><summary>4။ ‘ခေတ်’ စကားပြေကို ဖတ်ရှုခြင်းဖြင့် မည်သို့သော ဗဟုသုတနှင့် အသိအမြင်များ ရရှိသနည်း။</summary><div class="qa-ans">‘ခေတ်’ ဟူသော စကားလုံး၏ ကျမ်းဂန်လာအနက် (ဇာတိခေတ်၊ အာဏာခေတ်၊ ဝိသယခေတ်) နှင့် ခေတ်သစ်အနက်တို့ကို သိရှိရသည်။ ထို့ပြင် လောက၌ မည်သည့်အရာမဆို ‘တန်လျှင်ဆေး၊ လွန်လျှင်ဘေး’ ဖြစ်ကြောင်း နားလည်၍ ခေတ်ကျွန်မဖြစ်စေဘဲ ကောင်းသောခေတ်ဆန်ခြင်းကိုသာ ရွေးချယ်ကျင့်သုံးသင့်ကြောင်း အသိအမြင်ရရှိသည်။</div></details></div>
+  </section>
+
+  <section id="quiz-sec" class="card">
+    <h2>အလိုအလျောက် အမှတ်ပေး လေ့ကျင့်ခန်း (Interactive Quiz)</h2>
+    <div class="quiz-header">
+      <span class="score-pill" id="quizScore">ရမှတ် — ၀ / 6</span>
+      <button type="button" class="btn btn-outline" id="quizReset">ပြန်လည်ဖြေဆိုရန်</button>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <section id="scans">
+    <details class="scan-details">
+      <summary>မူရင်းသင်ရိုးစာမျက်နှာများ ကြည့်ရန် (သင်ရိုးစာမျက်နှာ ၃၁–၃၆ · စာမျက်နှာ 6 မျက်နှာ)</summary>
+      <div class="scan-list"><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 39</figcaption><img loading="lazy" src="../Centers/qa_pages/39.jpg" alt="ခေတ် စာမျက်နှာ 39"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 40</figcaption><img loading="lazy" src="../Centers/qa_pages/40.jpg" alt="ခေတ် စာမျက်နှာ 40"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 41</figcaption><img loading="lazy" src="../Centers/qa_pages/41.jpg" alt="ခေတ် စာမျက်နှာ 41"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 42</figcaption><img loading="lazy" src="../Centers/qa_pages/42.jpg" alt="ခေတ် စာမျက်နှာ 42"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 43</figcaption><img loading="lazy" src="../Centers/qa_pages/43.jpg" alt="ခေတ် စာမျက်နှာ 43"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 44</figcaption><img loading="lazy" src="../Centers/qa_pages/44.jpg" alt="ခေတ် စာမျက်နှာ 44"></figure></div>
+    </details>
+  </section>
+</div>
+
+<script>
+const VOCAB = [["ကုလားမက်", "အနောက်တိုင်းသား(အဖြူ၊ အမဲ)များကို အထင်ကြီးရင်းနှီးသည်။"], ["ကိစ္စတုံး", "(လုပ်ဆောင်မှု) ရပ်ဆိုင်းသည်။"], ["ခေတ်", "နယ်ပယ်အပိုင်းအခြား။"], ["ခေတ်ကျွန်", "ခေတ်၏စေစား၊ ဆွဲဆောင်ခံရခြင်း။"], ["ခေတ်ဆန်", "မျက်မှောက်ခေတ် ဟန်ပန်အမူအရာရှိသည်။"], ["စာဖျက်", "ဘုန်းကြီးကျောင်းသင်ရိုးကို ပစ်ပယ်သူ။"], ["ဇာတိခေတ်", "ဘုရားရှင်ပဋိသန္ဓေနေသောအခါ၊ ဖွားမြင်သောအခါ၊ ဘုရားဖြစ်သောအခါ၊ ဓမ္မစကြာတရားဟောသောအခါ၊ အာယုသင်္ခါရလွှတ်တော်မူသောအခါတို့၌ မြေငလျင်တုန်လှုပ်သော စကြဝဠာတစ်သောင်း။"], ["ပကာသန", "ပေါ်လွင်ထင်ရှားအောင် ဂုဏ်ဖော်ပြသမှု။"], ["ဖြုံပင်မဖြုံ", "တုန်လှုပ်မှုမရှိ။"], ["မိုးခါးရေသောက်", "အများနည်းတူလိုက်လျော၍ ပြုမူဆောင်ရွက်သည်။"], ["ဝိသယခေတ်", "မြတ်စွာဘုရား၏ သဗ္ဗညုတဉာဏ်တော်ကျက်စားရာဖြစ်သော စကြဝဠာအနန္တ။"], ["အညွန့်တက်ချင်", "လူတိုင်းထက်ပိုပြချင်သည်။"], ["အထိုင်းအမှိုင်း", "ထုံအ၊ ညံ့ဖျင်းသူများ။"], ["အလွန်တာသွား", "အဓိပ္ပာယ်သက်ရောက်မှု ကျယ်ပြန့်သည်။"], ["အာဏာခေတ်", "မြတ်စွာဘုရား၏ဓမ္မစက် အာဏာတော်ပျံ့နှံ့ရာ စကြဝဠာကုဋေတစ်သိန်း။"]];
+const QUIZ = [{"q": "‘ခေတ်’ စကားပြေကို ရေးသားခဲ့သူ တင်မောင်မြင့် (သိပ္ပံမောင်ဝ) ၏ အမည်ရင်းမှာ မည်သူနည်း။", "opts": ["ဦးသိန်းဟန်", "ဦးစိန်တင်", "ဦးဝင်းမောင်", "ဦးခင်အေး"], "ans": 1, "exp": "တင်မောင်မြင့် (သိပ္ပံမောင်ဝ) ၏ အမည်ရင်းမှာ ဦးစိန်တင် ဖြစ်သည်။"}, {"q": "မြတ်စွာဘုရား၏ ဓမ္မစက်အာဏာတော် ပျံ့နှံ့ရာ စကြဝဠာကုဋေတစ်သိန်းကို မည်သည့်ခေတ်ဟု ခေါ်သနည်း။", "opts": ["ဇာတိခေတ်", "အာဏာခေတ်", "ဝိသယခေတ်", "ကိုလိုနီခေတ်"], "ans": 1, "exp": "အာဏာခေတ်ဆိုသည်မှာ ဓမ္မစက်အာဏာတော်ပျံ့နှံ့ရာ စကြဝဠာကုဋေတစ်သိန်း ဖြစ်သည်။"}, {"q": "‘မိုးခါးရေသောက်’ ဟူသော ခက်ဆစ်၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["မိုးရေကိုသောက်သည်", "အများနည်းတူလိုက်လျော၍ ပြုမူဆောင်ရွက်သည်။", "ခါးသီးစွာ ခံစားရသည်", "အများနှင့်ဆန့်ကျင်သည်"], "ans": 1, "exp": "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘မိုးခါးရေသောက်’ : အများနည်းတူလိုက်လျော၍ ပြုမူဆောင်ရွက်သည်။"}, {"q": "‘ဝိသယခေတ်’ ဆိုသည်မှာ အဘယ်နည်း။", "opts": ["စကြဝဠာတစ်သောင်း", "စကြဝဠာကုဋေတစ်သိန်း", "မြတ်စွာဘုရား၏ သဗ္ဗညုတဉာဏ်တော် ကျက်စားရာ စကြဝဠာအနန္တ", "လူ့ပြည်တစ်ခုလုံး"], "ans": 2, "exp": "ဝိသယခေတ်သည် သဗ္ဗညုတဉာဏ်တော်ကျက်စားရာ စကြဝဠာအနန္တ ဖြစ်သည်။"}, {"q": "စာရေးသူက ခေတ်ဆန်လွန်းသော စာအရေးအသားများကို မည်သို့ဝေဖန်ထားသနည်း။", "opts": ["အလွန်ပြေပြစ်ကောင်းမွန်သည်", "ကြေးနန်းစာထက်ပင် တိုတောင်းသဖြင့် အဓိပ္ပာယ်ပေါ်လွင်မှုကို နှောင့်ယှက်သည်", "ရှည်လျားလွန်းသည်", "ကဗျာဆန်လွန်းသည်"], "ans": 1, "exp": "ကြေးနန်းစာထက်ပင် တိုတောင်းနေသဖြင့် စကားပြေပြစ်ခြင်းနှင့် အဓိပ္ပာယ်ပေါ်လွင်ခြင်းကို နှောင့်ယှက်သည်ဟု ဆိုထားသည်။"}, {"q": "‘ပကာသန’ ဟူသော ခက်ဆစ်၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["ပေါ်လွင်ထင်ရှားအောင် ဂုဏ်ဖော်ပြသမှု။", "တုန်လှုပ်မှုမရှိခြင်း", "ရပ်ဆိုင်းခြင်း", "ထုံအညံ့ဖျင်းသူ"], "ans": 0, "exp": "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ပကာသန’ : ပေါ်လွင်ထင်ရှားအောင် ဂုဏ်ဖော်ပြသမှု။"}];
+const STORE_KEY = "g12_mya_quiz_Myanmar_Prose03.html";
+
+const vocabGrid = document.getElementById('vocabGrid');
+const vocabSearch = document.getElementById('vocabSearch');
+const toggleFlash = document.getElementById('toggleFlash');
+let flashMode = false;
+
+function renderVocab() {
+  const q = vocabSearch.value.trim();
+  vocabGrid.replaceChildren();
+  vocabGrid.className = 'vocab-grid' + (flashMode ? ' flash-mode' : '');
+  const filtered = VOCAB.filter(([w, m]) => !q || w.includes(q) || m.includes(q));
+  if (!filtered.length) {
+    const p = document.createElement('p');
+    p.textContent = 'ရှာဖွေသော ခက်ဆစ် မတွေ့ပါ။';
+    vocabGrid.append(p);
+    return;
+  }
+  filtered.forEach(([w, m]) => {
+    const item = document.createElement('div');
+    item.className = 'vocab-item';
+    item.title = flashMode ? 'နှိပ်၍ အဓိပ္ပာယ်ကြည့်ရန်' : '';
+    const wd = document.createElement('div');
+    wd.className = 'vocab-word';
+    wd.textContent = w;
+    const mn = document.createElement('div');
+    mn.className = 'vocab-meaning';
+    mn.textContent = m;
+    item.append(wd, mn);
+    item.onclick = () => { if (flashMode) item.classList.toggle('revealed'); };
+    vocabGrid.append(item);
+  });
+}
+
+vocabSearch.addEventListener('input', renderVocab);
+toggleFlash.addEventListener('click', () => {
+  flashMode = !flashMode;
+  toggleFlash.textContent = flashMode ? 'အဓိပ္ပာယ်အားလုံး ပြန်ပြမည်' : 'အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်';
+  renderVocab();
+});
+
+const toggleAllQa = document.getElementById('toggleAllQa');
+let qaExpanded = false;
+toggleAllQa.addEventListener('click', () => {
+  qaExpanded = !qaExpanded;
+  document.querySelectorAll('#qaList details').forEach(d => { d.open = qaExpanded; });
+  toggleAllQa.textContent = qaExpanded ? 'နမူနာအဖြေအားလုံး ပိတ်ရန်' : 'နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်';
+});
+
+let answers = Array(QUIZ.length).fill(-1);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (Array.isArray(saved) && saved.length === QUIZ.length) answers = saved;
+} catch (e) {}
+
+function saveAnswers() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  box.replaceChildren();
+  let right = 0;
+  let done = 0;
+  QUIZ.forEach((item, idx) => {
+    const chosen = answers[idx];
+    if (chosen >= 0) {
+      done++;
+      if (chosen === item.ans) right++;
+    }
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (idx + 1) + '။ ' + item.q;
+    blk.append(title);
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-opt';
+      btn.textContent = optText;
+      if (chosen >= 0) {
+        btn.disabled = true;
+        if (oIdx === chosen && oIdx === item.ans) btn.classList.add('selected-good');
+        else if (oIdx === chosen && oIdx !== item.ans) btn.classList.add('selected-bad');
+        else if (oIdx === item.ans) btn.classList.add('reveal-good');
+      }
+      btn.onclick = () => {
+        answers[idx] = oIdx;
+        saveAnswers();
+        renderQuiz();
+      };
+      opts.append(btn);
+    });
+    blk.append(opts);
+    if (chosen >= 0) {
+      const fb = document.createElement('div');
+      const ok = chosen === item.ans;
+      fb.className = 'q-fb ' + (ok ? 'good' : 'bad');
+      fb.textContent = (ok ? '✓ မှန်ကန်ပါသည်။ ' : '✕ မှားယွင်းပါသည်။ ') + item.exp;
+      blk.append(fb);
+    }
+    box.append(blk);
+  });
+  document.getElementById('quizScore').textContent = 'ရမှတ် — ' + right + ' / ' + QUIZ.length + ' (ဖြေဆိုပြီး ' + done + '/' + QUIZ.length + ')';
+}
+
+document.getElementById('quizReset').addEventListener('click', () => {
+  answers = Array(QUIZ.length).fill(-1);
+  saveAnswers();
+  renderQuiz();
+});
+
+renderVocab();
+renderQuiz();
+</script>
+</body>
+</html>

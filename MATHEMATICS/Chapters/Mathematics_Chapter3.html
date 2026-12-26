@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 3 | Analytical Solid Geometry</title>
+<style>
+body{font:16.5px/1.68 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7fc;color:#172554;margin:0}
+main{max-width:900px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:26px 24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.15)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe}
+.topnav,.bottomnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:14px 0;font-weight:600}
+.topnav a,.bottomnav a{color:#1d4ed8;text-decoration:none;background:#fff;border:1px solid #dbe4f0;padding:8px 14px;border-radius:10px}
+.topnav a:hover,.bottomnav a:hover{border-color:#1d4ed8;background:#eff6ff}
+section,article{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:22px;margin:16px 0}
+h2{margin:0 0 12px;font-size:22px;color:#172554;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+h3{margin:16px 0 8px;font-size:18px;color:#1e3a8a}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.formula-box p,.formula-box li{margin:5px 0}
+.formula-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.formula-table th,.formula-table td{border:1px solid #dbe4f0;padding:9px 11px;text-align:left;vertical-align:top}
+.formula-table th{background:#eff6ff;color:#172554;font-weight:700}
+.formula-table tr:nth-child(even) td{background:#f8fafc}
+.my-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 14px;margin:10px 0;color:#1e3a8a;font-size:15.5px}
+.trap-box{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:10px;padding:14px 16px;margin:12px 0}
+.trap-box ul{margin:6px 0 0;padding-left:20px}
+.trap-box li{margin:6px 0}
+.ex-card{background:#fbfdff;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:14px 0}
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+.badge-f{background:#dcfce7;color:#166534}
+.badge-m{background:#dbeafe;color:#1d4ed8}
+.badge-d{background:#fef3c7;color:#92400e}
+.steps{margin:8px 0 0;padding-left:20px}
+.steps li{margin:6px 0}
+details{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fff}
+summary{cursor:pointer;font-weight:650;color:#1d4ed8}
+button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #94a3b8;border-radius:8px}
+button{background:#1d4ed8;color:#fff;border-color:#1d4ed8;cursor:pointer;font-weight:600;margin:4px 6px 4px 0}
+button:hover{background:#1e40af}
+button.sec{background:#fff;color:#172554;border-color:#94a3b8}
+button.sec:hover{background:#f1f5f9}
+input[type=text],input:not([type]){width:min(100%,320px)}
+textarea{width:100%;box-sizing:border-box}
+svg{width:100%;max-width:380px;display:block;margin:10px 0}
+small{color:#475569}
+output{display:block;margin-top:8px}
+.q-item{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px 16px;margin:12px 0}
+.q-item label{display:block;font-weight:600;margin-bottom:6px}
+.q-fb{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:15px}
+.q-fb.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.q-fb.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+.q-fb.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.score-box{font-weight:700;font-size:18px;margin-top:12px;color:#172554}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+code{background:#eff6ff;padding:2px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+@media(max-width:600px){main{padding:12px}section,article{padding:16px}}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<main>
+<header>
+  <h1>Chapter 3 — Analytical Solid Geometry</h1>
+  <p>3D Coordinates, Lines, Planes, Distances & Spheres · Foundation / Mastery / Distinction</p>
+</header>
+
+<nav class="topnav" aria-label="Chapter navigation">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="../Centers/Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="../Centers/Mathematics_Common_Mistakes_Center.html">Common Mistakes</a>
+</nav>
+
+<p><small>Aligned with Myanmar Grade 12 Mathematics Textbook (Ch 3, pp. 22–41). Verified supplementary worked examples and drills.</small></p>
+
+<section>
+  <h2>Learning Objectives / သင်ယူမှုရည်ရွယ်ချက်</h2>
+  <p>Compute 3D distances, midpoints, and direction cosines; write and classify 3D lines (parallel, intersecting, perpendicular, skew); find equations of planes, angles, point-to-plane distances, and spheres.</p>
+  <div class="my-note" lang="my">3D coordinate system ထဲရှိ အကွာအဝေး၊ အလယ်မှတ်၊ Direction Cosines၊ မျဉ်းဖြောင့်နှင့် ပြင်ညီညီမျှခြင်းများ၊ အမှတ်မှပြင်ညီသို့ ထောင့်မှန်အကွာအဝေးနှင့် စက်လုံး (Sphere) ညီမျှခြင်းများကို တွက်ချက်နိုင်ရန်။</div>
+</section>
+
+
+<section>
+  <h2>3.1 3D Coordinates, Distance, Midpoint &amp; Direction Cosines</h2>
+  <p>A point in three-dimensional space is specified by an ordered triple <code>P(x, y, z)</code>. The coordinate planes are <code>xy</code> (<code>z = 0</code>), <code>yz</code> (<code>x = 0</code>), and <code>zx</code> (<code>y = 0</code>).</p>
+  <table class="formula-table">
+    <thead><tr><th>Concept</th><th>Formula</th><th>Notes / မှတ်ချက်</th></tr></thead>
+    <tbody>
+      <tr><td>3D Distance</td><td><code>d(P₁, P₂) = √[(x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²]</code></td><td>3D Pythagoras theorem; coordinate differences ကို square တင်ပေါင်းပါ။</td></tr>
+      <tr><td>Midpoint</td><td><code>M = ((x₁ + x₂)/2, (y₁ + y₂)/2, (z₁ + z₂)/2)</code></td><td>အစွန်းနှစ်ဖက်ကို ပေါင်းပြီး ၂ နဲ့စားပါ။</td></tr>
+      <tr><td>Section Formula (ratio <code>m : n</code>)</td><td><code>((mx₂ + nx₁)/(m+n), (my₂ + ny₁)/(m+n), (mz₂ + nz₁)/(m+n))</code></td><td>Internal division between <code>P₁</code> and <code>P₂</code>.</td></tr>
+      <tr><td>Direction Ratios (DRs)</td><td><code>(a, b, c) = (x₂ − x₁, y₂ − y₁, z₂ − z₁)</code></td><td>Any nonzero scalar multiple <code>(ka, kb, kc)</code> gives the same direction.</td></tr>
+      <tr><td>Direction Cosines (DCs)</td><td><code>l = cos α = a/r, m = cos β = b/r, n = cos γ = c/r</code> where <code>r = √(a² + b² + c²)</code></td><td><strong>Fundamental Identity:</strong> <code>l² + m² + n² = 1</code>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3.2 Equations of Lines in 3D &amp; Line Relationships</h2>
+  <p>A line passing through <code>P₀(x₀, y₀, z₀)</code> with nonzero direction vector <code>d = (a, b, c)</code> can be written in three equivalent forms:</p>
+  <div class="formula-box">
+    <p><strong>Vector Form:</strong> <code>r = r₀ + t d</code>, i.e., <code>(x, y, z) = (x₀, y₀, z₀) + t(a, b, c)</code>, <code>t ∈ ℝ</code>.</p>
+    <p><strong>Parametric Form:</strong> <code>x = x₀ + at</code>, &nbsp;<code>y = y₀ + bt</code>, &nbsp;<code>z = z₀ + ct</code>.</p>
+    <p><strong>Symmetric Form (when <code>a, b, c ≠ 0</code>):</strong> <code>(x − x₀)/a = (y − y₀)/b = (z − z₀)/c</code>.</p>
+    <p><strong>Angle θ between lines with directions <code>d₁, d₂</code>:</strong> <code>cos θ = |d₁ · d₂| / (|d₁||d₂|)</code>.</p>
+  </div>
+  <div class="formula-box">
+    <p><strong>Classifying Two Lines <code>L₁</code> and <code>L₂</code> in 3D:</strong></p>
+    <ul>
+      <li><strong>Parallel / Coincident:</strong> <code>d₁ = k d₂</code> (proportional directions). If a point of <code>L₁</code> lies on <code>L₂</code>, they are coincident; otherwise parallel.</li>
+      <li><strong>Intersecting:</strong> Not parallel, and solving <code>r₁(t) = r₂(s)</code> gives a consistent <code>(t, s)</code> across all 3 coordinates.</li>
+      <li><strong>Perpendicular:</strong> Intersecting AND <code>d₁ · d₂ = 0</code> (orthogonal if <code>d₁ · d₂ = 0</code> regardless of intersection).</li>
+      <li><strong>Skew Lines:</strong> Not parallel AND do not intersect (<code>r₁(t) = r₂(s)</code> has no solution).</li>
+    </ul>
+  </div>
+  <div class="my-note" lang="my">3D ထဲမှာ မျဉ်းနှစ်ကြောင်း မပြိုင်ရုံနဲ့ ဆုံမယ်လို့ မဆိုနိုင်ပါဘူး။ Parameter <code>t</code> နဲ့ <code>s</code> သီးသန့်ထားပြီး <code>x, y, z</code> ညီမျှခြင်း (၃) ကြောင်းစလုံး ပြေလည်မှ Intersecting ဖြစ်ပါတယ်။ မပြေလည်ရင် Skew lines ပါ။</div>
+</section>
+
+<section>
+  <h2>3.3 Planes, Point-to-Plane Distance &amp; Spheres</h2>
+  <div class="formula-box">
+    <p><strong>Plane through <code>(x₀, y₀, z₀)</code> with normal <code>n = (A, B, C)</code>:</strong> <code>A(x − x₀) + B(y − y₀) + C(z − z₀) = 0</code>, or <code>Ax + By + Cz + D = 0</code>.</p>
+    <p><strong>Intercept Form (intercepts <code>a, b, c ≠ 0</code>):</strong> <code>x/a + y/b + z/c = 1</code>.</p>
+    <p><strong>Angle θ between two planes (normals <code>n₁, n₂</code>):</strong> <code>cos θ = |n₁ · n₂| / (|n₁||n₂|)</code>. Parallel iff <code>n₁ ∥ n₂</code>; perpendicular iff <code>n₁ · n₂ = 0</code>.</p>
+    <p><strong>Perpendicular Distance from Point <code>P(x₁, y₁, z₁)</code> to Plane <code>Ax + By + Cz + D = 0</code>:</strong></p>
+    <p><code>d = |Ax₁ + By₁ + Cz₁ + D| / √(A² + B² + C²)</code></p>
+    <p><strong>Sphere with centre <code>(h, k, l)</code> and radius <code>r</code>:</strong> <code>(x − h)² + (y − k)² + (z − l)² = r²</code>.</p>
+  </div>
+</section>
+
+
+<section>
+  <h2>Step-by-Step Worked Examples / အဆင့်ဆင့်တွက်ချက်ပြသခြင်း</h2>
+  <p>Study all six Matriculation-grade worked examples from Foundation to Distinction before attempting the self-check practice.</p>
+  <div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 1: 3D Distance, Midpoint &amp; Direction Cosines</strong></div><p><strong>Problem:</strong> Given A(1, −2, 3) and B(3, 1, 9), find the distance AB, midpoint M, and direction cosines of AB.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Direction ratios of AB: (3 − 1, 1 − (−2), 9 − 3) = (2, 3, 6).</li><li>Distance AB = √(2² + 3² + 6²) = √(4 + 9 + 36) = √49 = 7.</li><li>Midpoint M = ((1 + 3)/2, (−2 + 1)/2, (3 + 9)/2) = (2, −1/2, 6).</li><li>Direction cosines: l = 2/7, m = 3/7, n = 6/7.</li><li>Check identity: (2/7)² + (3/7)² + (6/7)² = (4 + 9 + 36)/49 = 49/49 = 1 ✓.</li></ol><p><strong>Final Answer:</strong> AB = 7; M = (2, −1/2, 6); DCs = (2/7, 3/7, 6/7).</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Direction cosines တွေရဲ့ square ပေါင်းလဒ်က အမြဲ 1 ဖြစ်ရပါမယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 2: Parametric &amp; Symmetric Equations of a Line</strong></div><p><strong>Problem:</strong> Find the parametric and symmetric equations of the line passing through P(2, −1, 4) and Q(5, 1, −2).</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Direction vector d = PQ = (5 − 2, 1 − (−1), −2 − 4) = (3, 2, −6).</li><li>Parametric equations (using P): x = 2 + 3t, y = −1 + 2t, z = 4 − 6t (t ∈ ℝ).</li><li>Since all direction components are nonzero, solve each for t to get symmetric form:</li><li>(x − 2)/3 = (y + 1)/2 = (z − 4)/(−6).</li></ol><p><strong>Final Answer:</strong> Parametric: x = 2 + 3t, y = −1 + 2t, z = 4 − 6t; Symmetric: (x − 2)/3 = (y + 1)/2 = (z − 4)/(−6).</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Symmetric form မှာ (y − (−1)) = y + 1 ဖြစ်တာကို sign မမှားအောင် သတိထားပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 3: Testing Whether Two 3D Lines Intersect or Are Skew</strong></div><p><strong>Problem:</strong> Determine whether L₁: (1 + t, 2 + 2t, 3 − t) and L₂: (2 + s, 1 + 3s, 4 − 2s) are parallel, intersecting, or skew.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Directions are d₁ = (1, 2, −1) and d₂ = (1, 3, −2). Since 1/1 ≠ 2/3, the lines are NOT parallel.</li><li>Set coordinates equal to check for intersection: (1) 1 + t = 2 + s ⇒ t − s = 1; (2) 2 + 2t = 1 + 3s ⇒ 2t − 3s = −1.</li><li>From (1), t = s + 1. Substitute into (2): 2(s + 1) − 3s = −1 ⇒ −s = −3 ⇒ s = 3, so t = 4.</li><li>Check the z-coordinate (equation 3): L₁ gives z = 3 − 4 = −1; L₂ gives z = 4 − 2(3) = −2.</li><li>Since −1 ≠ −2, the system is inconsistent: the lines do NOT intersect. Hence they are skew lines.</li></ol><p><strong>Final Answer:</strong> The lines L₁ and L₂ are skew.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> x နဲ့ y ကနေ ရတဲ့ (t, s) တန်ဖိုးကို z ညီမျှခြင်းထဲ ထည့်စစ်ဖို့ ဘယ်တော့မှ မမေ့ပါနဲ့။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 4: Equation of a Plane Through Three Points</strong></div><p><strong>Problem:</strong> Find the equation of the plane passing through A(1, 0, 1), B(2, 2, 0), and C(0, 1, 3).</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Form two vectors lying in the plane: AB = (1, 2, −1) and AC = (−1, 1, 2).</li><li>Find a normal vector via cross product: n = AB × AC = (2(2) − (−1)(1), (−1)(−1) − 1(2), 1(1) − 2(−1)) = (5, −1, 3).</li><li>Use point A(1, 0, 1): 5(x − 1) − 1(y − 0) + 3(z − 1) = 0.</li><li>Expand and simplify: 5x − y + 3z − 8 = 0 (or 5x − y + 3z = 8).</li><li>Verify all 3 points: A: 5−0+3=8 ✓; B: 10−2+0=8 ✓; C: 0−1+9=8 ✓.</li></ol><p><strong>Final Answer:</strong> 5x − y + 3z = 8.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Plane equation ရပြီးရင် ပေးထားတဲ့ point ၃ ခုလုံးကို ပြန်အစားထိုးစစ်လိုက်ရင် 100% မှန်/မမှန် ချက်ချင်းသိနိုင်ပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 5: Angle Between Planes &amp; Point-to-Plane Distance</strong></div><p><strong>Problem:</strong> Find (a) the acute angle between planes x + 2y − 2z = 5 and 2x − y + 2z = 1, and (b) the perpendicular distance from P(3, −1, 2) to 2x − y + 2z − 1 = 0.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>(a) Normals are n₁ = (1, 2, −2) and n₂ = (2, −1, 2).</li><li>Dot product: n₁ · n₂ = 1(2) + 2(−1) + (−2)(2) = 2 − 2 − 4 = −4.</li><li>Magnitudes: |n₁| = √(1 + 4 + 4) = 3; |n₂| = √(4 + 1 + 4) = 3.</li><li>Acute angle: cos θ = |−4| / (3 × 3) = 4/9 ⇒ θ = arccos(4/9) ≈ 63.6°.</li><li>(b) Distance formula: d = |2(3) − (−1) + 2(2) − 1| / √(2² + (−1)² + 2²) = |6 + 1 + 4 − 1| / 3 = 10/3.</li></ol><p><strong>Final Answer:</strong> (a) θ = arccos(4/9) ≈ 63.6°; &nbsp;(b) d = 10/3 units.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Point-to-plane distance တွက်တဲ့အခါ ညီမျှခြင်းကို Ax + By + Cz + D = 0 ပုံစံ (ညာဘက် 0) ပြောင်းပြီးမှ D ထည့်ပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 6: Sphere by Completing the Square &amp; Tangent Plane</strong></div><p><strong>Problem:</strong> Find the centre and radius of the sphere x² + y² + z² − 4x + 6y − 2z = 35, and find the tangent plane at T(4, 0, 7).</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Group terms and complete the square: (x² − 4x + 4) + (y² + 6y + 9) + (z² − 2z + 1) = 35 + 4 + 9 + 1 = 49.</li><li>Standard form: (x − 2)² + (y + 3)² + (z − 1)² = 49 ⇒ Centre C(2, −3, 1), radius r = 7.</li><li>Verify T(4, 0, 7) lies on the sphere: (4 − 2)² + (0 + 3)² + (7 − 1)² = 2² + 3² + 6² = 4 + 9 + 36 = 49 ✓.</li><li>Radius vector CT is normal to the tangent plane: n = CT = (4 − 2, 0 − (−3), 7 − 1) = (2, 3, 6).</li><li>Tangent plane through T(4, 0, 7): 2(x − 4) + 3(y − 0) + 6(z − 7) = 0 ⇒ 2x + 3y + 6z = 50.</li></ol><p><strong>Final Answer:</strong> Centre (2, −3, 1), radius 7; Tangent plane: 2x + 3y + 6z = 50.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Sphere ရဲ့ Tangent plane က ထိမှတ် T ဆီဆွဲတဲ့ Radius vector CT နဲ့ အမြဲထောင့်မှန်ကျပါတယ်။</div></details></div>
+</section>
+
+
+<section>
+  <h2>Interactive 3D Point &amp; Direction Cosines Explorer</h2>
+  <p>Move <code>P(x, y, z)</code> to inspect distance from the origin <code>r = |OP|</code> and direction cosines <code>(l, m, n)</code>.</p>
+  <div class="ctrl-row">
+    <label>x: <input id="g3x" type="range" min="-6" max="6" value="2"> <strong id="g3xv">2</strong></label>
+    <label>y: <input id="g3y" type="range" min="-6" max="6" value="3"> <strong id="g3yv">3</strong></label>
+    <label>z: <input id="g3z" type="range" min="-6" max="6" value="6"> <strong id="g3zv">6</strong></label>
+  </div>
+  <svg viewBox="0 0 300 240" role="img" aria-label="Projected 3D coordinate axes" style="background:#fff;border:1px solid #cbd5e1;border-radius:10px">
+    <path d="M150 120 L275 120 M150 120 L55 205 M150 120 L150 15" stroke="#64748b" fill="none"/>
+    <text x="278" y="124" font-size="13">x</text>
+    <text x="40" y="212" font-size="13">y</text>
+    <text x="155" y="20" font-size="13">z</text>
+    <line id="g3ray" x1="150" y1="120" stroke="#1d4ed8" stroke-width="3"/>
+    <circle id="g3pt" r="5" fill="#1d4ed8"/>
+  </svg>
+  <output id="g3out" class="formula-box"></output>
+  <small>Oblique 3D projection for visual reference.</small>
+</section>
+
+
+
+
+<section>
+  <h2>Common Exam Traps / မှားလေ့ရှိသောအချက်များ</h2>
+  <div class="trap-box">
+    <ul>
+  <li><strong>Confusing r with r² in sphere equations:</strong> <code>(x − 1)² + y² + z² = 36</code> has radius <code>6</code>, NOT <code>36</code>.</li>
+  <li><strong>Using the same parameter t for two different lines:</strong> Always assign <code>t</code> to <code>L₁</code> and <code>s</code> to <code>L₂</code> when solving for an intersection point.</li>
+  <li><strong>Sign error in point-to-plane distance:</strong> Move constant to LHS: for <code>2x + 2y + z = 12</code>, use <code>2x + 2y + z − 12 = 0</code> so <code>D = −12</code>.</li>
+  <li><strong>Direction cosines vs. direction ratios:</strong> Only direction <em>cosines</em> satisfy <code>l² + m² + n² = 1</code>; direction ratios must be divided by <code>√(a² + b² + c²)</code> first.</li>
+</ul>
+  </div>
+</section>
+
+<section>
+  <h2>Interactive Self-Check Practice / လေ့ကျင့်ခန်း (12 Questions)</h2>
+  <p>Enter exact integers, decimals, or fractions (e.g., <code>-1/3</code>, <code>32/3</code>, <code>2.5</code>). Full worked solutions appear when you check your answers.</p>
+  <div class="ctrl-row">
+    <label for="level"><strong>Difficulty filter:</strong></label>
+    <select id="level">
+      <option value="All">All Levels (12)</option>
+      <option value="Foundation">Foundation (4)</option>
+      <option value="Mastery">Mastery (4)</option>
+      <option value="Distinction">Distinction (4)</option>
+    </select>
+  </div>
+  <div id="questions"></div>
+  <div class="ctrl-row">
+    <button id="grade" type="button">Check Answers</button>
+    <button id="reveal" type="button" class="sec">Show All Solutions</button>
+    <button id="reset" type="button" class="sec">Reset</button>
+  </div>
+  <output id="score" class="score-box" aria-live="polite"></output>
+</section>
+
+<nav class="bottomnav" aria-label="Adjacent chapters">
+  <a href="Mathematics_Chapter2.html">← Chapter 2</a>
+  <a href="../index.html">Mathematics Home</a>
+  <a href="Mathematics_Chapter4.html">Chapter 4 →</a>
+</nav>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function plot(){
+  const x=+$('g3x').value, y=+$('g3y').value, z=+$('g3z').value;
+  $('g3xv').textContent=x; $('g3yv').textContent=y; $('g3zv').textContent=z;
+  const px=150+14*x-9*y, py=120+7*y-14*z;
+  $('g3ray').setAttribute('x2',px); $('g3ray').setAttribute('y2',py);
+  $('g3pt').setAttribute('cx',px); $('g3pt').setAttribute('cy',py);
+  const r=Math.hypot(x,y,z);
+  const dcs=r?`(${(x/r).toFixed(3)}, ${(y/r).toFixed(3)}, ${(z/r).toFixed(3)})`:'undefined at origin';
+  $('g3out').innerHTML=`Point <strong>P(${x}, ${y}, ${z})</strong> &nbsp;|&nbsp; Distance |OP| = <strong>${r.toFixed(3)}</strong><br>Direction cosines (l, m, n) = ${dcs}`;
+}
+['g3x','g3y','g3z'].forEach(k=>$(k).oninput=plot);
+plot();
+})();
+(()=>{
+const Q=[{"tier": "Foundation", "q": "Find the distance from the origin (0, 0, 0) to P(2, −3, 6).", "ans": "7", "sol": "√(2² + (−3)² + 6²) = √(4 + 9 + 36) = √49 = 7."}, {"tier": "Foundation", "q": "Find the y-coordinate of the midpoint of A(1, −4, 5) and B(7, 10, −3).", "ans": "3", "sol": "(−4 + 10)/2 = 6/2 = 3."}, {"tier": "Foundation", "q": "Find the radius of the sphere (x − 2)² + (y + 5)² + z² = 64.", "ans": "8", "sol": "r² = 64 ⇒ r = √64 = 8."}, {"tier": "Foundation", "q": "On the line (x, y, z) = (1 + 2t, 3 − t, 4 + 3t), find z when t = 2.", "ans": "10", "sol": "z = 4 + 3(2) = 10."}, {"tier": "Mastery", "q": "If a line has direction ratios (3, 4, 12), find the direction cosine n (for the z-axis).", "ans": "12/13", "display": "12/13", "sol": "r = √(3² + 4² + 12²) = √169 = 13. Hence n = 12/13."}, {"tier": "Mastery", "q": "Find d if the plane 3x − 2y + 4z = d passes through (2, −1, 3).", "ans": "20", "sol": "d = 3(2) − 2(−1) + 4(3) = 6 + 2 + 12 = 20."}, {"tier": "Mastery", "q": "Find the value of k so that lines with directions (2, k, −1) and (3, −2, 4) are orthogonal.", "ans": "1", "sol": "Dot product = 0: 2(3) + k(−2) + (−1)(4) = 6 − 2k − 4 = 0 ⇒ 2k = 2 ⇒ k = 1."}, {"tier": "Mastery", "q": "Find the distance between A(1, 2, 3) and B(4, 6, 3).", "ans": "5", "sol": "√((4−1)² + (6−2)² + (3−3)²) = √(9 + 16 + 0) = 5."}, {"tier": "Distinction", "q": "Find the perpendicular distance from P(1, 2, −2) to the plane 2x + 2y − z = 11.", "ans": "1", "sol": "Rewrite as 2x + 2y − z − 11 = 0. d = |2(1) + 2(2) − (−2) − 11| / √(4 + 4 + 1) = |8 − 11|/3 = 3/3 = 1."}, {"tier": "Distinction", "q": "Find the radius of the sphere x² + y² + z² − 6x + 4y − 2z = 11.", "ans": "5", "sol": "(x − 3)² + (y + 2)² + (z − 1)² = 11 + 9 + 4 + 1 = 25 ⇒ r = 5."}, {"tier": "Distinction", "q": "Find the z-coordinate where the line (1 + t, 2t, 5 − 2t) intersects the plane x + y + z = 8.", "ans": "1", "sol": "(1 + t) + 2t + (5 − 2t) = 8 ⇒ 6 + t = 8 ⇒ t = 2. Then z = 5 − 2(2) = 1."}, {"tier": "Distinction", "q": "A plane has intercepts a = 2, b = 3, c = 6. Write it as 3x + 2y + z = D. Find D.", "ans": "6", "sol": "Intercept form x/2 + y/3 + z/6 = 1. Multiply through by 6: 3x + 2y + z = 6, so D = 6."}];
+const $=id=>document.getElementById(id);
+function parseNum(s){
+  s=String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'');
+  if(!s)return NaN;
+  const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  const parts=s.split('/');
+  if(parts.length===2&&re.test(parts[0])&&re.test(parts[1])){
+    const den=Number(parts[1]);
+    return den!==0?Number(parts[0])/den:NaN;
+  }
+  return parts.length===1&&re.test(s)?Number(s):NaN;
+}
+function normText(s){
+  return String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'').toLowerCase();
+}
+function isMatch(userVal,ans){
+  const u=normText(userVal);
+  if(!u)return false;
+  const accepted=Array.isArray(ans)?ans:[ans];
+  for(const k of accepted){
+    if(u===normText(k))return true;
+    const un=parseNum(userVal),kn=parseNum(k);
+    if(Number.isFinite(un)&&Number.isFinite(kn)){
+      const tol=Math.max(1e-4,1e-6*Math.abs(kn));
+      if(Math.abs(un-kn)<=tol)return true;
+    }
+  }
+  return false;
+}
+function badgeClass(t){return t==='Foundation'?'badge-f':t==='Mastery'?'badge-m':'badge-d';}
+function render(){
+  const lvl=$('level').value;
+  $('questions').replaceChildren();
+  Q.forEach((q,i)=>{
+    if(lvl!=='All'&&lvl!==q.tier)return;
+    const art=document.createElement('div');
+    art.className='q-item';
+    const lbl=document.createElement('label');
+    lbl.setAttribute('for','q'+i);
+    lbl.innerHTML=`<span class="badge ${badgeClass(q.tier)}">${q.tier}</span> Q${i+1}. ${q.q}`;
+    const inp=document.createElement('input');
+    inp.id='q'+i;
+    inp.type='text';
+    inp.autocomplete='off';
+    inp.placeholder=q.placeholder||'Enter integer, decimal, or fraction (e.g. 3/2)';
+    const out=document.createElement('output');
+    out.id='f'+i;
+    art.append(lbl,inp,out);
+    $('questions').append(art);
+  });
+  $('score').textContent='';
+}
+$('grade').onclick=()=>{
+  let okCount=0,total=0;
+  Q.forEach((q,i)=>{
+    const inp=$('q'+i);
+    if(!inp)return;
+    total++;
+    const ok=isMatch(inp.value,q.ans);
+    if(ok)okCount++;
+    const fb=$('f'+i);
+    fb.className='q-fb '+(ok?'ok':'err');
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>${ok?'Correct / မှန်သည်':'Review / ပြန်လေ့လာပါ'}</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+  const pct=total?Math.round((okCount/total)*100):0;
+  $('score').textContent=`Score: ${okCount} / ${total} (${pct}%)`;
+};
+$('reveal').onclick=()=>{
+  Q.forEach((q,i)=>{
+    const fb=$('f'+i);
+    if(!fb)return;
+    fb.className='q-fb info';
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>Worked Solution</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+};
+$('level').onchange=render;
+$('reset').onclick=render;
+render();
+})();
+</script>
+</body>
+</html>

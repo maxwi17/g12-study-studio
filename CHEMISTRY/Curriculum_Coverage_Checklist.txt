@@ -1,0 +1,11 @@
+GRADE 12 MYANMAR CHEMISTRY — VERIFIED CURRICULUM COVERAGE
+1. Chemical Bonding and Intermolecular Forces: Complete (Lewis, VSEPR, polarity, IMFs, metallic bonding).
+2. Energy Changes in Chemical Reactions: Complete (enthalpies, calorimetry, Hess's law, bond enthalpies, Born–Haber cycle).
+3. Chemical Kinetics: Complete (rate expressions, collision theory, Ea, Maxwell–Boltzmann, catalysts & factors).
+4. Chemical Equilibrium: Complete (dynamic equilibrium, Le Chatelier, Haber/Contact/Methanol, Kc/Kp & ICE calculations).
+5. Acid-Base Reactions: Complete (Arrhenius/Brønsted–Lowry/Lewis, Kw/pH/pOH, Ka/Kb, salt hydrolysis, buffers).
+6. Transition Elements: Complete (3d Sc–Zn, Cr/Cu exceptions, variable oxidation states, coloured ions, magnetism, complexes, catalysts, uses).
+7. Chemistry and Green Environment: Complete (biogeochemical cycles, air/water/soil pollutants, greenhouse/acid rain/ozone, radioactivity/radon, 12 Principles of Green Chemistry & Atom Economy).
+8. Organic Compounds and Macromolecules: Complete (7 organic families, reactions, qualitative tests, IR spectroscopy, addition/condensation polymers, proteins, carbohydrates, biodegradable plastics).
+Centers: Definition, Formula (Ch 1–8), Reaction (Ch 1–8), Periodic Table (118 elements + Z=1–36 configs), Calculation Practice (Ch 1–8), Revision & Memorization.
+Mock Exams: Mock_001 to Mock_005 — verified 100-mark structure (Section A 30m: 10 T/F + 10 Fill + 10 MCQ; Section B 70m).

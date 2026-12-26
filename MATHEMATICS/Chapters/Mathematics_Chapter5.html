@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 5 | Permutations and Combinations</title>
+<style>
+body{font:16.5px/1.68 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7fc;color:#172554;margin:0}
+main{max-width:900px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:26px 24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.15)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe}
+.topnav,.bottomnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:14px 0;font-weight:600}
+.topnav a,.bottomnav a{color:#1d4ed8;text-decoration:none;background:#fff;border:1px solid #dbe4f0;padding:8px 14px;border-radius:10px}
+.topnav a:hover,.bottomnav a:hover{border-color:#1d4ed8;background:#eff6ff}
+section,article{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:22px;margin:16px 0}
+h2{margin:0 0 12px;font-size:22px;color:#172554;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+h3{margin:16px 0 8px;font-size:18px;color:#1e3a8a}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.formula-box p,.formula-box li{margin:5px 0}
+.formula-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.formula-table th,.formula-table td{border:1px solid #dbe4f0;padding:9px 11px;text-align:left;vertical-align:top}
+.formula-table th{background:#eff6ff;color:#172554;font-weight:700}
+.formula-table tr:nth-child(even) td{background:#f8fafc}
+.my-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 14px;margin:10px 0;color:#1e3a8a;font-size:15.5px}
+.trap-box{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:10px;padding:14px 16px;margin:12px 0}
+.trap-box ul{margin:6px 0 0;padding-left:20px}
+.trap-box li{margin:6px 0}
+.ex-card{background:#fbfdff;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:14px 0}
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+.badge-f{background:#dcfce7;color:#166534}
+.badge-m{background:#dbeafe;color:#1d4ed8}
+.badge-d{background:#fef3c7;color:#92400e}
+.steps{margin:8px 0 0;padding-left:20px}
+.steps li{margin:6px 0}
+details{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fff}
+summary{cursor:pointer;font-weight:650;color:#1d4ed8}
+button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #94a3b8;border-radius:8px}
+button{background:#1d4ed8;color:#fff;border-color:#1d4ed8;cursor:pointer;font-weight:600;margin:4px 6px 4px 0}
+button:hover{background:#1e40af}
+button.sec{background:#fff;color:#172554;border-color:#94a3b8}
+button.sec:hover{background:#f1f5f9}
+input[type=text],input:not([type]){width:min(100%,320px)}
+textarea{width:100%;box-sizing:border-box}
+svg{width:100%;max-width:380px;display:block;margin:10px 0}
+small{color:#475569}
+output{display:block;margin-top:8px}
+.q-item{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px 16px;margin:12px 0}
+.q-item label{display:block;font-weight:600;margin-bottom:6px}
+.q-fb{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:15px}
+.q-fb.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.q-fb.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+.q-fb.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.score-box{font-weight:700;font-size:18px;margin-top:12px;color:#172554}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+code{background:#eff6ff;padding:2px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+@media(max-width:600px){main{padding:12px}section,article{padding:16px}}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<main>
+<header>
+  <h1>Chapter 5 — Permutations and Combinations</h1>
+  <p>Counting Principles, nPr, Repeated Letters, Circular & Committee Problems · Foundation / Mastery / Distinction</p>
+</header>
+
+<nav class="topnav" aria-label="Chapter navigation">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="../Centers/Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="../Centers/Mathematics_Common_Mistakes_Center.html">Common Mistakes</a>
+</nav>
+
+<p><small>Aligned with Myanmar Grade 12 Mathematics Textbook (Ch 5, pp. 69–85). Verified supplementary worked examples and drills.</small></p>
+
+<section>
+  <h2>Learning Objectives / သင်ယူမှုရည်ရွယ်ချက်</h2>
+  <p>Distinguish permutations from combinations; solve linear, repeated-object, circular, gap, block, digit, and conditional committee counting problems.</p>
+  <div class="my-note" lang="my">Addition/Multiplication principles များ၊ Permutation (ⁿPᵣ)၊ တူညီသောစာလုံးပါ arrangements များ၊ Circular permutations နှင့် Combination (ⁿCᵣ) ကော်မတီရွေးချယ်မှုပုစ္ဆာများကို မှန်ကန်စွာတွက်ချက်နိုင်ရန်။</div>
+</section>
+
+
+<section>
+  <h2>5.1 Fundamental Counting Principles</h2>
+  <div class="formula-box">
+    <p><strong>Addition Principle (Mutually Exclusive / "OR"):</strong> If Task A can be done in <code>m</code> ways and Task B in <code>n</code> ways, and both cannot occur together, then either A or B can be done in <code>m + n</code> ways.</p>
+    <p><strong>Multiplication Principle (Sequential / "AND"):</strong> If Step 1 has <code>m</code> choices and for each choice Step 2 has <code>n</code> choices, then Step 1 followed by Step 2 can be done in <code>m × n</code> ways.</p>
+    <p><strong>Factorial Notation:</strong> <code>n! = n(n − 1)(n − 2)⋯3·2·1</code> for <code>n ≥ 1</code>, with the convention <code>0! = 1</code>.</p>
+  </div>
+  <div class="my-note" lang="my">"သို့မဟုတ်" (OR / case ခွဲတွက်ခြင်း) ဆိုရင် ပေါင်းပါ။ "နှင့်" (AND / အဆင့်ဆင့်ရွေးခြင်း) ဆိုရင် မြှောက်ပါ။ <code>0! = 1</code> ဖြစ်တာကို အမြဲမှတ်ထားပါ။</div>
+</section>
+
+<section>
+  <h2>5.2 Permutations (Order Matters)</h2>
+  <table class="formula-table">
+    <thead><tr><th>Type of Arrangement</th><th>Formula</th><th>Myanmar Note / မှတ်ချက်</th></tr></thead>
+    <tbody>
+      <tr><td><code>r</code> distinct objects from <code>n</code></td><td><code>ⁿPᵣ = n! / (n − r)!</code> (<code>0 ≤ r ≤ n</code>)</td><td>အစီအစဉ် အရေးကြီးတယ် (ဥပမာ — ဥက္ကဋ္ဌ၊ အတွင်းရေးမှူး ရွေးခြင်း၊ ဂဏန်းစီခြင်း)။</td></tr>
+      <tr><td>All <code>n</code> distinct objects</td><td><code>ⁿPₙ = n!</code></td><td><code>n</code> ခုလုံးကို တန်းစီခြင်း။</td></tr>
+      <tr><td>With repetition allowed</td><td><code>nʳ</code></td><td>နေရာ <code>r</code> ခုစီတိုင်းအတွက် ရွေးစရာ <code>n</code> မျိုးစီရှိခြင်း။</td></tr>
+      <tr><td>With identical (repeated) objects</td><td><code>n! / (n₁! n₂! ⋯ nₖ!)</code></td><td>တူညီတဲ့ စာလုံး/ပစ္စည်းတွေပါရင် ထပ်တဲ့အရေအတွက်ရဲ့ factorial တွေနဲ့ ပြန်စားပါ (ဥပမာ MISSISSIPPI)။</td></tr>
+      <tr><td>Circular permutation (distinct)</td><td><code>(n − 1)!</code></td><td>စားပွဲဝိုင်းမှာထိုင်ရင် တစ်ယောက်ကို ပုံသေထားပြီး ကျန် <code>n−1</code> ယောက်ကို စီပါ။</td></tr>
+      <tr><td>Necklace / Bracelet (flip identical)</td><td><code>(n − 1)! / 2</code> (for <code>n ≥ 3</code>)</td><td>ပုတီးကုံး/လက်ကောက်လို မှောက်လှန်ကြည့်လို့ တူရင် ၂ နဲ့ ထပ်စားပါ။</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5.3 Combinations &amp; Counting Techniques</h2>
+  <div class="formula-box">
+    <p><strong>Combinations (Order Does NOT Matter):</strong> <code>ⁿCᵣ = n! / [r!(n − r)!] = ⁿPᵣ / r!</code>.</p>
+    <p><strong>Key Identities:</strong> <code>ⁿC₀ = ⁿCₙ = 1</code>; &nbsp;<code>ⁿCᵣ = ⁿCₙ₋ᵣ</code> (symmetry); &nbsp;<code>ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ</code> (Pascal's rule); &nbsp;<code>∑ ⁿCᵣ = 2ⁿ</code>.</p>
+    <p><strong>Matriculation Counting Strategies:</strong></p>
+    <ul>
+      <li><strong>Block (Tie-Together) Method:</strong> Objects that must stay together are tied into 1 super-object; multiply by internal permutations inside the block.</li>
+      <li><strong>Gap Method (Never Together):</strong> Arrange the unrestricted objects first, then place the restricted objects into the gaps between/around them.</li>
+      <li><strong>Complement Method ("At Least One"):</strong> <code>Favourable = Total − Unwanted</code> (especially fast when "at least 1" has many cases).</li>
+      <li><strong>Casework ("At Least / At Most"):</strong> Partition into mutually exclusive cases (e.g., 2, 3, or 4 girls) and <em>add</em> the results.</li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h2>Step-by-Step Worked Examples / အဆင့်ဆင့်တွက်ချက်ပြသခြင်း</h2>
+  <p>Study all six Matriculation-grade worked examples from Foundation to Distinction before attempting the self-check practice.</p>
+  <div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 1: Permutations with Repeated Letters (MISSISSIPPI)</strong></div><p><strong>Problem:</strong> How many distinct arrangements can be made using all 11 letters of the word MISSISSIPPI?</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Count total letters: n = 11.</li><li>Count multiplicities of each repeated letter: M = 1, I = 4, S = 4, P = 2 (check: 1 + 4 + 4 + 2 = 11).</li><li>Apply the repeated-object permutation formula: 11! / (4! · 4! · 2! · 1!).</li><li>Compute: 11! = 39,916,800; denominator = 24 × 24 × 2 = 1,152.</li><li>Divide: 39,916,800 / 1,152 = 34,650.</li></ol><p><strong>Final Answer:</strong> 34,650 distinct arrangements.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> တူညီတဲ့ စာလုံးအရေအတွက်ပေါင်းလဒ်က စုစုပေါင်းစာလုံးအရေအတွက် n နဲ့ တူ/မတူ အမြဲပြန်စစ်ပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 2: Circular Permutations &amp; Adjacent Seating</strong></div><p><strong>Problem:</strong> In how many ways can 7 people be seated around a circular table if (a) there are no restrictions, and (b) two specific friends A and B must sit next to each other?</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>(a) Circular permutation of 7 distinct people: (7 − 1)! = 6! = 720 ways.</li><li>(b) Tie A and B into 1 block. Now we have 6 units (the block + 5 other people) around a circle.</li><li>Arrange 6 units in a circle: (6 − 1)! = 5! = 120 ways.</li><li>Inside the block, A and B can switch places in 2! = 2 ways.</li><li>Total ways = 120 × 2 = 240 ways.</li></ol><p><strong>Final Answer:</strong> (a) 720 ways; &nbsp;(b) 240 ways.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> စားပွဲဝိုင်းမှာ block ဖွဲ့ပြီးရင် (units − 1)! နဲ့စီပြီး block အတွင်းက 2! နဲ့မြှောက်ဖို့ မမေ့ပါနဲ့။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 3: Gap Method — Keeping Objects Separated</strong></div><p><strong>Problem:</strong> In how many ways can 5 boys and 3 girls stand in a row so that no two girls stand next to each other?</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>First arrange the 5 unrestricted boys in a row: 5! = 120 ways.</li><li>This creates 6 gaps (one before the first boy, four between adjacent boys, one after the last boy): _ B _ B _ B _ B _ B _.</li><li>Choose and order 3 distinct gaps for the 3 girls: ⁶P₃ = 6 × 5 × 4 = 120 ways.</li><li>Multiply by the Multiplication Principle: 120 × 120 = 14,400 ways.</li></ol><p><strong>Final Answer:</strong> 14,400 ways.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> 'ဘယ်နှစ်ယောက်မှ ကပ်မနေရ' ဆိုရင် complement method နဲ့မတွက်ဘဲ Gap method သုံးတာ အမှန်ကန်ဆုံးပါ (လူ ၃ ယောက်ကျော်ရင် complement က ရှုပ်ထွေးပြီး မှားတတ်ပါတယ်)။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 4: Committee Selection with 'At Least' Condition</strong></div><p><strong>Problem:</strong> A committee of 5 is chosen from 7 men and 4 women. How many committees contain at least 2 women?</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Method 1 (Casework): 'At least 2 women' means 2, 3, or 4 women (since only 4 women exist).</li><li>Case 2W, 3M: ⁴C₂ × ⁷C₃ = 6 × 35 = 210.</li><li>Case 3W, 2M: ⁴C₃ × ⁷C₂ = 4 × 21 = 84.</li><li>Case 4W, 1M: ⁴C₄ × ⁷C₁ = 1 × 7 = 7.</li><li>Add mutually exclusive cases: 210 + 84 + 7 = 301.</li><li>Verify by Complement Method: Total ¹¹C₅ = 462; subtract 0W (⁷C₅ = 21) and 1W (⁴C₁·⁷C₄ = 4×35 = 140) ⇒ 462 − 161 = 301 ✓.</li></ol><p><strong>Final Answer:</strong> 301 committees.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Casework နဲ့ Complement method နှစ်နည်းလုံး 301 တူညီနေတာကြောင့် အဖြေမှန်ကြောင်း ချက်ချင်းစစ်နိုင်ပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 5: Even 4-Digit Numbers Without Repetition (Leading Zero Trap)</strong></div><p><strong>Problem:</strong> How many 4-digit even numbers greater than 0 can be formed from the digits {0, 1, 2, 3, 4, 5} without repetition?</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>A 4-digit number cannot start with 0, and an even number must end in 0, 2, or 4. Split into 2 disjoint cases because 0 affects the thousands place!</li><li>Case 1 (Last digit is 0): Units = 1 choice (0). Thousands = 5 choices (1–5), Hundreds = 4, Tens = 3 ⇒ 5 × 4 × 3 × 1 = 60.</li><li>Case 2 (Last digit is 2 or 4): Units = 2 choices (2 or 4). Thousands = 4 choices (cannot be 0 or the chosen units digit). Hundreds = 4 remaining digits (0 is now allowed!), Tens = 3 ⇒ 4 × 4 × 3 × 2 = 96.</li><li>Add both cases: 60 + 96 = 156.</li></ol><p><strong>Final Answer:</strong> 156 four-digit even numbers.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> 0 ပါလာတဲ့ ဂဏန်းစီတဲ့ ပုစ္ဆာတွေမှာ နောက်ဆုံးဂဏန်း 0 ဖြစ်တဲ့ case နဲ့ 0 မဟုတ်တဲ့ case ကို အမြဲခွဲတွက်ပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 6: Committee with Rival Exclusion Condition</strong></div><p><strong>Problem:</strong> From 8 candidates (including rivals X and Y), a committee of 4 is chosen. How many committees can be formed if X and Y refuse to serve together?</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Method 1 (Complement — fastest): Total unrestricted committees = ⁸C₄ = (8×7×6×5)/24 = 70.</li><li>Unwanted committees (BOTH X and Y included): Fix X and Y, then choose 2 more from the remaining 6 candidates: ⁶C₂ = 15.</li><li>Valid committees = 70 − 15 = 55.</li><li>Check via Casework: (Neither X nor Y: ⁶C₄ = 15) + (X without Y: ⁶C₃ = 20) + (Y without X: ⁶C₃ = 20) = 55 ✓.</li></ol><p><strong>Final Answer:</strong> 55 committees.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> နှစ်ယောက်အတူ မပါရဘူးဆိုရင် 'စုစုပေါင်း − နှစ်ယောက်စလုံးပါတဲ့အရေအတွက်' နဲ့ နုတ်တွက်တာ အမြန်ဆုံးပါ။</div></details></div>
+</section>
+
+
+<section>
+  <h2>Interactive Permutation, Combination &amp; Circular Calculator</h2>
+  <p>Explore <code>ⁿPᵣ</code>, <code>ⁿCᵣ</code>, <code>n!</code>, and circular permutations <code>(n − 1)!</code> with exact BigInt precision (<code>0 ≤ r ≤ n ≤ 50</code>).</p>
+  <div class="ctrl-row">
+    <label>n: <input id="pc_n" type="number" value="8" min="0" max="50" style="width:80px"></label>
+    <label>r: <input id="pc_r" type="number" value="3" min="0" max="50" style="width:80px"></label>
+  </div>
+  <output id="pc_out" class="formula-box" aria-live="polite"></output>
+</section>
+
+
+
+
+<section>
+  <h2>Common Exam Traps / မှားလေ့ရှိသောအချက်များ</h2>
+  <div class="trap-box">
+    <ul>
+  <li><strong>Using ⁿPᵣ when order does not matter (or vice versa):</strong> Committee members (identical roles) use <code>ⁿCᵣ</code>; President/Secretary (distinct roles) use <code>ⁿPᵣ</code>.</li>
+  <li><strong>Writing 0! = 0:</strong> By definition <code>0! = 1</code>, which ensures <code>ⁿC₀ = ⁿCₙ = 1</code>.</li>
+  <li><strong>Forgetting internal permutations inside a 'together' block:</strong> If 3 books are tied together, multiply by <code>3! = 6</code> for their internal orderings!</li>
+  <li><strong>Overcounting by choosing subsets in stages:</strong> E.g., for 'at least 1 girl' from 4 girls & 5 boys (committee of 3), <code>⁴C₁ × ⁸C₂</code> DOUBLE-COUNTS committees with 2 or 3 girls! Always use disjoint cases or complement (<code>⁹C₃ − ⁵C₃</code>).</li>
+  <li><strong>Forgetting leading-zero restriction:</strong> A 4-digit number cannot start with 0.</li>
+</ul>
+  </div>
+</section>
+
+<section>
+  <h2>Interactive Self-Check Practice / လေ့ကျင့်ခန်း (12 Questions)</h2>
+  <p>Enter exact integers, decimals, or fractions (e.g., <code>-1/3</code>, <code>32/3</code>, <code>2.5</code>). Full worked solutions appear when you check your answers.</p>
+  <div class="ctrl-row">
+    <label for="level"><strong>Difficulty filter:</strong></label>
+    <select id="level">
+      <option value="All">All Levels (12)</option>
+      <option value="Foundation">Foundation (4)</option>
+      <option value="Mastery">Mastery (4)</option>
+      <option value="Distinction">Distinction (4)</option>
+    </select>
+  </div>
+  <div id="questions"></div>
+  <div class="ctrl-row">
+    <button id="grade" type="button">Check Answers</button>
+    <button id="reveal" type="button" class="sec">Show All Solutions</button>
+    <button id="reset" type="button" class="sec">Reset</button>
+  </div>
+  <output id="score" class="score-box" aria-live="polite"></output>
+</section>
+
+<nav class="bottomnav" aria-label="Adjacent chapters">
+  <a href="Mathematics_Chapter4.html">← Chapter 4</a>
+  <a href="../index.html">Mathematics Home</a>
+  <a href="Mathematics_Chapter6.html">Chapter 6 →</a>
+</nav>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function fact(k){let f=1n;for(let i=2n;i<=BigInt(k);i++)f*=i;return f;}
+function calc(){
+  const n=Number($('pc_n').value), r=Number($('pc_r').value);
+  if(!Number.isInteger(n)||!Number.isInteger(r)||r<0||n<r||n>50){
+    $('pc_out').textContent='Enter valid integers with 0 ≤ r ≤ n ≤ 50.';return;
+  }
+  const nf=fact(n), rf=fact(r), nrf=fact(n-r);
+  const P=nf/nrf, C=P/rf;
+  const circ=n>=1?fact(n-1):1n;
+  $('pc_out').innerHTML=`<strong>${n}P${r} = ${P}</strong> &nbsp;|&nbsp; <strong>${n}C${r} = ${C}</strong><br>${n}! = ${nf} &nbsp;|&nbsp; Circular (${n} − 1)! = ${circ}`;
+}
+$('pc_n').oninput=$('pc_r').oninput=calc;
+calc();
+})();
+(()=>{
+const Q=[{"tier": "Foundation", "q": "Evaluate 7P3.", "ans": "210", "sol": "7 × 6 × 5 = 210."}, {"tier": "Foundation", "q": "Evaluate 9C3.", "ans": "84", "sol": "(9 × 8 × 7)/(3 × 2 × 1) = 84."}, {"tier": "Foundation", "q": "In how many ways can 6 distinct people sit around a circular table?", "ans": "120", "sol": "Circular permutation = (6 − 1)! = 5! = 120."}, {"tier": "Foundation", "q": "How many distinct arrangements of the letters of BANANA exist?", "ans": "60", "sol": "6 letters with 3 A's and 2 N's: 6!/(3!2!) = 720/12 = 60."}, {"tier": "Mastery", "q": "How many distinct arrangements of the letters of SUCCESS exist?", "ans": "420", "sol": "7 letters with 3 S's and 2 C's: 7!/(3!2!) = 5040/12 = 420."}, {"tier": "Mastery", "q": "In how many ways can 6 distinct books be arranged on a shelf if 2 specific books must stay together?", "ans": "240", "sol": "Treat the 2 books as 1 block: 5! × 2! = 120 × 2 = 240."}, {"tier": "Mastery", "q": "A committee of 4 is chosen from 5 boys and 4 girls. How many committees have exactly 2 boys and 2 girls?", "ans": "60", "sol": "⁵C₂ × ⁴C₂ = 10 × 6 = 60."}, {"tier": "Mastery", "q": "In how many ways can 5 distinct beads be strung onto a bracelet (flips are identical)?", "ans": "12", "sol": "Bracelet formula (n − 1)!/2 = 4!/2 = 24/2 = 12."}, {"tier": "Distinction", "q": "How many arrangements of 6 people in a row keep 2 specific people NOT adjacent?", "ans": "480", "sol": "Total − together = 6! − 5!×2! = 720 − 240 = 480 (or Gap method: 4! × ⁵P₂ = 24 × 20 = 480)."}, {"tier": "Distinction", "q": "From 6 men and 5 women, choose a committee of 4 containing at least 2 women.", "ans": "215", "sol": "⁵C₂·⁶C₂ + ⁵C₃·⁶C₁ + ⁵C₄ = 10(15) + 10(6) + 5 = 150 + 60 + 5 = 215."}, {"tier": "Distinction", "q": "How many 3-digit numbers with NO repeated digits can be formed from {0, 1, 2, 3, 4}?", "ans": "48", "sol": "Hundreds: 4 choices (1–4); Tens: 4 remaining (including 0); Units: 3 ⇒ 4 × 4 × 3 = 48."}, {"tier": "Distinction", "q": "How many diagonals does a convex 10-sided polygon (decagon) have?", "ans": "35", "sol": "Pairs of vertices minus 10 sides: ¹⁰C₂ − 10 = 45 − 10 = 35."}];
+const $=id=>document.getElementById(id);
+function parseNum(s){
+  s=String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'');
+  if(!s)return NaN;
+  const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  const parts=s.split('/');
+  if(parts.length===2&&re.test(parts[0])&&re.test(parts[1])){
+    const den=Number(parts[1]);
+    return den!==0?Number(parts[0])/den:NaN;
+  }
+  return parts.length===1&&re.test(s)?Number(s):NaN;
+}
+function normText(s){
+  return String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'').toLowerCase();
+}
+function isMatch(userVal,ans){
+  const u=normText(userVal);
+  if(!u)return false;
+  const accepted=Array.isArray(ans)?ans:[ans];
+  for(const k of accepted){
+    if(u===normText(k))return true;
+    const un=parseNum(userVal),kn=parseNum(k);
+    if(Number.isFinite(un)&&Number.isFinite(kn)){
+      const tol=Math.max(1e-4,1e-6*Math.abs(kn));
+      if(Math.abs(un-kn)<=tol)return true;
+    }
+  }
+  return false;
+}
+function badgeClass(t){return t==='Foundation'?'badge-f':t==='Mastery'?'badge-m':'badge-d';}
+function render(){
+  const lvl=$('level').value;
+  $('questions').replaceChildren();
+  Q.forEach((q,i)=>{
+    if(lvl!=='All'&&lvl!==q.tier)return;
+    const art=document.createElement('div');
+    art.className='q-item';
+    const lbl=document.createElement('label');
+    lbl.setAttribute('for','q'+i);
+    lbl.innerHTML=`<span class="badge ${badgeClass(q.tier)}">${q.tier}</span> Q${i+1}. ${q.q}`;
+    const inp=document.createElement('input');
+    inp.id='q'+i;
+    inp.type='text';
+    inp.autocomplete='off';
+    inp.placeholder=q.placeholder||'Enter integer, decimal, or fraction (e.g. 3/2)';
+    const out=document.createElement('output');
+    out.id='f'+i;
+    art.append(lbl,inp,out);
+    $('questions').append(art);
+  });
+  $('score').textContent='';
+}
+$('grade').onclick=()=>{
+  let okCount=0,total=0;
+  Q.forEach((q,i)=>{
+    const inp=$('q'+i);
+    if(!inp)return;
+    total++;
+    const ok=isMatch(inp.value,q.ans);
+    if(ok)okCount++;
+    const fb=$('f'+i);
+    fb.className='q-fb '+(ok?'ok':'err');
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>${ok?'Correct / မှန်သည်':'Review / ပြန်လေ့လာပါ'}</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+  const pct=total?Math.round((okCount/total)*100):0;
+  $('score').textContent=`Score: ${okCount} / ${total} (${pct}%)`;
+};
+$('reveal').onclick=()=>{
+  Q.forEach((q,i)=>{
+    const fb=$('f'+i);
+    if(!fb)return;
+    fb.className='q-fb info';
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>Worked Solution</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+};
+$('level').onchange=render;
+$('reset').onclick=render;
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+JavaScript syntax checked for all 20 HTML pages.
+Mock 001: 55 questions / 100 marks; browser tests passed: blank, perfect, self-marking, timer expiry.
+Mock 002: 55 questions / 100 marks; browser tests passed: blank, perfect, self-marking, timer expiry.
+Mock 003: 55 questions / 100 marks; browser tests passed: blank, perfect, self-marking, timer expiry.
+Mock 004: 55 questions / 100 marks; browser tests passed: blank, perfect, self-marking, timer expiry.
+Mock 005: 55 questions / 100 marks; browser tests passed: blank, perfect, self-marking, timer expiry.
+All 20 HTML pages loaded in mobile-size Chromium. Page errors: []

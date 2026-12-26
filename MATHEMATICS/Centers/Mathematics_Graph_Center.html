@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics Graph &amp; Asymptote Studio · Grade 12</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:#172554;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+.topbar{padding:11px 18px;background:#eaf0fa;border-bottom:1px solid #d5e1f2;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.topbar a{color:#173c7a;font:650 14.5px system-ui,sans-serif;text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+main{max-width:1040px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.12)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe;font-size:15.5px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.tab-btn{flex:1 1 200px;background:#fff;color:#1e3a8a;border:1.5px solid #cbd5e1;border-radius:12px;padding:11px 14px;font:650 14.5px system-ui,sans-serif;cursor:pointer;text-align:left;transition:all .15s;display:flex;flex-direction:column;gap:2px}
+.tab-btn small{font-weight:500;color:#64748b;font-size:12.5px}
+.tab-btn:hover{border-color:#60a5fa;background:#eff6ff}
+.tab-btn.active{background:#172554;color:#fff;border-color:#172554;box-shadow:0 3px 10px rgba(23,37,84,.18)}
+.tab-btn.active small{color:#bfdbfe}
+.panel{display:none;background:#fff;border:1px solid #dbe4f0;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(23,37,84,.04)}
+.panel.active{display:block}
+.studio-grid{display:grid;grid-template-columns:minmax(270px,340px) 1fr;gap:20px;align-items:start}
+@media (max-width:820px){.studio-grid{grid-template-columns:1fr}}
+.ctrl-box{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px 16px}
+.ctrl-row{margin:10px 0}
+.ctrl-row label{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14.5px;color:#1e3a8a;margin-bottom:4px}
+.ctrl-row label span.val{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#dbeafe;color:#1e3a8a;padding:1px 8px;border-radius:6px;font-size:13.5px}
+input[type=range]{width:100%;accent-color:#1d4ed8;cursor:pointer}
+select,input[type=number]{width:100%;font:inherit;padding:8px 10px;border:1px solid #b4c4d8;border-radius:8px;background:#fff;color:#172554}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.preset-btn{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;padding:5px 11px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.preset-btn:hover{background:#dbeafe;border-color:#60a5fa}
+.action-btn{background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:8px 14px;font:650 14px system-ui,sans-serif;cursor:pointer;margin-top:6px}
+.action-btn:hover{background:#1e40af}
+.action-btn.sec{background:#fff;color:#1d4ed8;border:1px solid #93c5fd}
+.action-btn.sec:hover{background:#eff6ff}
+.plot-wrap{background:#fff;border:1px solid #dbe4f0;border-radius:12px;padding:12px;text-align:center}
+svg.graph-svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px;font-size:13px;color:#334155}
+.leg-item{display:inline-flex;align-items:center;gap:5px}
+.swatch{width:14px;height:4px;border-radius:2px;display:inline-block}
+.swatch.dot{width:10px;height:10px;border-radius:50%}
+.swatch.dash{height:0;border-top:2.5px dashed}
+.readout-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-top:14px}
+.ro-card{background:#f8fafc;border:1px solid #dbe4f0;border-left:4px solid #1d4ed8;border-radius:10px;padding:10px 12px}
+.ro-card.ok{border-left-color:#15803d;background:#f0fdf4}
+.ro-card.warn{border-left-color:#d97706;background:#fffbeb}
+.ro-card small{display:block;color:#64748b;font-weight:700;text-transform:uppercase;font-size:11.5px;letter-spacing:.03em}
+.ro-card strong{display:block;margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.2px;color:#0f172a;overflow-wrap:anywhere}
+.mm-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 14px;margin-top:12px;color:#1e3a8a;font-size:14.8px}
+.quiz-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
+.score-pill{background:#eff6ff;color:#172554;border:1px solid #bfdbfe;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px}
+.q-card{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:15px 16px;margin:12px 0}
+.q-card.correct{border-color:#86efac;background:#f0fdf4}
+.q-card.wrong{border-color:#fca5a5;background:#fef2f2}
+.q-title{font-weight:700;color:#172554;margin:0 0 10px;font-size:15.5px}
+.q-tag{display:inline-block;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px}
+.q-opts{display:grid;gap:7px}
+.q-opts label{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14.8px}
+.q-opts label:hover{border-color:#2563eb;background:#eff6ff}
+.q-opts input{margin-top:4px;accent-color:#1d4ed8}
+.q-fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:14.5px;display:none}
+.q-fb.show{display:block}
+.q-fb.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.q-fb.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+details.bonus{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:14px 18px;margin:18px 0}
+details.bonus summary{cursor:pointer;font-weight:700;color:#172554;font-size:16px}
+.bonus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:14px}
+.mini-card{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px}
+.mini-card h3{margin:0 0 8px;font-size:15.5px;color:#1e3a8a}
+.mini-card svg{display:block;width:100%;max-width:300px;height:auto;margin:8px auto;background:#fff;border:1px solid #dbe4f0;border-radius:8px}
+.mini-card output{display:block;font-weight:700;font-size:13.8px;margin-top:6px;color:#0f172a;overflow-wrap:anywhere}
+.ch-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ch-links a{padding:6px 11px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1d4ed8;text-decoration:none;font-size:13.5px;font-weight:600}
+.ch-links a:hover{background:#dbeafe}
+h2{margin:0 0 10px;color:#172554;font-size:1.25em}
+@media (max-width:600px){main{padding:12px}header{padding:18px}.panel{padding:14px}}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="Mathematics_Worked_Example_Center.html">Worked Example Center</a>
+</div>
+<main>
+  <header>
+    <h1>Interactive Grade 12 Graph &amp; Asymptote Studio</h1>
+    <p>Explore Conics &amp; Rotated Axes · Trigonometric Asymptotes · Exponential &amp; Log Domains · 15-Question Exam Quiz</p>
+    <p lang="my">Slider များကို ရွှေ့၍ Conic Sections၊ Rotated x'y' Axes၊ Trig Asymptotes နှင့် Exp/Log Domain-Range တို့ကို တိုက်ရိုက်လေ့လာပြီး Quiz ဖြေဆိုပါ။</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Graph Studio tabs">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-conic">
+      <span>1. Conics &amp; Rotated Axes</span>
+      <small>Parabola · Ellipse · Hyperbola · θ Slider</small>
+    </button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-trig">
+      <span>2. Trigonometric Explorer</span>
+      <small>sin · cos · tan · cot · sec · csc</small>
+    </button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-explog">
+      <span>3. Exponential &amp; Log Studio</span>
+      <small>Asymptotes · Domain · y = x Inverse</small>
+    </button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-quiz">
+      <span>4. Graph &amp; Asymptote Quiz</span>
+      <small>15 DME Exam MCQs · Auto-Graded</small>
+    </button>
+  </div>
+
+  <!-- ================= TAB 1: CONICS & ROTATED CONIC EXPLORER ================= -->
+  <section id="tab-conic" class="panel active" role="tabpanel">
+    <h2>Conic Sections &amp; Rotated Conic Explorer (Ch 6)</h2>
+    <div class="studio-grid">
+      <div class="ctrl-box">
+        <div class="ctrl-row">
+          <label for="c_mode">Conic Mode</label>
+          <select id="c_mode">
+            <option value="parabola_v">Parabola (Vertical): (x − h)² = 4p(y − k)</option>
+            <option value="parabola_h">Parabola (Horizontal): (y − k)² = 4p(x − h)</option>
+            <option value="ellipse">Ellipse: (x − h)²/a² + (y − k)²/b² = 1</option>
+            <option value="hyperbola">Hyperbola: (x − h)²/a² − (y − k)²/b² = 1</option>
+            <option value="rotated">Rotated Conic: Ax² + Bxy + Cy² … (x'y' Axes!)</option>
+          </select>
+        </div>
+
+        <div id="c_std_ctrls">
+          <div class="ctrl-row">
+            <label for="c_h">Center / Vertex h <span class="val" id="c_h_v">0</span></label>
+            <input type="range" id="c_h" min="-4" max="4" step="0.5" value="0">
+          </div>
+          <div class="ctrl-row">
+            <label for="c_k">Center / Vertex k <span class="val" id="c_k_v">0</span></label>
+            <input type="range" id="c_k" min="-4" max="4" step="0.5" value="0">
+          </div>
+          <div class="ctrl-row" id="c_p_row">
+            <label for="c_p">Focal parameter p <span class="val" id="c_p_v">1.5</span></label>
+            <input type="range" id="c_p" min="-3" max="3" step="0.5" value="1.5">
+          </div>
+          <div class="ctrl-row" id="c_a_row" style="display:none">
+            <label for="c_a">Horizontal semi-axis a <span class="val" id="c_a_v">4</span></label>
+            <input type="range" id="c_a" min="1" max="5" step="0.5" value="4">
+          </div>
+          <div class="ctrl-row" id="c_b_row" style="display:none">
+            <label for="c_b">Vertical semi-axis b <span class="val" id="c_b_v">2.5</span></label>
+            <input type="range" id="c_b" min="1" max="5" step="0.5" value="2.5">
+          </div>
+        </div>
+
+        <div id="c_rot_ctrls" style="display:none">
+          <div class="ctrl-row">
+            <label for="c_preset">Exam Conic Preset</label>
+            <select id="c_preset">
+              <option value="rot_ellipse45">5x² + 6xy + 5y² = 8  (θ* = 45°, Ellipse)</option>
+              <option value="rot_parab45">x² + 2xy + y² + √2x − √2y = 0  (θ* = 45°, Parabola)</option>
+              <option value="rot_hyp45">xy = 2  (θ* = 45°, Hyperbola)</option>
+              <option value="rot_ellipse30">5x² + 2√3 xy + 3y² = 12  (θ* = 30°, Ellipse)</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label for="c_theta">Rotation angle θ (x'y' axes) <span class="val" id="c_theta_v">45°</span></label>
+            <input type="range" id="c_theta" min="0" max="90" step="1" value="45">
+          </div>
+          <button type="button" class="action-btn" id="c_snap">Snap to exact θ* (B' = 0)</button>
+        </div>
+
+        <div class="presets">
+          <button type="button" class="preset-btn" data-cpreset="parab_exam">(x+2)² = −4(y+1)</button>
+          <button type="button" class="preset-btn" data-cpreset="ell_exam">x²/16 + y²/9 = 1</button>
+          <button type="button" class="preset-btn" data-cpreset="hyp_exam">x²/9 − y²/16 = 1</button>
+          <button type="button" class="preset-btn" data-cpreset="rot_demo">Rotated 5x²+6xy+5y²=8</button>
+        </div>
+      </div>
+
+      <div class="plot-wrap">
+        <svg id="c_svg" class="graph-svg" viewBox="0 0 460 380" role="img" aria-label="Interactive conic section graph"></svg>
+        <div class="legend" id="c_legend"></div>
+      </div>
+    </div>
+
+    <div class="readout-grid" id="c_readout"></div>
+    <div class="mm-note" id="c_mm" lang="my"></div>
+  </section>
+
+  <!-- ================= TAB 2: TRIGONOMETRIC EXPLORER ================= -->
+  <section id="tab-trig" class="panel" role="tabpanel">
+    <h2>Trigonometric Function &amp; Asymptote Explorer (Ch 7)</h2>
+    <div class="studio-grid">
+      <div class="ctrl-box">
+        <div class="ctrl-row">
+          <label for="t_fn">Function y = a · f(bx + c) + d</label>
+          <select id="t_fn">
+            <option value="sin">sin — Sine</option>
+            <option value="cos">cos — Cosine</option>
+            <option value="tan">tan — Tangent (asymptotes)</option>
+            <option value="cot" selected>cot — Cotangent (asymptotes)</option>
+            <option value="sec">sec — Secant (asymptotes)</option>
+            <option value="csc">csc — Cosecant (asymptotes)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="t_a">Vertical stretch a <span class="val" id="t_a_v">3</span></label>
+          <input type="range" id="t_a" min="-4" max="4" step="0.5" value="3">
+        </div>
+        <div class="ctrl-row">
+          <label for="t_b">Frequency b <span class="val" id="t_b_v">2</span></label>
+          <input type="range" id="t_b" min="0.5" max="4" step="0.5" value="2">
+        </div>
+        <div class="ctrl-row">
+          <label for="t_c">Phase parameter c (multiples of π/4) <span class="val" id="t_c_v">0</span></label>
+          <input type="range" id="t_c" min="-4" max="4" step="1" value="0">
+        </div>
+        <div class="ctrl-row">
+          <label for="t_d">Vertical shift d <span class="val" id="t_d_v">0</span></label>
+          <input type="range" id="t_d" min="-3" max="3" step="0.5" value="0">
+        </div>
+        <div class="presets">
+          <button type="button" class="preset-btn" data-tpreset="cot2x">y = 3 cot(2x)</button>
+          <button type="button" class="preset-btn" data-tpreset="sin_shift">y = −2 sin(2x − π/2) + 1</button>
+          <button type="button" class="preset-btn" data-tpreset="tan3x">y = 2 tan(3x)</button>
+          <button type="button" class="preset-btn" data-tpreset="cos_rng">y = 2 cos(x) − 2</button>
+          <button type="button" class="preset-btn" data-tpreset="secx">y = 2 sec(x)</button>
+        </div>
+      </div>
+
+      <div class="plot-wrap">
+        <svg id="t_svg" class="graph-svg" viewBox="0 0 500 320" role="img" aria-label="Interactive trigonometric graph"></svg>
+        <div class="legend">
+          <span class="leg-item"><span class="swatch" style="background:#1d4ed8"></span>Function curve</span>
+          <span class="leg-item"><span class="swatch dash" style="border-color:#dc2626"></span>Vertical asymptotes</span>
+          <span class="leg-item"><span class="swatch dash" style="border-color:#0f766e"></span>Midline y = d</span>
+          <span class="leg-item"><span class="swatch dot" style="background:#d97706"></span>Key period points</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="readout-grid" id="t_readout"></div>
+    <div class="mm-note" id="t_mm" lang="my"></div>
+  </section>
+
+  <!-- ================= TAB 3: EXPONENTIAL & LOGARITHMIC EXPLORER ================= -->
+  <section id="tab-explog" class="panel" role="tabpanel">
+    <h2>Exponential &amp; Logarithmic Asymptote Studio (Ch 8)</h2>
+    <div class="studio-grid">
+      <div class="ctrl-box">
+        <div class="ctrl-row">
+          <label for="e_mode">Function Type</label>
+          <select id="e_mode">
+            <option value="exp">Exponential: y = a · b^(x − h) + k</option>
+            <option value="log">Logarithmic: y = a · log_b(x − h) + k</option>
+            <option value="pair">Inverse Pair: y = bˣ &amp; y = log_b(x) across y = x</option>
+          </select>
+        </div>
+        <div class="ctrl-row" id="e_a_row">
+          <label for="e_a">Vertical scale / reflection a <span class="val" id="e_a_v">3</span></label>
+          <input type="range" id="e_a" min="-3" max="3" step="0.5" value="3">
+        </div>
+        <div class="ctrl-row">
+          <label for="e_b">Base b (b &gt; 0, b ≠ 1)</label>
+          <select id="e_b">
+            <option value="0.25">1/4 = 0.25 (decay)</option>
+            <option value="0.5">1/2 = 0.5 (decay)</option>
+            <option value="2" selected>2 (growth)</option>
+            <option value="2.718281828">e ≈ 2.718 (natural base)</option>
+            <option value="3">3 (growth)</option>
+            <option value="4">4 (growth)</option>
+          </select>
+        </div>
+        <div class="ctrl-row" id="e_h_row">
+          <label for="e_h">Horizontal shift h <span class="val" id="e_h_v">-1</span></label>
+          <input type="range" id="e_h" min="-4" max="4" step="0.5" value="-1">
+        </div>
+        <div class="ctrl-row" id="e_k_row">
+          <label for="e_k">Vertical shift k <span class="val" id="e_k_v">-2</span></label>
+          <input type="range" id="e_k" min="-4" max="4" step="0.5" value="-2">
+        </div>
+        <div class="ctrl-row">
+          <label style="justify-content:flex-start;gap:8px;cursor:pointer">
+            <input type="checkbox" id="e_refl" checked> Show inverse mirror line y = x
+          </label>
+        </div>
+        <div class="presets">
+          <button type="button" class="preset-btn" data-epreset="exp_exam">y = 3·2^(x+1) − 2</button>
+          <button type="button" class="preset-btn" data-epreset="log_exam">y = log₂(x − 2) + 3</button>
+          <button type="button" class="preset-btn" data-epreset="decay_ref">y = −2·(1/2)ˣ + 3</button>
+          <button type="button" class="preset-btn" data-epreset="ln_shift">y = ln(x + 1) − 1</button>
+          <button type="button" class="preset-btn" data-epreset="inv_pair">Inverse Pair (b = 2)</button>
+        </div>
+      </div>
+
+      <div class="plot-wrap">
+        <svg id="e_svg" class="graph-svg" viewBox="0 0 460 360" role="img" aria-label="Interactive exponential and logarithmic graph"></svg>
+        <div class="legend">
+          <span class="leg-item"><span class="swatch" style="background:#1d4ed8"></span>Exponential curve</span>
+          <span class="leg-item"><span class="swatch" style="background:#0f766e"></span>Logarithmic curve</span>
+          <span class="leg-item"><span class="swatch dash" style="border-color:#dc2626"></span>Asymptote</span>
+          <span class="leg-item"><span class="swatch dash" style="border-color:#94a3b8"></span>y = x mirror</span>
+          <span class="leg-item"><span class="swatch dot" style="background:#d97706"></span>Key / Intercept pts</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="readout-grid" id="e_readout"></div>
+    <div class="mm-note" id="e_mm" lang="my"></div>
+  </section>
+
+  <!-- ================= TAB 4: 15-QUESTION EXAM QUIZ ================= -->
+  <section id="tab-quiz" class="panel" role="tabpanel">
+    <div class="quiz-head">
+      <div>
+        <h2>15-Question Graph, Domain &amp; Asymptote Exam Quiz</h2>
+        <small>Authentic 2024/2025 Grade 12 DME questions covering Conics, Rotation of Axes, Trig Asymptotes, Inverse Trig, Exp/Log &amp; Curve Extrema.</small>
+      </div>
+      <div>
+        <span class="score-pill" id="q_score">Score: 0 / 15</span>
+        <span class="score-pill" id="q_best">Best: —</span>
+      </div>
+    </div>
+    <div id="quiz_list"></div>
+    <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <button type="button" class="action-btn" id="q_grade">Grade All 15 Questions</button>
+      <button type="button" class="action-btn sec" id="q_reset">Reset Quiz</button>
+      <output id="q_summary" aria-live="polite" style="font-weight:700;color:#172554"></output>
+    </div>
+  </section>
+
+  <!-- ================= BONUS ORIGINAL CHAPTER VISUALIZERS & LINKS ================= -->
+  <details class="bonus">
+    <summary>More Interactive Chapter Visualizers (Ch 1 Complex · Ch 3 3D Distance · Ch 4 Vectors · Ch 9 Tangent/Normal · Ch 11 Integral Area)</summary>
+    <div class="bonus-grid">
+      <div class="mini-card">
+        <h3>Ch 1 · Complex Plane (Argand)</h3>
+        <label>Real x <input id="g1_x" type="range" min="-5" max="5" value="3"></label>
+        <label>Imag y <input id="g1_y" type="range" min="-5" max="5" value="4"></label>
+        <svg viewBox="0 0 240 240" aria-label="Complex plane">
+          <path d="M10 120H230 M120 10V230" stroke="#64748b"></path>
+          <text x="214" y="114" font-size="12" fill="#475569">Re</text>
+          <text x="125" y="18" font-size="12" fill="#475569">Im</text>
+          <line id="g1_v" stroke="#1d4ed8" stroke-width="3" x1="120" y1="120"></line>
+          <circle id="g1_dot" fill="#1d4ed8" r="5"></circle>
+        </svg>
+        <output id="g1_coords"></output>
+      </div>
+
+      <div class="mini-card">
+        <h3>Ch 3 · 3D Distance from Origin</h3>
+        <label>x <input id="g3_x" type="range" min="-5" max="5" value="2"></label>
+        <label>y <input id="g3_y" type="range" min="-5" max="5" value="3"></label>
+        <label>z <input id="g3_z" type="range" min="-5" max="5" value="4"></label>
+        <svg viewBox="0 0 300 220" aria-label="3D coordinate projection">
+          <path d="M150 110 L270 110 M150 110 L60 190 M150 110 L150 15" fill="none" stroke="#64748b"></path>
+          <text x="274" y="114" font-size="12">x</text><text x="46" y="198" font-size="12">y</text><text x="155" y="18" font-size="12">z</text>
+          <line id="g3_ray" stroke="#1d4ed8" stroke-width="3" x1="150" y1="110"></line>
+          <circle id="g3_point" fill="#1d4ed8" r="5"></circle>
+        </svg>
+        <output id="g3_dist"></output>
+      </div>
+
+      <div class="mini-card">
+        <h3>Ch 4 · 3D Vector Calculator</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px">
+          <label>a₁<input id="g4_a1" type="number" value="2"></label>
+          <label>a₂<input id="g4_a2" type="number" value="0"></label>
+          <label>a₃<input id="g4_a3" type="number" value="0"></label>
+          <label>b₁<input id="g4_b1" type="number" value="1"></label>
+          <label>b₂<input id="g4_b2" type="number" value="3"></label>
+          <label>b₃<input id="g4_b3" type="number" value="0"></label>
+        </div>
+        <output id="g4_calc" aria-live="polite"></output>
+      </div>
+
+      <div class="mini-card">
+        <h3>Ch 9 · Tangent &amp; Normal on y = x²</h3>
+        <label>x = a <input id="g9_a" type="range" min="-2" max="2" step="0.1" value="1"></label>
+        <svg id="g9_plot" viewBox="0 0 300 240" aria-label="Tangent and normal"></svg>
+        <output id="g9_calc"></output>
+      </div>
+
+      <div class="mini-card">
+        <h3>Ch 11 · Definite Integral Area ∫₀ᵇ x² dx</h3>
+        <label>Upper limit b <input id="g11_bound" type="range" min="0" max="3" step="0.1" value="2"></label>
+        <svg viewBox="0 0 320 220" aria-label="Area under y=x^2">
+          <path d="M28 195 H305 M28 195 V12" fill="none" stroke="#172554"></path>
+          <path id="g11_shade" fill="#93c5fd" opacity="0.7"></path>
+          <path id="g11_curve" fill="none" stroke="#1d4ed8" stroke-width="2.5"></path>
+          <text x="295" y="212" font-size="12">x</text><text x="12" y="18" font-size="12">y</text>
+        </svg>
+        <output id="g11_area"></output>
+      </div>
+    </div>
+
+    <div class="ch-links">
+      <a href="../Chapters/Mathematics_Chapter1.html">Ch 1 Lesson</a>
+      <a href="../Chapters/Mathematics_Chapter3.html">Ch 3 Lesson</a>
+      <a href="../Chapters/Mathematics_Chapter4.html">Ch 4 Lesson</a>
+      <a href="../Chapters/Mathematics_Chapter6.html">Ch 6 Lesson</a>
+      <a href="../Chapters/Mathematics_Chapter7.html">Ch 7 Lesson</a>
+      <a href="../Chapters/Mathematics_Chapter8.html">Ch 8 Lesson</a>
+      <a href="../Chapters/Mathematics_Chapter9.html">Ch 9 Lesson</a>
+      <a href="../Chapters/Mathematics_Chapter11.html">Ch 11 Lesson</a>
+    </div>
+  </details>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => Math.abs(n) < 1e-9 ? '0' : Number(n.toFixed(2)).toString();
+const sgn = (n, first) => {
+  if (Math.abs(n) < 1e-9) return first ? '0' : '';
+  const absStr = fmt(Math.abs(n));
+  if (first) return n < 0 ? '−' + absStr : absStr;
+  return (n < 0 ? ' − ' : ' + ') + absStr;
+};
+
+// === TAB SWITCHING ===
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    $(btn.dataset.tab).classList.add('active');
+  });
+});
+
+function makeReadouts(containerId, items) {
+  const el = $(containerId);
+  el.replaceChildren();
+  items.forEach(it => {
+    const d = document.createElement('div');
+    d.className = 'ro-card' + (it.tone ? ' ' + it.tone : '');
+    const s = document.createElement('small');
+    s.textContent = it.label;
+    const st = document.createElement('strong');
+    st.textContent = it.value;
+    d.append(s, st);
+    el.append(d);
+  });
+}
+
+// =========================================================================
+// TAB 1: CONIC SECTIONS & ROTATED CONIC EXPLORER
+// =========================================================================
+const ROT_PRESETS = {
+  rot_ellipse45: {
+    label: '5x² + 6xy + 5y² = 8',
+    A: 5, B: 6, C: 5, D: 0, E: 0, F: -8,
+    thetaStar: 45,
+    stdEq: "x'² / 1 + y'² / 4 = 1  (Ellipse, a = 2 along y', b = 1 along x')",
+    conicType: 'Ellipse (Δ = B² − 4AC = −64 < 0)',
+    mm: "🇲🇲 A = C = 5 ဖြစ်၍ cot 2θ = 0 ⇒ θ = 45° လှည့်လိုက်သောအခါ xy-term ပျောက်ပြီး x'y'-plane တွင် Ellipse x'² + y'²/4 = 1 ရရှိပါတယ်။"
+  },
+  rot_parab45: {
+    label: 'x² + 2xy + y² + √2 x − √2 y = 0',
+    A: 1, B: 2, C: 1, D: Math.SQRT2, E: -Math.SQRT2, F: 0,
+    thetaStar: 45,
+    stdEq: "x'² = y'  (Parabola opening along +y'-axis, p = 1/4)",
+    conicType: 'Parabola (Δ = B² − 4AC = 0)',
+    mm: "🇲🇲 B² − 4AC = 4 − 4 = 0 ဖြစ်၍ Parabola ဖြစ်ပါတယ်။ θ = 45° လှည့်လိုက်သောအခါ x'² = y' အဖြစ် လှပစွာ ပြောင်းသွားပါတယ်။"
+  },
+  rot_hyp45: {
+    label: 'xy = 2',
+    A: 0, B: 1, C: 0, D: 0, E: 0, F: -2,
+    thetaStar: 45,
+    stdEq: "x'² / 4 − y'² / 4 = 1  (Rectangular Hyperbola, a = b = 2)",
+    conicType: 'Hyperbola (Δ = B² − 4AC = 1 > 0)',
+    mm: "🇲🇲 xy = 2 တွင် A = C = 0, B = 1 ဖြစ်၍ θ = 45° လှည့်လိုက်ပါက x'² − y'² = 4 (Hyperbola) ဖြစ်သွားပါတယ်။"
+  },
+  rot_ellipse30: {
+    label: '5x² + 2√3 xy + 3y² = 12',
+    A: 5, B: 2 * Math.sqrt(3), C: 3, D: 0, E: 0, F: -12,
+    thetaStar: 30,
+    stdEq: "x'² / 2 + y'² / 6 = 1  (Ellipse, a = √6 along y', b = √2 along x')",
+    conicType: 'Ellipse (Δ = B² − 4AC = −48 < 0)',
+    mm: "🇲🇲 cot 2θ = (5 − 3)/(2√3) = 1/√3 ⇒ 2θ = 60° ⇒ θ = 30° လှည့်လိုက်ပါက B' = 0 ဖြစ်ပြီး x'²/2 + y'²/6 = 1 ရပါတယ်။"
+  }
+};
+
+function renderConic() {
+  const mode = $('c_mode').value;
+  const isRot = mode === 'rotated';
+  $('c_std_ctrls').style.display = isRot ? 'none' : 'block';
+  $('c_rot_ctrls').style.display = isRot ? 'block' : 'none';
+  $('c_p_row').style.display = (mode === 'parabola_v' || mode === 'parabola_h') ? 'block' : 'none';
+  $('c_a_row').style.display = (mode === 'ellipse' || mode === 'hyperbola') ? 'block' : 'none';
+  $('c_b_row').style.display = (mode === 'ellipse' || mode === 'hyperbola') ? 'block' : 'none';
+
+  const W = 460, H = 380, cx = W / 2, cy = H / 2;
+  const scale = isRot ? 42 : 28; // px per unit
+  const X = x => cx + x * scale;
+  const Y = y => cy - y * scale;
+  const maxU = Math.ceil(W / (2 * scale)) + 1;
+  const maxV = Math.ceil(H / (2 * scale)) + 1;
+
+  let svg = '';
+  // Grid lines
+  for (let i = -maxU; i <= maxU; i++) {
+    svg += `<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${H}" stroke="#e2e8f0" stroke-width="1"/>`;
+  }
+  for (let j = -maxV; j <= maxV; j++) {
+    svg += `<line x1="0" y1="${Y(j)}" x2="${W}" y2="${Y(j)}" stroke="#e2e8f0" stroke-width="1"/>`;
+  }
+  // Main x,y axes
+  svg += `<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="#475569" stroke-width="1.6"/>`;
+  svg += `<line x1="${cx}" y1="0" x2="${cx}" y2="${H}" stroke="#475569" stroke-width="1.6"/>`;
+  svg += `<text x="${W - 14}" y="${cy - 6}" font-size="13" font-weight="700" fill="#334155">x</text>`;
+  svg += `<text x="${cx + 7}" y="15" font-size="13" font-weight="700" fill="#334155">y</text>`;
+  // Axis ticks
+  const tickStep = isRot ? 1 : 2;
+  for (let i = -maxU; i <= maxU; i += tickStep) {
+    if (i === 0) continue;
+    if (X(i) > 16 && X(i) < W - 18) svg += `<text x="${X(i) - 5}" y="${cy + 14}" font-size="10.5" fill="#64748b">${i}</text>`;
+  }
+  for (let j = -maxV; j <= maxV; j += tickStep) {
+    if (j === 0) continue;
+    if (Y(j) > 14 && Y(j) < H - 8) svg += `<text x="${cx + 5}" y="${Y(j) + 4}" font-size="10.5" fill="#64748b">${j}</text>`;
+  }
+
+  let legendHtml = '';
+  let readouts = [];
+  let mmText = '';
+
+  if (!isRot) {
+    const h = +$('c_h').value, k = +$('c_k').value;
+    let p = +$('c_p').value;
+    if (p === 0) p = 0.5;
+    const a = +$('c_a').value, b = +$('c_b').value;
+    $('c_h_v').textContent = fmt(h);
+    $('c_k_v').textContent = fmt(k);
+    $('c_p_v').textContent = fmt(p);
+    $('c_a_v').textContent = fmt(a);
+    $('c_b_v').textContent = fmt(b);
+
+    if (mode === 'parabola_v') {
+      let pts = [];
+      for (let x = -maxU; x <= maxU; x += 0.06) {
+        const y = k + ((x - h) ** 2) / (4 * p);
+        if (Math.abs(y) <= maxV + 2) pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
+      }
+      svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>`;
+      // Directrix
+      svg += `<line x1="0" y1="${Y(k - p)}" x2="${W}" y2="${Y(k - p)}" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>`;
+      // Latus rectum chord through focus (h ± 2p, k+p)
+      svg += `<line x1="${X(h - 2 * p)}" y1="${Y(k + p)}" x2="${X(h + 2 * p)}" y2="${Y(k + p)}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="3 3"/>`;
+      // Vertex & Focus
+      svg += `<circle cx="${X(h)}" cy="${Y(k)}" r="5" fill="#0f766e"/>`;
+      svg += `<circle cx="${X(h)}" cy="${Y(k + p)}" r="5" fill="#d97706"/>`;
+      svg += `<text x="${X(h) + 8}" y="${Y(k + p) - 6}" font-size="11.5" font-weight="700" fill="#b45309">F(${fmt(h)}, ${fmt(k + p)})</text>`;
+
+      legendHtml = `<span class="leg-item"><span class="swatch" style="background:#1d4ed8"></span>Parabola</span>` +
+        `<span class="leg-item"><span class="swatch dot" style="background:#0f766e"></span>Vertex</span>` +
+        `<span class="leg-item"><span class="swatch dot" style="background:#d97706"></span>Focus</span>` +
+        `<span class="leg-item"><span class="swatch dash" style="border-color:#dc2626"></span>Directrix</span>` +
+        `<span class="leg-item"><span class="swatch dash" style="border-color:#7c3aed"></span>Latus Rectum</span>`;
+      const xTerm = h === 0 ? 'x²' : `(x${sgn(-h, false)})²`;
+      const yTerm = k === 0 ? 'y' : `(y${sgn(-k, false)})`;
+      readouts = [
+        { label: 'Standard Equation', value: `${xTerm} = ${fmt(4 * p)}${yTerm}` },
+        { label: 'Vertex (h, k)', value: `(${fmt(h)}, ${fmt(k)})` },
+        { label: 'Focus (h, k + p)', value: `(${fmt(h)}, ${fmt(k + p)})` },
+        { label: 'Directrix', value: `y = ${fmt(k - p)}` },
+        { label: 'Opens / Latus Rectum', value: `${p > 0 ? 'Upward' : 'Downward'} · LR = |4p| = ${fmt(Math.abs(4 * p))}` }
+      ];
+      mmText = "🇲🇲 p > 0 ဖြစ်လျှင် အပေါ်သို့ ပွင့်ပြီး p < 0 ဖြစ်လျှင် အောက်သို့ ပွင့်ပါတယ်။ Focus သည် Vertex မှ p အကွာတွင်ရှိပြီး Directrix သည် ဆန့်ကျင်ဘက် p အကွာတွင် ရှိပါတယ်။";
+    } else if (mode === 'parabola_h') {
+      let pts = [];
+      for (let y = -maxV; y <= maxV; y += 0.06) {
+        const x = h + ((y - k) ** 2) / (4 * p);
+        if (Math.abs(x) <= maxU + 2) pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
+      }
+      svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>`;
+      svg += `<line x1="${X(h - p)}" y1="0" x2="${X(h - p)}" y2="${H}" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>`;
+      svg += `<line x1="${X(h + p)}" y1="${Y(k - 2 * p)}" x2="${X(h + p)}" y2="${Y(k + 2 * p)}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="3 3"/>`;
+      svg += `<circle cx="${X(h)}" cy="${Y(k)}" r="5" fill="#0f766e"/>`;
+      svg += `<circle cx="${X(h + p)}" cy="${Y(k)}" r="5" fill="#d97706"/>`;
+      svg += `<text x="${X(h + p) + 7}" y="${Y(k) - 7}" font-size="11.5" font-weight="700" fill="#b45309">F(${fmt(h + p)}, ${fmt(k)})</text>`;
+
+      legendHtml = `<span class="leg-item"><span class="swatch" style="background:#1d4ed8"></span>Horizontal Parabola</span>` +
+        `<span class="leg-item"><span class="swatch dot" style="background:#0f766e"></span>Vertex</span>` +
+        `<span class="leg-item"><span class="swatch dot" style="background:#d97706"></span>Focus</span>` +
+        `<span class="leg-item"><span class="swatch dash" style="border-color:#dc2626"></span>Directrix</span>`;
+      const yTerm = k === 0 ? 'y²' : `(y${sgn(-k, false)})²`;
+      const xTerm = h === 0 ? 'x' : `(x${sgn(-h, false)})`;
+      readouts = [
+        { label: 'Standard Equation', value: `${yTerm} = ${fmt(4 * p)}${xTerm}` },
+        { label: 'Vertex (h, k)', value: `(${fmt(h)}, ${fmt(k)})` },
+        { label: 'Focus (h + p, k)', value: `(${fmt(h + p)}, ${fmt(k)})` },
+        { label: 'Directrix', value: `x = ${fmt(h - p)}` },
+        { label: 'Opens / Latus Rectum', value: `${p > 0 ? 'Right' : 'Left'} · LR = ${fmt(Math.abs(4 * p))}` }
+      ];
+      mmText = "🇲🇲 (y − k)² = 4p(x − h) ပုံစံတွင် p > 0 ဖြစ်ပါက ညာဘက်သို့ ပွင့်ပြီး p < 0 ဖြစ်ပါက ဘယ်ဘက်သို့ ပွင့်ပါတယ်။ Directrix သည် ဒေါင်လိုက်မျဉ်း x = h − p ဖြစ်ပါတယ်။";
+    } else if (mode === 'ellipse') {
+      svg += `<ellipse cx="${X(h)}" cy="${Y(k)}" rx="${a * scale}" ry="${b * scale}" fill="#eff6ff" fill-opacity="0.35" stroke="#1d4ed8" stroke-width="2.8"/>`;
+      const horiz = a >= b;
+      const major = Math.max(a, b), minor = Math.min(a, b);
+      const c = Math.sqrt(Math.max(0, major * major - minor * minor));
+      const f1 = horiz ? [h - c, k] : [h, k - c];
+      const f2 = horiz ? [h + c, k] : [h, k + c];
+      svg += `<circle cx="${X(h)}" cy="${Y(k)}" r="4.5" fill="#0f766e"/>`;
+      svg += `<circle cx="${X(f1[0])}" cy="${Y(f1[1])}" r="5" fill="#d97706"/>`;
+      svg += `<circle cx="${X(f2[0])}" cy="${Y(f2[1])}" r="5" fill="#d97706"/>`;
+      const v1 = horiz ? [h - a, k] : [h, k - b];
+      const v2 = horiz ? [h + a, k] : [h, k + b];
+      svg += `<circle cx="${X(v1[0])}" cy="${Y(v1[1])}" r="4" fill="#172554"/>`;
+      svg += `<circle cx="${X(v2[0])}" cy="${Y(v2[1])}" r="4" fill="#172554"/>`;
+
+      legendHtml = `<span class="leg-item"><span class="swatch" style="background:#1d4ed8"></span>Ellipse</span>` +
+        `<span class="leg-item"><span class="swatch dot" style="background:#0f766e"></span>Centre</span>` +
+        `<span class="leg-item"><span class="swatch dot" style="background:#d97706"></span>Foci</span>` +
+        `<span class="leg-item"><span class="swatch dot" style="background:#172554"></span>Major Vertices</span>`;
+      const xT = h === 0 ? 'x²' : `(x${sgn(-h, false)})²`;
+      const yT = k === 0 ? 'y²' : `(y${sgn(-k, false)})²`;
+      readouts = [
+        { label: 'Standard Equation', value: `${xT}/${fmt(a * a)} + ${yT}/${fmt(b * b)} = 1` },
+        { label: 'Centre / Major Axis', value: `(${fmt(h)}, ${fmt(k)}) · ${horiz ? 'Horizontal' : 'Vertical'}` },
+        { label: 'Foci (c = √|a²−b²|)', value: `(${fmt(f1[0])}, ${fmt(f1[1])}) & (${fmt(f2[0])}, ${fmt(f2[1])})` },
+        { label: 'Major Vertices', value: `(${fmt(v1[0])}, ${fmt(v1[1])}) & (${fmt(v2[0])}, ${fmt(v2[1])})` },
+        { label: 'Eccentricity & LR', value: `e = c/a_maj = ${fmt(c / major)} · LR = ${fmt(2 * minor * minor / major)}` }
+      ];
+      mmText = "🇲🇲 Ellipse တွင် ပိုင်းခြေပိုကြီးသော ဝင်ရိုးသည် Major Axis ဖြစ်ပြီး Foci များသည် Major Axis ပေါ်တွင် c = √(a² − b²) အကွာအဝေး၌ တည်ရှိပါတယ်။";
+    } else if (mode === 'hyperbola') {
+      // Asymptotes y - k = ±(b/a)(x - h)
+      const slope = b / a;
+      svg += `<line x1="${X(-maxU)}" y1="${Y(k + slope * (-maxU - h))}" x2="${X(maxU)}" y2="${Y(k + slope * (maxU - h))}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+      svg += `<line x1="${X(-maxU)}" y1="${Y(k - slope * (-maxU - h))}" x2="${X(maxU)}" y2="${Y(k - slope * (maxU - h))}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+      // Right branch & Left branch
+      for (const dir of [1, -1]) {
+        let pts = [];
+        for (let t = -2.2; t <= 2.2; t += 0.05) {
+          const x = h + dir * a * Math.cosh(t);
+          const y = k + b * Math.sinh(t);
+          if (Math.abs(x) <= maxU + 2 && Math.abs(y) <= maxV + 2) pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
+        }
+        svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>`;
+      }
+      const c = Math.hypot(a, b);
+      svg += `<circle cx="${X(h)}" cy="${Y(k)}" r="4.5" fill="#0f766e"/>`;
+      svg += `<circle cx="${X(h - a)}" cy="${Y(k)}" r="4.5" fill="#172554"/>`;
+      svg += `<circle cx="${X(h + a)}" cy="${Y(k)}" r="4.5" fill="#172554"/>`;
+      svg += `<circle cx="${X(h - c)}" cy="${Y(k)}" r="5" fill="#d97706"/>`;
+      svg += `<circle cx="${X(h + c)}" cy="${Y(k)}" r="5" fill="#d97706"/>`;
+
+      legendHtml = `<span class="leg-item"><span class="swatch" style="background:#1d4ed8"></span>Hyperbola</span>` +
+        `<span class="leg-item"><span class="swatch dash" style="border-color:#dc2626"></span>Asymptotes y−k = ±(b/a)(x−h)</span>` +
+        `<span class="leg-item"><span class="swatch dot" style="background:#d97706"></span>Foci</span>` +
+        `<span class="leg-item"><span class="swatch dot" style="background:#172554"></span>Vertices</span>`;
+      const xT = h === 0 ? 'x²' : `(x${sgn(-h, false)})²`;
+      const yT = k === 0 ? 'y²' : `(y${sgn(-k, false)})²`;
+      readouts = [
+        { label: 'Standard Equation', value: `${xT}/${fmt(a * a)} − ${yT}/${fmt(b * b)} = 1` },
+        { label: 'Vertices (h ± a, k)', value: `(${fmt(h - a)}, ${fmt(k)}) & (${fmt(h + a)}, ${fmt(k)})` },
+        { label: 'Foci (c = √(a²+b²))', value: `(${fmt(h - c)}, ${fmt(k)}) & (${fmt(h + c)}, ${fmt(k)})` },
+        { label: 'Asymptotes', value: `y${k ? sgn(-k, false) : ''} = ±(${fmt(b)}/${fmt(a)})${h ? '(x' + sgn(-h, false) + ')' : 'x'}` },
+        { label: 'Eccentricity & LR', value: `e = c/a = ${fmt(c / a)} > 1 · LR = ${fmt(2 * b * b / a)}` }
+      ];
+      mmText = "🇲🇲 Hyperbola တွင် c² = a² + b² ဖြစ်ပြီး Asymptote မျဉ်းနှစ်ကြောင်းသည် ဗဟိုမှတ် (h, k) ကို ဖြတ်၍ Slope ±(b/a) ရှိပါတယ်။";
+    }
+  } else {
+    // ROTATED CONIC MODE
+    const pr = ROT_PRESETS[$('c_preset').value];
+    const deg = +$('c_theta').value;
+    $('c_theta_v').textContent = deg + '°';
+    const th = deg * Math.PI / 180;
+    const thStar = pr.thetaStar * Math.PI / 180;
+    const cosT = Math.cos(th), sinT = Math.sin(th);
+
+    // Draw rotated x' and y' axes at current slider angle θ
+    const L = 190;
+    const xpX1 = cx - L * cosT, xpY1 = cy + L * sinT;
+    const xpX2 = cx + L * cosT, xpY2 = cy - L * sinT;
+    const ypX1 = cx + L * sinT, ypY1 = cy + L * cosT;
+    const ypX2 = cx - L * sinT, ypY2 = cy - L * cosT;
+    svg += `<line x1="${xpX1.toFixed(1)}" y1="${xpY1.toFixed(1)}" x2="${xpX2.toFixed(1)}" y2="${xpY2.toFixed(1)}" stroke="#0f766e" stroke-width="2" stroke-dasharray="7 4"/>`;
+    svg += `<line x1="${ypX1.toFixed(1)}" y1="${ypY1.toFixed(1)}" x2="${ypX2.toFixed(1)}" y2="${ypY2.toFixed(1)}" stroke="#d97706" stroke-width="2" stroke-dasharray="7 4"/>`;
+    svg += `<text x="${(cx + (L - 18) * cosT + 6).toFixed(1)}" y="${(cy - (L - 18) * sinT - 6).toFixed(1)}" font-size="13" font-weight="700" fill="#0f766e">x'</text>`;
+    svg += `<text x="${(cx - (L - 18) * sinT - 18).toFixed(1)}" y="${(cy - (L - 18) * cosT + 4).toFixed(1)}" font-size="13" font-weight="700" fill="#b45309">y'</text>`;
+
+    // Angle arc from +x axis to +x' axis
+    if (deg > 0) {
+      const rArc = 38;
+      const ax = cx + rArc * cosT, ay = cy - rArc * sinT;
+      svg += `<path d="M ${cx + rArc} ${cy} A ${rArc} ${rArc} 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="#0f766e" stroke-width="2"/>`;
+      const midT = th / 2;
+      svg += `<text x="${(cx + 50 * Math.cos(midT) - 8).toFixed(1)}" y="${(cy - 50 * Math.sin(midT) + 4).toFixed(1)}" font-size="11.5" font-weight="700" fill="#0f766e">${deg}°</text>`;
+    }
+
+    // Plot the exact conic curve in original (x, y) by transforming from exact principal (x', y')
+    const cS = Math.cos(thStar), sS = Math.sin(thStar);
+    const toXY = (xp, yp) => [xp * cS - yp * sS, xp * sS + yp * cS];
+
+    const key = $('c_preset').value;
+    if (key === 'rot_ellipse45') {
+      let pts = [];
+      for (let t = 0; t <= 2 * Math.PI + 0.05; t += 0.05) {
+        const [x, y] = toXY(Math.cos(t), 2 * Math.sin(t));
+        pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
+      }
+      svg += `<polyline points="${pts.join(' ')}" fill="#eff6ff" fill-opacity="0.3" stroke="#1d4ed8" stroke-width="2.8"/>`;
+    } else if (key === 'rot_ellipse30') {
+      let pts = [];
+      const rx = Math.sqrt(2), ry = Math.sqrt(6);
+      for (let t = 0; t <= 2 * Math.PI + 0.05; t += 0.05) {
+        const [x, y] = toXY(rx * Math.cos(t), ry * Math.sin(t));
+        pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
+      }
+      svg += `<polyline points="${pts.join(' ')}" fill="#eff6ff" fill-opacity="0.3" stroke="#1d4ed8" stroke-width="2.8"/>`;
+    } else if (key === 'rot_parab45') {
+      let pts = [];
+      for (let xp = -2.4; xp <= 2.4; xp += 0.04) {
+        const yp = xp * xp;
+        const [x, y] = toXY(xp, yp);
+        if (Math.abs(x) <= maxU + 1 && Math.abs(y) <= maxV + 1) pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
+      }
+      svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>`;
+    } else if (key === 'rot_hyp45') {
+      for (const dir of [1, -1]) {
+        let pts = [];
+        for (let t = -1.7; t <= 1.7; t += 0.04) {
+          const [x, y] = toXY(dir * 2 * Math.cosh(t), 2 * Math.sinh(t));
+          if (Math.abs(x) <= maxU + 1 && Math.abs(y) <= maxV + 1) pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
+        }
+        svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>`;
+      }
+    }
+
+    // Live rotated quadratic coefficients at slider angle θ
+    const Ap = pr.A * cosT * cosT + pr.B * sinT * cosT + pr.C * sinT * sinT;
+    const Bp = (pr.C - pr.A) * Math.sin(2 * th) + pr.B * Math.cos(2 * th);
+    const Cp = pr.A * sinT * sinT - pr.B * sinT * cosT + pr.C * cosT * cosT;
+    const aligned = Math.abs(Bp) < 0.05;
+
+    legendHtml = `<span class="leg-item"><span class="swatch" style="background:#1d4ed8"></span>${pr.label}</span>` +
+      `<span class="leg-item"><span class="swatch dash" style="border-color:#0f766e"></span>Rotated x'-axis</span>` +
+      `<span class="leg-item"><span class="swatch dash" style="border-color:#d97706"></span>Rotated y'-axis</span>`;
+    readouts = [
+      { label: 'Original xy-Equation', value: pr.label },
+      { label: 'Conic Test (Δ = B²−4AC)', value: pr.conicType },
+      { label: `At θ = ${deg}° · A', B', C'`, value: `A'=${fmt(Ap)},  B'=${fmt(Bp)},  C'=${fmt(Cp)}`, tone: aligned ? 'ok' : 'warn' },
+      { label: 'xy-Term Status', value: aligned ? `✓ B' = 0! Aligned at θ* = ${pr.thetaStar}°` : `B' ≠ 0 (drag θ to ${pr.thetaStar}° to eliminate x'y')`, tone: aligned ? 'ok' : 'warn' },
+      { label: "Standard x'y'-Equation", value: pr.stdEq }
+    ];
+    mmText = pr.mm;
+  }
+
+  $('c_svg').innerHTML = svg;
+  $('c_legend').innerHTML = legendHtml;
+  makeReadouts('c_readout', readouts);
+  $('c_mm').textContent = mmText;
+}
+
+['c_mode', 'c_h', 'c_k', 'c_p', 'c_a', 'c_b', 'c_preset', 'c_theta'].forEach(id => $(id).addEventListener('input', renderConic));
+$('c_preset').addEventListener('change', () => {
+  $('c_theta').value = ROT_PRESETS[$('c_preset').value].thetaStar;
+  renderConic();
+});
+$('c_snap').addEventListener('click', () => {
+  $('c_theta').value = ROT_PRESETS[$('c_preset').value].thetaStar;
+  renderConic();
+});
+document.querySelectorAll('[data-cpreset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = btn.dataset.cpreset;
+    if (p === 'parab_exam') { $('c_mode').value = 'parabola_v'; $('c_h').value = -2; $('c_k').value = -1; $('c_p').value = -1; }
+    else if (p === 'ell_exam') { $('c_mode').value = 'ellipse'; $('c_h').value = 0; $('c_k').value = 0; $('c_a').value = 4; $('c_b').value = 3; }
+    else if (p === 'hyp_exam') { $('c_mode').value = 'hyperbola'; $('c_h').value = 0; $('c_k').value = 0; $('c_a').value = 3; $('c_b').value = 4; }
+    else if (p === 'rot_demo') { $('c_mode').value = 'rotated'; $('c_preset').value = 'rot_ellipse45'; $('c_theta').value = 45; }
+    renderConic();
+  });
+});
+
+// =========================================================================
+// TAB 2: TRIGONOMETRIC FUNCTION EXPLORER
+// =========================================================================
+function fmtPiFrac(num, den) {
+  if (num === 0) return '0';
+  const sign = num < 0 ? '−' : '';
+  const g = (a, b) => b === 0 ? a : g(b, a % b);
+  const an = Math.round(Math.abs(num) * 4), ad = Math.round(den * 4);
+  const d = g(an, ad);
+  const rn = an / d, rd = ad / d;
+  if (rd === 1) return sign + (rn === 1 ? 'π' : rn + 'π');
+  return sign + (rn === 1 ? 'π' : rn + 'π') + '/' + rd;
+}
+
+function renderTrig() {
+  const fn = $('t_fn').value;
+  let a = +$('t_a').value;
+  if (a === 0) a = 0.5;
+  const b = +$('t_b').value;
+  const cSteps = +$('t_c').value; // in multiples of π/4
+  const c = cSteps * Math.PI / 4;
+  const d = +$('t_d').value;
+
+  $('t_a_v').textContent = fmt(a);
+  $('t_b_v').textContent = fmt(b);
+  $('t_c_v').textContent = cSteps === 0 ? '0' : fmtPiFrac(cSteps, 4);
+  $('t_d_v').textContent = fmt(d);
+
+  const W = 500, H = 320, cx = W / 2, cy = H / 2;
+  const xMin = -2 * Math.PI, xMax = 2 * Math.PI;
+  const yMin = -6, yMax = 6;
+  const X = x => ((x - xMin) / (xMax - xMin)) * (W - 36) + 18;
+  const Y = y => ((yMax - y) / (yMax - yMin)) * (H - 30) + 15;
+
+  let svg = '';
+  // Vertical grid at multiples of π/2
+  const piTicks = [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2];
+  const piLabels = ['−2π', '−3π/2', '−π', '−π/2', '0', 'π/2', 'π', '3π/2', '2π'];
+  piTicks.forEach((m, idx) => {
+    const px = X(m * Math.PI);
+    svg += `<line x1="${px.toFixed(1)}" y1="15" x2="${px.toFixed(1)}" y2="${H - 15}" stroke="#e2e8f0" stroke-width="1"/>`;
+    if (m !== 0) svg += `<text x="${(px - 12).toFixed(1)}" y="${(Y(0) + 15).toFixed(1)}" font-size="10.5" fill="#64748b">${piLabels[idx]}</text>`;
+  });
+  for (let j = -5; j <= 5; j++) {
+    svg += `<line x1="18" y1="${Y(j).toFixed(1)}" x2="${W - 18}" y2="${Y(j).toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+    if (j !== 0 && j % 2 === 0) svg += `<text x="${(cx + 5).toFixed(1)}" y="${(Y(j) + 4).toFixed(1)}" font-size="10.5" fill="#64748b">${j}</text>`;
+  }
+  // Axes
+  svg += `<line x1="18" y1="${Y(0)}" x2="${W - 18}" y2="${Y(0)}" stroke="#475569" stroke-width="1.5"/>`;
+  svg += `<line x1="${cx}" y1="15" x2="${cx}" y2="${H - 15}" stroke="#475569" stroke-width="1.5"/>`;
+
+  // Midline y = d
+  svg += `<line x1="18" y1="${Y(d).toFixed(1)}" x2="${W - 18}" y2="${Y(d).toFixed(1)}" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+
+  // Vertical asymptotes for tan, cot, sec, csc
+  const hasAsym = ['tan', 'cot', 'sec', 'csc'].includes(fn);
+  if (hasAsym) {
+    const offset = (fn === 'tan' || fn === 'sec') ? Math.PI / 2 : 0;
+    for (let k = -16; k <= 16; k++) {
+      const xa = (offset + k * Math.PI - c) / b;
+      if (xa >= xMin && xa <= xMax) {
+        svg += `<line x1="${X(xa).toFixed(1)}" y1="15" x2="${X(xa).toFixed(1)}" y2="${H - 15}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+      }
+    }
+  }
+
+  // Evaluate function safely
+  const evalFn = x => {
+    const u = b * x + c;
+    if (fn === 'sin') return a * Math.sin(u) + d;
+    if (fn === 'cos') return a * Math.cos(u) + d;
+    if (fn === 'tan') { const cv = Math.cos(u); return Math.abs(cv) < 1e-4 ? NaN : a * (Math.sin(u) / cv) + d; }
+    if (fn === 'cot') { const sv = Math.sin(u); return Math.abs(sv) < 1e-4 ? NaN : a * (Math.cos(u) / sv) + d; }
+    if (fn === 'sec') { const cv = Math.cos(u); return Math.abs(cv) < 1e-4 ? NaN : a / cv + d; }
+    const sv = Math.sin(u); return Math.abs(sv) < 1e-4 ? NaN : a / sv + d;
+  };
+
+  let path = '', prevY = null;
+  const steps = 900;
+  for (let i = 0; i <= steps; i++) {
+    const x = xMin + (xMax - xMin) * (i / steps);
+    const y = evalFn(x);
+    if (!Number.isFinite(y) || Math.abs(y) > 9) {
+      prevY = null;
+      continue;
+    }
+    const jump = prevY !== null && Math.abs(y - prevY) > 4;
+    path += `${(prevY === null || jump) ? 'M' : 'L'}${X(x).toFixed(1)} ${Y(y).toFixed(1)} `;
+    prevY = y;
+  }
+  svg += `<path d="${path}" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>`;
+
+  // Key quarter-period dots on one positive period starting from phase shift
+  const period = (fn === 'tan' || fn === 'cot' ? Math.PI : 2 * Math.PI) / b;
+  const x0 = -c / b;
+  [0.25, 0.5, 0.75].forEach(frac => {
+    const xk = x0 + frac * period;
+    const yk = evalFn(xk);
+    if (xk >= xMin && xk <= xMax && Number.isFinite(yk) && Math.abs(yk) <= yMax) {
+      svg += `<circle cx="${X(xk).toFixed(1)}" cy="${Y(yk).toFixed(1)}" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1.2"/>`;
+    }
+  });
+
+  $('t_svg').innerHTML = svg;
+
+  // Readouts
+  const isTanCot = fn === 'tan' || fn === 'cot';
+  const isSinCos = fn === 'sin' || fn === 'cos';
+  const ampStr = isSinCos ? `|a| = ${fmt(Math.abs(a))}` : 'None (unbounded)';
+  const perStr = isTanCot ? fmtPiFrac(1, b) : fmtPiFrac(2, b);
+  const psStr = cSteps === 0 ? '0 (none)' : fmtPiFrac(-cSteps, 4 * b);
+  const absA = Math.abs(a);
+
+  let rangeStr = 'ℝ = (−∞, ∞)';
+  if (isSinCos) rangeStr = `[${fmt(d - absA)}, ${fmt(d + absA)}]`;
+  else if (!isTanCot) rangeStr = `(−∞, ${fmt(d - absA)}] ∪ [${fmt(d + absA)}, ∞)`;
+
+  let asymStr = 'None (continuous on ℝ)';
+  let domStr = 'ℝ = (−∞, ∞)';
+  if (fn === 'tan' || fn === 'sec') {
+    asymStr = `bx + c = π/2 + kπ  ⇒  x = (${cSteps === 0 ? 'π/2' : 'π/2 − (' + fmtPiFrac(cSteps, 4) + ')'} + kπ) / ${fmt(b)}`;
+    domStr = `{ x ∈ ℝ : ${fmt(b)}x${cSteps ? (cSteps > 0 ? ' + ' : ' − ') + fmtPiFrac(Math.abs(cSteps), 4) : ''} ≠ π/2 + kπ, k ∈ ℤ }`;
+  } else if (fn === 'cot' || fn === 'csc') {
+    asymStr = `bx + c = kπ  ⇒  x = (${cSteps === 0 ? 'kπ' : 'kπ − (' + fmtPiFrac(cSteps, 4) + ')'}) / ${fmt(b)}`;
+    domStr = `{ x ∈ ℝ : ${fmt(b)}x${cSteps ? (cSteps > 0 ? ' + ' : ' − ') + fmtPiFrac(Math.abs(cSteps), 4) : ''} ≠ kπ, k ∈ ℤ }`;
+  }
+
+  const inner = `${b === 1 ? '' : fmt(b)}x${cSteps === 0 ? '' : (cSteps > 0 ? ' + ' : ' − ') + fmtPiFrac(Math.abs(cSteps), 4)}`;
+  const eqStr = `y = ${a === 1 ? '' : a === -1 ? '−' : fmt(a) + ' '}${fn}(${inner})${d === 0 ? '' : sgn(d, false)}`;
+
+  makeReadouts('t_readout', [
+    { label: 'Equation', value: eqStr },
+    { label: 'Amplitude', value: ampStr },
+    { label: 'Period', value: perStr },
+    { label: 'Phase Shift (−c/b)', value: psStr },
+    { label: 'Range', value: rangeStr },
+    { label: 'Domain & Vertical Asymptotes', value: hasAsym ? `${domStr}  |  VA: ${asymStr}` : domStr, tone: hasAsym ? 'warn' : 'ok' }
+  ]);
+
+  $('t_mm').textContent = isTanCot
+    ? `🇲🇲 ${fn} function သည် Period = π/|b| = ${perStr} ဖြစ်ပြီး Amplitude မရှိပါ။ အနီရောင်မျဉ်းပြတ်များသည် Function မသတ်မှတ်နိုင်သော Vertical Asymptotes များ ဖြစ်ပါတယ်။`
+    : isSinCos
+      ? `🇲🇲 ${fn} function သည် Period = 2π/|b| = ${perStr}၊ Amplitude = |a| = ${fmt(absA)} ဖြစ်ပြီး Range သည် [d − |a|, d + |a|] = [${fmt(d - absA)}, ${fmt(d + absA)}] ဖြစ်ပါတယ်။`
+      : `🇲🇲 ${fn} function သည် Period = 2π/|b| = ${perStr} ဖြစ်ပြီး အလယ်ပိုင်း (${fmt(d - absA)}, ${fmt(d + absA)}) အတွင်း တန်ဖိုးမရှိပါ။`;
+}
+
+['t_fn', 't_a', 't_b', 't_c', 't_d'].forEach(id => $(id).addEventListener('input', renderTrig));
+document.querySelectorAll('[data-tpreset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = btn.dataset.tpreset;
+    if (p === 'cot2x') { $('t_fn').value = 'cot'; $('t_a').value = 3; $('t_b').value = 2; $('t_c').value = 0; $('t_d').value = 0; }
+    else if (p === 'sin_shift') { $('t_fn').value = 'sin'; $('t_a').value = -2; $('t_b').value = 2; $('t_c').value = -2; $('t_d').value = 1; }
+    else if (p === 'tan3x') { $('t_fn').value = 'tan'; $('t_a').value = 2; $('t_b').value = 3; $('t_c').value = 0; $('t_d').value = 0; }
+    else if (p === 'cos_rng') { $('t_fn').value = 'cos'; $('t_a').value = 2; $('t_b').value = 1; $('t_c').value = 0; $('t_d').value = -2; }
+    else if (p === 'secx') { $('t_fn').value = 'sec'; $('t_a').value = 2; $('t_b').value = 1; $('t_c').value = 0; $('t_d').value = 0; }
+    renderTrig();
+  });
+});
+
+// =========================================================================
+// TAB 3: EXPONENTIAL & LOGARITHMIC STUDIO
+// =========================================================================
+function baseLabel(b) {
+  if (Math.abs(b - Math.E) < 0.01) return 'e';
+  if (Math.abs(b - 0.5) < 1e-4) return '(1/2)';
+  if (Math.abs(b - 0.25) < 1e-4) return '(1/4)';
+  return fmt(b);
+}
+
+function renderExpLog() {
+  const mode = $('e_mode').value;
+  const isPair = mode === 'pair';
+  $('e_a_row').style.display = isPair ? 'none' : 'block';
+  $('e_h_row').style.display = isPair ? 'none' : 'block';
+  $('e_k_row').style.display = isPair ? 'none' : 'block';
+
+  let a = +$('e_a').value;
+  if (a === 0) a = 0.5;
+  const b = +$('e_b').value;
+  const h = +$('e_h').value;
+  const k = +$('e_k').value;
+  const showRefl = $('e_refl').checked || isPair;
+  const bLbl = baseLabel(b);
+
+  $('e_a_v').textContent = fmt(a);
+  $('e_h_v').textContent = fmt(h);
+  $('e_k_v').textContent = fmt(k);
+
+  const W = 460, H = 360, cx = W / 2, cy = H / 2, scale = 30;
+  const X = x => cx + x * scale;
+  const Y = y => cy - y * scale;
+  const maxU = 8, maxV = 6;
+
+  let svg = '';
+  for (let i = -maxU; i <= maxU; i++) {
+    svg += `<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${H}" stroke="#e2e8f0" stroke-width="1"/>`;
+  }
+  for (let j = -maxV; j <= maxV; j++) {
+    svg += `<line x1="0" y1="${Y(j)}" x2="${W}" y2="${Y(j)}" stroke="#e2e8f0" stroke-width="1"/>`;
+  }
+  svg += `<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="#475569" stroke-width="1.6"/>`;
+  svg += `<line x1="${cx}" y1="0" x2="${cx}" y2="${H}" stroke="#475569" stroke-width="1.6"/>`;
+  svg += `<text x="${W - 14}" y="${cy - 6}" font-size="12.5" font-weight="700" fill="#334155">x</text>`;
+  svg += `<text x="${cx + 7}" y="15" font-size="12.5" font-weight="700" fill="#334155">y</text>`;
+  for (let i = -6; i <= 6; i += 2) {
+    if (i !== 0) svg += `<text x="${X(i) - 5}" y="${cy + 14}" font-size="10.5" fill="#64748b">${i}</text>`;
+  }
+  for (let j = -4; j <= 4; j += 2) {
+    if (j !== 0) svg += `<text x="${cx + 5}" y="${Y(j) + 4}" font-size="10.5" fill="#64748b">${j}</text>`;
+  }
+
+  // Mirror line y = x
+  if (showRefl) {
+    svg += `<line x1="${X(-maxV)}" y1="${Y(-maxV)}" x2="${X(maxV)}" y2="${Y(maxV)}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    svg += `<text x="${X(4.4)}" y="${Y(4.9)}" font-size="11.5" font-weight="600" fill="#64748b">y = x</text>`;
+  }
+
+  const drawCurve = (fn, color, xStart, xEnd) => {
+    let p = '', prev = false;
+    for (let x = xStart; x <= xEnd; x += 0.04) {
+      const y = fn(x);
+      if (!Number.isFinite(y) || y < -maxV - 2 || y > maxV + 2) { prev = false; continue; }
+      p += `${prev ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)} `;
+      prev = true;
+    }
+    svg += `<path d="${p}" fill="none" stroke="${color}" stroke-width="2.8"/>`;
+  };
+
+  let readouts = [];
+  let mmText = '';
+
+  if (mode === 'exp') {
+    // Horizontal asymptote y = k
+    svg += `<line x1="0" y1="${Y(k)}" x2="${W}" y2="${Y(k)}" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>`;
+    svg += `<text x="8" y="${Y(k) - 6}" font-size="11.5" font-weight="700" fill="#dc2626">HA: y = ${fmt(k)}</text>`;
+
+    const f = x => a * Math.pow(b, x - h) + k;
+    drawCurve(f, '#1d4ed8', -maxU, maxU);
+
+    // Key point (h, a+k) & y-intercept (0, f(0)) & x-intercept if exists
+    const y0 = f(0);
+    const kpY = a + k;
+    if (Math.abs(kpY) <= maxV) {
+      svg += `<circle cx="${X(h)}" cy="${Y(kpY)}" r="5" fill="#d97706" stroke="#fff" stroke-width="1.2"/>`;
+      svg += `<text x="${X(h) + 7}" y="${Y(kpY) - 6}" font-size="11" font-weight="700" fill="#b45309">(${fmt(h)}, ${fmt(kpY)})</text>`;
+    }
+    if (Math.abs(y0) <= maxV) {
+      svg += `<circle cx="${X(0)}" cy="${Y(y0)}" r="4.5" fill="#172554"/>`;
+    }
+    let xIntStr = 'None (never crosses y = 0)';
+    if (-k / a > 0) {
+      const xi = h + Math.log(-k / a) / Math.log(b);
+      xIntStr = `(${fmt(xi)}, 0)`;
+      if (Math.abs(xi) <= maxU) svg += `<circle cx="${X(xi)}" cy="${Y(0)}" r="4.5" fill="#0f766e"/>`;
+    }
+
+    const expPow = h === 0 ? 'x' : `(x${sgn(-h, false)})`;
+    const eqStr = `y = ${a === 1 ? '' : a === -1 ? '−' : fmt(a) + '·'}${bLbl}^${expPow}${k === 0 ? '' : sgn(k, false)}`;
+    const inc = (a > 0 && b > 1) || (a < 0 && b < 1);
+    readouts = [
+      { label: 'Exponential Equation', value: eqStr },
+      { label: 'Horizontal Asymptote', value: `y = ${fmt(k)}`, tone: 'warn' },
+      { label: 'Domain / Range', value: `D = ℝ  |  R = ${a > 0 ? '(' + fmt(k) + ', ∞)' : '(−∞, ' + fmt(k) + ')'}` },
+      { label: 'Anchor Point (h, a+k)', value: `(${fmt(h)}, ${fmt(a + k)})` },
+      { label: 'y-Intercept / x-Intercept', value: `(0, ${fmt(y0)})  |  ${xIntStr}` },
+      { label: 'Monotonicity', value: inc ? 'Strictly Increasing ↗' : 'Strictly Decreasing ↘' }
+    ];
+    mmText = `🇲🇲 Exponential Graph y = a·b^(x−h) + k တွင် Domain သည် အမြဲ ℝ ဖြစ်ပြီး Horizontal Asymptote မှာ y = ${fmt(k)} ဖြစ်ပါတယ်။ a ${a > 0 ? '> 0 ဖြစ်၍ Asymptote အပေါ်ဘက်' : '< 0 ဖြစ်၍ Asymptote အောက်ဘက်'} တွင်သာ ရှိပါတယ်။`;
+  } else if (mode === 'log') {
+    // Vertical asymptote x = h
+    svg += `<line x1="${X(h)}" y1="0" x2="${X(h)}" y2="${H}" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>`;
+    svg += `<text x="${X(h) + 6}" y="18" font-size="11.5" font-weight="700" fill="#dc2626">VA: x = ${fmt(h)}</text>`;
+
+    const f = x => x <= h + 1e-4 ? NaN : a * (Math.log(x - h) / Math.log(b)) + k;
+    drawCurve(f, '#0f766e', h + 0.01, maxU);
+
+    // Anchor point (h + 1, k)
+    if (Math.abs(h + 1) <= maxU && Math.abs(k) <= maxV) {
+      svg += `<circle cx="${X(h + 1)}" cy="${Y(k)}" r="5" fill="#d97706" stroke="#fff" stroke-width="1.2"/>`;
+      svg += `<text x="${X(h + 1) + 7}" y="${Y(k) - 6}" font-size="11" font-weight="700" fill="#b45309">(${fmt(h + 1)}, ${fmt(k)})</text>`;
+    }
+    // x-intercept: log_b(x - h) = -k/a => x = h + b^(-k/a)
+    const xi = h + Math.pow(b, -k / a);
+    if (Math.abs(xi) <= maxU) svg += `<circle cx="${X(xi)}" cy="${Y(0)}" r="4.5" fill="#172554"/>`;
+    // y-intercept only if 0 > h
+    let yIntStr = 'None (x = 0 outside domain)';
+    if (0 > h) {
+      const yi = f(0);
+      yIntStr = `(0, ${fmt(yi)})`;
+      if (Math.abs(yi) <= maxV) svg += `<circle cx="${X(0)}" cy="${Y(yi)}" r="4.5" fill="#1d4ed8"/>`;
+    }
+
+    const logName = bLbl === 'e' ? 'ln' : `log_${bLbl}`;
+    const arg = h === 0 ? 'x' : `(x${sgn(-h, false)})`;
+    const eqStr = `y = ${a === 1 ? '' : a === -1 ? '−' : fmt(a) + ' '}${logName}${arg}${k === 0 ? '' : sgn(k, false)}`;
+    const inc = (a > 0 && b > 1) || (a < 0 && b < 1);
+    readouts = [
+      { label: 'Logarithmic Equation', value: eqStr },
+      { label: 'Vertical Asymptote', value: `x = ${fmt(h)}`, tone: 'warn' },
+      { label: 'Domain / Range', value: `D = (${fmt(h)}, ∞)  |  R = ℝ` },
+      { label: 'Anchor Point (h+1, k)', value: `(${fmt(h + 1)}, ${fmt(k)})` },
+      { label: 'x-Intercept / y-Intercept', value: `(${fmt(xi)}, 0)  |  ${yIntStr}` },
+      { label: 'Monotonicity', value: inc ? 'Strictly Increasing ↗' : 'Strictly Decreasing ↘' }
+    ];
+    mmText = `🇲🇲 Logarithmic Graph တွင် Log အတွင်းပိုင်း x − (${fmt(h)}) > 0 ဖြစ်ရမည်ဖြစ်၍ Domain သည် (${fmt(h)}, ∞) နှင့် Vertical Asymptote သည် x = ${fmt(h)} ဖြစ်ပါတယ်။`;
+  } else {
+    // Inverse Pair: y = b^x and y = log_b(x)
+    svg += `<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    svg += `<line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    drawCurve(x => Math.pow(b, x), '#1d4ed8', -maxU, maxU);
+    drawCurve(x => x <= 1e-4 ? NaN : Math.log(x) / Math.log(b), '#0f766e', 0.01, maxU);
+    // Highlight inverse symmetric pairs (0,1) <-> (1,0) and (1,b) <-> (b,1)
+    svg += `<circle cx="${X(0)}" cy="${Y(1)}" r="5" fill="#1d4ed8"/>`;
+    svg += `<circle cx="${X(1)}" cy="${Y(0)}" r="5" fill="#0f766e"/>`;
+    if (b <= maxV) {
+      svg += `<circle cx="${X(1)}" cy="${Y(b)}" r="4.5" fill="#d97706"/>`;
+      svg += `<circle cx="${X(b)}" cy="${Y(1)}" r="4.5" fill="#d97706"/>`;
+    }
+    const logName = bLbl === 'e' ? 'ln x' : `log_${bLbl}(x)`;
+    readouts = [
+      { label: 'Exponential (Blue)', value: `y = ${bLbl}ˣ  |  D = ℝ, R = (0, ∞), HA: y = 0` },
+      { label: 'Logarithmic (Teal)', value: `y = ${logName}  |  D = (0, ∞), R = ℝ, VA: x = 0` },
+      { label: 'Symmetric Key Points', value: `(0, 1) ↔ (1, 0)  and  (1, ${bLbl}) ↔ (${bLbl}, 1)`, tone: 'ok' },
+      { label: 'Reflection Axis', value: 'y = x  (swapping x and y swaps Domain ↔ Range!)' }
+    ];
+    mmText = `🇲🇲 y = ${bLbl}ˣ နှင့် y = ${logName} တို့သည် Inverse Functions များဖြစ်၍ y = x မျဉ်းကို မှန်သဖွယ်ထားပြီး တစ်ခုနှင့်တစ်ခု Reflection ဖြစ်နေပါတယ်။`;
+  }
+
+  $('e_svg').innerHTML = svg;
+  makeReadouts('e_readout', readouts);
+  $('e_mm').textContent = mmText;
+}
+
+['e_mode', 'e_a', 'e_b', 'e_h', 'e_k', 'e_refl'].forEach(id => $(id).addEventListener('input', renderExpLog));
+document.querySelectorAll('[data-epreset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = btn.dataset.epreset;
+    if (p === 'exp_exam') { $('e_mode').value = 'exp'; $('e_a').value = 3; $('e_b').value = '2'; $('e_h').value = -1; $('e_k').value = -2; }
+    else if (p === 'log_exam') { $('e_mode').value = 'log'; $('e_a').value = 1; $('e_b').value = '2'; $('e_h').value = 2; $('e_k').value = 3; }
+    else if (p === 'decay_ref') { $('e_mode').value = 'exp'; $('e_a').value = -2; $('e_b').value = '0.5'; $('e_h').value = 0; $('e_k').value = 3; }
+    else if (p === 'ln_shift') { $('e_mode').value = 'log'; $('e_a').value = 1; $('e_b').value = '2.718281828'; $('e_h').value = -1; $('e_k').value = -1; }
+    else if (p === 'inv_pair') { $('e_mode').value = 'pair'; $('e_b').value = '2'; $('e_refl').checked = true; }
+    renderExpLog();
+  });
+});
+
+// =========================================================================
+// TAB 4: 15-QUESTION GRAPH, DOMAIN & ASYMPTOTE EXAM QUIZ
+// =========================================================================
+const QUIZ = [
+  { ch: 6, q: "Find the focus and directrix of the parabola  (x − 2)² = −12(y + 1).",
+    opts: ["Focus (2, −4), directrix y = 2", "Focus (2, 2), directrix y = −4", "Focus (−1, −1), directrix x = 5", "Focus (2, −13), directrix y = 11"],
+    ans: 0,
+    exp: "Match with (x−h)² = 4p(y−k): h = 2, k = −1, 4p = −12 ⇒ p = −3. Focus = (2, −1−3) = (2, −4); directrix y = −1−(−3) = 2. (p < 0 ဖြစ်၍ အောက်သို့ပွင့်ပါတယ်။)" },
+  { ch: 6, q: "What rotation angle θ ∈ (0, π/2) eliminates the xy-term in  5x² + 2√3 xy + 3y² = 12?",
+    opts: ["θ = 15° (π/12)", "θ = 30° (π/6)", "θ = 45° (π/4)", "θ = 60° (π/3)"],
+    ans: 1,
+    exp: "cot 2θ = (A − C)/B = (5 − 3)/(2√3) = 1/√3 ⇒ 2θ = 60° ⇒ θ = 30° = π/6. (2θ = 60° ကို ၂ ဖြင့် စားဖို့ မမေ့ပါနှင့်!)" },
+  { ch: 6, q: "Using the conic discriminant Δ = B² − 4AC, identify the curve  5x² + 6xy + 5y² = 8.",
+    opts: ["Parabola", "Hyperbola", "Ellipse", "Pair of parallel lines"],
+    ans: 2,
+    exp: "A = 5, B = 6, C = 5 ⇒ Δ = 6² − 4(5)(5) = 36 − 100 = −64 < 0 ⇒ Ellipse. (B² − 4AC < 0 ဖြစ်၍ Ellipse ဖြစ်ပါတယ်။)" },
+  { ch: 6, q: "What are the equations of the asymptotes of the hyperbola  x²/9 − y²/16 = 1?",
+    opts: ["y = ±(3/4)x", "y = ±(4/3)x", "y = ±(9/16)x", "y = ±(16/9)x"],
+    ans: 1,
+    exp: "Here a² = 9 (a = 3) and b² = 16 (b = 4). For x²/a² − y²/b² = 1, asymptotes are y = ±(b/a)x = ±(4/3)x." },
+  { ch: 7, q: "Find the range and period of  y = −4 sin(3x − π/2) + 5.",
+    opts: ["Range [−4, 4], Period 2π/3", "Range [1, 9], Period 2π/3", "Range [1, 9], Period π/3", "Range [−9, −1], Period 6π"],
+    ans: 1,
+    exp: "Amplitude |a| = |−4| = 4, midline d = 5 ⇒ Range = [5−4, 5+4] = [1, 9]. Period = 2π/|b| = 2π/3." },
+  { ch: 7, q: "Determine the period and vertical asymptotes of  y = 3 cot(2x).",
+    opts: ["Period π, asymptotes x = kπ", "Period π/2, asymptotes x = π/4 + kπ/2", "Period π/2, asymptotes x = kπ/2 (k ∈ ℤ)", "Period π, asymptotes x = π/2 + kπ"],
+    ans: 2,
+    exp: "For cot(bx), period = π/|b| = π/2. Undefined when sin(2x) = 0 ⇒ 2x = kπ ⇒ x = kπ/2 (k ∈ ℤ)." },
+  { ch: 7, q: "Which value of x is NOT in the domain of  y = 2 tan(3x)?",
+    opts: ["x = 0", "x = π/6", "x = π/3", "x = 2π/3"],
+    ans: 1,
+    exp: "tan(3x) is undefined when cos(3x) = 0 ⇒ 3x = π/2 + kπ ⇒ x = π/6 + kπ/3. At x = π/6, 3x = π/2 gives a vertical asymptote!" },
+  { ch: 7, q: "Evaluate  cos⁻¹(−1/2)  using the principal range of inverse cosine.",
+    opts: ["−π/3", "π/3", "2π/3", "4π/3"],
+    ans: 2,
+    exp: "The principal range of cos⁻¹ x is [0, π] (Quadrants I & II). Since cos(2π/3) = −1/2 and 2π/3 ∈ [0, π], cos⁻¹(−1/2) = 2π/3." },
+  { ch: 7, q: "What is the domain of  f(x) = sin⁻¹(2x − 1)?",
+    opts: ["[−1, 1]", "[0, 1]", "[−1/2, 1/2]", "[0, 2]"],
+    ans: 1,
+    exp: "Require −1 ≤ 2x − 1 ≤ 1. Add 1: 0 ≤ 2x ≤ 2. Divide by 2: 0 ≤ x ≤ 1 ⇒ Domain [0, 1]." },
+  { ch: 8, q: "State the horizontal asymptote and range of  y = 3 · 2^(x+1) − 2.",
+    opts: ["HA: y = −2, Range: (−2, ∞)", "HA: y = 2, Range: (2, ∞)", "HA: y = −1, Range: (−1, ∞)", "HA: y = −2, Range: (−∞, −2)"],
+    ans: 0,
+    exp: "Since 3·2^(x+1) > 0 for all real x, y > −2 everywhere and y → −2 as x → −∞. Thus HA: y = −2 and Range: (−2, ∞)." },
+  { ch: 8, q: "Find the horizontal asymptote and range of  y = −5 · (1/3)ˣ + 4.",
+    opts: ["HA: y = 4, Range: (4, ∞)", "HA: y = 4, Range: (−∞, 4)", "HA: y = −5, Range: (−5, ∞)", "HA: y = 0, Range: (−∞, 0)"],
+    ans: 1,
+    exp: "Because a = −5 < 0, −5(1/3)ˣ < 0 for all x, so y < 4 and y → 4 as x → +∞. Thus HA: y = 4 and Range: (−∞, 4)." },
+  { ch: 8, q: "Find the domain and vertical asymptote of  y = log₂(x − 2) + 3.",
+    opts: ["Domain (3, ∞), VA: x = 3", "Domain (−2, ∞), VA: x = −2", "Domain (2, ∞), VA: x = 2", "Domain ℝ, HA: y = 3"],
+    ans: 2,
+    exp: "Argument must be strictly positive: x − 2 > 0 ⇒ x > 2, so Domain = (2, ∞) and Vertical Asymptote is x = 2." },
+  { ch: 8, q: "What is the x-intercept of the graph of  y = log₃(x + 1) − 2?",
+    opts: ["(2, 0)", "(5, 0)", "(8, 0)", "(9, 0)"],
+    ans: 2,
+    exp: "Set y = 0: log₃(x + 1) = 2 ⇒ x + 1 = 3² = 9 ⇒ x = 8. So the x-intercept is (8, 0)." },
+  { ch: 8, q: "The graph of  y = log_b(x)  is obtained by reflecting  y = bˣ  across which line?",
+    opts: ["The x-axis (y = 0)", "The y-axis (x = 0)", "The line y = x", "The line y = −x"],
+    ans: 2,
+    exp: "Exponential and logarithmic functions with the same base are inverses; swapping (x, y) ↔ (y, x) reflects the graph across y = x." },
+  { ch: 9, q: "For the graph of  f(x) = x⁴ − 4x³, what are the geometric features at x = 0 and x = 3?",
+    opts: ["Local max at x = 0; local min at (3, −27)", "Inflection point at (0, 0); local min at (3, −27)", "Local min at (0, 0); local max at (3, −27)", "Inflection points at both x = 0 and x = 3"],
+    ans: 1,
+    exp: "f'(x) = 4x²(x − 3) stays negative on both sides of x = 0 (while f''(x) = 12x(x − 2) changes sign at x = 0), so (0, 0) is an inflection point, and (3, −27) is the local minimum!" }
+];
+
+const QUIZ_KEY = 'math-graph-quiz-best';
+function loadBest() {
+  try {
+    const v = localStorage.getItem(QUIZ_KEY);
+    $('q_best').textContent = v !== null ? `Best: ${v} / ${QUIZ.length}` : 'Best: —';
+  } catch (e) {}
+}
+
+function buildQuiz() {
+  const wrap = $('quiz_list');
+  wrap.replaceChildren();
+  QUIZ.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'qcard_' + idx;
+
+    const title = document.createElement('p');
+    title.className = 'q-title';
+    const tag = document.createElement('span');
+    tag.className = 'q-tag';
+    tag.textContent = `Q${idx + 1} · Ch ${item.ch}`;
+    title.append(tag, document.createTextNode(item.q));
+    card.append(title);
+
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    item.opts.forEach((optTxt, oi) => {
+      const lbl = document.createElement('label');
+      const inp = document.createElement('input');
+      inp.type = 'radio';
+      inp.name = 'gq_' + idx;
+      inp.value = oi;
+      lbl.append(inp, document.createTextNode(String.fromCharCode(65 + oi) + '. ' + optTxt));
+      opts.append(lbl);
+    });
+    card.append(opts);
+
+    const fb = document.createElement('div');
+    fb.className = 'q-fb';
+    fb.id = 'qfb_' + idx;
+    card.append(fb);
+    wrap.append(card);
+  });
+  loadBest();
+}
+
+$('q_grade').addEventListener('click', () => {
+  let score = 0, answered = 0;
+  QUIZ.forEach((item, idx) => {
+    const sel = document.querySelector(`input[name="gq_${idx}"]:checked`);
+    const card = $('qcard_' + idx);
+    const fb = $('qfb_' + idx);
+    card.classList.remove('correct', 'wrong');
+    fb.classList.remove('ok', 'err', 'show');
+
+    if (!sel) {
+      card.classList.add('wrong');
+      fb.classList.add('err', 'show');
+      fb.textContent = `Not answered. Correct: ${String.fromCharCode(65 + item.ans)}. ${item.opts[item.ans]} — ${item.exp}`;
+      return;
+    }
+    answered++;
+    const chosen = Number(sel.value);
+    if (chosen === item.ans) {
+      score++;
+      card.classList.add('correct');
+      fb.classList.add('ok', 'show');
+      fb.textContent = `✓ Correct! ${item.exp}`;
+    } else {
+      card.classList.add('wrong');
+      fb.classList.add('err', 'show');
+      fb.textContent = `✗ Correct answer: ${String.fromCharCode(65 + item.ans)}. ${item.opts[item.ans]} — ${item.exp}`;
+    }
+  });
+  $('q_score').textContent = `Score: ${score} / ${QUIZ.length}`;
+  $('q_summary').textContent = `You scored ${score}/${QUIZ.length} (${Math.round(100 * score / QUIZ.length)}%)` + (answered < QUIZ.length ? ` · ${QUIZ.length - answered} unanswered` : '!');
+  try {
+    const prev = Number(localStorage.getItem(QUIZ_KEY) || -1);
+    if (score > prev) localStorage.setItem(QUIZ_KEY, String(score));
+  } catch (e) {}
+  loadBest();
+});
+
+$('q_reset').addEventListener('click', () => {
+  document.querySelectorAll('#quiz_list input[type="radio"]').forEach(r => r.checked = false);
+  QUIZ.forEach((_, idx) => {
+    $('qcard_' + idx).classList.remove('correct', 'wrong');
+    $('qfb_' + idx).classList.remove('ok', 'err', 'show');
+  });
+  $('q_score').textContent = `Score: 0 / ${QUIZ.length}`;
+  $('q_summary').textContent = '';
+});
+
+// =========================================================================
+// BONUS ORIGINAL CHAPTER VISUALIZERS (PRESERVED)
+// =========================================================================
+(() => {
+  const g1 = id => $('g1_' + id);
+  function plot1() {
+    const x = +g1('x').value, y = +g1('y').value;
+    g1('v').setAttribute('x2', 120 + 20 * x);
+    g1('v').setAttribute('y2', 120 - 20 * y);
+    g1('dot').setAttribute('cx', 120 + 20 * x);
+    g1('dot').setAttribute('cy', 120 - 20 * y);
+    g1('coords').textContent = `z = ${x} ${y < 0 ? '−' : '+'} ${Math.abs(y)}i; |z| = ${Math.hypot(x, y).toFixed(3)}; θ = ${x || y ? (Math.atan2(y, x) * 180 / Math.PI).toFixed(1) + '°' : 'undefined'}`;
+  }
+  g1('x').oninput = g1('y').oninput = plot1; plot1();
+
+  const g3 = id => $('g3_' + id);
+  function plot3() {
+    const [x, y, z] = ['x', 'y', 'z'].map(k => +g3(k).value);
+    const px = 150 + 15 * x - 10 * y, py = 110 + 7 * y - 15 * z;
+    g3('ray').setAttribute('x2', px); g3('ray').setAttribute('y2', py);
+    g3('point').setAttribute('cx', px); g3('point').setAttribute('cy', py);
+    g3('dist').textContent = `P(${x}, ${y}, ${z}) · |OP| = ${Math.hypot(x, y, z).toFixed(3)}`;
+  }
+  ['x', 'y', 'z'].forEach(k => g3(k).oninput = plot3); plot3();
+
+  const g4 = id => $('g4_' + id);
+  function calc4() {
+    const vals = ['a1', 'a2', 'a3', 'b1', 'b2', 'b3'].map(k => g4(k).valueAsNumber);
+    if (!vals.every(Number.isFinite)) { g4('calc').textContent = 'Enter six numbers.'; return; }
+    const [x, y, z, u, v, w] = vals, d = x * u + y * v + z * w;
+    const c = [y * w - z * v, z * u - x * w, x * v - y * u], m = Math.hypot(...c);
+    const den = Math.hypot(x, y, z) * Math.hypot(u, v, w);
+    g4('calc').textContent = `a·b = ${d} | a×b = (${c.join(', ')}) | θ = ${den ? (Math.acos(Math.max(-1, Math.min(1, d / den))) * 180 / Math.PI).toFixed(1) + '°' : 'undef'} | △Area = ${(m / 2).toFixed(2)}`;
+  }
+  ['a1', 'a2', 'a3', 'b1', 'b2', 'b3'].forEach(k => g4(k).oninput = calc4); calc4();
+
+  const g9 = id => $('g9_' + id);
+  function calc9() {
+    const a = +g9('a').value, X = x => 150 + 38 * x, Y = y => 190 - 35 * y;
+    let s = '<path d="M0 190 H300 M150 0 V240" stroke="#475569"/>';
+    const curves = [[x => x * x, '#1d4ed8'], [x => a * a + 2 * a * (x - a), '#0f766e'], ...(a === 0 ? [] : [[x => a * a - (x - a) / (2 * a), '#d97706']])];
+    for (const [fn, col] of curves) {
+      let p = '';
+      for (let i = 0; i <= 300; i += 2) { const x = (i - 150) / 38; p += `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(fn(x)).toFixed(1)} `; }
+      s += `<path d="${p}" stroke="${col}" stroke-width="2" fill="none"/>`;
+    }
+    if (a === 0) s += '<path d="M150 0 V240" stroke="#d97706" stroke-width="2"/>';
+    s += `<circle cx="${X(a)}" cy="${Y(a * a)}" r="4.5" fill="#172554"/>`;
+    g9('plot').innerHTML = s;
+    g9('calc').textContent = `Point (${a}, ${+(a * a).toFixed(2)}); tangent slope ${+(2 * a).toFixed(2)}; normal ${a === 0 ? 'vertical' : 'slope ' + (-1 / (2 * a)).toFixed(2)}`;
+  }
+  g9('a').oninput = calc9; calc9();
+
+  const g11 = id => $('g11_' + id);
+  function graph11() {
+    const b = +g11('bound').value;
+    const pt = x => `${(28 + 88 * x).toFixed(1)},${(195 - 19 * x * x).toFixed(1)}`;
+    const curve = Array.from({ length: 81 }, (_, i) => pt(3 * i / 80)).join(' L');
+    const area = Array.from({ length: 81 }, (_, i) => pt(b * i / 80)).join(' L');
+    g11('curve').setAttribute('d', 'M' + curve);
+    g11('shade').setAttribute('d', `M28,195 L${area} L${(28 + 88 * b).toFixed(1)},195 Z`);
+    g11('area').textContent = `b = ${b}; Area = b³/3 = ${(b ** 3 / 3).toFixed(4)} sq. units`;
+  }
+  g11('bound').oninput = graph11; graph11();
+})();
+
+// Initialize all 4 studio tabs
+renderConic();
+renderTrig();
+renderExpLog();
+buildQuiz();
+</script>
+</body>
+</html>

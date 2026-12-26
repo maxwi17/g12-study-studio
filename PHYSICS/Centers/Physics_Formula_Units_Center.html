@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physics Formula, SI Units &amp; Constants Center — Myanmar Grade 12</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-mid: #163b5e;
+      --blue: #1d5b8c;
+      --blue-hover: #164870;
+      --blue-soft: #e7f1fa;
+      --blue-tint: #f2f7fc;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #d7e2ee;
+      --ink: #17273b;
+      --muted: #52677f;
+      --amber-bg: #fff8e6;
+      --amber-bd: #f5d380;
+      --amber-ink: #8a5300;
+      --green-bg: #e7f8ee;
+      --green-bd: #9cdbb5;
+      --green-ink: #136034;
+      --red-bg: #fdecec;
+      --red-bd: #f2a9a9;
+      --red-ink: #991b1b;
+      --shadow: 0 3px 12px rgba(15, 41, 66, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Myanmar", "Padauk", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    [lang="my"], .mm {
+      font-family: "Noto Sans Myanmar", "Padauk", system-ui, sans-serif;
+      line-height: 1.85;
+    }
+
+    /* Top Nav Strip */
+    .topbar {
+      background: #0b1f33;
+      color: #d6e6f5;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-link {
+      color: #d6e6f5;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.08);
+      font-weight: 600;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .studio-tag { opacity: 0.82; font-weight: 500; }
+
+    /* Hero Header */
+    header.hero {
+      background: linear-gradient(120deg, var(--navy) 0%, var(--navy-mid) 52%, var(--blue) 100%);
+      color: #fff;
+      padding: 28px 16px 26px;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #e6f2ff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    header.hero h1 {
+      margin: 10px 0 4px;
+      font-size: clamp(23px, 3.8vw, 35px);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      margin: 4px 0 0;
+      color: #dcebf9;
+      font-size: 15px;
+    }
+    .hero-mm {
+      margin: 4px 0 0;
+      color: #c7dff5;
+      font-size: 14.5px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 11px;
+      margin-top: 18px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 21px;
+      line-height: 1.2;
+      color: #fff;
+    }
+    .stat-pill span {
+      font-size: 12px;
+      color: #cde2f7;
+    }
+
+    /* Main Tabs */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244, 247, 251, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all .15s;
+    }
+    .tab-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15, 41, 66, 0.2);
+    }
+    .tab-count {
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 20px auto 56px;
+      padding: 0 16px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Controls Card */
+    .controls-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: #fbfdff;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .search-box input:focus { border-color: var(--blue); background: #fff; }
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .btn:hover { border-color: var(--blue); color: var(--blue); }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.primary:hover { background: var(--blue-hover); color: #fff; }
+    .btn.active-toggle { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    /* Chapter Chips */
+    .chapter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid #e7eef6;
+    }
+    .chip {
+      border: 1px solid #d4e0ec;
+      background: #f6f9fd;
+      color: #294563;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .14s;
+    }
+    .chip:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .chip.bookmark-chip.active { background: #b45309; border-color: #b45309; color: #fff; }
+
+    .result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Formula Grid & Cards */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .f-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 17px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color .15s, transform .12s;
+    }
+    .f-card:hover { border-color: #8bb4db; }
+    .f-card.bookmarked { border-left: 4px solid #d97706; }
+    .f-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .f-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .ch-badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .id-badge {
+      background: #edf2f7;
+      color: #4a5e75;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .star-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #8fa3b8;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all .15s;
+    }
+    .star-btn:hover { border-color: #d97706; color: #d97706; }
+    .star-btn.saved { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+
+    .f-title {
+      margin: 0;
+      font-size: 16.5px;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .f-expr-box {
+      background: linear-gradient(135deg, #f0f6fc 0%, #e7f0fa 100%);
+      border: 1px solid #c9ddf1;
+      border-radius: 11px;
+      padding: 12px 14px;
+      text-align: center;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+      position: relative;
+    }
+    .f-unit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .unit-pill {
+      display: inline-block;
+      background: #102b46;
+      color: #eaf4ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+    .f-symbols {
+      font-size: 13.5px;
+      color: #2c4159;
+      background: #f8fafd;
+      border: 1px solid #e6eef7;
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .f-symbols strong { color: var(--navy); }
+    .f-mm {
+      font-size: 14px;
+      color: #2c445e;
+      margin: 0;
+    }
+    .f-tip {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      color: var(--amber-ink);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      margin-top: auto;
+    }
+    .f-tip b { color: #713f00; }
+
+    /* Recall Mode Mask */
+    .recall-mask {
+      position: relative;
+      cursor: pointer;
+    }
+    .recall-hidden .recall-secret {
+      filter: blur(8px);
+      user-select: none;
+      opacity: 0.25;
+      pointer-events: none;
+      transition: all .2s;
+    }
+    .recall-overlay {
+      display: none;
+    }
+    .recall-hidden .recall-overlay {
+      display: flex;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 41, 66, 0.07);
+      border: 1.5px dashed var(--blue);
+      border-radius: 10px;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13.5px;
+      text-align: center;
+      padding: 8px;
+    }
+
+    /* Constants Table */
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+    th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #e6eef6;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #f9fbfe; }
+    tbody tr:hover { background: #eef5fc; }
+    .const-sym {
+      display: inline-block;
+      min-width: 42px;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 16px;
+      background: var(--blue-soft);
+      color: var(--navy);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+    .const-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    .cat-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e9f2fb;
+      color: #1c5382;
+    }
+    .cat-tag.conv { background: #fef3c7; color: #92400e; }
+
+    /* Quiz Styles */
+    .quiz-header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .quiz-progress-bar {
+      height: 10px;
+      background: #e2ebf4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), #2a85c7);
+      transition: width .25s ease;
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .q-card.correct { border-color: var(--green-bd); }
+    .q-card.wrong { border-color: var(--red-bd); }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 4px;
+    }
+    .q-mm {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 9px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fbfdff;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      transition: all .14s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-tint);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e5eff9;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .opt-btn.is-correct {
+      background: var(--green-bg);
+      border-color: var(--green-bd);
+      color: var(--green-ink);
+    }
+    .opt-btn.is-correct .opt-letter { background: #16a34a; color: #fff; }
+    .opt-btn.is-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-bd);
+      color: var(--red-ink);
+    }
+    .opt-btn.is-wrong .opt-letter { background: #dc2626; color: #fff; }
+    .q-feedback {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13.8px;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.good { background: var(--green-bg); border: 1px solid var(--green-bd); color: var(--green-ink); }
+    .q-feedback.bad { background: var(--red-bg); border: 1px solid var(--red-bd); color: var(--red-ink); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 38px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      background: #eef3f9;
+    }
+
+    @media (max-width: 640px) {
+      .formula-grid { grid-template-columns: 1fr; }
+      .opt-grid { grid-template-columns: 1fr; }
+      .tab-btn { flex: 1 1 auto; justify-content: center; font-size: 13px; padding: 8px 11px; }
+    }
+  </style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a class="nav-link" href="../EXAM/index.html">&larr; Physics Exam Dashboard</a>
+        <a class="nav-link" href="Physics_Definition_Laws_Center.html">Definitions &amp; Laws Center &rarr;</a>
+      </div>
+      <span class="studio-tag">G12 Study Studio &bull; Myanmar Grade 12 Physics</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="hero-badge">MYANMAR GRADE 12 PHYSICS &bull; COMPLETE FORMULA &amp; SI UNITS CENTER</span>
+      <h1>Physics Formula, SI Units &amp; Constants Center</h1>
+      <p class="hero-sub">All 13 Textbook Chapters &bull; Complete Equations, Symbol Meanings, SI Units, Exam Traps &amp; Auto-Graded Mastery Quiz</p>
+      <p class="hero-mm" lang="my">မြန်မာနိုင်ငံ တက္ကသိုလ်ဝင်တန်း ရူပဗေဒ အခန်း (၁) မှ (၁၃) အထိ ဖော်မြူလာများ၊ SI ယူနစ်များ၊ ကိန်းသေများနှင့် လေ့ကျင့်ခန်းစင်တာ</p>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong id="statFormulas">82</strong><span>Verified Formulas (Ch 1–13)</span></div>
+        <div class="stat-pill"><strong id="statBookmarks">0</strong><span>Bookmarked Formulas</span></div>
+        <div class="stat-pill"><strong id="statConstants">18</strong><span>Constants &amp; Conversions</span></div>
+        <div class="stat-pill"><strong id="statBestQuiz">0 / 30</strong><span>Best Quiz Score (Local)</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Center Sections">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="formulas">Formula Sheet <span class="tab-count" id="tabFormulaCount">82</span></button>
+      <button class="tab-btn" data-tab="constants">Constants &amp; Conversions <span class="tab-count">18</span></button>
+      <button class="tab-btn" data-tab="quiz">SI Units &amp; Formula Quiz <span class="tab-count">30 MCQs</span></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 1: COMPLETE FORMULA SHEET -->
+    <section class="tab-panel active" id="panel-formulas">
+      <div class="controls-card">
+        <div class="controls-row">
+          <div class="search-box">
+            <input type="search" id="formulaSearch" placeholder="Search formula, symbol, SI unit, chapter, or Burmese keyword (e.g. Bernoulli, weber, capacitor)..." aria-label="Search formulas">
+          </div>
+          <div class="toggle-group">
+            <button class="btn" id="recallToggleBtn" type="button">Flashcard Recall Mode: OFF</button>
+            <button class="btn" id="revealAllBtn" type="button" style="display:none">Reveal All Cards</button>
+          </div>
+        </div>
+        <div class="chapter-chips" id="chapterChips"></div>
+      </div>
+
+      <div class="result-bar">
+        <span id="formulaResultText">Showing 82 of 82 formulas</span>
+        <span id="recallHint" style="display:none;color:#1d5b8c;font-weight:700">Recall Mode Active: Tap any covered formula box to test &amp; reveal!</span>
+      </div>
+
+      <div class="formula-grid" id="formulaGrid"></div>
+    </section>
+
+    <!-- TAB 2: CONSTANTS & CONVERSIONS -->
+    <section class="tab-panel" id="panel-constants">
+      <div class="controls-card">
+        <div class="controls-row">
+          <div class="search-box">
+            <input type="search" id="constSearch" placeholder="Filter constants or conversions (e.g. Planck, poise, kWh, eV, Stefan)..." aria-label="Search constants">
+          </div>
+          <div class="toggle-group" id="constFilterBtns">
+            <button class="btn active-toggle" data-cfilter="all" type="button">All (18)</button>
+            <button class="btn" data-cfilter="constant" type="button">Fundamental Constants (11)</button>
+            <button class="btn" data-cfilter="conversion" type="button">Unit Conversions (7)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Symbol</th>
+                <th>Quantity / Conversion</th>
+                <th>Standard Value</th>
+                <th>Category</th>
+                <th>Exam Usage &amp; Burmese Note</th>
+              </tr>
+            </thead>
+            <tbody id="constantsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 30-ITEM QUIZ -->
+    <section class="tab-panel" id="panel-quiz">
+      <div class="quiz-header-card">
+        <div class="controls-row">
+          <div>
+            <h2 style="margin:0;font-size:20px;color:var(--navy)">30-Item SI Units &amp; Formula Matching Quiz</h2>
+            <p class="mm" lang="my" style="margin:3px 0 0;color:var(--muted);font-size:14px">SI ယူနစ်များနှင့် ဖော်မြူလာရွေးချယ်မှု စစ်ဆေးရေး (မေးခွန်း ၃၀) — အဖြေရွေးလိုက်သည်နှင့် ရှင်းလင်းချက်ချက်ချင်းပြသပေးပါမည်။</p>
+          </div>
+          <div class="toggle-group">
+            <span style="font-weight:800;color:var(--navy);font-size:15px" id="quizScoreLive">Score: 0 / 30</span>
+            <button class="btn primary" id="quizResetBtn" type="button">Restart Quiz</button>
+          </div>
+        </div>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)">
+          <span id="quizAnsweredText">Answered: 0 / 30</span>
+          <span id="quizBestBanner">Personal Best: 0 / 30</span>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quizList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Myanmar Grade 12 Physics — Formula, SI Units &amp; Constants Center</strong><br>
+    Part of G12 Study Studio &bull; Offline-ready &bull; Bookmarks &amp; Best Scores saved locally in your browser.
+  </footer>
+
+  <script>
+    const CHAPTER_NAMES = {
+      1: 'Ch 1: Rotational Motion',
+      2: 'Ch 2: Forces in Circular Motion',
+      3: 'Ch 3: Fluid Dynamics',
+      4: 'Ch 4: Energy Sources',
+      5: 'Ch 5: Heat & Thermodynamics',
+      6: 'Ch 6: Sound',
+      7: 'Ch 7: Light & Optical Instruments',
+      8: 'Ch 8: Interference & Diffraction',
+      9: 'Ch 9: Capacitors',
+      10: 'Ch 10: Electrical Energy & Power',
+      11: 'Ch 11: Electromagnetism & AC',
+      12: 'Ch 12: Digital Electronics & Comm.',
+      13: 'Ch 13: Modern Physics'
+    };
+
+    const FORMULAS = [
+      // CHAPTER 1: ROTATIONAL MOTION (7)
+      {
+        id: 'F01', ch: 1, title: 'Arc Length & Angular Displacement',
+        expr: 's = rθ   ⇒   θ = s / r',
+        unit: 'rad (radian)',
+        symbols: '<b>s</b> = arc length (m), <b>r</b> = radius of circular path (m), <b>θ</b> = angular displacement (rad)',
+        mm: 'စက်ဝိုင်းပတ်လမ်းအလျား (s) သည် အချင်းဝက် (r) နှင့် ထောင့်အရွေ့ (θ) တို့၏ မြှောက်လဒ်ဖြစ်သည်။',
+        tip: 'Always convert degrees or revolutions into radians before using s = rθ (1 rev = 2π rad = 360°).'
+      },
+      {
+        id: 'F02', ch: 1, title: 'Angular Velocity & Angular Acceleration',
+        expr: 'ω = Δθ / Δt   |   α = Δω / Δt',
+        unit: 'rad s⁻¹  &  rad s⁻²',
+        symbols: '<b>ω</b> = angular velocity (rad s⁻¹), <b>α</b> = angular acceleration (rad s⁻²), <b>t</b> = time (s)',
+        mm: 'ထောင့်အလျင် (ω) သည် တစ်စက္ကန့်အတွင်း ပြောင်းလဲသော ထောင့်အရွေ့ဖြစ်ပြီး ထောင့်အရှိန် (α) သည် ထောင့်အလျင်ပြောင်းလဲနှုန်းဖြစ်သည်။',
+        tip: 'Watch rpm units! Convert revolutions per minute using ω = (2π × rpm) / 60.'
+      },
+      {
+        id: 'F03', ch: 1, title: 'Four Rotational Kinematic Equations (Constant α)',
+        expr: 'ω = ω₀ + αt  |  θ = ω₀t + ½αt²  |  ω² = ω₀² + 2αθ  |  θ = ½(ω₀ + ω)t',
+        unit: 'θ: rad, ω: rad s⁻¹, α: rad s⁻²',
+        symbols: '<b>ω₀</b> = initial angular velocity, <b>ω</b> = final angular velocity, <b>α</b> = constant angular acceleration, <b>θ</b> = angular displacement, <b>t</b> = time',
+        mm: 'ထောင့်အရှိန် (α) ကိန်းသေဖြစ်သော လည်ပတ်ရွေ့လျားမှုအတွက် အသုံးပြုသည့် အဓိကညီမျှခြင်း (၄) ခုဖြစ်သည်။',
+        tip: 'If a rotating wheel slows down to rest, ω = 0 and α must be negative (angular deceleration).'
+      },
+      {
+        id: 'F04', ch: 1, title: 'Tangential (Linear) Velocity',
+        expr: 'v = rω',
+        unit: 'm s⁻¹',
+        symbols: '<b>v</b> = tangential speed (m s⁻¹), <b>r</b> = distance from axis of rotation (m), <b>ω</b> = angular speed (rad s⁻¹)',
+        mm: 'လည်ပတ်နေသော ဝတ္ထုပေါ်ရှိ အမှတ်တစ်ခု၏ မျဉ်းထိအလျင် (v) သည် အချင်းဝက် (r) နှင့် တိုက်ရိုက်အချိုးကျသည်။',
+        tip: 'All points on a rigid rotating disc share the same ω, but points farther from the centre have greater linear speed v.'
+      },
+      {
+        id: 'F05', ch: 1, title: 'Tangential Acceleration',
+        expr: 'a_T = rα',
+        unit: 'm s⁻²',
+        symbols: '<b>a_T</b> = tangential acceleration (m s⁻²), <b>r</b> = radius (m), <b>α</b> = angular acceleration (rad s⁻²)',
+        mm: 'မျဉ်းထိအရှိန် (a_T) သည် အမြန်နှုန်းပမာဏ ပြောင်းလဲခြင်းကြောင့် ဖြစ်ပေါ်ပြီး စက်ဝိုင်းမျဉ်းထိအတိုင်း သက်ရောက်သည်။',
+        tip: 'In uniform circular motion, speed is constant so α = 0 and a_T = 0, yet a_c is NOT zero!'
+      },
+      {
+        id: 'F06', ch: 1, title: 'Centripetal (Radial) Acceleration',
+        expr: 'a_c = v² / r = rω²',
+        unit: 'm s⁻²',
+        symbols: '<b>a_c</b> = centripetal acceleration directed toward the centre (m s⁻²), <b>v</b> = linear speed (m s⁻¹), <b>ω</b> = angular speed (rad s⁻¹), <b>r</b> = radius (m)',
+        mm: 'ဗဟိုချဉ်းအရှိန် (a_c) သည် အလျင်၏ဦးတည်ရာ ပြောင်းလဲခြင်းကြောင့် ဖြစ်ပေါ်ပြီး စက်ဝိုင်းဗဟိုသို့ အမြဲဦးတည်သည်။',
+        tip: 'Doubling speed v quadruples a_c (×4), whereas doubling radius r at constant v halves a_c.'
+      },
+      {
+        id: 'F07', ch: 1, title: 'Resultant Linear Acceleration (Non-Uniform Circular Motion)',
+        expr: 'a = √(a_c² + a_T²)   |   tan φ = a_T / a_c',
+        unit: 'm s⁻²',
+        symbols: '<b>a</b> = magnitude of total linear acceleration (m s⁻²), <b>a_c</b> = centripetal acceleration, <b>a_T</b> = tangential acceleration, <b>φ</b> = angle with radius',
+        mm: 'မတူညီသော စက်ဝိုင်းရွေ့လျားမှုတွင် a_c နှင့် a_T တို့ ထောင့်မှန်ကျသဖြင့် စုစုပေါင်းအရှိန်ကို ပိုက်သာဂိုရပ်စ်သီအိုရမ်ဖြင့် ရှာသည်။',
+        tip: 'Never simply add a_c + a_T algebraically—they are perpendicular vectors (90° apart)!'
+      },
+
+      // CHAPTER 2: FORCES IN CIRCULAR MOTION (6)
+      {
+        id: 'F08', ch: 2, title: 'Centripetal Force',
+        expr: 'F_c = mv² / r = mrω²',
+        unit: 'N (newton = kg m s⁻²)',
+        symbols: '<b>F_c</b> = centripetal force (N), <b>m</b> = mass (kg), <b>v</b> = tangential speed (m s⁻¹), <b>ω</b> = angular velocity (rad s⁻¹), <b>r</b> = radius (m)',
+        mm: 'ဝတ္ထုတစ်ခု စက်ဝိုင်းပတ်လမ်းအတိုင်း ရွေ့လျားနိုင်ရန် ဗဟိုသို့ဆွဲထားသော အားကို ဗဟိုချဉ်းအား (F_c) ဟုခေါ်သည်။',
+        tip: 'Centripetal force is not a separate new force; it is provided by tension, friction, gravity, or normal force.'
+      },
+      {
+        id: 'F09', ch: 2, title: 'Banking Angle of a Frictionless Curved Road',
+        expr: 'tan θ = v² / (rg)',
+        unit: 'θ: rad or ° (tan θ dimensionless)',
+        symbols: '<b>θ</b> = banking angle of road, <b>v</b> = ideal design speed (m s⁻¹), <b>r</b> = radius of curve (m), <b>g</b> = 9.8 m s⁻²',
+        mm: 'ပွတ်မှုအားမပါဘဲ ကွေ့လမ်းကို လုံခြုံစွာကွေ့နိုင်ရန် လမ်းစောင်းထောင့် (θ) သည် ယာဉ်အလေးချိန် (m) ပေါ် မမှီခိုပါ။',
+        tip: 'Mass m cancels out! A heavy truck and a light bicycle require the exact same banking angle for the same speed v and radius r.'
+      },
+      {
+        id: 'F10', ch: 2, title: 'Maximum Safe Speed on an Unbanked Flat Curve',
+        expr: 'v_max = √(μ_s r g)',
+        unit: 'm s⁻¹',
+        symbols: '<b>v_max</b> = maximum safe speed without skidding (m s⁻¹), <b>μ_s</b> = coefficient of static friction, <b>r</b> = radius of curve (m), <b>g</b> = 9.8 m s⁻²',
+        mm: 'ပြားညီကွေ့လမ်းပေါ်တွင် ကားမချော်ဘဲ မောင်းနိုင်သည့် အမြင့်ဆုံးအမြန်နှုန်းကို တည်ငြိမ်ပွတ်မှုကိန်း (μ_s) က သတ်မှတ်သည်။',
+        tip: 'Use static friction μ_s (not kinetic μ_k) because the tires do not slide sideways when rolling safely.'
+      },
+      {
+        id: 'F11', ch: 2, title: 'Vertical Circle — Tension at Highest Point',
+        expr: 'T_top = (mv² / r) − mg   |   v_min = √(gr)',
+        unit: 'N (tension), m s⁻¹ (v_min)',
+        symbols: '<b>T_top</b> = string tension at top (N), <b>m</b> = mass (kg), <b>v</b> = speed at top (m s⁻¹), <b>r</b> = radius (m), <b>v_min</b> = critical speed when T_top = 0',
+        mm: 'ဒေါင်လိုက်စက်ဝိုင်း၏ အမြင့်ဆုံးအမှတ်တွင် အလေးချိန်နှင့် ကြိုးတင်းအားတို့ တစ်ဖက်တည်းကျသဖြင့် T_top သည် အနည်းဆုံးဖြစ်သည်။',
+        tip: 'At the critical minimum speed to just complete the loop, T_top = 0 so gravity alone provides F_c ⇒ v_min = √(gr).'
+      },
+      {
+        id: 'F12', ch: 2, title: 'Vertical Circle — Tension at Lowest Point',
+        expr: 'T_bottom = (mv² / r) + mg',
+        unit: 'N (newton)',
+        symbols: '<b>T_bottom</b> = string tension at lowest point (N), <b>m</b> = mass (kg), <b>v</b> = speed at bottom (m s⁻¹), <b>r</b> = radius (m)',
+        mm: 'ဒေါင်လိုက်စက်ဝိုင်း၏ အနိမ့်ဆုံးအမှတ်တွင် ကြိုးတင်းအားသည် အလေးချိန်နှင့် ဗဟိုချဉ်းအားနှစ်ခုလုံးကို ထမ်းရသဖြင့် အများဆုံးဖြစ်သည်။',
+        tip: 'A string whirling a stone vertically is always most likely to break at the BOTTOM of the circle.'
+      },
+      {
+        id: 'F13', ch: 2, title: 'Centrifugal Apparent Force (Rotating Reference Frame)',
+        expr: 'F_cf = mv² / r = mrω²  (radially outward)',
+        unit: 'N (newton)',
+        symbols: '<b>F_cf</b> = fictitious outward centrifugal force in rotating frame (N), <b>m</b> = mass (kg), <b>v</b> = speed (m s⁻¹), <b>r</b> = radius (m)',
+        mm: 'လည်ပတ်နေသော ရည်ညွှန်းဘောင်အတွင်းမှ ခံစားရသော အပြင်ဘက်သို့တွန်းသည့် အတုအယောင်အား (pseudo force) ဖြစ်သည်။',
+        tip: 'Centrifugal force is NOT an action–reaction pair with centripetal force; it only appears in a non-inertial (rotating) frame.'
+      },
+
+      // CHAPTER 3: FLUID DYNAMICS (7)
+      {
+        id: 'F14', ch: 3, title: 'Equation of Continuity (Volume Flow Rate)',
+        expr: 'Q = A₁v₁ = A₂v₂ = constant',
+        unit: 'm³ s⁻¹ (for Q)',
+        symbols: '<b>Q</b> = volume flow rate (m³ s⁻¹), <b>A₁, A₂</b> = cross-sectional areas (m²), <b>v₁, v₂</b> = fluid speeds (m s⁻¹)',
+        mm: 'မဖိသိပ်နိုင်သော အရည်စီးဆင်းမှုတွင် ပိုက်ဖြတ်ပိုင်းဧရိယာ ကျဉ်းလာသည်နှင့်အမျှ စီးဆင်းအလျင် မြန်လာသည်။',
+        tip: 'For circular pipes, A = πr² = πd²/4, so v₁/v₂ = (r₂/r₁)² = (d₂/d₁)². Halving radius increases speed 4×!'
+      },
+      {
+        id: 'F15', ch: 3, title: 'Bernoulli’s Equation',
+        expr: 'P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂ = const',
+        unit: 'Pa (N m⁻² = J m⁻³)',
+        symbols: '<b>P</b> = static fluid pressure (Pa), <b>ρ</b> = fluid density (kg m⁻³), <b>v</b> = fluid speed (m s⁻¹), <b>h</b> = height above reference (m)',
+        mm: 'စံပြအရည်စီးဆင်းမှုတွင် ဖိအားစွမ်းအင်၊ အရွေ့စွမ်းအင်နှင့် အတည်စွမ်းအင်တို့၏ စုစုပေါင်း (တစ်ယူနစ်ထုထည်လျှင်) ကိန်းသေဖြစ်သည်။',
+        tip: 'Applies only to steady, incompressible, non-viscous, laminar flow. Where speed increases on a horizontal pipe, pressure DECREASES.'
+      },
+      {
+        id: 'F16', ch: 3, title: 'Newton’s Law of Viscosity',
+        expr: 'F = η A (v / l)   ⇒   η = (F l) / (A v)',
+        unit: 'Pa·s (N s m⁻²)  |  1 Pa·s = 10 poise',
+        symbols: '<b>F</b> = viscous tangential force (N), <b>η</b> = coefficient of viscosity (Pa·s), <b>A</b> = plate area (m²), <b>v/l</b> = velocity gradient (s⁻¹)',
+        mm: 'အရည်လွှာများအကြား ပွတ်မှုအားသည် စေးပျစ်မှုကိန်း (η)၊ ဧရိယာ (A) နှင့် အလျင်ပြောင်းလဲနှုန်း (v/l) တို့နှင့် တိုက်ရိုက်အချိုးကျသည်။',
+        tip: 'Remember the CGS unit conversion: 1 Pa·s = 10 poise (or 1 poise = 0.1 Pa·s). Temperature rise lowers liquid viscosity but raises gas viscosity.'
+      },
+      {
+        id: 'F17', ch: 3, title: 'Stokes’ Law (Viscous Drag on a Sphere)',
+        expr: 'F_v = 6 π η r v',
+        unit: 'N (newton)',
+        symbols: '<b>F_v</b> = viscous drag force (N), <b>η</b> = viscosity of fluid (Pa·s), <b>r</b> = radius of sphere (m), <b>v</b> = speed of sphere (m s⁻¹)',
+        mm: 'စေးပျစ်သော အရည်/ဓာတ်ငွေ့အတွင်း ရွေ့လျားနေသော စက်လုံးပေါ်သက်ရောက်သည့် ခုခံအားကို စတုတ်စ်နိယာမဖြင့် တွက်သည်။',
+        tip: 'Valid only for small spheres moving at low speeds in laminar flow (no turbulence).'
+      },
+      {
+        id: 'F18', ch: 3, title: 'Terminal Velocity of a Falling Sphere',
+        expr: 'v_t = [ 2 r² g (ρ − ρ₀) ] / (9 η)',
+        unit: 'm s⁻¹',
+        symbols: '<b>v_t</b> = terminal velocity (m s⁻¹), <b>r</b> = sphere radius (m), <b>ρ</b> = sphere density, <b>ρ₀</b> = fluid density (kg m⁻³), <b>η</b> = viscosity (Pa·s)',
+        mm: 'အလေးချိန် = ပေါလောတွန်းအား + စေးပျစ်ခုခံအား ဖြစ်ချိန်တွင် စက်လုံးသည် ကိန်းသေအမြင့်ဆုံးအလျင် (v_t) ဖြင့် ကျဆင်းသည်။',
+        tip: 'Terminal velocity is proportional to r²! If a raindrop’s radius doubles, its terminal speed increases 4 times.'
+      },
+      {
+        id: 'F19', ch: 3, title: 'Surface Tension',
+        expr: 'γ = F / l   (or  γ = W / ΔA)',
+        unit: 'N m⁻¹  (or J m⁻²)',
+        symbols: '<b>γ</b> = surface tension (N m⁻¹), <b>F</b> = force acting perpendicular to line on surface (N), <b>l</b> = length of line (m)',
+        mm: 'အရည်မျက်နှာပြင်ပေါ်ရှိ တစ်ယူနစ်အလျားအပေါ် ထောင့်မှန်ကျဆွဲထားသော အားကို မျက်နှာပြင်တင်းအား (γ) ဟုခေါ်သည်။',
+        tip: 'For a soap film or ring lifted out of water, there are TWO liquid surfaces, so effective length l_eff = 2l!'
+      },
+      {
+        id: 'F20', ch: 3, title: 'Capillary Rise (Jurin’s Law)',
+        expr: 'h = (2 γ cos θ) / (ρ g r)',
+        unit: 'm (metre)',
+        symbols: '<b>h</b> = height of liquid rise/depression (m), <b>γ</b> = surface tension (N m⁻¹), <b>θ</b> = angle of contact, <b>ρ</b> = density (kg m⁻³), <b>r</b> = tube radius (m)',
+        mm: 'ဆံခြည်မျှင်ပိုက်အတွင်း အရည်တက်အမြင့် (h) သည် ပိုက်အချင်းဝက် (r) နှင့် ပြောင်းပြန်အချိုးကျသည်။',
+        tip: 'For pure water in clean glass, θ ≈ 0° (cos 0° = 1). For mercury in glass, θ > 90° so cos θ < 0 ⇒ capillary DEPRESSION.'
+      },
+
+      // CHAPTER 4: SOURCES OF ENERGY (5)
+      {
+        id: 'F21', ch: 4, title: 'Wind Turbine Available & Electrical Power',
+        expr: 'P_avail = ½ ρ A v³   |   P_out = ½ η ρ A v³',
+        unit: 'W (watt = J s⁻¹)',
+        symbols: '<b>ρ</b> = air density (~1.2–1.3 kg m⁻³), <b>A = πr²</b> = swept rotor area (m²), <b>v</b> = wind speed (m s⁻¹), <b>η</b> = turbine efficiency',
+        mm: 'လေစွမ်းအင်တာဘိုင်မှ ရရှိနိုင်သော ပါဝါသည် လေတိုက်နှုန်း၏ ကုဗ (v³) နှင့် တိုက်ရိုက်အချိုးကျသည်။',
+        tip: 'Because of v³, doubling the wind speed multiplies available wind power by 2³ = 8 times! Don’t forget A = πr² for blade length r.'
+      },
+      {
+        id: 'F22', ch: 4, title: 'Hydroelectric Power Generation',
+        expr: 'P = η ρ g Q h   (since Q = V / t)',
+        unit: 'W (watt)',
+        symbols: '<b>η</b> = overall efficiency, <b>ρ</b> = water density (1000 kg m⁻³), <b>g</b> = 9.8 m s⁻², <b>Q</b> = volume flow rate (m³ s⁻¹), <b>h</b> = hydraulic head (m)',
+        mm: 'ရေအားလျှပ်စစ်ပါဝါသည် ရေကျအမြင့် (h)၊ ရေစီးနှုန်း (Q) နှင့် စက်စွမ်းရည် (η) တို့ပေါ် မူတည်သည်။',
+        tip: 'If mass flow rate (m/t in kg s⁻¹) is given directly instead of Q, simply use P = η (m/t) g h.'
+      },
+      {
+        id: 'F23', ch: 4, title: 'Solar Panel Power & Conversion Efficiency',
+        expr: 'P_out = η I A   |   η = P_out / (I A)',
+        unit: 'W (power), W m⁻² (irradiance I)',
+        symbols: '<b>P_out</b> = electrical power output (W), <b>η</b> = solar cell efficiency, <b>I</b> = solar irradiance (W m⁻²), <b>A</b> = panel area (m²)',
+        mm: 'ဆိုလာပြားမှ ထွက်ရှိသော လျှပ်စစ်ပါဝါသည် နေရောင်ခြည်ပြင်းအား (I)၊ ပြားဧရိယာ (A) နှင့် စွမ်းရည် (η) တို့၏ မြှောက်လဒ်ဖြစ်သည်။',
+        tip: 'Convert percentage efficiency to a decimal (e.g., 20% = 0.20) before substituting into P = η I A.'
+      },
+      {
+        id: 'F24', ch: 4, title: 'Einstein’s Mass–Energy Relation (Nuclear Power)',
+        expr: 'E = Δm c²',
+        unit: 'J (joule)',
+        symbols: '<b>E</b> = nuclear energy released (J), <b>Δm</b> = mass defect lost (kg), <b>c</b> = 3.0 × 10⁸ m s⁻¹',
+        mm: 'နျူကလီးယားဓာတ်ပြုမှုတွင် ပျောက်ဆုံးသွားသော ဒြပ်ထုချို့ယွင်းချက် (Δm) သည် ကြီးမားသော စွမ်းအင်အဖြစ် ပြောင်းလဲသည်။',
+        tip: 'Ensure Δm is in kilograms (kg), not grams or atomic mass units (1 u = 1.66 × 10⁻²⁷ kg = 931.5 MeV/c²).'
+      },
+      {
+        id: 'F25', ch: 4, title: 'Biomass & Geothermal Thermal Power Conversion',
+        expr: 'E_th = m · CV  |  Q = m c ΔT  |  P_elec = η (E_th / t)',
+        unit: 'J (energy), W (power)',
+        symbols: '<b>CV</b> = calorific value of biomass fuel (J kg⁻¹), <b>c</b> = specific heat capacity (J kg⁻¹ K⁻¹), <b>ΔT</b> = temperature change (K), <b>η</b> = thermal-to-electric efficiency',
+        mm: 'ဇီဝလောင်စာနှင့် ဘူမိအပူစွမ်းအင်တို့မှ ထွက်သော အပူစွမ်းအင်ကို စွမ်းရည် (η) ဖြင့်မြှောက်၍ လျှပ်စစ်ပါဝါ တွက်ယူသည်။',
+        tip: 'Watch MJ kg⁻¹ vs J kg⁻¹ in calorific value problems (1 MJ = 10⁶ J) and convert time in hours/days to seconds.'
+      },
+
+      // CHAPTER 5: HEAT & THERMODYNAMICS (9)
+      {
+        id: 'F26', ch: 5, title: 'Rate of Heat Conduction (Fourier’s Law)',
+        expr: 'H = Q / t = k A (T₂ − T₁) / l',
+        unit: 'W (J s⁻¹)  |  k: W m⁻¹ K⁻¹',
+        symbols: '<b>H</b> = heat current (W), <b>k</b> = thermal conductivity (W m⁻¹ K⁻¹), <b>A</b> = cross-sectional area (m²), <b>T₂ − T₁</b> = temperature difference (K or °C), <b>l</b> = thickness (m)',
+        mm: 'အစိုင်အခဲတစ်ခုကိုဖြတ်၍ အပူစီးကူးနှုန်းသည် အပူစီးကူးကိန်း (k)၊ ဧရိယာ (A) နှင့် အပူချိန်ခြားနားချက်တို့နှင့် တိုက်ရိုက်အချိုးကျသည်။',
+        tip: 'For temperature DIFFERENCE (T₂ − T₁), ΔT in °C equals ΔT in K! Don’t add 273 to a difference.'
+      },
+      {
+        id: 'F27', ch: 5, title: 'Rate of Heat Convection',
+        expr: 'H = q A (T_s − T_f)',
+        unit: 'W (J s⁻¹)  |  q: W m⁻² K⁻¹',
+        symbols: '<b>H</b> = convective heat transfer rate (W), <b>q</b> = convection heat transfer coefficient (W m⁻² K⁻¹), <b>A</b> = surface area (m²), <b>T_s, T_f</b> = surface & fluid temperatures',
+        mm: 'အရည် သို့မဟုတ် ဓာတ်ငွေ့စီးဆင်းမှုဖြင့် မျက်နှာပြင်မှ အပူသယ်ဆောင်နှုန်းကို တွက်ချက်သော ဖော်မြူလာဖြစ်သည်။',
+        tip: 'Do not confuse convection coefficient q (W m⁻² K⁻¹) with thermal conductivity k (W m⁻¹ K⁻¹) or heat Q (J).'
+      },
+      {
+        id: 'F28', ch: 5, title: 'Stefan–Boltzmann Law of Thermal Radiation',
+        expr: 'H = e σ A T⁴   |   H_net = e σ A (T⁴ − T₀⁴)',
+        unit: 'W (J s⁻¹)  |  σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴',
+        symbols: '<b>e</b> = emissivity (0 ≤ e ≤ 1; blackbody e = 1), <b>σ</b> = Stefan–Boltzmann constant, <b>A</b> = area (m²), <b>T</b> = object temp (K), <b>T₀</b> = surrounding temp (K)',
+        mm: 'ဝတ္ထုတစ်ခုမှ ဖြာထွက်သော အပူနှုန်းသည် ပကတိအပူချိန်၏ လေးထပ်ကိန်း (T⁴) နှင့် တိုက်ရိုက်အချိုးကျသည်။',
+        tip: 'CRITICAL TRAP: T and T₀ MUST be in Kelvin (K = °C + 273)! And note (T⁴ − T₀⁴) ≠ (T − T₀)⁴.'
+      },
+      {
+        id: 'F29', ch: 5, title: 'First Law of Thermodynamics',
+        expr: 'ΔU = Q − W   (or  Q = ΔU + W)',
+        unit: 'J (joule)',
+        symbols: '<b>ΔU</b> = change in internal energy (J), <b>Q</b> = heat absorbed by system (J), <b>W</b> = work done BY the system (J)',
+        mm: 'စနစ်သို့ပေးသော အပူစွမ်းအင် (Q) သည် အတွင်းစွမ်းအင်ပြောင်းလဲမှု (ΔU) နှင့် စနစ်ကလုပ်သော အလုပ် (W) တို့၏ ပေါင်းလဒ်ဖြစ်သည်။',
+        tip: 'Sign convention check: Q > 0 heat enters; W > 0 gas expands; W < 0 work done ON gas (compression).'
+      },
+      {
+        id: 'F30', ch: 5, title: 'Isobaric Work Done by an Expanding Gas',
+        expr: 'W = P ΔV = P (V_f − V_i)',
+        unit: 'J (Pa·m³ = J)',
+        symbols: '<b>W</b> = work done at constant pressure (J), <b>P</b> = constant pressure (Pa), <b>ΔV</b> = change in volume (m³)',
+        mm: 'ဖိအားကိန်းသေဖြစ်စဉ် (Isobaric) တွင် ဓာတ်ငွေ့ကလုပ်သော အလုပ်သည် P–V ဂရပ်အောက်ရှိ ထောင့်မှန်စတုဂံဧရိယာဖြစ်သည်။',
+        tip: 'Convert litres to m³ (1 L = 10⁻³ m³) and atm to Pa (1 atm = 1.013 × 10⁵ Pa) so that PΔV comes out in Joules.'
+      },
+      {
+        id: 'F31', ch: 5, title: 'Isothermal, Isochoric & Adiabatic Process Relations',
+        expr: 'Isothermal: ΔU = 0 ⇒ Q = W = nRT ln(V_f/V_i)  |  Isochoric: W = 0 ⇒ ΔU = Q  |  Adiabatic: Q = 0 ⇒ ΔU = −W',
+        unit: 'J (joule)',
+        symbols: '<b>ΔU = 0</b> at constant T; <b>W = 0</b> at constant V; <b>Q = 0</b> with no heat exchange (<b>PV^γ = const</b>)',
+        mm: 'အပူချိန်ကိန်းသေ (ΔU=0)၊ ထုထည်ကိန်းသေ (W=0) နှင့် အပူမကူးပြောင်းသောဖြစ်စဉ် (Q=0) တို့၏ အဓိကဆက်သွယ်ချက်များဖြစ်သည်။',
+        tip: 'In an adiabatic expansion, the gas cools down because ΔU = −W < 0 (internal energy is spent doing work).'
+      },
+      {
+        id: 'F32', ch: 5, title: 'Thermal Efficiency of a Heat Engine',
+        expr: 'η = W / Q_H = (Q_H − Q_C) / Q_H = 1 − (Q_C / Q_H)',
+        unit: 'Dimensionless (or %)',
+        symbols: '<b>η</b> = thermal efficiency, <b>W</b> = net work output (J), <b>Q_H</b> = heat absorbed from hot reservoir (J), <b>Q_C</b> = heat rejected to cold reservoir (J)',
+        mm: 'အပူအင်ဂျင်၏ စွမ်းရည်သည် ထွက်ရှိသောအလုပ် (W) နှင့် အပူရင်းမြစ်မှစုပ်ယူသော အပူ (Q_H) တို့၏ အချိုးဖြစ်သည်။',
+        tip: 'Efficiency η is always strictly less than 1 (100%) by the Second Law of Thermodynamics.'
+      },
+      {
+        id: 'F33', ch: 5, title: 'Carnot Engine Maximum Efficiency',
+        expr: 'η_C = 1 − (T_C / T_H)   |   η_C(%) = (1 − T_C / T_H) × 100%',
+        unit: 'Dimensionless (or %)',
+        symbols: '<b>η_C</b> = ideal Carnot efficiency, <b>T_C</b> = cold reservoir absolute temperature (K), <b>T_H</b> = hot reservoir absolute temperature (K)',
+        mm: 'ကားနော့အင်ဂျင်သည် ပေးထားသော အပူချိန်နှစ်ခုအကြား ရရှိနိုင်သည့် အမြင့်ဆုံးစံပြစွမ်းရည်ကို ပြသသည်။',
+        tip: 'NEVER plug °C into T_C / T_H! Always convert both reservoir temperatures to Kelvin first (K = °C + 273).'
+      },
+      {
+        id: 'F34', ch: 5, title: 'Ideal Gas Equation of State',
+        expr: 'P V = n R T',
+        unit: 'Pa·m³ = J  |  R = 8.314 J mol⁻¹ K⁻¹',
+        symbols: '<b>P</b> = pressure (Pa), <b>V</b> = volume (m³), <b>n</b> = number of moles (mol), <b>R</b> = universal gas constant, <b>T</b> = absolute temperature (K)',
+        mm: 'စံပြဓာတ်ငွေ့၏ ဖိအား၊ ထုထည်နှင့် ပကတိအပူချိန်တို့ကို ဆက်သွယ်ပေးသော အခြေခံညီမျှခြင်းဖြစ်သည်။',
+        tip: 'For an isothermal process on a fixed amount of gas, nRT is constant so P₁V₁ = P₂V₂ (Boyle’s law).'
+      },
+
+      // CHAPTER 6: SOUND (7)
+      {
+        id: 'F35', ch: 6, title: 'Speed of Sound in a Solid',
+        expr: 'v = √(Y / ρ)',
+        unit: 'm s⁻¹',
+        symbols: '<b>v</b> = speed of longitudinal sound wave (m s⁻¹), <b>Y</b> = Young’s modulus (N m⁻² or Pa), <b>ρ</b> = density of solid (kg m⁻³)',
+        mm: 'အစိုင်အခဲကြားခံနယ်အတွင်း အသံအလျင်သည် ယန်းကိန်း (Y) နှင့် သိပ်သည်းဆ (ρ) တို့ပေါ် မူတည်သည်။',
+        tip: 'Sound travels fastest in solids, slower in liquids, and slowest in gases because Y of solids is very large.'
+      },
+      {
+        id: 'F36', ch: 6, title: 'Speed of Sound in a Liquid',
+        expr: 'v = √(B / ρ)',
+        unit: 'm s⁻¹',
+        symbols: '<b>v</b> = speed of sound in liquid (m s⁻¹), <b>B</b> = bulk modulus of liquid (Pa), <b>ρ</b> = density of liquid (kg m⁻³)',
+        mm: 'အရည်ကြားခံနယ်အတွင်း အသံအလျင်သည် ထုထည်ကျုံ့ကိန်း (Bulk modulus B) နှင့် သိပ်သည်းဆ (ρ) တို့ပေါ် မူတည်သည်။',
+        tip: 'Bulk modulus B has the same SI unit as pressure (Pa = N m⁻²).'
+      },
+      {
+        id: 'F37', ch: 6, title: 'Speed of Sound in a Gas (Laplace Formula & Temp Dependence)',
+        expr: 'v = √(γ P / ρ) = √(γ R T / M)   |   v₁ / v₂ = √(T₁ / T₂)',
+        unit: 'm s⁻¹',
+        symbols: '<b>γ</b> = adiabatic index (C_p/C_v ≈ 1.4 for air), <b>P</b> = gas pressure (Pa), <b>ρ</b> = gas density (kg m⁻³), <b>T</b> = absolute temp (K), <b>M</b> = molar mass (kg mol⁻¹)',
+        mm: 'ဓာတ်ငွေ့အတွင်း အသံအလျင်သည် ပကတိအပူချိန်၏ နှစ်ထပ်ကိန်းရင်း (√T) နှင့် တိုက်ရိုက်အချိုးကျသည်။',
+        tip: 'At constant temperature, changing pressure P does NOT change speed of sound in an ideal gas because P/ρ remains constant!'
+      },
+      {
+        id: 'F38', ch: 6, title: 'Sound Intensity (Inverse-Square Law)',
+        expr: 'I = P / A = P / (4 π r²)',
+        unit: 'W m⁻²',
+        symbols: '<b>I</b> = sound intensity (W m⁻²), <b>P</b> = acoustic power of source (W), <b>r</b> = distance from point source (m)',
+        mm: 'အသံပြင်းအား (I) သည် တစ်စက္ကန့်အတွင်း တစ်ယူနစ်ဧရိယာကိုဖြတ်သော အသံစွမ်းအင်ဖြစ်ပြီး အကွာအဝေးနှစ်ထပ် (r²) နှင့် ပြောင်းပြန်အချိုးကျသည်။',
+        tip: 'Doubling the distance from a point source reduces intensity I to 1/4 (a drop of 6 dB).'
+      },
+      {
+        id: 'F39', ch: 6, title: 'Sound Intensity Level (Decibel Scale)',
+        expr: 'β = 10 log₁₀(I / I₀)   where I₀ = 10⁻¹² W m⁻²',
+        unit: 'dB (decibel)',
+        symbols: '<b>β</b> = sound intensity level (dB), <b>I</b> = sound intensity (W m⁻²), <b>I₀</b> = threshold of hearing (10⁻¹² W m⁻²)',
+        mm: 'အသံပြင်းအားအဆင့် (β) ကို ဒယ်စီဘယ် (dB) ဖြင့် တိုင်းတာပြီး လူနားကြားနိုင်သော အနိမ့်ဆုံးပြင်းအား I₀ = 10⁻¹² W m⁻² နှင့် နှိုင်းယှဉ်သည်။',
+        tip: 'Multiplying intensity I by 10 adds +10 dB (not ×10 dB!). Threshold of hearing I = I₀ gives 0 dB; pain threshold 1 W m⁻² gives 120 dB.'
+      },
+      {
+        id: 'F40', ch: 6, title: 'Echo & SONAR Depth / Distance Formula',
+        expr: 'd = (v t) / 2',
+        unit: 'm (metre)',
+        symbols: '<b>d</b> = one-way distance to cliff/seabed (m), <b>v</b> = speed of sound in medium (m s⁻¹), <b>t</b> = total round-trip echo time (s)',
+        mm: 'ပဲ့တင်သံ သို့မဟုတ် ဆိုနာလှိုင်းသည် အသွားအပြန် 2d ခရီးသွားရသဖြင့် အကွာအဝေး d = vt/2 ဖြစ်သည်။',
+        tip: 'Most common exam mistake: forgetting to divide by 2! For a distinct echo in air, minimum distance ≈ 17 m (t ≥ 0.1 s).'
+      },
+      {
+        id: 'F41', ch: 6, title: 'Doppler Effect (Observed Frequency)',
+        expr: 'f_o = f_s [ (v ± v_o) / (v ∓ v_s) ]',
+        unit: 'Hz (hertz = s⁻¹)',
+        symbols: '<b>f_o</b> = observed frequency (Hz), <b>f_s</b> = source frequency (Hz), <b>v</b> = speed of sound, <b>v_o</b> = observer speed, <b>v_s</b> = source speed',
+        mm: 'အသံရင်းမြစ် သို့မဟုတ် နားထောင်သူ ရွေ့လျားနေချိန်တွင် ကြားရသော ကြိမ်နှုန်းပြောင်းလဲမှုကို ဒေါ့ပလာအကျိုးသက်ရောက်မှု ဖော်မြူလာဖြင့် တွက်သည်။',
+        tip: 'Easy sign rule: APPROACH increases f_o (use + on top, − on bottom); RECEDE decreases f_o (use − on top, + on bottom).'
+      },
+
+      // CHAPTER 7: LIGHT & OPTICAL INSTRUMENTS (6)
+      {
+        id: 'F42', ch: 7, title: 'Snell’s Law of Refraction & Refractive Index',
+        expr: 'n₁ sin θ₁ = n₂ sin θ₂   |   n = c / v = λ₀ / λ',
+        unit: 'n: dimensionless',
+        symbols: '<b>n₁, n₂</b> = refractive indices of media 1 & 2, <b>θ₁, θ₂</b> = angles measured from the normal, <b>c</b> = 3×10⁸ m s⁻¹, <b>v</b> = speed of light in medium',
+        mm: 'အလင်းယိုင်ရာတွင် ကျရောက်ထောင့်ဆိုင်းနှင့် ယိုင်ထောင့်ဆိုင်းတို့၏ ဆက်သွယ်ချက်ကို စနဲလ်နိယာမဖြင့် ဖော်ပြသည်။',
+        tip: 'Always measure θ₁ and θ₂ from the NORMAL line—never from the boundary surface! Frequency f stays constant during refraction.'
+      },
+      {
+        id: 'F43', ch: 7, title: 'Critical Angle for Total Internal Reflection (TIR)',
+        expr: 'sin θ_c = n₂ / n₁   (for n₁ > n₂; in air: sin θ_c = 1 / n)',
+        unit: 'θ_c: degrees (°) or rad',
+        symbols: '<b>θ_c</b> = critical angle, <b>n₁</b> = denser medium refractive index, <b>n₂</b> = rarer medium refractive index',
+        mm: 'အလင်းသည် သိပ်သည်းသောကြားခံနယ်မှ ကျဲသောကြားခံနယ်သို့သွားရာတွင် ယိုင်ထောင့် 90° ဖြစ်စေသော ကျရောက်ထောင့်ကို စံထောင့် (θ_c) ခေါ်သည်။',
+        tip: 'TIR ONLY occurs when light travels from denser to rarer medium (n₁ > n₂) AND angle of incidence θ₁ > θ_c.'
+      },
+      {
+        id: 'F44', ch: 7, title: 'Thin Lens Formula & Linear Magnification',
+        expr: '1 / f = 1 / u + 1 / v   |   m = −v / u = h_i / h_o',
+        unit: 'f, u, v: m (or cm)  |  m: dimensionless',
+        symbols: '<b>f</b> = focal length (+ convex, − concave), <b>u</b> = object distance, <b>v</b> = image distance (+ real, − virtual), <b>m</b> = magnification',
+        mm: 'မှန်ဘီလူးပါး၏ ဆုံချက်အကွာအဝေး (f)၊ ဝတ္ထုအကွာအဝေး (u) နှင့် ပုံရိပ်အကွာအဝေး (v) တို့၏ ဆက်သွယ်ချက်ဖြစ်သည်။',
+        tip: 'Be strict with signs: convex lens has f > 0, concave lens has f < 0; virtual images have negative v in the real-is-positive convention.'
+      },
+      {
+        id: 'F45', ch: 7, title: 'Power of a Lens',
+        expr: 'P = 1 / f   (f in metres)   |   P = 100 / f(cm)',
+        unit: 'D (dioptre = m⁻¹)',
+        symbols: '<b>P</b> = optical power of lens (D), <b>f</b> = focal length in metres (m)',
+        mm: 'မှန်ဘီလူးပါဝါ (P) သည် မီတာဖြင့်တိုင်းသော ဆုံချက်အကွာအဝေး (f) ၏ ပြောင်းပြန်ကိန်းဖြစ်ပြီး ဒိုင်အော့ပ်တာ (D) ဖြင့် တိုင်းသည်။',
+        tip: 'TRAP: Never compute P = 1/f using centimetres directly! Convert cm to m first (e.g., f = 25 cm = 0.25 m ⇒ P = +4 D).'
+      },
+      {
+        id: 'F46', ch: 7, title: 'Compound Microscope Total Magnification',
+        expr: 'M = m_o × m_e = (v_o / u_o) × (1 + D / f_e)   [relaxed eye: (v_o/u_o)(D/f_e)]',
+        unit: 'Dimensionless (×)',
+        symbols: '<b>m_o</b> = objective magnification, <b>m_e</b> = eyepiece magnification, <b>D</b> = least distance of distinct vision (25 cm), <b>f_e</b> = eyepiece focal length',
+        mm: 'ပေါင်းစပ်အဏုကြည့်မှန်ပြောင်း၏ စုစုပေါင်းပုံကြီးချဲ့နှုန်းသည် အောက်မှန်ဘီလူး (m_o) နှင့် မျက်ကပ်မှန်ဘီလူး (m_e) တို့၏ မြှောက်လဒ်ဖြစ်သည်။',
+        tip: 'Tube length (separation between lenses) L = v_o + u_e. Both lenses are convex with short focal lengths (f_o < f_e).'
+      },
+      {
+        id: 'F47', ch: 7, title: 'Astronomical Telescope (Normal Adjustment)',
+        expr: 'M = f_o / f_e   |   L = f_o + f_e',
+        unit: 'M: dimensionless, L: m (or cm)',
+        symbols: '<b>M</b> = angular magnification, <b>f_o</b> = objective focal length (long), <b>f_e</b> = eyepiece focal length (short), <b>L</b> = tube length in normal adjustment',
+        mm: 'နက္ခတ်ကြည့်မှန်ပြောင်း ပုံမှန်ချိန်ညှိမှု (ပုံရိပ်အနန္တတွင်ဖြစ်ချိန်) တွင် ပုံကြီးချဲ့နှုန်းသည် f_o/f_e ဖြစ်ပြီး ပြွန်အလျား L = f_o + f_e ဖြစ်သည်။',
+        tip: 'For high magnification in a telescope, f_o must be LARGE and f_e must be SMALL (opposite of a microscope objective!).'
+      },
+
+      // CHAPTER 8: INTERFERENCE & DIFFRACTION (6)
+      {
+        id: 'F48', ch: 8, title: 'Young’s Double-Slit Constructive Interference (Bright Fringes)',
+        expr: 'd sin θ = m λ   (m = 0, ±1, ±2, ...)',
+        unit: 'm (wavelength λ & slit separation d)',
+        symbols: '<b>d</b> = separation between two slits (m), <b>θ</b> = angular position of m-th bright fringe, <b>m</b> = order number, <b>λ</b> = wavelength (m)',
+        mm: 'လှိုင်းနှစ်ခု၏ လမ်းကြောင်းခြားနားချက်သည် လှိုင်းအလျား၏ ကိန်းပြည့်ဆ (mλ) ဖြစ်လျှင် တောက်ပသောအစင်း (Bright fringe) ဖြစ်ပေါ်သည်။',
+        tip: 'The central bright fringe has m = 0 (zero path difference). First-order bright is m = 1.'
+      },
+      {
+        id: 'F49', ch: 8, title: 'Young’s Double-Slit Destructive Interference (Dark Fringes)',
+        expr: 'd sin θ = (m + ½) λ   (m = 0, ±1, ±2, ...)',
+        unit: 'm (metres)',
+        symbols: '<b>d</b> = slit separation (m), <b>θ</b> = angular position of dark fringe, <b>m</b> = integer index, <b>λ</b> = wavelength (m)',
+        mm: 'လမ်းကြောင်းခြားနားချက်သည် လှိုင်းအလျားတစ်ဝက်၏ မကိန်းဆဖြစ်လျှင် မှောင်သောအစင်း (Dark fringe) ဖြစ်ပေါ်သည်။',
+        tip: 'Watch numbering! First dark fringe corresponds to path difference 0.5λ (m = 0 in (m+½)λ, or m = 1 in (m−½)λ).'
+      },
+      {
+        id: 'F50', ch: 8, title: 'Double-Slit Fringe Spacing (Fringe Width)',
+        expr: 'Δy = (λ D) / d   (for small θ)',
+        unit: 'm (often reported in mm)',
+        symbols: '<b>Δy</b> = distance between adjacent bright (or adjacent dark) fringes (m), <b>λ</b> = wavelength (m), <b>D</b> = slit-to-screen distance (m), <b>d</b> = slit separation (m)',
+        mm: 'ကပ်လျက် တောက်ပအစင်းနှစ်ခုကြား အကွာအဝေး (Δy) သည် λ နှင့် D တို့နှင့် တိုက်ရိုက်အချိုးကျပြီး d နှင့် ပြောင်းပြန်အချိုးကျသည်။',
+        tip: 'Convert nm (10⁻⁹ m) and mm (10⁻³ m) into metres before substituting! Red light (longer λ) gives wider fringes than violet light.'
+      },
+      {
+        id: 'F51', ch: 8, title: 'Single-Slit Diffraction Dark Fringes & Central Maximum',
+        expr: 'a sin θ = m λ  (m = ±1, ±2, ...)  |  W₀ = 2 λ D / a',
+        unit: 'm (metres)',
+        symbols: '<b>a</b> = width of single slit (m), <b>θ</b> = angle of m-th dark minimum, <b>W₀</b> = linear width of central bright maximum (m)',
+        mm: 'အပေါက်တစ်ခုတည်းမှ အလင်းကွေ့ပျံ့မှုတွင် a sinθ = mλ သည် မှောင်သောအစင်း (Dark fringe) အတွက်ဖြစ်ပြီး အလယ်တောက်ပစင်းသည် အခြားစင်းများထက် ၂ ဆကျယ်သည်။',
+        tip: 'MAJOR EXAM TRAP: d sinθ = mλ gives BRIGHT fringes in double slit/grating, whereas a sinθ = mλ gives DARK fringes in single-slit diffraction!'
+      },
+      {
+        id: 'F52', ch: 8, title: 'Diffraction Grating Equation',
+        expr: 'd sin θ = m λ   where  d = 1 / N',
+        unit: 'd: m  |  N: lines m⁻¹',
+        symbols: '<b>d</b> = grating spacing (m), <b>N</b> = number of lines per metre, <b>m</b> = order of spectrum, <b>λ</b> = wavelength (m)',
+        mm: 'ကွေ့ပျံ့ဇကာ (Diffraction grating) ၏ အစင်းကြားအကွာအဝေး d = 1/N ဖြစ်ပြီး အမြင့်ဆုံးတောက်ပအမှတ်များကို d sinθ = mλ ဖြင့် ရှာသည်။',
+        tip: 'If a grating has 5000 lines/cm, convert first: N = 5000 × 100 = 5 × 10⁵ lines/m, so d = 2 × 10⁻⁶ m. Maximum observable order: m_max = floor(d / λ).'
+      },
+      {
+        id: 'F53', ch: 8, title: 'Phase–Path Difference & Rayleigh Resolving Criterion',
+        expr: 'Δφ = (2π / λ) Δx   |   θ_min = 1.22 λ / D',
+        unit: 'rad (radian)',
+        symbols: '<b>Δφ</b> = phase difference (rad), <b>Δx</b> = optical path difference (m), <b>θ_min</b> = minimum resolvable angle (rad), <b>D</b> = circular aperture diameter (m)',
+        mm: 'လှိုင်းအဆင့်ခြားနားချက်နှင့် လမ်းကြောင်းခြားနားချက် ဆက်သွယ်ချက်ဖြစ်ပြီး အပေါက်ဝိုင်း၏ ခွဲခြားမြင်နိုင်စွမ်းကို ရေလေးစံနှုန်းဖြင့် တွက်သည်။',
+        tip: 'A larger aperture diameter D or shorter wavelength λ gives smaller θ_min, meaning BETTER resolving power.'
+      },
+
+      // CHAPTER 9: CAPACITORS (6)
+      {
+        id: 'F54', ch: 9, title: 'Definition of Capacitance',
+        expr: 'C = Q / V   ⇒   Q = C V',
+        unit: 'F (farad = C V⁻¹)',
+        symbols: '<b>C</b> = capacitance (F), <b>Q</b> = charge on one plate (C), <b>V</b> = potential difference between plates (V)',
+        mm: 'လျှပ်စစ်သိုလှောင်စွမ်း (C) သည် ဗို့အား ၁ ဗို့လျှင် သိုလှောင်နိုင်သော လျှပ်စစ်ဓာတ်ပမာဏ (Q/V) ဖြစ်သည်။',
+        tip: 'Capacitance C depends on geometry and dielectric—NOT on Q or V! Watch prefixes: 1 μF = 10⁻⁶ F, 1 nF = 10⁻⁹ F, 1 pF = 10⁻¹² F.'
+      },
+      {
+        id: 'F55', ch: 9, title: 'Parallel-Plate Capacitor Capacitance',
+        expr: 'C = (κ ε₀ A) / d   (in vacuum/air: C₀ = ε₀ A / d)',
+        unit: 'F (farad)  |  ε₀ = 8.85 × 10⁻¹² F m⁻¹',
+        symbols: '<b>κ</b> = dielectric constant (≥ 1), <b>ε₀</b> = permittivity of free space, <b>A</b> = overlapping plate area (m²), <b>d</b> = plate separation (m)',
+        mm: 'ပြိုင်ပြားလျှပ်သို၏ စွမ်းရည်သည် ပြားဧရိယာ (A) နှင့် လျှပ်ကာကိန်း (κ) တို့နှင့် တိုက်ရိုက်အချိုးကျပြီး အကွာအဝေး (d) နှင့် ပြောင်းပြန်အချိုးကျသည်။',
+        tip: 'Convert plate area from cm² to m² (1 cm² = 10⁻⁴ m²) and plate separation from mm to m (1 mm = 10⁻³ m).'
+      },
+      {
+        id: 'F56', ch: 9, title: 'Dielectric Constant (Relative Permittivity)',
+        expr: 'κ = C / C₀ = E₀ / E = V₀ / V (at constant Q)',
+        unit: 'Dimensionless (κ ≥ 1)',
+        symbols: '<b>κ</b> = dielectric constant, <b>C, C₀</b> = capacitance with & without dielectric, <b>E₀, E</b> = electric field before & after inserting dielectric',
+        mm: 'လျှပ်ကာပစ္စည်းထည့်လိုက်လျှင် လျှပ်သိုစွမ်းရည် κ ဆတိုးလာပြီး (ဘက်ထရီဖြုတ်ထားပါက) လျှပ်စစ်စက်ကွင်းနှင့် ဗို့အား κ ဆလျော့နည်းသည်။',
+        tip: 'Battery CONNECTED ⇒ V stays constant, Q & C multiply by κ. Battery DISCONNECTED ⇒ Q stays constant, V divides by κ.'
+      },
+      {
+        id: 'F57', ch: 9, title: 'Capacitors Connected in Series',
+        expr: '1 / C_s = 1 / C₁ + 1 / C₂ + ... + 1 / C_n   |   Q = Q₁ = Q₂,  V = V₁ + V₂',
+        unit: 'F (farad)',
+        symbols: '<b>C_s</b> = equivalent series capacitance (always smaller than the smallest capacitor), <b>Q</b> = identical charge on each capacitor',
+        mm: 'တန်းဆက်ချိတ်ဆက်မှုတွင် လျှပ်သိုတစ်ခုစီ၌ လျှပ်စစ်ဓာတ် (Q) တူညီပြီး စုစုပေါင်းစွမ်းရည် C_s သည် အသေးဆုံး C ထက်ပင် ငယ်သည်။',
+        tip: 'OPPOSITE of resistors! Don’t forget to invert at the end: for two capacitors, C_s = (C₁C₂) / (C₁ + C₂).'
+      },
+      {
+        id: 'F58', ch: 9, title: 'Capacitors Connected in Parallel',
+        expr: 'C_p = C₁ + C₂ + ... + C_n   |   V = V₁ = V₂,  Q = Q₁ + Q₂',
+        unit: 'F (farad)',
+        symbols: '<b>C_p</b> = equivalent parallel capacitance (sum of all capacitances), <b>V</b> = identical voltage across each branch',
+        mm: 'ပြိုင်ဆက်ချိတ်ဆက်မှုတွင် ဗို့အား (V) တူညီပြီး စုစုပေါင်းလျှပ်သိုစွမ်းရည်သည် တစ်ခုချင်းစီ၏ ပေါင်းလဒ်ဖြစ်သည်။',
+        tip: 'Use parallel connection when you need a LARGER equivalent capacitance at the same working voltage.'
+      },
+      {
+        id: 'F59', ch: 9, title: 'Electrostatic Energy Stored in a Capacitor',
+        expr: 'W = ½ C V² = ½ Q V = Q² / (2 C)',
+        unit: 'J (joule)',
+        symbols: '<b>W</b> = stored electrostatic potential energy (J), <b>C</b> = capacitance (F), <b>V</b> = voltage (V), <b>Q</b> = charge (C)',
+        mm: 'လျှပ်သိုအတွင်း သိုလှောင်ထားသော လျှပ်စစ်စွမ်းအင်သည် V နှင့် Q ဂရပ်အောက်ရှိ တြိဂံဧရိယာ (½QV) ဖြစ်သည်။',
+        tip: 'Notice the factor of ½! While a battery supplies energy QV, only ½QV is stored in the capacitor (the other ½QV is lost as heat in resistance).'
+      },
+
+      // CHAPTER 10: ELECTRICAL ENERGY & POWER (6)
+      {
+        id: 'F60', ch: 10, title: 'Electrical Power',
+        expr: 'P = V I = I² R = V² / R',
+        unit: 'W (watt = J s⁻¹ = V A)',
+        symbols: '<b>P</b> = electric power (W), <b>V</b> = potential difference (V), <b>I</b> = current (A), <b>R</b> = resistance (Ω)',
+        mm: 'လျှပ်စစ်ပါဝါသည် တစ်စက္ကန့်အတွင်း အသုံးပြုသော လျှပ်စစ်စွမ်းအင်ဖြစ်ပြီး P = VI = I²R = V²/R ဖြင့် တွက်သည်။',
+        tip: 'Use P = I²R to compare resistors in SERIES (same I), and use P = V²/R to compare appliances in PARALLEL (same V).'
+      },
+      {
+        id: 'F61', ch: 10, title: 'Electrical Energy Consumed',
+        expr: 'W = P t = V I t = I² R t = (V² / R) t',
+        unit: 'J (joule)  or  kWh',
+        symbols: '<b>W</b> = electrical energy (J), <b>P</b> = power (W), <b>t</b> = time (s)',
+        mm: 'အသုံးပြုလိုက်သော စုစုပေါင်းလျှပ်စစ်စွမ်းအင်သည် ပါဝါ (P) နှင့် အချိန် (t) တို့၏ မြှောက်လဒ်ဖြစ်သည်။',
+        tip: 'Always check whether the answer asks for Joules (W × s) or commercial units kWh (kW × h).'
+      },
+      {
+        id: 'F62', ch: 10, title: 'Joule’s Law of Heating',
+        expr: 'H = (I² R t) / J = (V I t) / J   [J = 4.2 J cal⁻¹]',
+        unit: 'cal (calorie)  |  H = I²Rt in J',
+        symbols: '<b>H</b> = heat produced (cal when divided by J, or J without J), <b>I</b> = current (A), <b>R</b> = resistance (Ω), <b>t</b> = time (s), <b>J</b> = 4.2 J cal⁻¹',
+        mm: 'လျှပ်ကူးကြိုးတွင် ထွက်ပေါ်သောအပူသည် လျှပ်စီးနှစ်ထပ် (I²)၊ ခုခံမှု (R) နှင့် အချိန် (t) တို့နှင့် တိုက်ရိုက်အချိုးကျသည်။',
+        tip: 'Divide by J = 4.2 J/cal ONLY when you want heat in calories! If using specific heat c = 4200 J kg⁻¹ K⁻¹, keep H = I²Rt in Joules.'
+      },
+      {
+        id: 'F63', ch: 10, title: 'Commercial Unit of Electricity (Kilowatt-Hour)',
+        expr: '1 kWh = 1 Unit = 1000 W × 3600 s = 3.6 × 10⁶ J',
+        unit: 'kWh (kilowatt-hour)',
+        symbols: '<b>Units (kWh)</b> = [Power (W) × Time (h)] / 1000; <b>Cost</b> = Units × Rate per unit',
+        mm: 'လျှပ်စစ်မီတာ ၁ ယူနစ် (1 kWh) သည် ပါဝါ ၁ ကီလိုဝပ်ရှိ စက်ကို ၁ နာရီဖွင့်သုံးသော စွမ်းအင် 3.6×10⁶ J ဖြစ်သည်။',
+        tip: 'kWh is a unit of ENERGY, NOT power! Don’t forget to divide Watt-hours by 1000 to get kWh.'
+      },
+      {
+        id: 'F64', ch: 10, title: 'Fuse Current Rating Selection',
+        expr: 'I_normal = P / V',
+        unit: 'A (ampere)',
+        symbols: '<b>I_normal</b> = normal operating current (A), <b>P</b> = rated power of appliance (W), <b>V</b> = mains voltage (e.g. 220 V)',
+        mm: 'လျှပ်စစ်ပစ္စည်း၏ ပုံမှန်လျှပ်စီး (I = P/V) ထက် အနည်းငယ်သာပိုသော ဖျူ့စ်ကို Live ကြိုးတွင် တန်းဆက်တပ်ဆင်ရသည်။',
+        tip: 'If I_normal = 4.5 A, select a 5 A fuse (not 3 A which blows immediately, and not 13 A which fails to protect!).'
+      },
+      {
+        id: 'F65', ch: 10, title: 'Electrical Heating Efficiency',
+        expr: 'η = (Useful Heat / Electrical Energy) × 100% = [ (m c ΔT) / (V I t) ] × 100%',
+        unit: '% (percentage)',
+        symbols: '<b>m</b> = mass heated (kg), <b>c</b> = specific heat capacity (J kg⁻¹ K⁻¹), <b>ΔT</b> = temp rise (K), <b>VIt</b> = electrical input energy (J)',
+        mm: 'လျှပ်စစ်ရေနွေးအိုး/ဟီတာ၏ စွမ်းရည်သည် ရေကစုပ်ယူသောအပူနှင့် သုံးလိုက်သော လျှပ်စစ်စွမ်းအင်တို့၏ ရာခိုင်နှုန်းအချိုးဖြစ်သည်။',
+        tip: 'For water, c = 4200 J kg⁻¹ K⁻¹ (or 4186 J kg⁻¹ K⁻¹). If phase change occurs, add mL_v or mL_f to useful heat.'
+      },
+
+      // CHAPTER 11: ELECTROMAGNETISM & AC (7)
+      {
+        id: 'F66', ch: 11, title: 'Magnetic Flux',
+        expr: 'Φ_B = B A cos θ',
+        unit: 'Wb (weber = T m²)',
+        symbols: '<b>Φ_B</b> = magnetic flux (Wb), <b>B</b> = magnetic field / flux density (T), <b>A</b> = loop area (m²), <b>θ</b> = angle between B and the NORMAL to the area',
+        mm: 'မျက်နှာပြင်တစ်ခုကို ထောင့်မှန်ဖြတ်သွားသော သံလိုက်စက်ကွင်းမျဉ်းစုစုပေါင်းကို သံလိုက်စီး (Φ_B) ဟုခေါ်သည်။',
+        tip: 'CLASSIC EXAM TRAP: θ is the angle with the NORMAL to the plane, NOT the plane itself! If B is parallel to the plane, θ = 90° and Φ_B = 0.'
+      },
+      {
+        id: 'F67', ch: 11, title: 'Faraday’s & Lenz’s Law of Electromagnetic Induction',
+        expr: 'ε = − N (ΔΦ_B / Δt)',
+        unit: 'V (volt = Wb s⁻¹)',
+        symbols: '<b>ε</b> = induced EMF (V), <b>N</b> = number of turns in coil, <b>ΔΦ_B</b> = change in magnetic flux (Wb), <b>Δt</b> = time interval (s)',
+        mm: 'ကွိုင်တစ်ခုအတွင်း ညှို့ဝင်လျှပ်စစ်တွန်းအား (EMF) သည် အပတ်ရေ (N) နှင့် သံလိုက်စီးပြောင်းလဲနှုန်းတို့၏ မြှောက်လဒ်ဖြစ်ပြီး အနုတ်လက္ခဏာသည် လန့်ဇ်နိယာမကို ပြသည်။',
+        tip: 'The minus sign represents Lenz’s law (opposing the change in flux), which is a direct consequence of conservation of energy.'
+      },
+      {
+        id: 'F68', ch: 11, title: 'Motional EMF in a Moving Conductor',
+        expr: 'ε = B l v   (general: ε = B l v sin θ)',
+        unit: 'V (volt)',
+        symbols: '<b>ε</b> = induced motional EMF (V), <b>B</b> = magnetic field (T), <b>l</b> = length of conductor (m), <b>v</b> = speed perpendicular to B and l (m s⁻¹)',
+        mm: 'သံလိုက်စက်ကွင်းမျဉ်းများကို ထောင့်မှန်ဖြတ်ရွေ့လျားသော လျှပ်ကူးချောင်းတွင် ဖြစ်ပေါ်သည့် ညှို့ဝင် EMF ဖြစ်သည်။',
+        tip: 'If the rod moves PARALLEL to the magnetic field lines (θ = 0°), no flux lines are cut, so ε = 0!'
+      },
+      {
+        id: 'F69', ch: 11, title: 'AC Generator Instantaneous & Peak EMF',
+        expr: 'ε = ε₀ sin(ωt)   where  ε₀ = N B A ω = 2π f N B A',
+        unit: 'V (volt)',
+        symbols: '<b>ε₀</b> = maximum (peak) EMF (V), <b>N</b> = turns, <b>B</b> = field (T), <b>A</b> = coil area (m²), <b>ω = 2πf</b> = angular frequency (rad s⁻¹)',
+        mm: 'AC ဂျင်နရေတာမှ ထွက်ရှိသော EMF သည် ဆိုင်းလှိုင်းပုံစံပြောင်းလဲပြီး အမြင့်ဆုံးတန်ဖိုး ε₀ = NBAω ဖြစ်သည်။',
+        tip: 'Peak EMF occurs when the coil plane is PARALLEL to B (flux Φ_B = 0, but rate of change of flux is maximum!).'
+      },
+      {
+        id: 'F70', ch: 11, title: 'RMS Voltage, RMS Current & Average AC Power',
+        expr: 'V_rms = V₀ / √2 ≈ 0.707 V₀  |  I_rms = I₀ / √2  |  P_avg = V_rms I_rms',
+        unit: 'V (volt), A (ampere), W (watt)',
+        symbols: '<b>V₀, I₀</b> = peak voltage & current, <b>V_rms, I_rms</b> = root-mean-square (effective) values, <b>P_avg</b> = average resistive power (W)',
+        mm: 'AC ၏ ထိရောက်တန်ဖိုး (RMS) သည် အမြင့်ဆုံးတန်ဖိုး (Peak) ကို √2 ဖြင့်စား၍ရပြီး ၂၂၀ V မီးအားသည် V_rms တန်ဖိုးဖြစ်သည်။',
+        tip: 'Mains voltage rated 220 V is V_rms! Its peak voltage is V₀ = 220√2 ≈ 311 V. Never mix V₀ with I_rms in power formulas.'
+      },
+      {
+        id: 'F71', ch: 11, title: 'Transformer Equation & Efficiency',
+        expr: 'V_s / V_p = N_s / N_p = I_p / I_s (ideal)  |  η = (V_s I_s) / (V_p I_p) × 100%',
+        unit: 'Dimensionless (or %)',
+        symbols: '<b>V_p, V_s</b> = primary & secondary voltages, <b>N_p, N_s</b> = turns, <b>I_p, I_s</b> = currents, <b>η</b> = transformer efficiency',
+        mm: 'စံပြထရန်စဖော်မာတွင် အဝင်ပါဝါနှင့် အထွက်ပါဝါတူညီပြီး ဗို့အားတင်လျှင် လျှပ်စီးအချိုးကျ လျော့နည်းသည်။',
+        tip: 'Transformers ONLY work on AC (changing flux), NEVER on steady DC! For a real transformer (η < 100%), use P_s = η P_p—do NOT use I_p/I_s = N_s/N_p.'
+      },
+      {
+        id: 'F72', ch: 11, title: 'Power Loss in Electric Transmission Cables',
+        expr: 'P_loss = I² R = (P_trans / V)² R',
+        unit: 'W (watt)',
+        symbols: '<b>P_loss</b> = Joule heating power wasted in cables (W), <b>I = P_trans / V</b> = line current (A), <b>R</b> = total cable resistance (Ω)',
+        mm: 'လျှပ်စစ်ပို့လွှတ်ကြိုးများတွင် ဆုံးရှုံးသောအပူပါဝါသည် လျှပ်စီးနှစ်ထပ် (I²) နှင့် တိုက်ရိုက်အချိုးကျသဖြင့် ဗို့အားမြှင့်၍ ပို့လွှတ်ရသည်။',
+        tip: 'Stepping transmission voltage up by 10× reduces current I by 10× and cuts power loss I²R by 100×! Remember to double cable length if resistance is per km of single wire.'
+      },
+
+      // CHAPTER 12: DIGITAL ELECTRONICS & COMMUNICATION (4)
+      {
+        id: 'F73', ch: 12, title: 'De Morgan’s Laws & Key Boolean Identities',
+        expr: '¬(A + B) = ¬A · ¬B   |   ¬(A · B) = ¬A + ¬B',
+        unit: 'Boolean Logic (0 or 1)',
+        symbols: '<b>+</b> = OR operation, <b>·</b> = AND operation, <b>¬ (overbar)</b> = NOT inversion; also A + ¬A = 1, A · ¬A = 0, A + 1 = 1, A · 0 = 0',
+        mm: 'ဒီမော်ဂန်နိယာမအရ NOR ဂိတ်သည် အဝင်ပြောင်းပြန် AND နှင့်တူညီပြီး NAND ဂိတ်သည် အဝင်ပြောင်းပြန် OR နှင့် တူညီသည်။',
+        tip: 'Memory trick: "Break the bar, change the sign!" (+ flips to ·, and · flips to +).'
+      },
+      {
+        id: 'F74', ch: 12, title: 'Series Current-Limiting Resistor for LED / Zener Diode',
+        expr: 'R_s = (V_s − V_L) / I',
+        unit: 'Ω (ohm)',
+        symbols: '<b>R_s</b> = protective series resistor (Ω), <b>V_s</b> = DC supply voltage (V), <b>V_L</b> = forward voltage drop across LED (or V_Z for Zener), <b>I</b> = safe operating current (A)',
+        mm: 'LED မီးသီးမလောင်စေရန် တန်းဆက်တပ်ဆင်ရမည့် ခုခံကိရိယာတန်ဖိုးကို ဗို့အားခြားနားချက်နှင့် လျှပ်စီးတို့မှ တွက်ယူသည်။',
+        tip: 'LED current is usually given in milliamperes (e.g., 20 mA = 0.02 A)—always convert mA to A before dividing!'
+      },
+      {
+        id: 'F75', ch: 12, title: 'Electromagnetic / Radio Wave Speed Relation',
+        expr: 'c = f λ   (c = 3.0 × 10⁸ m s⁻¹)',
+        unit: 'm s⁻¹ (c), Hz (f), m (λ)',
+        symbols: '<b>c</b> = speed of electromagnetic waves in vacuum/air, <b>f</b> = carrier frequency (Hz), <b>λ</b> = wavelength (m)',
+        mm: 'ရေဒီယိုလှိုင်းနှင့် လျှပ်စစ်သံလိုက်လှိုင်းအားလုံးသည် လေဟာနယ်တွင် အလင်းအလျင် c = 3×10⁸ m s⁻¹ ဖြင့် သွားသည်။',
+        tip: 'Watch kHz (10³ Hz), MHz (10⁶ Hz), and GHz (10⁹ Hz) prefixes in radio communication questions.'
+      },
+      {
+        id: 'F76', ch: 12, title: 'Amplitude Modulation (AM) Index & Bandwidth',
+        expr: 'm_a = A_m / A_c   |   BW_AM = 2 f_m   |   f_sidebands = f_c ± f_m',
+        unit: 'm_a: dimensionless, BW: Hz',
+        symbols: '<b>A_m</b> = message signal amplitude, <b>A_c</b> = carrier amplitude, <b>f_m</b> = highest audio frequency, <b>f_c</b> = carrier frequency',
+        mm: 'AM စနစ်တွင် လှိုင်းအကျယ် (Bandwidth) သည် အမြင့်ဆုံးအသံကြိမ်နှုန်း၏ နှစ်ဆ (2f_m) ဖြစ်ပြီး FM သည် ပိုကျယ်သော bandwidth လိုအပ်သော်လည်း ဆူညံမှုနည်းသည်။',
+        tip: 'To avoid signal distortion (over-modulation), modulation index m_a must satisfy 0 < m_a ≤ 1.'
+      },
+
+      // CHAPTER 13: MODERN PHYSICS (6)
+      {
+        id: 'F77', ch: 13, title: 'Planck–Einstein Photon Energy',
+        expr: 'E = h f = (h c) / λ',
+        unit: 'J (joule)  or  eV (1 eV = 1.6 × 10⁻¹⁹ J)',
+        symbols: '<b>E</b> = energy of one photon (J), <b>h</b> = 6.626 × 10⁻³⁴ J s, <b>f</b> = frequency (Hz), <b>λ</b> = wavelength (m)',
+        mm: 'အလင်းဖိုတွန်တစ်လုံး၏ စွမ်းအင်သည် ကြိမ်နှုန်း (f) နှင့် တိုက်ရိုက်အချိုးကျပြီး လှိုင်းအလျား (λ) နှင့် ပြောင်းပြန်အချိုးကျသည်။',
+        tip: 'Quick check shortcut: hc ≈ 1.988 × 10⁻²⁵ J m ≈ 1240 eV·nm. Always convert J ↔ eV carefully using 1.6 × 10⁻¹⁹.'
+      },
+      {
+        id: 'F78', ch: 13, title: 'Einstein’s Photoelectric Equation',
+        expr: 'h f = φ + K_max = h f₀ + ½ m v_max² = φ + e V_s',
+        unit: 'J (or eV)  |  V_s: V (stopping potential)',
+        symbols: '<b>φ = hf₀</b> = work function of metal (J), <b>f₀</b> = threshold frequency (Hz), <b>K_max</b> = max kinetic energy of photoelectrons, <b>V_s</b> = stopping potential (V)',
+        mm: 'ကျရောက်သောဖိုတွန်စွမ်းအင် (hf) သည် သတ္တုမှ အီလက်ထရွန်ထွက်ရန်လိုအပ်သောအလုပ် (φ) နှင့် အမြင့်ဆုံးအရွေ့စွမ်းအင် (K_max) တို့၏ ပေါင်းလဒ်ဖြစ်သည်။',
+        tip: 'If f < f₀ (or λ > λ₀), ZERO photoelectrons are emitted no matter how bright the light is! K_max depends on frequency, NOT intensity.'
+      },
+      {
+        id: 'F79', ch: 13, title: 'de Broglie Matter-Wave Wavelength',
+        expr: 'λ = h / p = h / (m v) = h / √(2 m K)',
+        unit: 'm (metre)',
+        symbols: '<b>λ</b> = de Broglie wavelength (m), <b>h</b> = 6.626 × 10⁻³⁴ J s, <b>p = mv</b> = momentum (kg m s⁻¹), <b>K</b> = kinetic energy (J)',
+        mm: 'ရွေ့လျားနေသော ဒြပ်မှုန်တိုင်းတွင် လှိုင်းဂုဏ်သတ္တိရှိပြီး ဒီဘရွိုင်းလှိုင်းအလျားသည် အဟုန် (p = mv) နှင့် ပြောင်းပြန်အချိုးကျသည်။',
+        tip: 'For an electron accelerated through potential V, K = eV in Joules, so λ = h / √(2 m_e e V).'
+      },
+      {
+        id: 'F80', ch: 13, title: 'Radioactive Decay Law & Half-Life',
+        expr: 'N = N₀ (½)^(t / T_½) = N₀ e^(−λt)   |   λ = ln 2 / T_½ ≈ 0.693 / T_½',
+        unit: 'T_½: s (or yr), λ: s⁻¹, Activity A: Bq (s⁻¹)',
+        symbols: '<b>N₀</b> = initial nuclei, <b>N</b> = remaining undecayed nuclei after time t, <b>T_½</b> = half-life, <b>λ</b> = decay constant',
+        mm: 'ရေဒီယိုသတ္တိကြွပစ္စည်း၏ သက်တမ်းဝက် (T_½) တစ်ကြိမ်ကုန်တိုင်း မပြိုကွဲသေးသော အက်တမ်အရေအတွက် တစ်ဝက်လျော့နည်းသည်။',
+        tip: 'Read carefully: N is the fraction REMAINING; the fraction DECAYED is (N₀ − N) / N₀ = 1 − (½)^n!'
+      },
+      {
+        id: 'F81', ch: 13, title: 'Relativistic Time Dilation & Length Contraction',
+        expr: 'Δt = γ Δt₀ = Δt₀ / √(1 − v²/c²)   |   L = L₀ / γ = L₀ √(1 − v²/c²)',
+        unit: 'Δt: s  |  L: m  |  γ ≥ 1 (dimensionless)',
+        symbols: '<b>Δt₀</b> = proper time (clock at rest), <b>Δt</b> = dilated time (moving clock runs slower), <b>L₀</b> = proper length, <b>L</b> = contracted length along motion',
+        mm: 'အလင်းအလျင်နီးပါး ရွေ့လျားချိန်တွင် ရွေ့လျားနေသောနာရီသည် အချိန်နှေးသွားပြီး (Δt > Δt₀) ရွေ့လျားရာဦးတည်ချက်အတိုင်း အလျားတိုသွားသည် (L < L₀)။',
+        tip: 'Sanity check: γ = 1/√(1 − v²/c²) is ALWAYS ≥ 1, so dilated time Δt ≥ Δt₀ and contracted length L ≤ L₀.'
+      },
+      {
+        id: 'F82', ch: 13, title: 'Relativistic Mass–Energy Equivalence',
+        expr: 'E = m c² = γ m₀ c²   |   E₀ = m₀ c²',
+        unit: 'J (joule)',
+        symbols: '<b>E</b> = total relativistic energy (J), <b>E₀</b> = rest energy (J), <b>m₀</b> = rest mass (kg), <b>c</b> = 3.0 × 10⁸ m s⁻¹',
+        mm: 'ဒြပ်ထုနှင့် စွမ်းအင်သည် တူညီသောအရာနှစ်မျိုးဖြစ်ပြီး ရပ်တန့်နေသော ဒြပ်ထု m₀ တွင်ပင် ရပ်တန့်စွမ်းအင် E₀ = m₀c² ရှိသည်။',
+        tip: 'Relativistic kinetic energy is K = E − E₀ = (γ − 1)m₀c² (not simply ½mv² when v approaches c).'
+      }
+    ];
+
+    const CONSTANTS = [
+      { sym: 'g', name: 'Acceleration due to gravity (Earth surface)', val: '9.8 m s⁻²  (≈ 9.81 m s⁻²)', cat: 'constant', usage: 'Circular motion, fluids, hydro power & vertical circles. (ကမ္ဘာ့ဆွဲအားအရှိန်)' },
+      { sym: 'c', name: 'Speed of light in vacuum', val: '3.0 × 10⁸ m s⁻¹', cat: 'constant', usage: 'Refraction n = c/v, radio waves c = fλ, photons & relativity. (လေဟာနယ်အတွင်း အလင်းအလျင်)' },
+      { sym: 'h', name: 'Planck’s constant', val: '6.626 × 10⁻³⁴ J s', cat: 'constant', usage: 'Photon energy E = hf, photoelectric effect & de Broglie wavelength. (ပလန့်ခ်ကိန်းသေ)' },
+      { sym: 'ε₀', name: 'Permittivity of free space', val: '8.85 × 10⁻¹² C² N⁻¹ m⁻² (F m⁻¹)', cat: 'constant', usage: 'Parallel-plate capacitance C = κε₀A/d. (လေဟာနယ်လျှပ်စစ်ဖြတ်သန်းကိန်း)' },
+      { sym: 'σ', name: 'Stefan–Boltzmann constant', val: '5.67 × 10⁻⁸ W m⁻² K⁻⁴', cat: 'constant', usage: 'Thermal radiation rate H = eσAT⁴ (T in Kelvin!). (စတီဖန်-ဘို့ဇ်မန်းကိန်းသေ)' },
+      { sym: 'e', name: 'Elementary electric charge', val: '1.6 × 10⁻¹⁹ C', cat: 'constant', usage: 'Charge of proton (+e) / electron (−e); stopping potential eV_s. (အခြေခံလျှပ်စစ်ဓာတ်)' },
+      { sym: 'm_e', name: 'Rest mass of an electron', val: '9.11 × 10⁻³¹ kg', cat: 'constant', usage: 'Photoelectron speed K_max = ½m_e v² & electron de Broglie wavelength. (အီလက်ထရွန်ဒြပ်ထု)' },
+      { sym: 'm_p', name: 'Rest mass of a proton', val: '1.67 × 10⁻²⁷ kg', cat: 'constant', usage: 'Nuclear physics & particle de Broglie calculations. (ပရိုတွန်ဒြပ်ထု)' },
+      { sym: 'I₀', name: 'Threshold of hearing sound intensity', val: '1.0 × 10⁻¹² W m⁻²', cat: 'constant', usage: 'Reference intensity for decibel scale β = 10 log₁₀(I/I₀) = 0 dB. (အနိမ့်ဆုံးကြားနိုင်သော အသံပြင်းအား)' },
+      { sym: 'R', name: 'Universal molar gas constant', val: '8.314 J mol⁻¹ K⁻¹', cat: 'constant', usage: 'Ideal gas law PV = nRT and speed of sound in gas v = √(γRT/M). (အထွေထွေဓာတ်ငွေ့ကိန်းသေ)' },
+      { sym: 'ρ_w', name: 'Density of pure water (and c_w)', val: '1000 kg m⁻³  (c = 4200 J kg⁻¹ K⁻¹)', cat: 'constant', usage: 'Hydroelectric power, Bernoulli/capillary rise & electric water heating. (ရေသန့်သိပ်သည်းဆ)' },
+      { sym: 'J', name: 'Mechanical equivalent of heat', val: '4.2 J cal⁻¹  (1 cal = 4.2 J)', cat: 'conversion', usage: 'Joule’s law of heating H = I²Rt / J when heat is requested in calories. (အပူနှင့်အလုပ်တူညီကိန်း)' },
+      { sym: '1 kWh', name: 'Commercial electrical energy (1 Unit)', val: '3.6 × 10⁶ J', cat: 'conversion', usage: 'Domestic electricity bills: 1000 W × 3600 s = 3.6 MJ. (လျှပ်စစ်မီတာ ၁ ယူနစ်)' },
+      { sym: '1 eV', name: 'Electron-volt to Joule conversion', val: '1.6 × 10⁻¹⁹ J  (1 MeV = 1.6 × 10⁻¹³ J)', cat: 'conversion', usage: 'Convert work function φ & photon energy between eV and SI Joules. (အီလက်ထရွန်ဗို့)' },
+      { sym: '1 Pa·s', name: 'SI viscosity to CGS poise', val: '1 Pa·s = 1 N s m⁻² = 10 poise', cat: 'conversion', usage: 'Newton’s viscosity & Stokes’ law: divide poise by 10 to get Pa·s! (စေးပျစ်မှုယူနစ်ပြောင်းလဲခြင်း)' },
+      { sym: '1 rev', name: 'Angular displacement & rpm conversion', val: '1 rev = 2π rad = 360°  |  1 rpm = π/30 rad s⁻¹', cat: 'conversion', usage: 'Chapter 1 & 2 rotational motion: 1 rad ≈ 57.3°. (ထောင့်နှင့် လည်ပတ်နှုန်းပြောင်းလဲခြင်း)' },
+      { sym: '1 atm', name: 'Standard atmospheric pressure', val: '1.013 × 10⁵ Pa (N m⁻²)', cat: 'conversion', usage: 'Bernoulli’s equation, gas sound speed & isobaric work W = PΔV. (စံလေထုဖိအား)' },
+      { sym: '1 u', name: 'Atomic mass unit & energy equivalent', val: '1.66 × 10⁻²⁷ kg  ↔  931.5 MeV', cat: 'conversion', usage: 'Nuclear mass defect Δm energy release E = Δm c². (အက်တမ်ဒြပ်ထုယူနစ်)' }
+    ];
+
+    const QUIZ = [
+      {
+        ch: 11,
+        q: 'What is the exact SI unit of magnetic flux (Φ_B)?',
+        mm: 'သံလိုက်စီး (Magnetic flux Φ_B) ၏ SI ယူနစ်သည် အဘယ်နည်း။',
+        opts: ['tesla (T)', 'weber (Wb)', 'henry (H)', 'farad (F)'],
+        ans: 1,
+        exp: 'Magnetic flux Φ_B = BA cos θ has SI unit weber (Wb = T m²). Tesla (T) is for magnetic field B.',
+        expMm: 'သံလိုက်စီး (Φ_B) ၏ SI ယူနစ်မှာ weber (Wb) ဖြစ်ပြီး tesla (T) သည် သံလိုက်စက်ကွင်းပြင်းအား (B) ၏ ယူနစ်ဖြစ်သည်။'
+      },
+      {
+        ch: 11,
+        q: 'What is the SI unit of magnetic flux density (magnetic field B)?',
+        mm: 'သံလိုက်စက်ကွင်းပြင်းအား (B) ၏ SI ယူနစ်သည် အဘယ်နည်း။',
+        opts: ['weber (Wb)', 'tesla (T = Wb m⁻²)', 'volt-second (V s)', 'joule per coulomb (J C⁻¹)'],
+        ans: 1,
+        exp: 'B = Φ_B / A has SI unit tesla (T), equivalent to Wb m⁻² or N A⁻¹ m⁻¹.',
+        expMm: 'B ၏ SI ယူနစ်မှာ tesla (T = Wb m⁻²) ဖြစ်သည်။'
+      },
+      {
+        ch: 3,
+        q: 'What is the exact relationship between the SI unit of viscosity (Pa·s) and the CGS unit (poise)?',
+        mm: 'စေးပျစ်မှုကိန်း (η) ၏ SI ယူနစ် Pa·s နှင့် CGS ယူနစ် poise တို့၏ ဆက်သွယ်ချက်မှာ အဘယ်နည်း။',
+        opts: ['1 Pa·s = 0.1 poise', '1 Pa·s = 10 poise', '1 Pa·s = 100 poise', '1 Pa·s = 1000 poise'],
+        ans: 1,
+        exp: '1 Pa·s = 1 N s m⁻² = 10 dyne s cm⁻² = 10 poise.',
+        expMm: '1 Pa·s သည် 10 poise နှင့် တူညီပါသည်။'
+      },
+      {
+        ch: 5,
+        q: 'What is the SI unit of the Stefan–Boltzmann constant (σ)?',
+        mm: 'စတီဖန်-ဘို့ဇ်မန်းကိန်းသေ (σ) ၏ SI ယူနစ်သည် အဘယ်နည်း။',
+        opts: ['W m⁻¹ K⁻¹', 'W m⁻² K⁻¹', 'W m⁻² K⁻⁴', 'J m⁻² K⁻⁴'],
+        ans: 2,
+        exp: 'From H = eσAT⁴, σ = H / (eAT⁴), giving W / (m² K⁴) = W m⁻² K⁻⁴.',
+        expMm: 'H = eσAT⁴ မှ σ ၏ ယူနစ်သည် W m⁻² K⁻⁴ ဖြစ်သည်။'
+      },
+      {
+        ch: 13,
+        q: 'What is the SI unit of Planck’s constant (h)?',
+        mm: 'ပလန့်ခ်ကိန်းသေ (h) ၏ SI ယူနစ်သည် အဘယ်နည်း။',
+        opts: ['J s⁻¹', 'J s', 'N m⁻¹', 'eV m'],
+        ans: 1,
+        exp: 'From E = hf, h = E / f has units J / s⁻¹ = J s (joule-second).',
+        expMm: 'E = hf မှ h = E/f ဖြစ်သဖြင့် SI ယူနစ်သည် J s (joule-second) ဖြစ်သည်။'
+      },
+      {
+        ch: 9,
+        q: 'One farad (1 F) of capacitance is equivalent to:',
+        mm: 'လျှပ်သိုစွမ်းရည် 1 farad (1 F) သည် မည်သည်နှင့် တူညီသနည်း။',
+        opts: ['1 V C⁻¹', '1 C V⁻¹', '1 J V⁻¹', '1 C s⁻¹'],
+        ans: 1,
+        exp: 'By definition C = Q / V, so 1 farad = 1 coulomb per volt (1 C V⁻¹).',
+        expMm: 'C = Q/V ဖြစ်သောကြောင့် 1 F = 1 C V⁻¹ ဖြစ်သည်။'
+      },
+      {
+        ch: 3,
+        q: 'Which of the following is the SI unit of surface tension (γ)?',
+        mm: 'မျက်နှာပြင်တင်းအား (γ) ၏ SI ယူနစ်သည် အဘယ်နည်း။',
+        opts: ['N m⁻²', 'N m⁻¹', 'N s m⁻²', 'J m⁻¹'],
+        ans: 1,
+        exp: 'Surface tension γ = F / l has SI unit N m⁻¹ (equivalently J m⁻²).',
+        expMm: 'γ = F/l ဖြစ်သောကြောင့် SI ယူနစ်သည် N m⁻¹ (သို့မဟုတ် J m⁻²) ဖြစ်သည်။'
+      },
+      {
+        ch: 6,
+        q: 'What unit is used to express sound intensity level (β) and what is the SI unit of sound intensity (I)?',
+        mm: 'အသံပြင်းအားအဆင့် (β) နှင့် အသံပြင်းအား (I) တို့၏ ယူနစ်အစုံမှန်ကို ရွေးပါ။',
+        opts: ['β in W m⁻², I in dB', 'β in dB, I in W m⁻²', 'β in Hz, I in W', 'β in dB, I in J m⁻²'],
+        ans: 1,
+        exp: 'Sound intensity level β = 10 log₁₀(I/I₀) is in decibels (dB), while intensity I = P/(4πr²) is in W m⁻².',
+        expMm: 'β ကို decibel (dB) ဖြင့်တိုင်းပြီး I ကို W m⁻² ဖြင့် တိုင်းတာသည်။'
+      },
+      {
+        ch: 10,
+        q: 'How many joules are equal to 1 kilowatt-hour (1 kWh)?',
+        mm: 'လျှပ်စစ်စွမ်းအင် 1 kWh သည် ဂျူးလ် (J) မည်မျှနှင့် တူညီသနည်း။',
+        opts: ['3.6 × 10³ J', '3.6 × 10⁵ J', '3.6 × 10⁶ J', '3.6 × 10⁷ J'],
+        ans: 2,
+        exp: '1 kWh = 1000 W × 3600 s = 3,600,000 J = 3.6 × 10⁶ J.',
+        expMm: '1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J ဖြစ်သည်။'
+      },
+      {
+        ch: 7,
+        q: 'What is the SI unit of optical power (P) of a lens?',
+        mm: 'မှန်ဘီလူးပါဝါ (Optical power) ၏ SI ယူနစ်သည် အဘယ်နည်း။',
+        opts: ['watt (W)', 'dioptre (D = m⁻¹)', 'radian (rad)', 'metre (m)'],
+        ans: 1,
+        exp: 'Optical power P = 1 / f (with f in metres) is measured in dioptres (D = m⁻¹).',
+        expMm: 'P = 1/f (f ကို မီတာဖြင့်) ဖြစ်ပြီး ယူနစ်မှာ dioptre (D = m⁻¹) ဖြစ်သည်။'
+      },
+      {
+        ch: 1,
+        q: 'Which formula gives the magnitude of total linear acceleration in non-uniform circular motion?',
+        mm: 'မတူညီသော စက်ဝိုင်းရွေ့လျားမှုတွင် စုစုပေါင်းမျဉ်းဖြောင့်အရှိန် (a) ကို ရှာသော ဖော်မြူလာမှာ အဘယ်နည်း။',
+        opts: ['a = a_c + a_T', 'a = √(a_c² + a_T²)', 'a = r(ω + α)', 'a = v²/r − rα'],
+        ans: 1,
+        exp: 'Because centripetal (a_c) and tangential (a_T) accelerations are perpendicular, a = √(a_c² + a_T²).',
+        expMm: 'a_c နှင့် a_T တို့ ထောင့်မှန်ကျသဖြင့် a = √(a_c² + a_T²) ဖြစ်သည်။'
+      },
+      {
+        ch: 2,
+        q: 'For a frictionless banked circular road of radius r and design speed v, the banking angle θ satisfies:',
+        mm: 'ပွတ်မှုအားမပါသော ကွေ့လမ်းစောင်းထောင့် (θ) အတွက် မှန်ကန်သော ဖော်မြူလာကို ရွေးပါ။',
+        opts: ['sin θ = v² / (rg)', 'tan θ = v² / (rg)', 'cos θ = rg / v²', 'tan θ = mv² / r'],
+        ans: 1,
+        exp: 'Resolving the normal force gives N sin θ = mv²/r and N cos θ = mg, so tan θ = v² / (rg).',
+        expMm: 'N sinθ = mv²/r နှင့် N cosθ = mg ကို စားလျှင် tan θ = v²/(rg) ရရှိသည်။'
+      },
+      {
+        ch: 2,
+        q: 'What is the tension in a string at the BOTTOM of a vertical circle of radius r?',
+        mm: 'ဒေါင်လိုက်စက်ဝိုင်း၏ အနိမ့်ဆုံးအမှတ်တွင် ကြိုးတင်းအား (T_bottom) ဖော်မြူလာမှာ အဘယ်နည်း။',
+        opts: ['T = mv²/r − mg', 'T = mv²/r + mg', 'T = mg − mv²/r', 'T = mv²/r'],
+        ans: 1,
+        exp: 'At the bottom, T points up and mg points down, so T − mg = mv²/r ⇒ T = mv²/r + mg.',
+        expMm: 'အနိမ့်ဆုံးအမှတ်တွင် T − mg = mv²/r ဖြစ်သဖြင့် T = mv²/r + mg ဖြစ်သည်။'
+      },
+      {
+        ch: 3,
+        q: 'Which equation correctly represents Stokes’ law for the viscous drag on a small sphere?',
+        mm: 'စက်လုံးငယ်ပေါ်သက်ရောက်သော စေးပျစ်ခုခံအားအတွက် စတုတ်စ်နိယာမ (Stokes’ law) ကို ရွေးပါ။',
+        opts: ['F = ηAv/l', 'F = 6πηrv', 'F = 2γ cosθ / r', 'F = ½ρv²A'],
+        ans: 1,
+        exp: 'Stokes’ law states that the viscous drag force on a sphere of radius r moving at speed v is F = 6πηrv.',
+        expMm: 'စတုတ်စ်နိယာမအရ F = 6πηrv ဖြစ်သည်။'
+      },
+      {
+        ch: 3,
+        q: 'In capillary rise h = (2γ cos θ) / (ρgr), if the tube radius r is halved, the liquid height h becomes:',
+        mm: 'ဆံခြည်မျှင်ပိုက်၏ အချင်းဝက် (r) ကို တစ်ဝက်လျှော့ချပါက အရည်တက်အမြင့် (h) မည်သို့ပြောင်းလဲမည်နည်း။',
+        opts: ['Half as high', 'Unchanged', 'Twice as high', 'Four times as high'],
+        ans: 2,
+        exp: 'Height h is inversely proportional to radius r (h ∝ 1/r), so halving r doubles h.',
+        expMm: 'h သည် r နှင့် ပြောင်းပြန်အချိုးကျသဖြင့် r တစ်ဝက်ဖြစ်လျှင် h နှစ်ဆတိုးလာသည်။'
+      },
+      {
+        ch: 4,
+        q: 'The available power of wind passing through a turbine rotor of swept area A at speed v is:',
+        mm: 'လေစွမ်းအင်တာဘိုင်၏ ဧရိယာ A ကို အလျင် v ဖြင့်ဖြတ်သော လေပါဝါဖော်မြူလာမှာ အဘယ်နည်း။',
+        opts: ['P = ½ρAv²', 'P = ½ρAv³', 'P = ηρgQh', 'P = ρAv³'],
+        ans: 1,
+        exp: 'Wind power P = ½ρAv³ scales with the cube of wind speed v.',
+        expMm: 'လေပါဝါသည် P = ½ρAv³ ဖြစ်ပြီး လေတိုက်နှုန်း၏ ကုဗ (v³) နှင့် တိုက်ရိုက်အချိုးကျသည်။'
+      },
+      {
+        ch: 5,
+        q: 'What is the SI unit of thermal conductivity (k) in Fourier’s conduction law H = kA(T₂ − T₁)/l?',
+        mm: 'အပူစီးကူးကိန်း (k) ၏ SI ယူနစ်သည် အဘယ်နည်း။',
+        opts: ['W m⁻² K⁻¹', 'W m⁻¹ K⁻¹', 'J m⁻¹ K⁻¹', 'W m K⁻¹'],
+        ans: 1,
+        exp: 'Rearranging k = (H l) / (A ΔT) gives (W · m) / (m² · K) = W m⁻¹ K⁻¹.',
+        expMm: 'k = (H l)/(A ΔT) မှ SI ယူနစ်သည် W m⁻¹ K⁻¹ ဖြစ်သည်။'
+      },
+      {
+        ch: 5,
+        q: 'Which formula gives the maximum possible efficiency of a Carnot heat engine operating between T_H and T_C (in Kelvin)?',
+        mm: 'ကားနော့အပူအင်ဂျင်၏ အမြင့်ဆုံးစွမ်းရည် ဖော်မြူလာမှာ အဘယ်နည်း။',
+        opts: ['η_C = 1 − T_H / T_C', 'η_C = 1 − T_C / T_H', 'η_C = T_C / T_H', 'η_C = (T_H + T_C) / T_H'],
+        ans: 1,
+        exp: 'Carnot efficiency is η_C = 1 − T_C / T_H, where both temperatures must be in Kelvin.',
+        expMm: 'ကားနော့စွမ်းရည်သည် η_C = 1 − T_C/T_H ဖြစ်ပြီး အပူချိန်များကို Kelvin (K) ဖြင့် ထည့်ရသည်။'
+      },
+      {
+        ch: 6,
+        q: 'Which formula correctly gives the speed of sound in an ideal gas (Laplace formula)?',
+        mm: 'ဓာတ်ငွေ့အတွင်း အသံအလျင်တွက်သော လာပလေ့စ်ဖော်မြူလာ (Laplace formula) မှာ အဘယ်နည်း။',
+        opts: ['v = √(Y / ρ)', 'v = √(B / ρ)', 'v = √(γ P / ρ)', 'v = √(P / γρ)'],
+        ans: 2,
+        exp: 'Because sound waves in gases are adiabatic, Laplace showed v = √(γP / ρ).',
+        expMm: 'ဓာတ်ငွေ့အတွင်း အသံလှိုင်းသည် adiabatic ဖြစ်စဉ်ဖြစ်သဖြင့် v = √(γP/ρ) ဖြစ်သည်။'
+      },
+      {
+        ch: 7,
+        q: 'For an astronomical telescope in normal adjustment, the magnification M and tube length L are:',
+        mm: 'နက္ခတ်ကြည့်မှန်ပြောင်း ပုံမှန်ချိန်ညှိမှုအတွက် ပုံကြီးချဲ့နှုန်း (M) နှင့် ပြွန်အလျား (L) မှာ အဘယ်နည်း။',
+        opts: ['M = f_e / f_o and L = f_o − f_e', 'M = f_o / f_e and L = f_o + f_e', 'M = f_o × f_e and L = f_o + f_e', 'M = 1 + D/f_e and L = v_o + u_e'],
+        ans: 1,
+        exp: 'In normal adjustment (final image at infinity), M = f_o / f_e and L = f_o + f_e.',
+        expMm: 'ပုံမှန်ချိန်ညှိမှုတွင် M = f_o/f_e နှင့် L = f_o + f_e ဖြစ်သည်။'
+      },
+      {
+        ch: 8,
+        q: 'In Young’s double-slit experiment, the fringe spacing (distance between adjacent bright fringes) is:',
+        mm: 'ယန်း၏ အပေါက်နှစ်ပေါက်စမ်းသပ်ချက်တွင် အစင်းကြားအကွာအဝေး (Δy) ဖော်မြူလာမှာ အဘယ်နည်း။',
+        opts: ['Δy = d D / λ', 'Δy = λ d / D', 'Δy = λ D / d', 'Δy = 2 λ d / D'],
+        ans: 2,
+        exp: 'Fringe spacing Δy = λD / d, where λ is wavelength, D is slit-to-screen distance, and d is slit separation.',
+        expMm: 'အစင်းကြားအကွာအဝေးသည် Δy = λD/d ဖြစ်သည်။'
+      },
+      {
+        ch: 8,
+        q: 'For single-slit diffraction of slit width a, the equation a sin θ = mλ (m = ±1, ±2, ...) locates:',
+        mm: 'အပေါက်တစ်ခုတည်း ကွေ့ပျံ့မှုတွင် a sinθ = mλ သည် မည်သည့်အစင်းများကို ဖော်ပြသနည်း။',
+        opts: ['Bright fringes (maxima)', 'Dark fringes (minima)', 'Only the central bright fringe', 'Coherent point sources'],
+        ans: 1,
+        exp: 'In single-slit diffraction, a sin θ = mλ (m ≠ 0) gives the positions of DARK fringes (minima).',
+        expMm: 'အပေါက်တစ်ခုတည်းကွေ့ပျံ့မှုတွင် a sinθ = mλ သည် မှောင်သောအစင်း (Dark fringes) များအတွက် ဖြစ်သည်။'
+      },
+      {
+        ch: 9,
+        q: 'Which set of expressions ALL correctly represent the electrostatic energy stored in a capacitor?',
+        mm: 'လျှပ်သိုအတွင်း သိုလှောင်ထားသော စွမ်းအင် (W) အတွက် အားလုံးမှန်ကန်သော အစုကို ရွေးပါ။',
+        opts: ['CV², QV, Q²/C', '½CV², ½QV, Q²/(2C)', '½CV², QV, 2Q²/C', '½C²V, ½QV², Q/(2C)'],
+        ans: 1,
+        exp: 'Since Q = CV, W = ½QV = ½CV² = Q²/(2C).',
+        expMm: 'Q = CV ကို အစားသွင်းလျှင် W = ½CV² = ½QV = Q²/(2C) ဟူ၍ သုံးမျိုးလုံးရရှိသည်။'
+      },
+      {
+        ch: 9,
+        q: 'What is the SI unit of permittivity of free space (ε₀)?',
+        mm: 'လေဟာနယ်လျှပ်စစ်ဖြတ်သန်းကိန်း (ε₀) ၏ SI ယူနစ်သည် အဘယ်နည်း။',
+        opts: ['F m', 'F m⁻¹ (or C² N⁻¹ m⁻²)', 'N m² C⁻²', 'V m⁻¹'],
+        ans: 1,
+        exp: 'From C = ε₀ A / d, ε₀ = C d / A has SI unit F m⁻¹ (equivalent to C² N⁻¹ m⁻²).',
+        expMm: 'C = ε₀A/d မှ ε₀ ၏ ယူနစ်သည် F m⁻¹ (သို့မဟုတ် C² N⁻¹ m⁻²) ဖြစ်သည်။'
+      },
+      {
+        ch: 10,
+        q: 'According to Joule’s law of heating, the heat H produced in CALORIES by current I through resistance R for time t is:',
+        mm: 'ဂျူးလ်၏ အပူထွက်နိယာမအရ ကယ်လိုရီ (cal) ဖြင့် ထွက်ပေါ်သောအပူ H ဖော်မြူလာမှာ အဘယ်နည်း။',
+        opts: ['H = I²Rt × J', 'H = I²Rt / J  (J = 4.2 J cal⁻¹)', 'H = IRt / J', 'H = V²Rt / J'],
+        ans: 1,
+        exp: 'Electrical energy I²Rt (in Joules) divided by J = 4.2 J cal⁻¹ gives heat H in calories.',
+        expMm: 'H = I²Rt / J (J = 4.2 J cal⁻¹) ဖြင့် ကယ်လိုရီတန်ဖိုးကို တွက်သည်။'
+      },
+      {
+        ch: 11,
+        q: 'How is the RMS voltage (V_rms) related to the peak voltage (V₀) of a sinusoidal AC supply?',
+        mm: 'ဆိုင်းလှိုင်း AC ၏ RMS ဗို့အား (V_rms) နှင့် အမြင့်ဆုံးဗို့အား (V₀) တို့၏ ဆက်သွယ်ချက်မှာ အဘယ်နည်း။',
+        opts: ['V_rms = V₀ / 2', 'V_rms = V₀ / √2', 'V_rms = √2 V₀', 'V_rms = 2 V₀'],
+        ans: 1,
+        exp: 'For sinusoidal AC, V_rms = V₀ / √2 ≈ 0.707 V₀.',
+        expMm: 'V_rms = V₀ / √2 ≈ 0.707 V₀ ဖြစ်သည်။'
+      },
+      {
+        ch: 11,
+        q: 'Which formula gives the power wasted as heat in electric transmission cables of total resistance R carrying power P at voltage V?',
+        mm: 'ခုခံမှု R ရှိသော လျှပ်စစ်ပို့လွှတ်ကြိုးတွင် ဆုံးရှုံးသော အပူပါဝါ (P_loss) ဖော်မြူလာမှာ အဘယ်နည်း။',
+        opts: ['P_loss = V² / R', 'P_loss = I² R = (P / V)² R', 'P_loss = I R', 'P_loss = P V / R'],
+        ans: 1,
+        exp: 'Since line current is I = P / V, resistive heat loss is P_loss = I²R = (P / V)² R (note: V is transmission voltage, NOT voltage drop across cable!).',
+        expMm: 'P_loss = I²R = (P/V)² R ဖြစ်သောကြောင့် ဗို့အား V မြှင့်လျှင် ဆုံးရှုံးမှုအလွန်နည်းသွားသည်။'
+      },
+      {
+        ch: 12,
+        q: 'Which Boolean identity correctly states De Morgan’s First Law?',
+        mm: 'ဒီမော်ဂန်၏ ပထမနိယာမ (De Morgan’s First Law) ကို မှန်ကန်စွာဖော်ပြထားသည်ကို ရွေးပါ။',
+        opts: ['¬(A + B) = ¬A + ¬B', '¬(A + B) = ¬A · ¬B', '¬(A · B) = ¬A · ¬B', 'A + ¬B = ¬A · B'],
+        ans: 1,
+        exp: 'De Morgan’s laws: ¬(A + B) = ¬A · ¬B and ¬(A · B) = ¬A + ¬B.',
+        expMm: '¬(A + B) = ¬A · ¬B (NOR သည် အဝင်ပြောင်းပြန် AND နှင့် တူညီသည်)။'
+      },
+      {
+        ch: 13,
+        q: 'Which formula correctly expresses the de Broglie wavelength λ of a particle of mass m and kinetic energy K?',
+        mm: 'ဒြပ်ထု m နှင့် အရွေ့စွမ်းအင် K ရှိသော အမှုန်၏ ဒီဘရွိုင်းလှိုင်းအလျား (λ) ဖော်မြူလာမှာ အဘယ်နည်း။',
+        opts: ['λ = h √(2mK)', 'λ = h / √(2mK)', 'λ = h / (2mK)', 'λ = √(2mK) / h'],
+        ans: 1,
+        exp: 'Since momentum p = √(2mK), de Broglie wavelength λ = h / p = h / √(2mK).',
+        expMm: 'p = √(2mK) ဖြစ်သဖြင့် λ = h / √(2mK) ဖြစ်သည်။'
+      },
+      {
+        ch: 13,
+        q: 'What is the SI unit of radioactive activity (decay rate A = λN)?',
+        mm: 'ရေဒီယိုသတ္တိကြွ ပြိုကွဲနှုန်း (Activity) ၏ SI ယူနစ်သည် အဘယ်နည်း။',
+        opts: ['joule (J)', 'becquerel (Bq = 1 decay s⁻¹)', 'sievert (Sv)', 'hertz-metre (Hz m)'],
+        ans: 1,
+        exp: 'The SI unit of radioactive activity is the becquerel (1 Bq = 1 nuclear disintegration per second).',
+        expMm: 'ရေဒီယိုသတ္တိကြွပြိုကွဲနှုန်း၏ SI ယူနစ်မှာ becquerel (Bq = 1 decay s⁻¹) ဖြစ်သည်။'
+      }
+    ];
+
+    // State
+    const STORAGE_BOOKMARKS = 'phy_formula_bookmarks';
+    const STORAGE_QUIZ_BEST = 'phy_formula_quiz_best';
+
+    let bookmarks = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_BOOKMARKS) || '[]');
+      if (Array.isArray(saved)) bookmarks = new Set(saved);
+    } catch (e) {}
+
+    let activeChapter = 'all';
+    let recallMode = false;
+    let revealedSet = new Set();
+    let activeConstFilter = 'all';
+    let quizAnswers = {};
+    let bestQuizScore = 0;
+    try {
+      bestQuizScore = Number(localStorage.getItem(STORAGE_QUIZ_BEST) || 0) || 0;
+    } catch (e) {}
+
+    function saveBookmarks() {
+      try { localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify([...bookmarks])); } catch (e) {}
+      document.getElementById('statBookmarks').textContent = bookmarks.size;
+      const bmChip = document.querySelector('[data-ch="bookmarked"]');
+      if (bmChip) bmChip.textContent = `★ Bookmarked (${bookmarks.size})`;
+    }
+
+    // Tabs switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Build Chapter Filter Chips
+    function buildChapterChips() {
+      const counts = {};
+      FORMULAS.forEach(f => { counts[f.ch] = (counts[f.ch] || 0) + 1; });
+      const host = document.getElementById('chapterChips');
+      let html = `<button class="chip active" data-ch="all" type="button">All (${FORMULAS.length})</button>`;
+      html += `<button class="chip bookmark-chip" data-ch="bookmarked" type="button">★ Bookmarked (${bookmarks.size})</button>`;
+      for (let c = 1; c <= 13; c++) {
+        html += `<button class="chip" data-ch="${c}" type="button">Ch ${c} (${counts[c] || 0})</button>`;
+      }
+      host.innerHTML = html;
+      host.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeChapter = chip.dataset.ch;
+          host.querySelectorAll('.chip').forEach(el => el.classList.remove('active'));
+          chip.classList.add('active');
+          renderFormulas();
+        });
+      });
+    }
+
+    function renderFormulas() {
+      const q = document.getElementById('formulaSearch').value.trim().toLowerCase();
+      const filtered = FORMULAS.filter(f => {
+        if (activeChapter === 'bookmarked' && !bookmarks.has(f.id)) return false;
+        if (activeChapter !== 'all' && activeChapter !== 'bookmarked' && String(f.ch) !== activeChapter) return false;
+        if (!q) return true;
+        const hay = `${f.id} ch${f.ch} ${CHAPTER_NAMES[f.ch]} ${f.title} ${f.expr} ${f.unit} ${f.symbols} ${f.mm} ${f.tip}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById('formulaResultText').textContent =
+        `Showing ${filtered.length} of ${FORMULAS.length} formulas` +
+        (activeChapter !== 'all' && activeChapter !== 'bookmarked' ? ` — ${CHAPTER_NAMES[activeChapter]}` : '');
+
+      const grid = document.getElementById('formulaGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><strong>No matching formulas found.</strong><br>Try clearing the search term or switching back to All chapters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(f => {
+        const isSaved = bookmarks.has(f.id);
+        const isHidden = recallMode && !revealedSet.has(f.id);
+        return `
+          <article class="f-card ${isSaved ? 'bookmarked' : ''}" data-id="${f.id}">
+            <div class="f-head">
+              <div class="f-badges">
+                <span class="ch-badge">${CHAPTER_NAMES[f.ch]}</span>
+                <span class="id-badge">${f.id}</span>
+              </div>
+              <button class="star-btn ${isSaved ? 'saved' : ''}" type="button" data-star="${f.id}" title="${isSaved ? 'Remove bookmark' : 'Bookmark formula'}" aria-label="Bookmark ${f.title}">
+                ${isSaved ? '★' : '☆'}
+              </button>
+            </div>
+            <h3 class="f-title">${f.title}</h3>
+            <div class="recall-mask ${isHidden ? 'recall-hidden' : ''}" data-reveal="${f.id}">
+              <div class="recall-secret">
+                <div class="f-expr-box">${f.expr}</div>
+                <div class="f-unit-row" style="margin-top:9px">
+                  <strong style="color:var(--muted)">SI Unit:</strong>
+                  <span class="unit-pill">${f.unit}</span>
+                </div>
+              </div>
+              <div class="recall-overlay">Tap to Reveal Formula &amp; SI Unit</div>
+            </div>
+            <div class="f-symbols">${f.symbols}</div>
+            <p class="f-mm mm" lang="my">${f.mm}</p>
+            <div class="f-tip"><b>Exam Trap Tip:</b> ${f.tip}</div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-star]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.star;
+          if (bookmarks.has(id)) bookmarks.delete(id); else bookmarks.add(id);
+          saveBookmarks();
+          renderFormulas();
+        });
+      });
+
+      grid.querySelectorAll('[data-reveal]').forEach(el => {
+        el.addEventListener('click', () => {
+          if (!recallMode) return;
+          const id = el.dataset.reveal;
+          if (revealedSet.has(id)) revealedSet.delete(id); else revealedSet.add(id);
+          renderFormulas();
+        });
+      });
+    }
+
+    document.getElementById('formulaSearch').addEventListener('input', renderFormulas);
+
+    document.getElementById('recallToggleBtn').addEventListener('click', () => {
+      recallMode = !recallMode;
+      revealedSet.clear();
+      const btn = document.getElementById('recallToggleBtn');
+      btn.textContent = `Flashcard Recall Mode: ${recallMode ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('active-toggle', recallMode);
+      document.getElementById('revealAllBtn').style.display = recallMode ? 'inline-block' : 'none';
+      document.getElementById('recallHint').style.display = recallMode ? 'inline' : 'none';
+      renderFormulas();
+    });
+
+    document.getElementById('revealAllBtn').addEventListener('click', () => {
+      FORMULAS.forEach(f => revealedSet.add(f.id));
+      renderFormulas();
+    });
+
+    // TAB 2: CONSTANTS
+    function renderConstants() {
+      const q = document.getElementById('constSearch').value.trim().toLowerCase();
+      const rows = CONSTANTS.filter(c => {
+        if (activeConstFilter !== 'all' && c.cat !== activeConstFilter) return false;
+        if (!q) return true;
+        return `${c.sym} ${c.name} ${c.val} ${c.usage}`.toLowerCase().includes(q);
+      });
+      const tbody = document.getElementById('constantsTbody');
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--muted)">No matching constants or conversions found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map((c, idx) => `
+        <tr>
+          <td style="color:var(--muted);font-weight:700">${idx + 1}</td>
+          <td><span class="const-sym">${c.sym}</span></td>
+          <td style="font-weight:700;color:var(--navy)">${c.name}</td>
+          <td class="const-val">${c.val}</td>
+          <td><span class="cat-tag ${c.cat === 'conversion' ? 'conv' : ''}">${c.cat === 'conversion' ? 'Unit Conversion' : 'Constant'}</span></td>
+          <td class="mm" lang="my" style="font-size:13.5px;color:#2e445c">${c.usage}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('constSearch').addEventListener('input', renderConstants);
+    document.querySelectorAll('#constFilterBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeConstFilter = btn.dataset.cfilter;
+        document.querySelectorAll('#constFilterBtns button').forEach(b => b.classList.remove('active-toggle'));
+        btn.classList.add('active-toggle');
+        renderConstants();
+      });
+    });
+
+    // TAB 3: QUIZ
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function updateQuizSummary() {
+      const total = QUIZ.length;
+      const answered = Object.keys(quizAnswers).length;
+      let score = 0;
+      Object.entries(quizAnswers).forEach(([idx, chosen]) => {
+        if (QUIZ[Number(idx)].ans === chosen) score++;
+      });
+      if (score > bestQuizScore) {
+        bestQuizScore = score;
+        try { localStorage.setItem(STORAGE_QUIZ_BEST, String(bestQuizScore)); } catch (e) {}
+      }
+      document.getElementById('quizScoreLive').textContent = `Score: ${score} / ${total}`;
+      document.getElementById('quizAnsweredText').textContent = `Answered: ${answered} / ${total} (${Math.round((answered / total) * 100)}%)`;
+      document.getElementById('quizProgressFill').style.width = `${(answered / total) * 100}%`;
+      document.getElementById('quizBestBanner').textContent = `Personal Best: ${bestQuizScore} / ${total}`;
+      document.getElementById('statBestQuiz').textContent = `${bestQuizScore} / ${total}`;
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById('quizList');
+      list.innerHTML = QUIZ.map((item, idx) => {
+        const chosen = quizAnswers[idx];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = isAnswered && chosen === item.ans;
+        return `
+          <article class="q-card ${isAnswered ? (isCorrect ? 'correct' : 'wrong') : ''}">
+            <div class="q-top">
+              <span class="ch-badge">${CHAPTER_NAMES[item.ch]}</span>
+              <span class="id-badge">Question ${idx + 1} / ${QUIZ.length}</span>
+            </div>
+            <p class="q-text">${idx + 1}. ${item.q}</p>
+            <p class="q-mm mm" lang="my">${item.mm}</p>
+            <div class="opt-grid">
+              ${item.opts.map((opt, oi) => {
+                let cls = '';
+                if (isAnswered) {
+                  if (oi === item.ans) cls = 'is-correct';
+                  else if (oi === chosen) cls = 'is-wrong';
+                }
+                return `
+                  <button class="opt-btn ${cls}" type="button" data-q="${idx}" data-o="${oi}" ${isAnswered ? 'disabled' : ''}>
+                    <span class="opt-letter">${LETTERS[oi]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="q-feedback ${isAnswered ? 'show ' + (isCorrect ? 'good' : 'bad') : ''}">
+              <strong>${isCorrect ? '✓ Correct!' : '✗ Incorrect — Correct answer: ' + LETTERS[item.ans] + ' (' + item.opts[item.ans] + ')'}</strong><br>
+              ${item.exp}<br>
+              <span class="mm" lang="my">${item.expMm}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qi = Number(btn.dataset.q);
+          const oi = Number(btn.dataset.o);
+          if (quizAnswers[qi] !== undefined) return;
+          quizAnswers[qi] = oi;
+          renderQuiz();
+          updateQuizSummary();
+        });
+      });
+    }
+
+    document.getElementById('quizResetBtn').addEventListener('click', () => {
+      quizAnswers = {};
+      renderQuiz();
+      updateQuizSummary();
+    });
+
+    // Initial render
+    document.getElementById('statFormulas').textContent = FORMULAS.length;
+    document.getElementById('tabFormulaCount').textContent = FORMULAS.length;
+    document.getElementById('statConstants').textContent = CONSTANTS.length;
+    saveBookmarks();
+    buildChapterChips();
+    renderFormulas();
+    renderConstants();
+    renderQuiz();
+    updateQuizSummary();
+  </script>
+</body>
+</html>

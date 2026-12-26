@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း — ဒွါဒသမတန်း မြန်မာစာ</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="သင်ခန်းစာ လမ်းညွှန်">
+    <a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="nav-pair"><a href="Myanmar_Prose07.html">← စကားပြေ (၇) အဖြူနှင့်အနက်</a><a href="Myanmar_Poem01.html">ကဗျာ (၁) ပေါ်နွေလလျှင် →</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">အပိုင်း (၂) · အခန်း (၁) · မြန်မာစကားပြေရွေးချယ်ချက် (၈)</div>
+    <h1>စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း</h1>
+    <div class="hero-meta">
+      <span>စာရေးသူ/စာဆို — ဒေါက်တာကျော်စိန် (သင့်ဘဝအတွက်တာ အသုံးချစိတ်ပညာ စာအုပ်မှ)</span>
+      <span>ခေတ်/အမျိုးအစား — မျက်မှောက်ခေတ် (၂၀–၂၁ ရာစု) (ဆောင်းပါး)</span>
+      <span>သင်ရိုးစာမျက်နှာ — ၆၂–၇၂</span>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="အပိုင်းအလိုက် သွားရန်">
+    <a href="#overview">အနှစ်ချုပ်</a>
+    <a href="#vocab">ခက်ဆစ်</a>
+    <a href="#appreciation">စာပေအနုပညာ</a>
+    <a href="#qa">မေးခွန်းနှင့်အဖြေ</a>
+    <a href="#quiz-sec">လေ့ကျင့်ခန်း Quiz</a>
+    <a href="#scans">မူရင်းစာမျက်နှာ</a>
+  </nav>
+
+  <section id="overview" class="card">
+    <h2>သင်ခန်းစာ အနှစ်ချုပ်နှင့် အဓိကအချက်များ</h2>
+    <p>‘စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း’ ဆောင်းပါးသည် စိတ်ပညာပါမောက္ခ၊ ရန်ကုန်တက္ကသိုလ် ပါမောက္ခချုပ်နှင့် ပညာရေးဝန်ကြီးအဖြစ် ထမ်းဆောင်ခဲ့သူ ဒေါက်တာကျော်စိန်၏ ‘သင့်ဘဝအတွက်တာ အသုံးချစိတ်ပညာ’ စာအုပ်မှ ကောက်နုတ်ထားသော စကားပြေတစ်ပုဒ် ဖြစ်သည်။</p><p>ဤဆောင်းပါးတွင် ဘဝအောင်မြင်မှုရရှိရန်အတွက် စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်မှု (Emotional Maturity) မည်မျှအရေးကြီးကြောင်း စိတ်ပညာရှုထောင့်မှ စနစ်တကျ ရှင်းလင်းထားသည်။ စိတ်ဓာတ်ရင့်ကျက်သူသည် အောင်မြင်သောဘဝဆိုသည်မှာ ကြိုးကြိုးစားစား လုပ်ဆောင်ခြင်းနှင့် ယင်းအလုပ်တို့ အစစ်အမှန်ပြီးထမြောက် အောင်မြင်ခြင်းဖြစ်ကြောင်း လက်ခံကျင့်သုံးသည်။</p><p>ထို့ပြင် ‘ကိုယ့်ကိုယ်ကိုယ် ထိန်းသိမ်းချုပ်တည်းခြင်း’ ကဏ္ဍတွင် စိတ်လိုက်မာန်ပါ တစ်ဇွတ်ထိုး မပြုမူဘဲ ‘နှိုင်းနှိုင်းချိန်ချိန် သုခမိန်’ ဟူသော စကားနှင့်အညီ စဉ်းစားဆင်ခြင်ပြုမူပုံ၊ လိုတိုင်းမရသည့်အခါ သည်းခံနိုင်စွမ်းရှိပုံ၊ တာဝန်သိတတ်၍ မိမိကိုယ်ကို အားကိုးတတ်ပုံ၊ ပရဟိတစိတ်မွေးမြူ၍ လောကဓံအခက်အခဲများကို တည်ကြည်စွာ ရင်ဆိုင်နိုင်ပုံတို့ကို စိတ်ဓာတ်ရင့်ကျက်သူနှင့် မရင့်ကျက်သူ နှိုင်းယှဉ်ကာ တင်ပြထားသည်။</p>
+    <div class="keypoints">
+      <h3>သင်ခန်းစာဆိုလိုရင်း (စာမေးပွဲအတွက် မဖြစ်မနေ မှတ်သားရန်)</h3>
+      <ul><li>စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခိုင်မာသူဖြစ်ရန် ကိုယ့်ကိုယ်ကိုယ် ထိန်းသိမ်းချုပ်တည်းနိုင်စွမ်း ရှိရမည်။</li><li>ဘဝတွင် စစ်မှန်သောခံယူမှုများ ရှိစေပြီး စိတ်လိုက်မာန်ပါ တစ်ဇွတ်ထိုးမပြုမူဘဲ ဆင်ခြင်တုံတရားဖြင့် ဆောင်ရွက်ရမည်။</li><li>ပရဟိတစိတ် မွေးမြူတတ်စေရန်နှင့် ဘဝတွင် အခက်အခဲလောကဓံများ ကြုံတွေ့လာပါက တည်ကြည်စွာ ရင်ဆိုင်နိုင်စွမ်း ရှိရမည်။</li><li>တာဝန်သိခြင်း၊ တာဝန်ယူတတ်ခြင်းတို့ကို သိရှိပြီး မိမိကိုယ်ကို အားကိုးတတ်ရမည်။</li><li>ဘဝတွင် အောင်မြင်မှုရရှိရန်နှင့် စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်မှုရှိရန် အစဉ်လေ့ကျင့်ပျိုးထောင်ရန် လိုအပ်သည်။</li></ul>
+    </div>
+  </section>
+
+  <section id="vocab" class="card">
+    <h2>ခက်ဆစ်အဖွင့်နှင့် အဓိကဝေါဟာရများ</h2>
+    <div class="vocab-controls">
+      <input id="vocabSearch" type="search" placeholder="ခက်ဆစ် သို့မဟုတ် အဓိပ္ပာယ် ရှာဖွေရန်..." aria-label="ခက်ဆစ်ရှာဖွေရန်">
+      <button type="button" class="btn btn-outline" id="toggleFlash">အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်</button>
+    </div>
+    <div id="vocabGrid" class="vocab-grid"></div>
+  </section>
+
+  <section id="appreciation" class="card">
+    <h2>စိတ်ဓာတ်ရင့်ကျက်သူနှင့် မရင့်ကျက်သူ နှိုင်းယှဉ်ချက်</h2>
+    <div class="appreciation-box"><h3>၁။ ကိုယ့်ကိုယ်ကိုယ် ထိန်းသိမ်းချုပ်တည်းခြင်း (‘နှိုင်းနှိုင်းချိန်ချိန် သုခမိန်’)</h3><div class="poem-quote">“စိတ်ဓာတ်ရင့်ကျက်သူတို့ကား တစ်စုံတစ်ခု မပြုလုပ်မီ ခေတ္တဆိုင်းငံ့၍ စဉ်းစားဆင်ခြင်ပြီးမှ ပြုမူ၏။ ‘နှိုင်းနှိုင်းချိန်ချိန် သုခမိန်’ ဟူသော စကားသည် အချည်းနှီးမဟုတ်။ စိတ်လိုက်မာန်ပါ မပြုမိစေရန် နှိုင်းဆချင့်ချိန်ဖို့ သတိပေးသောစကားတည်း။”</div><p>စိတ်လိုက်မာန်ပါ ပြုမူခြင်း (ဒေါသကြောင့် ရိုက်ပုတ်ဆဲဆိုခြင်း၊ ကြောက်ရွံ့၍ ထွက်ပြေးခြင်း၊ အော်ဟစ်ငိုကြွေးခြင်း) သည် ပြုလုပ်သူအတွက်ရော ခံရသူအတွက်ပါ မကောင်းဘဲ နောင်တသာ ရစေသည်။</p></div><div class="appreciation-box"><h3>၂။ ရင့်ကျက်သူနှင့် မရင့်ကျက်သူ ကွာခြားချက်</h3><p>စိတ်ဓာတ်မရင့်ကျက်သူ (ပျော့ညံ့သူ) — ပင်ပန်းစွာ အလုပ်မလုပ်လို၊ ဆူပူကြိမ်းမောင်းအပြစ်တင်ခံရမှုကို မခံလို၊ အနစ်နာမခံဘဲ အသာစံလိုသည်၊ လိုတာမရလျှင် စိတ်ဆိုးစိတ်ကောက် ခေါင်းမာပြီး တစ်ဇွတ်ထိုး စိတ်လွတ်လက်လွတ် လုပ်ကိုင်တတ်သည်။</p><p>စိတ်ဓာတ်ရင့်ကျက်သူ — ကြိုးစားအားထုတ်မှုဖြင့် အောင်မြင်မှုကို ရှာဖွေသည်၊ လိုတာမပြည့်သည့်အခါ ဣန္ဒြေမပျက် သည်းခံတည်ကြည်စွာ ရင်ဆိုင်နိုင်သည်၊ မိမိတာဝန်ကို သိရှိယူတတ်ပြီး ပရဟိတစိတ်နှင့် ကိုယ်ချင်းစာစိတ် ရှိသည်။</p></div>
+  </section>
+
+  <section id="qa" class="card">
+    <h2>စာမေးပွဲပုံစံ မေးခွန်းနှင့် နမူနာအဖြေများ</h2>
+    <div style="margin-bottom:10px;">
+      <button type="button" class="btn btn-outline" id="toggleAllQa">နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်</button>
+    </div>
+    <div id="qaList"><details class="qa-item"><summary>1။ စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်သူနှင့် မရင့်ကျက်သူတို့၏ ခံယူချက်ကွာခြားပုံကို ဖော်ပြပါ။</summary><div class="qa-ans">စိတ်ဓာတ်မရင့်ကျက်သူ (ပျော့ညံ့သူ) သည် ပင်ပန်းစွာ အလုပ်မလုပ်လိုဘဲ အချောင်အသာစံလိုသည်၊ ဝေဖန်ပြစ်တင်ခံရမှုကို မခံလိုဘဲ လိုချင်သည်မရလျှင် စိတ်ကောက်ရန်လိုတတ်ပြီး စိတ်လွတ်လက်လွတ် မိုက်ရူးရဲဆန်တတ်သည်။ စိတ်ဓာတ်ရင့်ကျက်သူမူကား အောင်မြင်သောဘဝသည် ကြိုးစားလုပ်ဆောင်ခြင်းမှသာ ရရှိကြောင်း ခံယူသည်၊ လိုတာမပြည့်လျှင် ဣန္ဒြေမပျက် သည်းခံတည်ကြည်စွာ ရင်ဆိုင်နိုင်ပြီး တစ်စုံတစ်ခုမပြုမီ စဉ်းစားဆင်ခြင်၍ တာဝန်ယူတတ်သည်။</div></details><details class="qa-item"><summary>2။ စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်သူတို့ ထားရှိအပ်သော စိတ်ထားများကို ထုတ်ဖော်တင်ပြပါ။</summary><div class="qa-ans">(၁) ကိုယ့်ကိုယ်ကိုယ် ထိန်းသိမ်းချုပ်တည်းနိုင်၍ စိတ်လိုက်မာန်ပါ မပြုမူဘဲ ဆင်ခြင်တုံတရားဖြင့် ဆောင်ရွက်သောစိတ်ထား၊ (၂) လိုတာမပြည့်သည့်အခါ သည်းခံနိုင်စွမ်းနှင့် လောကဓံအခက်အခဲကို တည်ကြည်စွာ ရင်ဆိုင်နိုင်သောစိတ်ထား၊ (၃) တာဝန်သိခြင်း၊ တာဝန်ယူခြင်းနှင့် မိမိကိုယ်ကို အားကိုးသောစိတ်ထား၊ (၄) အတ္တကိုလျှော့၍ ပရဟိတစိတ်နှင့် သူတစ်ပါးအပေါ် စာနာနားလည်သော စိတ်ထားတို့ ဖြစ်သည်။</div></details><details class="qa-item"><summary>3။ ‘နှိုင်းနှိုင်းချိန်ချိန် သုခမိန်’ ဟူသော စကား၏ ဆိုလိုရင်းကို ဆောင်းပါးနှင့်ဆက်စပ်၍ ရှင်းပြပါ။</summary><div class="qa-ans">စိတ်လိုက်မာန်ပါ တစ်ဇွတ်ထိုး ပြုမူမိပါက မိမိအတွက်ရော တစ်ပါးသူအတွက်ပါ ဆိုးကျိုးဖြစ်စေပြီး အချိန်နှောင်းမှ နောင်တရတတ်သည်။ ထို့ကြောင့် ပညာရှိသူ (သုခမိန်) နှင့် စိတ်ဓာတ်ရင့်ကျက်သူတို့သည် တစ်စုံတစ်ခုမပြုမီ ခေတ္တဆိုင်းငံ့၍ နှိုင်းဆချင့်ချိန် စဉ်းစားဆင်ခြင်ပြီးမှသာ ပြုမူဆောင်ရွက်သင့်ကြောင်း သတိပေးထားသော စကားဖြစ်သည်။</div></details><details class="qa-item"><summary>4။ ‘စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း’ စကားပြေကို လေ့လာခြင်းဖြင့် မည်သည့်အသိအမြင်များ ရရှိသနည်း။</summary><div class="qa-ans">အသက်အရွယ်ကြီးရင့်ရုံမျှဖြင့် စိတ်ဓာတ်ရင့်ကျက်သည်ဟု မဆိုနိုင်ဘဲ ကိုယ်ကာယဖွံ့ဖြိုးသကဲ့သို့ စိတ်ပိုင်းဆိုင်ရာကိုလည်း လေ့ကျင့်ပျိုးထောင်ရမည်ဖြစ်ကြောင်း သိရှိရသည်။ ဘဝအောင်မြင်ပျော်ရွှင်ရန် ကိုယ့်ကိုယ်ကိုယ် ထိန်းချုပ်ခြင်း၊ သည်းခံခြင်း၊ တာဝန်ယူခြင်းနှင့် ပရဟိတစိတ်ထားရှိခြင်းတို့ မရှိမဖြစ်လိုအပ်ကြောင်း အသိအမြင်ရရှိသည်။</div></details></div>
+  </section>
+
+  <section id="quiz-sec" class="card">
+    <h2>အလိုအလျောက် အမှတ်ပေး လေ့ကျင့်ခန်း (Interactive Quiz)</h2>
+    <div class="quiz-header">
+      <span class="score-pill" id="quizScore">ရမှတ် — ၀ / 6</span>
+      <button type="button" class="btn btn-outline" id="quizReset">ပြန်လည်ဖြေဆိုရန်</button>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <section id="scans">
+    <details class="scan-details">
+      <summary>မူရင်းသင်ရိုးစာမျက်နှာများ ကြည့်ရန် (သင်ရိုးစာမျက်နှာ ၆၂–၇၂ · စာမျက်နှာ 11 မျက်နှာ)</summary>
+      <div class="scan-list"><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 70</figcaption><img loading="lazy" src="../Centers/qa_pages/70.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 70"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 71</figcaption><img loading="lazy" src="../Centers/qa_pages/71.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 71"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 72</figcaption><img loading="lazy" src="../Centers/qa_pages/72.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 72"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 73</figcaption><img loading="lazy" src="../Centers/qa_pages/73.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 73"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 74</figcaption><img loading="lazy" src="../Centers/qa_pages/74.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 74"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 75</figcaption><img loading="lazy" src="../Centers/qa_pages/75.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 75"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 76</figcaption><img loading="lazy" src="../Centers/qa_pages/76.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 76"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 77</figcaption><img loading="lazy" src="../Centers/qa_pages/77.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 77"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 78</figcaption><img loading="lazy" src="../Centers/qa_pages/78.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 78"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 79</figcaption><img loading="lazy" src="../Centers/qa_pages/79.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 79"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 80</figcaption><img loading="lazy" src="../Centers/qa_pages/80.jpg" alt="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း စာမျက်နှာ 80"></figure></div>
+    </details>
+  </section>
+</div>
+
+<script>
+const VOCAB = [["ဘဝတိုက်ပွဲ", "ဘဝအတွက် ရင်ဆိုင်ဖြေရှင်းလုပ်ဆောင်ရမည့် အရေးကိစ္စ။"], ["ခပ်ရေးရေး", "မထင်မရှား။"], ["သက်သောင့်သက်သာ", "မပင်မပန်း။"], ["အဆောတလျင်", "အလျင်အမြန်။"], ["မြီးကောင်ပေါက်အရွယ်", "ဆယ်ကျော်သက်အရွယ်၊ အသက်ဆယ်နှစ်ကျော်အရွယ်။"], ["ဇာတာသက်", "မွေးဖွားသည်မှ နောက်ဆုံးရောက်ရှိနေသည့် အချိန်ထိကာလ။"], ["တထစ်ချ", "ပုံသေ၊ တရားသေ၊ စွဲမြဲစွာ။"], ["ဇယားဆွဲ", "သေသေချာချာသတ်မှတ်စီစဉ်သည်။"], ["အောက်ခြေမလွတ်", "ဖြစ်သင့်ဖြစ်ထိုက်သော အခြေအနေနှင့် ကင်းကွာမှုမရှိ။"], ["အကုသိုလ်", "မကောင်းမှု။"], ["မရှေးမနှောင်း", "အချိန်ကွာဟလွန်းခြင်းမရှိဘဲ။"], ["နမော်နမဲ့", "ဂရုမစိုက်၊ ပေါ့တီးပေါ့ဆ။"], ["အတ္တ", "ငါဟုစွဲလမ်းရာ ခန္ဓာကိုယ်။ ဝိညာဉ်၊ လိပ်ပြာဟု အချို့ စွဲလမ်းမှတ်ထင်ထားသောအရာ။"], ["ကြီးကောင်ဝင်စ", "အရွယ်ရောက်စ၊ လူကြီးဖြစ်စ။"], ["စာနာစိတ်", "ထောက်ထားနှိုင်းယှဉ်သောစိတ်။"], ["မုဒိတာစိတ်", "ဝမ်းမြောက်သောစိတ်။"], ["တရှူးထိုး", "မစဉ်းမစား စိတ်လိုက်မာန်ပါ။"], ["လိုဘမပြည့်", "လိုအင်ဆန္ဒမပြည့်စုံ။"], ["ဣန္ဒြေ", "စောင့်စည်းခြင်း၊ ကြည့်ရှုပုံ၊ နားထောင်ပုံစသည့် ကိုယ်အမူအရာကို စောင့်စည်းခြင်း။"], ["တစ်ဇွတ်ထိုး", "ဇွတ်တရွတ်၊ အတင်းအဓမ္မ။"], ["သာဓက", "သက်သေ၊ အထောက်အထား။"], ["အချည်းနှီး", "အကျိုးမဲ့။"], ["မိုက်ရူးရဲ", "ရူးတူးတူး မိုက်မဲစွာရဲရင့်မှု။"], ["ဆင်ခြေတက်ခြင်း", "အထွန့်တက်ခြင်း၊ စောဒကတက်ခြင်း။"], ["သင်္ဂဟ", "အပေါင်းအသင်း၊ မိတ်ဆွေ။"], ["လောကဓံ", "အဆိုးအကောင်းအပြောင်းအလဲရှိသောတရား။"], ["သက်တမ်း", "သက်ရှိ၏ အရှည်ဆုံးတည်ရှိနိုင်သော ကာလအပိုင်းအခြား။"], ["သရဖူ", "ရှင်ဘုရင်စသော မြင့်မြတ်သူတို့ဆောင်းသည့် ဦးခေါင်းတန်ဆာ။"], ["ဝါသနာ", "စွဲမြဲနေသောအလေ့အကျင့်။"], ["နိယာမ", "သဘာဝဖြစ်ရိုးဖြစ်စဉ်။ ဖြစ်မြဲသဘော။"], ["ခြောက်ပြစ်ကင်း", "အပြစ်လုံးဝကင်းသောအဖြစ်။ (ခြောက်ပြစ်ကင်းသဲလဲစင်)"], ["ကိန်းအောင်း", "အတွင်း၌တည်ရှိနေသည်။"], ["ပရဟိတ", "သူတစ်ပါးအကျိုး။"], ["ဆောင်ပုဒ်", "တိုတိုဖွဲ့သီထားသည့် မှတ်သားဖွယ်စာပိုဒ်။"], ["ပဲ့ပြင်မှု", "ဆုံးမသွန်သင်သည်။ (ပဲ့ပြင်)"], ["လူညွန့်တုံး", "ကြီးပွားတိုးတက်မှုများ လုံးဝဆုံးရှုံးပျက်ပြားသည်။"], ["ဒွိဟ", "စိတ်နှစ်ခွဖြစ်ခြင်း။ ယုံမှားသံသယဖြစ်ခြင်း။"]];
+const QUIZ = [{"q": "‘စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း’ ဆောင်းပါးကို မည်သူရေးသားခဲ့သနည်း။", "opts": ["မောင်ခင်မင် (ဓနုဖြူ)", "ဒေါက်တာကျော်စိန်", "ပီမိုးနင်း", "ဒဂုန်ဦးစန်းငွေ"], "ans": 1, "exp": "ဒေါက်တာကျော်စိန်၏ ‘သင့်ဘဝအတွက်တာ အသုံးချစိတ်ပညာ’ စာအုပ်မှ ကောက်နုတ်ထားခြင်း ဖြစ်သည်။"}, {"q": "စိတ်လိုက်မာန်ပါ မပြုမိစေရန် သတိပေးသော ဆောင်းပါးပါ စကားမှာ အဘယ်နည်း။", "opts": ["တန်လျှင်ဆေး လွန်လျှင်ဘေး", "နှိုင်းနှိုင်းချိန်ချိန် သုခမိန်", "အလုပ်လုပ်ခြင်းသည် အကောင်းဆုံးဆေး", "မိုးခါးရေသောက်"], "ans": 1, "exp": "‘နှိုင်းနှိုင်းချိန်ချိန် သုခမိန်’ ဟူသောစကားဖြင့် စိတ်လိုက်မာန်ပါ မပြုမိစေရန် သတိပေးထားသည်။"}, {"q": "‘ဒွိဟ’ ဟူသော ခက်ဆစ်၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["သူတစ်ပါးအကျိုး", "စိတ်နှစ်ခွဖြစ်ခြင်း။ ယုံမှားသံသယဖြစ်ခြင်း။", "အပေါင်းအသင်း", "သဘာဝဖြစ်ရိုးဖြစ်စဉ်"], "ans": 1, "exp": "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘ဒွိဟ’ : စိတ်နှစ်ခွဖြစ်ခြင်း။ ယုံမှားသံသယဖြစ်ခြင်း။"}, {"q": "‘နိယာမ’ ၏ ခက်ဆစ်အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["ဆုံးမသွန်သင်သည်", "သဘာဝဖြစ်ရိုးဖြစ်စဉ်။ ဖြစ်မြဲသဘော။", "အပြစ်လုံးဝကင်းသောအဖြစ်", "စွဲမြဲနေသော အလေ့အကျင့်"], "ans": 1, "exp": "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘နိယာမ’ : သဘာဝဖြစ်ရိုးဖြစ်စဉ်။ ဖြစ်မြဲသဘော။"}, {"q": "‘ပရဟိတ’ ဟူသည် အဘယ်နည်း။", "opts": ["မိမိအကျိုး", "သူတစ်ပါးအကျိုး", "အကျိုးမဲ့", "အတွန့်တက်ခြင်း"], "ans": 1, "exp": "ပရဟိတဆိုသည်မှာ သူတစ်ပါးအကျိုး ဖြစ်သည်။"}, {"q": "‘သင်္ဂဟ’ ၏ ခက်ဆစ်အဓိပ္ပာယ်မှာ အဘယ်နည်း။", "opts": ["အပေါင်းအသင်း၊ မိတ်ဆွေ။", "သက်သေအထောက်အထား", "ဦးခေါင်းတန်ဆာ", "မှတ်သားဖွယ်စာပိုဒ်"], "ans": 0, "exp": "ကျောင်းသုံးစာအုပ် ခက်ဆစ်အဖွင့် — ‘သင်္ဂဟ’ : အပေါင်းအသင်း၊ မိတ်ဆွေ။"}];
+const STORE_KEY = "g12_mya_quiz_Myanmar_Prose08.html";
+
+const vocabGrid = document.getElementById('vocabGrid');
+const vocabSearch = document.getElementById('vocabSearch');
+const toggleFlash = document.getElementById('toggleFlash');
+let flashMode = false;
+
+function renderVocab() {
+  const q = vocabSearch.value.trim();
+  vocabGrid.replaceChildren();
+  vocabGrid.className = 'vocab-grid' + (flashMode ? ' flash-mode' : '');
+  const filtered = VOCAB.filter(([w, m]) => !q || w.includes(q) || m.includes(q));
+  if (!filtered.length) {
+    const p = document.createElement('p');
+    p.textContent = 'ရှာဖွေသော ခက်ဆစ် မတွေ့ပါ။';
+    vocabGrid.append(p);
+    return;
+  }
+  filtered.forEach(([w, m]) => {
+    const item = document.createElement('div');
+    item.className = 'vocab-item';
+    item.title = flashMode ? 'နှိပ်၍ အဓိပ္ပာယ်ကြည့်ရန်' : '';
+    const wd = document.createElement('div');
+    wd.className = 'vocab-word';
+    wd.textContent = w;
+    const mn = document.createElement('div');
+    mn.className = 'vocab-meaning';
+    mn.textContent = m;
+    item.append(wd, mn);
+    item.onclick = () => { if (flashMode) item.classList.toggle('revealed'); };
+    vocabGrid.append(item);
+  });
+}
+
+vocabSearch.addEventListener('input', renderVocab);
+toggleFlash.addEventListener('click', () => {
+  flashMode = !flashMode;
+  toggleFlash.textContent = flashMode ? 'အဓိပ္ပာယ်အားလုံး ပြန်ပြမည်' : 'အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်';
+  renderVocab();
+});
+
+const toggleAllQa = document.getElementById('toggleAllQa');
+let qaExpanded = false;
+toggleAllQa.addEventListener('click', () => {
+  qaExpanded = !qaExpanded;
+  document.querySelectorAll('#qaList details').forEach(d => { d.open = qaExpanded; });
+  toggleAllQa.textContent = qaExpanded ? 'နမူနာအဖြေအားလုံး ပိတ်ရန်' : 'နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်';
+});
+
+let answers = Array(QUIZ.length).fill(-1);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (Array.isArray(saved) && saved.length === QUIZ.length) answers = saved;
+} catch (e) {}
+
+function saveAnswers() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  box.replaceChildren();
+  let right = 0;
+  let done = 0;
+  QUIZ.forEach((item, idx) => {
+    const chosen = answers[idx];
+    if (chosen >= 0) {
+      done++;
+      if (chosen === item.ans) right++;
+    }
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (idx + 1) + '။ ' + item.q;
+    blk.append(title);
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-opt';
+      btn.textContent = optText;
+      if (chosen >= 0) {
+        btn.disabled = true;
+        if (oIdx === chosen && oIdx === item.ans) btn.classList.add('selected-good');
+        else if (oIdx === chosen && oIdx !== item.ans) btn.classList.add('selected-bad');
+        else if (oIdx === item.ans) btn.classList.add('reveal-good');
+      }
+      btn.onclick = () => {
+        answers[idx] = oIdx;
+        saveAnswers();
+        renderQuiz();
+      };
+      opts.append(btn);
+    });
+    blk.append(opts);
+    if (chosen >= 0) {
+      const fb = document.createElement('div');
+      const ok = chosen === item.ans;
+      fb.className = 'q-fb ' + (ok ? 'good' : 'bad');
+      fb.textContent = (ok ? '✓ မှန်ကန်ပါသည်။ ' : '✕ မှားယွင်းပါသည်။ ') + item.exp;
+      blk.append(fb);
+    }
+    box.append(blk);
+  });
+  document.getElementById('quizScore').textContent = 'ရမှတ် — ' + right + ' / ' + QUIZ.length + ' (ဖြေဆိုပြီး ' + done + '/' + QUIZ.length + ')';
+}
+
+document.getElementById('quizReset').addEventListener('click', () => {
+  answers = Array(QUIZ.length).fill(-1);
+  saveAnswers();
+  renderQuiz();
+});
+
+renderVocab();
+renderQuiz();
+</script>
+</body>
+</html>

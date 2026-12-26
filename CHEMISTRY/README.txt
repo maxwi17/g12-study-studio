@@ -1,0 +1,2 @@
+MYANMAR GRADE 12 CHEMISTRY — PILOT BUILD
+Extract ZIP. Copy CHEMISTRY folder into your Vite project public folder (public/CHEMISTRY/index.html). Start npm run dev. Open /CHEMISTRY/index.html on your local Vite URL. Enable Chemistry in App.jsx and route its click to window.location.href = "/CHEMISTRY/index.html". Preserve Physics and English. No backend or paid API required. See QA_Report.txt and Curriculum_Coverage_Checklist.txt. This is a pilot, not a teacher-certified complete textbook replacement.

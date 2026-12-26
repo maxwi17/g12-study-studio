@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G12 English Writing Center — Sections VIII & IX (25 Marks)</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.68 system-ui,-apple-system,sans-serif;background:#eef3f8;color:#172b42;margin:0}
+main{max-width:980px;margin:auto;padding:16px}
+header,section{background:white;border-radius:14px;padding:22px;margin:12px 0;border:1px solid #dce5ef}
+header{background:linear-gradient(135deg,#143a63,#1b5284);color:white;border:0}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0 0 14px;opacity:.92}
+.nav-row{display:flex;flex-wrap:wrap;gap:6px}
+button,select,textarea{font:inherit;border:1px solid #9caec2;border-radius:8px;padding:9px 13px}
+button{background:#174d78;color:white;margin:2px;cursor:pointer;font-weight:600;transition:background .15s}
+button:hover{background:#0f3757}
+header button{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35)}
+header button:hover,header button.active{background:white;color:#143a63;border-color:white}
+textarea{width:100%;min-height:240px;line-height:1.65;margin-top:6px}
+pre.model-text{white-space:pre-wrap;font:15.5px/1.75 Georgia,serif;background:#f8fafc;border:1px solid #d9e3ee;border-radius:10px;padding:18px;margin:10px 0;color:#152538}
+label{display:block;margin:10px 0}
+select{max-width:100%;background:white}
+small{color:#526477}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;margin-right:6px;margin-bottom:4px}
+.b-formal{background:#e0ecff;color:#134280}
+.b-informal{background:#e2f6ec;color:#12603d}
+.b-essay{background:#f3e8ff;color:#5b21b6}
+.b-marks{background:#fef3c7;color:#92400e}
+.rules-banner{background:#f7fbff;border-left:5px solid #174d78;padding:16px 18px;border-radius:10px;margin:10px 0}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:12px 0}
+.card{background:#f8fafc;border:1px solid #dbe5f0;border-radius:10px;padding:15px}
+.card h3,.card h4{margin-top:0;color:#143a63}
+.warn-box{background:#fff5f5;border:1px solid #fecaca;border-left:5px solid #dc2626;border-radius:10px;padding:14px 16px;margin:12px 0}
+.tip-mm{background:#eef7f1;border-left:4px solid #15803d;padding:12px 15px;border-radius:8px;margin:10px 0;color:#19422a}
+.outline-box{background:#f5f3ff;border-left:4px solid #6d28d9;padding:12px 15px;border-radius:8px;margin:10px 0}
+.vocab-wrap{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vocab-chip{background:#e6f0fa;color:#163d66;padding:4px 10px;border-radius:999px;font-size:13.5px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid #d5e0eb;padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#174d78;color:white}
+tr:nth-child(even) td{background:#f8fafc}
+.scroll{overflow-x:auto}
+.wc-bar{font-weight:700;padding:8px 12px;border-radius:8px;background:#f1f5f9;display:inline-block;margin:6px 0}
+.wc-ok{background:#dcfce7;color:#166534}
+.wc-over{background:#fee2e2;color:#b91c1c;border:1px solid #f87171}
+.filter-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
+.filter-btn{background:#e6eef7;color:#173e67;border:1px solid #c3d4e6;font-size:14px;padding:6px 12px}
+.filter-btn.active{background:#174d78;color:white;border-color:#174d78}
+details{background:#f8fafc;border:1px solid #d8e2ed;border-radius:10px;padding:12px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:#143a63}
+.rubric-box{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 16px;margin:12px 0}
+.rubric-box label{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px dashed #e5d599;padding-bottom:6px}
+.mm{color:#334e68;font-size:15px}
+.layout-demo{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:white;border:1px dashed #94a3b8;padding:12px;border-radius:8px;white-space:pre-wrap;line-height:1.55}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../../brand/think-theme.css"><script src="../../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<main>
+<header>
+  <h1>Grade 12 English · Writing Center</h1>
+  <p>Sections VIII &amp; IX = 25 Marks (25% of the National Exam) · စာရေးနည်း လေ့လာခြင်းနှင့် လေ့ကျင့်ခြင်း</p>
+  <div class="nav-row" id="navRow">
+    <button data-m="rules" onclick="render('rules')">Exam Rules &amp; Marking Guide</button>
+    <button data-m="learn" onclick="render('learn')">Model Library (12 Letters · 14 Essays)</button>
+    <button data-m="foundation" onclick="render('foundation')">Foundation Practice</button>
+    <button data-m="mastery" onclick="render('mastery')">Mastery Practice</button>
+    <button data-m="distinction" onclick="render('distinction')">Distinction Practice</button>
+    <button data-m="exam" onclick="exam()">Exam Simulation (25 Marks)</button>
+    <button data-m="library" onclick="render('library')">Textbook Skills</button>
+  </div>
+</header>
+
+<section id="quickGuide">
+  <details open>
+    <summary>Myanmar Matriculation Writing Rules &amp; Marking Guide (Sections VIII &amp; IX · 25 Marks) — Click to expand/collapse</summary>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="card">
+        <h3>Section VIII · Letter Writing (10 Marks · Max 300 Words)</h3>
+        <p><strong>Formal Letter Layout (တရားဝင်စာ):</strong></p>
+        <div class="layout-demo">                        [Sender's Address — top-right]
+                        [Date: 12th January, 2026]
+[Receiver's Title &amp; Address — top-left]
+
+Dear Sir / Madam,     (→ close with: Yours faithfully,)
+OR Dear U/Daw Name,   (→ close with: Yours sincerely,)
+
+Subject: [Short, clear subject line]
+
+[Para 1: Purpose of writing]
+[Para 2: Key details / facts / reasons]
+[Para 3: Polite request / action expected]
+
+                        Yours faithfully, / Yours sincerely,
+                        [Signature / Full Name]</div>
+        <p style="margin-top:10px"><strong>Informal Letter Layout (ရင်းနှီးသူထံစာ):</strong></p>
+        <div class="layout-demo">                        [Sender's Address — top-right]
+                        [Date: 12th January, 2026]
+Dear [First Name],
+
+[Warm opening → main message/advice → friendly closing]
+
+                        Yours lovingly, / Your loving friend,
+                        [First Name only]</div>
+      </div>
+
+      <div class="card">
+        <h3>Section IX · Essay Writing (15 Marks · Max 500 Words)</h3>
+        <ul>
+          <li><strong>Introduction (1 para):</strong> Engaging <em>Hook</em> + brief background + clear <em>Thesis Statement</em> answering the prompt directly.</li>
+          <li><strong>Body Paragraphs (2–3 paras):</strong> Each paragraph begins with a clear <em>Topic Sentence</em>, followed by reasons, concrete examples, and logical connectors.</li>
+          <li><strong>Conclusion (1 para):</strong> Signal closing (<em>In conclusion, To sum up</em>), restate your thesis in fresh words, and end with a memorable insight or recommendation.</li>
+        </ul>
+        <div class="warn-box">
+          <strong>Common Mark-Losing Mistakes (အမှတ်လျော့စေသော အမှားများ):</strong>
+          <ul style="margin:6px 0 0;padding-left:18px">
+            <li>Exceeding <strong>300 words</strong> in Section VIII Letter (strict DME limit! Aim for 200–280 words).</li>
+            <li>Mixing <code>Dear Sir/Madam,</code> with <code>Yours sincerely,</code> (always match <em>Sir/Madam → faithfully</em>; <em>Named person → sincerely</em>).</li>
+            <li>Writing your name above the top-right address, omitting the Date, or omitting the <strong>Subject line</strong> in Formal Letters.</li>
+            <li>Using contractions (<code>don't, can't, won't</code>) or casual slang in a Formal Letter.</li>
+            <li>Writing one giant block of text without clear paragraphing or introducing brand-new arguments in the conclusion.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Connector Category</th><th>High-Scoring Connectors</th><th>မြန်မာအဓိပ္ပာယ်နှင့် အသုံးပြုပုံ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Addition (ထပ်လောင်းဖော်ပြရန်)</strong></td><td>Furthermore, Moreover, In addition, Besides, Not only ... but also</td><td>ထို့အပြင် / ပို၍ဆိုရသော် — အကြောင်းပြချက်အသစ် ထပ်ပေါင်းရာတွင် သုံးပါ။</td></tr>
+          <tr><td><strong>Contrast (ဆန့်ကျင်ဘက်ပြရန်)</strong></td><td>Nevertheless, However, On the other hand, Although, In contrast</td><td>သို့သော်လည်း / အခြားတစ်ဖက်တွင် — ဆန့်ကျင်ဘက်အမြင် နှိုင်းယှဉ်ရာတွင် သုံးပါ။</td></tr>
+          <tr><td><strong>Cause &amp; Effect (အကြောင်းအကျိုး)</strong></td><td>Consequently, Therefore, As a result, Thus, Owing to, Due to</td><td>ထို့ကြောင့် / ရလဒ်အနေဖြင့် / ကြောင့် — အကျိုးဆက် ရှင်းပြရာတွင် သုံးပါ။</td></tr>
+          <tr><td><strong>Example &amp; Emphasis (ဥပမာနှင့် အလေးထားမှု)</strong></td><td>For instance, In particular, Significantly, Undoubtedly, Indeed</td><td>ဥပမာအားဖြင့် / အထူးသဖြင့် / သံသယဖြစ်ဖွယ်မရှိ — ခိုင်မာစေရန် သုံးပါ။</td></tr>
+          <tr><td><strong>Conclusion (နိဂုံးချုပ်ရန်)</strong></td><td>In conclusion, To sum up, All things considered, Ultimately</td><td>နိဂုံးချုပ်အားဖြင့် / အားလုံးကိုခြုံငုံသုံးသပ်ရသော် — အဆုံးသတ်စာပိုဒ်တွင် သုံးပါ။</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section id="panel"></section>
+
+<section>
+  <small>Myanmar Grade 12 Matriculation Study Suite · 12 Complete Model Letters (6 Formal + 6 Informal, all strictly 200–280 words) &amp; 14 Distinction-Level Model Essays (300–380 words each) + 10 Textbook Writing Skills. Self-assessment rubrics are learning aids aligned with the 10-mark Letter and 15-mark Essay format.</small>
+</section>
+</main>
+
+<script>
+const items = [
+  // ===================== 6 FORMAL LETTERS (200–280 words each) =====================
+  {
+    kind: "Formal Letter",
+    title: "Complaint about a defective product (Refund / Replacement)",
+    prompt: "You are Zaw Min, living at No. 45, Pyay Road, Kamayut Township, Yangon. You recently bought an electric air cooler from Shwe Myanmar Electronics, but it stopped working properly after two days. Write a formal letter of complaint to the Store Manager requesting a replacement or full refund. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (top-right), Date, Receiver title & address (top-left), Dear Sir / Madam, Subject line.",
+      "Paragraph 1: State product purchased, date of purchase, receipt number, and purpose of writing.",
+      "Paragraph 2: Describe exact defects clearly and calmly, plus the inconvenience caused.",
+      "Paragraph 3: Request a brand-new replacement or full refund within seven days; mention enclosed copy of receipt.",
+      "Closing: Yours faithfully, + full name."
+    ],
+    vocab: ["defective", "malfunctioning", "receipt number", "under warranty", "inconvenience", "prompt replacement", "full refund"],
+    tipMm: "တိုင်ကြားစာ (Formal Complaint Letter) ရေးရာတွင် ဒေါသထွက်သောစကားလုံးများ မသုံးဘဲ ယဉ်ကျေးတိကျစွာဖြင့် ဝယ်ယူသည့်နေ့စွဲ၊ ပြေစာနံပါတ်၊ ချို့ယွင်းချက်နှင့် ပြန်လည်လဲလှယ်ပေးရန် သို့မဟုတ် ငွေပြန်အမ်းပေးရန် တောင်းဆိုချက်ကို ရှင်းလင်းစွာဖော်ပြပါ။",
+    model: `No. 45, Pyay Road,
+Kamayut Township,
+Yangon.
+14th March, 2026
+
+The Store Manager,
+Shwe Myanmar Electronics,
+No. 118, Maha Bandula Road,
+Yangon.
+
+Dear Sir / Madam,
+
+Subject: Complaint regarding a defective electric air cooler (Receipt No. SM-4082)
+
+I am writing to formally complain about an EcoBreeze electric air cooler that I purchased from your showroom on 10th March, 2026, for 185,000 kyats under Receipt No. SM-4082. Unfortunately, the appliance proved to be defective within two days of normal household use.
+
+Although the sales assistant assured me that the model had passed quality inspection, the water pump stopped circulating water on the second evening. Furthermore, the motor now produces a loud rattling noise and switches off automatically after ten minutes. As I am preparing for my Grade 12 examinations during the hot season, this malfunctioning unit has caused considerable inconvenience to my family.
+
+Since the product carries a one-year warranty and was returned to its original packaging immediately after the fault appeared, I respectfully request either a brand-new replacement in full working order or a full refund of the purchase price within seven days. I have enclosed a photocopy of the official receipt and warranty card for your reference.
+
+Please contact me at 09-794123456 to confirm when the exchange or refund can be arranged. I trust that your reputable store will resolve this matter promptly.
+
+Yours faithfully,
+Zaw Min`
+  },
+  {
+    kind: "Formal Letter",
+    title: "Complaint to Ward Office about illegal rubbish dumping & noise",
+    prompt: "You are Aye Chan, living at No. 12, 32nd Street, Chanayethazan Township, Mandalay. Write a formal letter to the Ward Administrator complaining about illegal rubbish dumping and late-night noise in your lane, and suggest practical solutions. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (Mandalay), Date, The Ward Administrator, Dear Sir / Madam, Subject line.",
+      "Paragraph 1: State the two serious community problems affecting residents in your lane.",
+      "Paragraph 2: Explain health hazards of rotting rubbish (flies, mosquitoes, clogged drains) and impact of late-night workshop/loudspeaker noise on students and elderly residents.",
+      "Paragraph 3: Suggest practical solutions (covered bins, warning signs, regular collection, quiet-hour enforcement).",
+      "Closing: Yours faithfully, + full name."
+    ],
+    vocab: ["unhygienic", "sanitation", "breeding ground", "disruptive", "enforcement", "residents' wellbeing", "immediate action"],
+    tipMm: "ရပ်ကွက်အုပ်ချုပ်ရေးမှူးထံ တိုင်ကြားစာရေးရာတွင် ပြဿနာ၏ ဆိုးကျိုးများကိုသာမက လက်တွေ့ကျသော ဖြေရှင်းနည်းအကြံပြုချက်များကိုပါ ထည့်သွင်းရေးသားပါက အမှတ်ပိုမိုရရှိနိုင်ပါသည်။",
+    model: `No. 12, 32nd Street,
+Chanayethazan Township,
+Mandalay.
+20th January, 2026
+
+The Ward Administrator,
+Ward No. 4 Administration Office,
+Chanayethazan Township,
+Mandalay.
+
+Dear Sir / Madam,
+
+Subject: Complaint about illegal rubbish dumping and late-night noise on 32nd Street
+
+I am writing on behalf of the residents of 32nd Street to draw your urgent attention to two growing problems in our neighbourhood: illegal rubbish dumping and excessive late-night noise.
+
+Over the past month, uncollected household waste and plastic bags have been dumped nightly near the eastern corner of our lane. The pile emits an unbearable odour, blocks the roadside drain, and has become a breeding ground for flies and mosquitoes, creating a serious health risk for young children. In addition, an unlicensed metal workshop and loud music speakers operate past 11:00 p.m. almost every night. This constant noise disturbs elderly residents and prevents Grade 12 students from studying or sleeping properly.
+
+To resolve these issues, we respectfully request that your office install clearly marked covered waste bins, arrange regular municipal collection, and display warning notices against illegal dumping. We also urge your office to remind local businesses to observe quiet hours after 9:00 p.m.
+
+We strongly believe that prompt enforcement will restore cleanliness, peace, and safety to our ward. Residents are willing to cooperate fully in keeping our street tidy. Thank you for your time and kind attention.
+
+Yours faithfully,
+Aye Chan`
+  },
+  {
+    kind: "Formal Letter",
+    title: "Application for a Youth Scholarship / Summer Internship",
+    prompt: "You are Htet Wai Yan, living at No. 28, Bogyoke Street, Bago. You saw an announcement for the Myanmar Youth Leadership & Digital Skills Scholarship and Summer Internship Programme in Yangon. Write a formal application letter to the Programme Director. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (Bago), Date, Programme Director, Dear Sir / Madam, Subject line.",
+      "Paragraph 1: State the programme you are applying for and where you learned about it.",
+      "Paragraph 2: Highlight academic performance, English/IT skills, and school community volunteer activities.",
+      "Paragraph 3: Explain why you want to join and how you will contribute back to your local community.",
+      "Closing: Mention enclosed documents, express readiness for an interview, Yours faithfully, + full name."
+    ],
+    vocab: ["distinguished", "academic record", "proficiency", "community service", "enclosed", "shortlisted", "valuable opportunity"],
+    tipMm: "ပညာသင်ဆု သို့မဟုတ် အလုပ်သင်လျှောက်လွှာ (Formal Application Letter) တွင် မိမိ၏ ပညာရေးအရည်အချင်း၊ အတွေ့အကြုံနှင့် ဤအစီအစဉ်မှတစ်ဆင့် လူ့အဖွဲ့အစည်းအတွက် မည်သို့အကျိုးပြုမည်ကို ယုံကြည်မှုရှိစွာ ရေးသားပါ။",
+    model: `No. 28, Bogyoke Street,
+Bago.
+5th April, 2026
+
+The Programme Director,
+Myanmar Youth Leadership Foundation,
+No. 90, Kabar Aye Pagoda Road,
+Yangon.
+
+Dear Sir / Madam,
+
+Subject: Application for the 2026 Youth Leadership & Digital Skills Scholarship and Summer Internship
+
+I am writing to express my strong interest in applying for the 2026 Youth Leadership & Digital Skills Scholarship and Summer Internship Programme announced on your official notice board last week. I have recently completed my Grade 12 matriculation examinations at B.E.H.S. No. (1), Bago, and I am eager to expand my practical skills before entering university.
+
+Throughout high school, I maintained a strong academic record, particularly in English, Mathematics, and Physics. Beyond the classroom, I served as secretary of our school English Club and volunteered for weekend literacy classes for primary school children in my ward. These experiences strengthened my teamwork, communication skills, and basic computer proficiency.
+
+I am especially drawn to this internship because it combines digital training with community project planning. If selected, I hope to develop practical skills in data organization and public speaking so that I can establish a free study-resource group for rural students in Bago Region.
+
+I have enclosed my curriculum vitae, school academic transcript, and a recommendation letter from my headmistress. I would be honoured to attend an interview at your convenience. Thank you very much for considering my application.
+
+Yours faithfully,
+Htet Wai Yan`
+  },
+  {
+    kind: "Formal Letter",
+    title: "Inquiry to an English & IT Training Centre",
+    prompt: "You are Phyu Sin, living at No. 63, Strand Road, Pathein. After your Grade 12 exams, you wish to enrol in an intensive English communication and computer literacy course. Write a formal letter to the Director of Bright Future English & IT Training Centre asking about courses, fees, schedules, and registration. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (Pathein), Date, The Director, Dear Sir / Madam, Subject line.",
+      "Paragraph 1: Introduce yourself and state your purpose of inquiry clearly.",
+      "Paragraph 2: Ask specific, organized questions about available course levels, class schedules (weekday/weekend), and duration.",
+      "Paragraph 3: Ask about tuition fees, study materials, class size, certification, and registration deadline.",
+      "Closing: Thank them for a prompt reply, Yours faithfully, + full name."
+    ],
+    vocab: ["enquire", "intensive", "tuition fees", "curriculum", "certificate", "registration deadline", "at your earliest convenience"],
+    tipMm: "စုံစမ်းမေးမြန်းစာ (Formal Inquiry Letter) တွင် သိလိုသောအချက်များ (သင်တန်းအမျိုးအစား၊ အချိန်ဇယား၊ သင်တန်းကြေး၊ စာရင်းသွင်းရက်) ကို စနစ်တကျ ယဉ်ကျေးသော မေးခွန်းပုံစံ (Could you please let me know...) ဖြင့် ရေးသားပါ။",
+    model: `No. 63, Strand Road,
+Pathein.
+10th April, 2026
+
+The Director,
+Bright Future English & IT Training Centre,
+No. 24, Merchant Road,
+Pathein.
+
+Dear Sir / Madam,
+
+Subject: Inquiry regarding Post-Matriculation English Communication and IT Courses
+
+I have recently completed my Grade 12 examinations and am planning to improve my academic English and computer skills before university admission. Having heard many positive recommendations about your centre, I am writing to enquire about the courses offered for the upcoming May intake.
+
+Firstly, could you please inform me which English proficiency levels are available and whether a placement test is required prior to enrolment? I am particularly interested in spoken communication, academic essay writing, and essential office software such as spreadsheets and presentation tools. Secondly, I would appreciate details about the course duration and whether classes are scheduled on weekdays or weekends.
+
+In addition, please let me know the total tuition fees, whether textbooks and computer lab access are included, and the maximum number of students per class. Finally, I would be grateful to know whether a recognised certificate is awarded upon completion, as well as the closing date for registration.
+
+I would be very thankful if you could send a course brochure or reply at your earliest convenience. Thank you very much for your assistance.
+
+Yours faithfully,
+Phyu Sin`
+  },
+  {
+    kind: "Formal Letter",
+    title: "Request to the School Principal for more library books & reading hours",
+    prompt: "You are Kyaw Zin Htet, School Prefect of Grade 12 (A) at B.E.H.S. No. (2), Taunggyi. Write a formal letter to your School Principal (Daw Khin Mar) requesting more reference books and extended reading hours in the school library. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (Taunggyi), Date, The Principal (Daw Khin Mar), Dear Daw Khin Mar, Subject line.",
+      "Paragraph 1: State who you represent and the polite request for updated books and extended library hours.",
+      "Paragraph 2: Explain why Grade 12 students need updated dictionaries, science reference guides, and English readers.",
+      "Paragraph 3: Request opening the library for one extra hour after school (3:30–4:30 p.m.) and volunteer student prefects to assist the librarian.",
+      "Closing: Yours sincerely, (named recipient!) + full name & role."
+    ],
+    vocab: ["on behalf of", "reference materials", "comprehensive", "extended hours", "academic performance", "volunteer", "favourable consideration"],
+    tipMm: "လက်ခံမည့်သူ၏ အမည် (Daw Khin Mar) ကို သိရှိထားသောကြောင့် နှုတ်ဆက်စကား Dear Daw Khin Mar, နှင့် အဆုံးသတ် Yours sincerely, ကို တွဲဖက်အသုံးပြုရမည်ကို အထူးသတိပြုပါ။",
+    model: `Grade 12 (A),
+B.E.H.S. No. (2),
+Taunggyi.
+8th November, 2025
+
+Daw Khin Mar,
+The Principal,
+B.E.H.S. No. (2),
+Taunggyi.
+
+Dear Daw Khin Mar,
+
+Subject: Request for additional reference books and extended reading hours in the school library
+
+I am writing respectfully on behalf of the Grade 12 students to request your kind support in expanding our school library collection and extending its daily opening hours.
+
+As the matriculation examinations draw closer, many students rely on the school library for quiet revision and independent study. However, our current shelves hold very few updated reference books for the new Grade 12 curriculum, particularly English grammar guides, learner dictionaries, and illustrated science manuals. Furthermore, several popular storybooks and periodicals are worn out from frequent use. Acquiring new reference materials would greatly enrich students' vocabulary and deepen their understanding of difficult lessons.
+
+At present, the library closes immediately after the final bell at 3:30 p.m., leaving students who live in crowded homes with little time to read. We respectfully ask whether the library could remain open until 4:30 p.m. on weekdays. To reduce the workload on our librarian, senior prefects are willing to assist on a daily roster with book shelving and quiet supervision.
+
+We believe these improvements will foster a lifelong reading habit and boost our school's examination results. Thank you very much for your kind and favourable consideration.
+
+Yours sincerely,
+Kyaw Zin Htet
+(School Prefect, Grade 12 A)`
+  },
+  {
+    kind: "Formal Letter",
+    title: "Formal Invitation to a guest speaker for Science & Literature Day",
+    prompt: "You are Su Myat Noe, Secretary of the Student Science & Literature Association at B.E.H.S. No. (1), Mawlamyine. Write a formal letter inviting U Min Thu, a retired university professor and writer, to be the guest speaker at your school's Annual Science & Literature Day. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (Mawlamyine), Date, U Min Thu, Dear U Min Thu, Subject line.",
+      "Paragraph 1: Extend a warm, formal invitation to serve as Chief Guest Speaker for the Annual Science & Literature Day.",
+      "Paragraph 2: Give exact details — date, time, venue, audience, and proposed speech theme.",
+      "Paragraph 3: Mention hospitality arrangements (school transport, refreshments, Q&A session) and polite RSVP request.",
+      "Closing: Yours sincerely, (named recipient!) + full name & title."
+    ],
+    vocab: ["cordially invite", "keynote speaker", "inspire", "schedule", "hospitality", "confirm your availability", "honoured"],
+    tipMm: "တရားဝင်ဖိတ်ကြားစာ (Formal Invitation Letter) တွင် ပွဲအမည်၊ နေ့ရက်၊ အချိန်၊ နေရာ၊ ဟောပြောစေလိုသော ခေါင်းစဉ်နှင့် အကြောင်းပြန်ကြားပေးရန် ရက်စွဲတို့ကို ပြည့်စုံတိကျစွာ ဖော်ပြပါ။",
+    model: `Student Science & Literature Association,
+B.E.H.S. No. (1),
+Mawlamyine.
+12th December, 2025
+
+U Min Thu,
+No. 19, Lower Main Road,
+Mawlamyine.
+
+Dear U Min Thu,
+
+Subject: Formal invitation to serve as Guest Speaker on Annual Science & Literature Day
+
+On behalf of the Principal, teachers, and students of B.E.H.S. No. (1), Mawlamyine, I am honoured to cordially invite you to attend our Annual Science & Literature Day as our Guest Speaker.
+
+The celebration will be held on Saturday, 10th January, 2026, from 9:00 a.m. to 12:00 noon in the School Assembly Hall. Approximately four hundred senior students and parents will attend the programme, which includes student science exhibitions, essay awards, and poetry recitations. Because of your distinguished career as a university educator and author, we would be deeply grateful if you could deliver a thirty-minute keynote talk on the theme "Reading, Curiosity, and Scientific Thinking for Young People."
+
+Our association would be pleased to arrange comfortable transport from your residence at 8:30 a.m. and provide light refreshments following the opening ceremony. There will also be a brief question-and-answer session with our Grade 12 students if your schedule permits.
+
+Could you please confirm your availability by 28th December so that we may finalise the printed programme? Your presence would truly inspire our students. Thank you very much for your time and kind consideration.
+
+Yours sincerely,
+Su Myat Noe
+(Secretary, Student Science & Literature Association)`
+  },
+
+  // ===================== 6 INFORMAL LETTERS (200–280 words each) =====================
+  {
+    kind: "Informal Letter",
+    title: "Encouraging a friend who failed an examination",
+    prompt: "You are May Thu, living at No. 18, Inya Road, Yangon. Write a letter to your friend Thida in Mandalay who failed an important examination, encouraging her not to give up and suggesting ways to improve. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (top-right), Date, Dear Thida,",
+      "Paragraph 1: Express genuine sympathy and remind her that one setback does not define her future.",
+      "Paragraph 2: Give practical, encouraging steps (review weak areas, ask teachers, build a realistic daily timetable, rest well).",
+      "Paragraph 3: Offer personal help (weekend study sessions, sharing notes, past papers) and warm closing.",
+      "Closing: Your loving friend, + first name."
+    ],
+    vocab: ["disappointment", "setback", "realistic timetable", "steady effort", "overcome", "keep your spirits up"],
+    tipMm: "သူငယ်ချင်းထံ အားပေးစာ (Informal Letter) တွင် နွေးထွေးရင်းနှီးသော လေသံကိုသုံးပြီး စာနာမှု၊ လက်တွေ့ကျသော အကြံဉာဏ်နှင့် မိမိကိုယ်တိုင် ကူညီမည့်အချက်ကို ဖော်ပြပါ။",
+    model: `No. 18, Inya Road,
+Kamayut Township,
+Yangon.
+15th November, 2025
+
+Dear Thida,
+
+I was truly sorry to hear about your recent term examination results. I know how hard you worked over the past few months, so I completely understand how disappointed and discouraged you must feel right now. Please remember, however, that a single examination result does not decide your future or measure your true potential. Even the most successful people experience setbacks before achieving their goals.
+
+Instead of losing confidence, try to view this result as a helpful diagnostic guide. First, go through your marked papers carefully to identify the exact chapters or question types that cost you marks. Do not hesitate to ask your teachers to clarify confusing points. Next, prepare a realistic revision timetable that focuses on studying a little every day rather than cramming late at night. Adequate sleep and short breaks will keep your mind sharp and prevent burnout.
+
+Remember that you do not have to face this challenge alone. Let us schedule video study sessions every Sunday morning. I will gladly share my summarized English and Physics notes with you, and we can practise past matriculation questions together.
+
+Keep your chin up, Thida! With patience and steady effort, I am completely certain you will bounce back stronger next time. Please write back soon and let me know how you are feeling.
+
+Your loving friend,
+May`
+  },
+  {
+    kind: "Informal Letter",
+    title: "Advising a friend on healthy habits & balanced meals",
+    prompt: "You are Min Khant, living at No. 74, Shwe Hintha Street, Bago. Your friend Aung has written that he feels constantly tired after school. Write a letter advising him to exercise regularly, eat balanced meals, and improve his daily routine. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (Bago), Date, Dear Aung,",
+      "Paragraph 1: Warm greeting and concern about his constant tiredness.",
+      "Paragraph 2: Practical advice on enjoyable daily exercise (walking, cycling, badminton) and avoiding screen fatigue.",
+      "Paragraph 3: Advice on balanced nutrition (vegetables, fruit, protein, water, less sugary junk food) and regular sleep.",
+      "Closing: Encourage starting with small goals + invite him for Sunday badminton; Your friend, + first name."
+    ],
+    vocab: ["energetic", "balanced diet", "nutritious", "hydrated", "gradually", "consistent routine"],
+    tipMm: "ကျန်းမာရေးအကြံပေးစာတွင် လေ့ကျင့်ခန်း၊ အာဟာရမျှတသောအစားအစာနှင့် အိပ်ချိန်မှန်ကန်မှုဟူသော အဓိကအချက် (၃) ချက်ကို ရင်းနှီးပွင့်လင်းစွာ ရှင်းပြပါ။",
+    model: `No. 74, Shwe Hintha Street,
+Bago.
+2nd December, 2025
+
+Dear Aung,
+
+How are you doing? It was great receiving your letter, though I was worried to read that you have been feeling exhausted after school lately. Because Grade 12 studies demand strong focus, I wanted to share a few simple daily habits that helped me regain my energy.
+
+First, try to add light physical exercise into your routine. You do not need an expensive gym; even a twenty-minute brisk walk or bike ride in the cool evening air improves blood circulation and clears mental fatigue. Choose a sport you genuinely enjoy, such as badminton or football, so that staying active feels fun rather than like a chore.
+
+Second, pay close attention to what you eat and drink. Skipping breakfast or relying on oily snacks and sugary drinks causes sudden drops in energy. Instead, aim for balanced meals with fresh vegetables, seasonal fruit, fish or beans for protein, and plenty of clean drinking water throughout the day. Finally, avoid scrolling on your phone or studying past midnight, as seven to eight hours of regular sleep is vital for memory and concentration.
+
+Do not try to change everything overnight. Start with one small habit this week and track your progress. Why not join me for badminton at the park this Sunday morning? Take good care of yourself and write back soon!
+
+Your friend,
+Min`
+  },
+  {
+    kind: "Informal Letter",
+    title: "Describing an enjoyable school activity to a cousin",
+    prompt: "You are Hnin Wai, living at No. 31, Cherry Street, Pyin Oo Lwin. Write a letter to your cousin Su in Taunggyi describing an enjoyable Environmental Awareness Day recently held at your school. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (Pyin Oo Lwin), Date, Dear Su,",
+      "Paragraph 1: Friendly greeting and introduce the Environmental Awareness Day held last Friday.",
+      "Paragraph 2: Vividly describe the activities (posters, school clean-up, sorting recyclables, planting saplings).",
+      "Paragraph 3: Share what you enjoyed most, the lesson learned, and ask about activities at her school.",
+      "Closing: Yours lovingly, + first name."
+    ],
+    vocab: ["environmental awareness", "recyclable", "saplings", "teamwork", "reusable", "unforgettable"],
+    tipMm: "ကျောင်းလှုပ်ရှားမှုအကြောင်း စာရေးရာတွင် အတိတ်ကာလကြိယာ (Simple Past Tense) ကို မှန်ကန်စွာသုံးပြီး မိမိခံစားချက်နှင့် သင်ယူရရှိခဲ့သော သင်ခန်းစာကို ထည့်သွင်းပါ။",
+    model: `No. 31, Cherry Street,
+Pyin Oo Lwin.
+18th October, 2025
+
+Dear Su,
+
+I hope this letter finds you and Auntie in the best of health. Things have been lively at our school recently, and I could not wait to tell you about the Environmental Awareness Day we held last Friday.
+
+The whole school gathered at the assembly ground at eight in the morning. First, our class displayed colourful handmade posters showing how single-use plastic harms rivers and wildlife. Next, we divided into teams to collect litter around the campus and separate recyclable bottles, cans, and paper into labelled bins. Although we got a little dusty, everyone laughed and worked together cheerfully.
+
+The highlight of the afternoon was planting fifty young shade-tree saplings along the edge of our sports field. Our Biology teacher showed us how to dig proper holes and water the roots gently so the saplings would grow strong. Working side by side with my classmates made me realise how rewarding teamwork can be.
+
+That day taught me that protecting nature starts with small everyday choices. Since then, our class has promised to carry reusable water bottles and keep our classroom spotless. Does your school in Taunggyi organise similar eco-friendly events? I would love to hear all about your school life in your next letter. Give my warm regards to Uncle and Auntie!
+
+Yours lovingly,
+Hnin`
+  },
+  {
+    kind: "Informal Letter",
+    title: "Inviting a friend to a weekend study group",
+    prompt: "You are Zaw Htet, living at No. 52, University Avenue, Yangon. Write a letter to your friend Ko Ko inviting him to join a small Grade 12 study group at the school library this Saturday and explaining the study plan. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (Yangon), Date, Dear Ko Ko,",
+      "Paragraph 1: Warm greeting and invitation to join the Saturday morning study group.",
+      "Paragraph 2: Clearly explain the schedule (grammar revision, reading comprehension, Q&A discussion, short break, comparing answers).",
+      "Paragraph 3: Mention what to bring, why studying together helps, and offer flexibility if Saturday does not suit him.",
+      "Closing: Your friend, + first name."
+    ],
+    vocab: ["approaching", "revision session", "comprehension", "motivated", "inconvenient", "confirm"],
+    tipMm: "သူငယ်ချင်းထံ ဖိတ်ကြားစာရေးရာတွင် နေ့ရက်၊ အချိန်၊ နေရာ၊ လေ့လာမည့်အစီအစဉ်နှင့် ယူဆောင်လာရမည့်ပစ္စည်းများကို ရှင်းလင်းစွာ ဖော်ပြပါ။",
+    model: `No. 52, University Avenue,
+Bahan Township,
+Yangon.
+6th January, 2026
+
+Dear Ko Ko,
+
+How have you been? Since our Grade 12 matriculation examinations are fast approaching, Nyi Nyi, Mya Mya, and I have decided to form a small study group. I am writing to invite you to join us! We plan to meet at the school library this Saturday, 10th January, from 8:30 a.m. to 11:30 a.m.
+
+To make sure our time is genuinely productive, we have organised a clear schedule. During the first hour, we will review tricky English grammar structures such as conditionals, reported speech, and sentence rewriting. After a fifteen-minute tea break, we will tackle an unseen reading passage together and exchange model outlines for Section IX essays. Each member will also bring three difficult questions from past papers so we can discuss and explain them clearly to one another.
+
+Please bring your Grade 12 English textbook, grammar notebook, past examination papers, and a bottle of water. Studying in a focused group always helps me spot silly mistakes and stay motivated when revision feels tiring. Besides, your explanations in grammar are always so easy to follow!
+
+Please let me know by Thursday evening whether you can make it. If Saturday morning is inconvenient for you, we can gladly shift the session to Sunday afternoon. Hope to see you there!
+
+Your friend,
+Zaw`
+  },
+  {
+    kind: "Informal Letter",
+    title: "Congratulating a friend on winning a full scholarship",
+    prompt: "You are Nilar, living at No. 22, Mingalar Street, Taunggyi. Your close friend Zin Mar in Pathein has just won a full scholarship to study Engineering at a leading university. Write a warm letter congratulating her on her achievement. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (Taunggyi), Date, Dear Zin Mar,",
+      "Paragraph 1: Express heartfelt joy and warm congratulations upon hearing the wonderful news.",
+      "Paragraph 2: Praise her dedication, late-night perseverance, and kindness that earned this scholarship.",
+      "Paragraph 3: Ask about her upcoming university preparations and invite her to celebrate before she leaves.",
+      "Closing: Yours lovingly, + first name."
+    ],
+    vocab: ["thrilled", "well-deserved", "perseverance", "accomplishment", "inspiration", "bright future"],
+    tipMm: "ဂုဏ်ပြုစာ (Congratulation Letter) ရေးရာတွင် စစ်မှန်သောဝမ်းသာမှုကို ဖော်ပြပြီး သူငယ်ချင်း၏ ကြိုးစားအားထုတ်မှုကို ချီးကျူးကာ အနာဂတ်အတွက် ဆုမွန်ကောင်းတောင်းပေးပါ။",
+    model: `No. 22, Mingalar Street,
+Taunggyi.
+25th July, 2026
+
+Dear Zin Mar,
+
+I was overjoyed when I read your message this morning! Heartiest congratulations on winning a full scholarship to study Civil Engineering! I literally jumped out of my chair with excitement, and my parents send their warmest congratulations to you and your family as well.
+
+No one deserves this remarkable honour more than you do. I still remember how tirelessly you studied throughout Grade 12, solving extra mathematics problems every evening while still finding time to help classmates who struggled with Physics. Your discipline, curiosity, and quiet perseverance have truly paid off. You have not only brought immense pride to your parents and teachers in Pathein, but you have also become a wonderful inspiration to all of us.
+
+I know the next few weeks will be busy with admission paperwork, packing, and preparing for university life. Please tell me all about the campus, your accommodation, and when your first semester officially starts. Whenever you feel nervous about living away from home, remember that you adapt quickly and make friends wherever you go.
+
+Before you leave, we must definitely meet up in Yangon or Pathein for a proper celebration dinner—my treat! Once again, congratulations on this brilliant accomplishment, Zin Mar. I wish you every success and happiness in this exciting new chapter of your life.
+
+Yours lovingly,
+Nilar`
+  },
+  {
+    kind: "Informal Letter",
+    title: "Sharing practical study tips for the Grade 12 Matriculation Exam",
+    prompt: "You are Thu Ya, living at No. 89, 78th Street, Mandalay. Your younger cousin Htet Aung in Mawlamyine will sit the Grade 12 Matriculation Examination next year and has asked for your advice. Write a letter sharing practical study tips. (Do not write more than 300 words.)",
+    outline: [
+      "Header: Sender address (Mandalay), Date, Dear Htet Aung,",
+      "Paragraph 1: Greet him warmly and reassure him that smart habits matter more than panic.",
+      "Paragraph 2: Share 3–4 concrete tips (daily timetable, active recall instead of rote memorisation, timed past papers, English poems & essay outlines).",
+      "Paragraph 3: Remind him about sleep, healthy food, and staying calm during the exam week.",
+      "Closing: Offer ongoing help whenever he needs it; Your loving cousin, + first name."
+    ],
+    vocab: ["active recall", "manageable", "timed practice", "consistency", "distractions", "stay composed"],
+    tipMm: "စာမေးပွဲလေ့လာနည်း အကြံပေးစာတွင် လက်တွေ့အသုံးချနိုင်သော နည်းလမ်းများ (အချိန်ဇယားဆွဲခြင်း၊ အဟောင်းမေးခွန်းများ လေ့ကျင့်ခြင်း၊ အိပ်ချိန်ထိန်းခြင်း) ကို အဆင့်လိုက် ရှင်းလင်းစွာ ဖော်ပြပါ။",
+    model: `No. 89, 78th Street,
+Mandalay.
+10th August, 2026
+
+Dear Htet Aung,
+
+Thank you for your lovely letter! I am really glad to hear that you are starting your Grade 12 preparation early. Feeling a little anxious about the matriculation examination is completely natural, so I am happy to share the study methods that helped me most.
+
+First, build a balanced daily timetable and stick to it consistently. Studying for three focused hours every day is far more effective than cramming for ten hours before a test. Put your smartphone in another room during study sessions so you avoid distractions.
+
+Second, avoid passively rereading textbooks. Instead, practise active recall: close the book after each chapter and write down key formulas, definitions, and summaries from memory. For English, memorise the four prescribed poems early, keep a small vocabulary notebook, and practise writing one timed letter or essay every weekend. Solving past examination papers under real three-hour conditions will also sharpen your speed and accuracy.
+
+Finally, never sacrifice your health for extra midnight hours. Getting seven hours of sleep, eating nutritious meals, and taking a short walk each afternoon will keep your memory fresh and your mind calm.
+
+Whenever you get stuck on a difficult question, just write or call me—I still have all my revision sheets ready to share with you. Believe in yourself, work steadily, and you will pass with flying colours!
+
+Your loving cousin,
+Thu Ya`
+  },
+
+  // ===================== 14 MODEL ESSAYS (300–380 words each) =====================
+  {
+    kind: "Essay",
+    title: "Self-care: the key to success",
+    prompt: "Self-care: the key to success",
+    outline: [
+      "Introduction: Hook on modern pressure + define self-care as essential fuel for sustained achievement + thesis.",
+      "Body 1 (Physical self-care): Adequate sleep, balanced meals, and regular exercise boost memory and focus.",
+      "Body 2 (Mental & time management): Realistic timetables, breaking tasks into steps, and taking mindful breaks prevent burnout.",
+      "Body 3 (Emotional & social support): Asking teachers, friends, and family for guidance builds resilience.",
+      "Conclusion: Restate thesis — self-care does not replace hard work; it sustains excellence over the long term."
+    ],
+    vocab: ["well-being", "sustainable", "burnout", "concentration", "resilience", "foundation", "long-term excellence"],
+    tipMm: "Self-care ဆိုသည်မှာ ပျင်းရိခြင်းမဟုတ်ဘဲ ကိုယ်ခန္ဓာ၊ စိတ်ဓာတ်နှင့် အချိန်စီမံခန့်ခွဲမှုတို့ကို မျှတအောင်ထိန်းသိမ်းခြင်းဖြင့် ရေရှည်အောင်မြင်မှုရစေကြောင်း ဥပမာများဖြင့် ရှင်းပြပါ။",
+    model: `In today's competitive world, many students mistakenly believe that success requires sacrificing sleep, rest, and personal health for endless hours of work. However, true achievement depends not only on determination and effort, but also on protecting our physical, mental, and emotional well-being. Self-care means consciously developing healthy habits that enable us to learn, think, and perform at our best.
+
+Firstly, physical self-care provides the energy necessary for peak concentration. Adequate sleep, balanced nutrition, and regular physical activity directly strengthen memory and problem-solving ability. A student who stays awake all night before an examination may struggle to recall simple facts the next morning due to exhaustion. By contrast, maintaining a steady routine of seven to eight hours of sleep, nutritious meals, and daily exercise produces far more sustainable progress than exhausting last-minute marathons.
+
+Secondly, effective time management is a crucial form of mental self-care that prevents academic burnout. When facing demanding goals such as national examinations, students often feel overwhelmed if they view the syllabus as one enormous burden. Breaking complex tasks into manageable daily steps, setting realistic priorities, and taking short screen-free breaks allow the brain to recharge. Consequently, learners remain calm, focused, and motivated even under pressure.
+
+Finally, emotional self-care involves recognising our limits and seeking support when difficulties arise. No one can succeed entirely in isolation. Talking openly with parents, trusted friends, or teachers helps release hidden anxiety and provides fresh perspectives on stubborn problems. Furthermore, setting aside a little time each week for hobbies, music, or quiet reflection restores joy and inner balance.
+
+In conclusion, self-care is neither selfish nor a substitute for diligent effort. Rather, it serves as the vital foundation that makes consistent hard work possible. When individuals care wisely for their bodies and minds, they build the resilience, clarity, and stamina required for genuine, lifelong success.`
+  },
+  {
+    kind: "Essay",
+    title: "Honesty is the best policy",
+    prompt: "Honesty is the best policy",
+    outline: [
+      "Introduction: Hook on timeless proverb + define honesty in words and deeds + clear thesis.",
+      "Body 1 (Trust in relationships): Honesty builds reliable friendships, family harmony, and social credibility.",
+      "Body 2 (Personal growth & education): Admitting mistakes and working independently leads to genuine learning.",
+      "Body 3 (Honesty with kindness): Telling the truth politely requires moral courage and empathy.",
+      "Conclusion: Restate that temporary gains from dishonesty fade, while integrity brings lasting peace and respect."
+    ],
+    vocab: ["integrity", "credibility", "accountability", "temporary advantage", "moral courage", "conscience", "lasting respect"],
+    tipMm: "စကားပုံအက်ဆေး (Proverb Essay) ရေးရာတွင် စကားပုံ၏အဓိပ္ပာယ်ကို နိဒါန်းတွင်ရှင်းလင်းစွာဖွင့်ဆိုပြီး မိသားစု၊ ကျောင်းနှင့် လူ့အဖွဲ့အစည်းအတွင်း လက်တွေ့ဥပမာများဖြင့် ထောက်ခံရေးသားပါ။",
+    model: `The timeless proverb "Honesty is the best policy" reminds us that truthfulness and integrity remain the finest guides for human conduct. Honesty means more than merely avoiding lies; it involves keeping promises, accepting accountability for our mistakes, and acting fairly even when nobody is watching. Although dishonesty may occasionally appear to offer an easy shortcut, honesty always yields far greater rewards in the long run.
+
+First and foremost, honesty is the cornerstone of trust in every relationship. Within families and friendships, people feel secure when they know they can rely on one another's word. Similarly, in the workplace and wider society, honest professionals earn lasting credibility and respect. Conversely, a single deliberate lie can shatter years of carefully built trust, forcing a dishonest person to invent endless excuses to conceal the truth.
+
+Secondly, honesty plays a vital role in education and personal growth. A student who cheats during a test may temporarily obtain a high score, yet they remain ignorant of the actual lesson and unprepared for future challenges. On the other hand, an honest learner who answers independently and admits weak areas allows teachers to provide targeted guidance. Through truthful self-assessment, individuals transform their mistakes into stepping stones toward genuine mastery.
+
+Nevertheless, practising honesty also requires wisdom and kindness. Speaking the truth does not justify being rude or hurtful toward others. Instead, moral courage should always be balanced with empathy and tact, enabling us to express honest opinions constructively while respecting other people's dignity. Furthermore, living truthfully grants us a peaceful conscience, free from the constant anxiety of being exposed.
+
+In conclusion, while telling the truth can sometimes feel uncomfortable or demanding, its enduring benefits far outweigh the fleeting convenience of deceit. By choosing honesty in both small daily choices and major life decisions, we cultivate strong character, trustworthy communities, and lasting peace of mind.`
+  },
+  {
+    kind: "Essay",
+    title: "The tranquil beauty of a summer morning",
+    prompt: "The tranquil beauty of a summer morning",
+    outline: [
+      "Introduction: Set the scene at dawn before heat and city traffic begin + mood of serene beauty.",
+      "Body 1 (Sights & colours): Pale gold sky, gentle sunrise, sparkling dew, swaying trees and blossoms.",
+      "Body 2 (Sounds & scents): Melodious birdsong, cool breeze carrying jasmine and padauk scents, quiet neighbourhood.",
+      "Body 3 (Gentle awakening of life): Morning walkers, monks on alms rounds, opening tea shops transitioning into daytime.",
+      "Conclusion: Personal reflection — how peaceful summer mornings refresh the spirit and teach gratitude."
+    ],
+    vocab: ["tranquil", "crimson and gold", "glistening dew", "fragrance", "melodious", "serene", "rejuvenates"],
+    tipMm: "သရုပ်ဖော်အက်ဆေး (Descriptive Essay) တွင် အာရုံငါးပါး (မြင်ကွင်း၊ အသံ၊ အနံ့၊ အထိအတွေ့) ကို ဖော်ညွှန်းသော နာမဝိသေသန (adjectives) နှင့် ကြိယာကောင်းများ သုံးပါက အမှတ်အလွန်ကောင်းပါသည်။",
+    model: `During the hot summer months in Myanmar, midday often feels scorching and exhausting, yet the earliest hours of a summer morning possess an unforgettable, tranquil beauty. Before noisy traffic fills the roads and the fierce tropical sun climbs high into the sky, nature offers a brief, magical pause of coolness, silence, and deep serenity.
+
+Stepping outside just after dawn, one is greeted by a breathtaking canvas painted across the eastern sky. Soft streaks of pale gold, peach, and lavender slowly dissolve the fading darkness while distant hills appear softly veiled in mist. Beneath this gentle light, tiny droplets of morning dew glisten like scattered pearls on blades of green grass and broad lotus leaves. A refreshing breeze ripples softly through tall tamarind and rain trees, whispering among the swaying branches and cooling the earth after a warm, restless night.
+
+Equally enchanting are the delicate sounds and scents that gradually awaken the senses. Sparrows, mynas, and koels fill the fresh air with a cheerful, melodious chorus from the leafy treetops, while a distant rooster announces the arrival of a brand-new day. Meanwhile, the light wind carries the sweet fragrance of blooming white jasmine and golden padauk flowers from neighbourhood gardens, blending gently with the comforting aroma of freshly brewed green tea drifting from nearby kitchens.
+
+Gradually, peaceful human activity joins the quiet harmony of nature. Along the clean, tree-lined lane, elderly neighbours take brisk morning walks, and saffron-robed monks walk calmly in single file on their daily alms round. Nearby, shopkeepers lift their wooden shutters, and small roadside stalls begin arranging steaming bowls of mohinga for early risers. Even as the golden sunlight grows brighter across tiled rooftops and courtyard walls, the atmosphere remains unhurried and deeply reassuring.
+
+In conclusion, a summer morning is one of nature's finest daily gifts. Taking even fifteen quiet minutes to observe its cool breeze, gentle colours, and peaceful rhythm rejuvenates the tired spirit and reminds us to appreciate the simple beauty woven into everyday life.`
+  },
+  {
+    kind: "Essay",
+    title: "Advantages and disadvantages of using AI in education",
+    prompt: "Advantages and disadvantages of using AI in education",
+    outline: [
+      "Introduction: Rapid rise of AI tools in modern learning + balanced thesis (powerful aid if used responsibly).",
+      "Body 1 (Advantages): Personalised explanations, 24/7 practice feedback, language translation, and teacher support.",
+      "Body 2 (Disadvantages): Overdependence, weakened critical thinking, academic dishonesty, and factual errors.",
+      "Body 3 (Balanced solution): Clear school guidelines, independent problem-solving first, and verifying answers with textbooks.",
+      "Conclusion: AI should complement teachers and human effort, never replace genuine thinking."
+    ],
+    vocab: ["personalised learning", "immediate feedback", "overdependence", "critical thinking", "plagiarism", "verification", "complement"],
+    tipMm: "အားသာချက်နှင့် အားနည်းချက် အက်ဆေး (Advantages & Disadvantages Essay) တွင် နှစ်ဖက်လုံးကို မျှတစွာတင်ပြပြီး နိဂုံးတွင် တာဝန်သိစွာ အသုံးပြုသင့်ကြောင်း ခြုံငုံသုံးသပ်ပါ။",
+    model: `Artificial intelligence (AI) is rapidly transforming classrooms and independent home study around the globe. From interactive tutoring applications to instant grammar-checking software, intelligent digital tools now assist millions of learners and educators every single day. While AI offers impressive educational advantages that were unimaginable a decade ago, its uncritical use also presents serious disadvantages that schools and families must carefully address.
+
+On the positive side, AI makes personalised learning far more accessible and engaging. In a crowded classroom of fifty students, a teacher may not always have time to repeat a difficult explanation in five different ways for every individual learner. AI study assistants, however, can adapt immediately to a student's pace, break down complex science or mathematics problems step by step, and provide instant feedback on practice quizzes. Furthermore, AI supports language learners with clear pronunciation guidance, assists students with visual or hearing impairments through speech-to-text tools, and helps teachers save valuable time when drafting worksheets or organising lesson plans.
+
+On the other hand, relying uncritically on AI carries significant educational risks. The greatest danger is student overdependence: when learners copy machine-generated essays or homework solutions without attempting the task themselves, their critical thinking, originality, and writing fluency gradually decline. In addition, AI systems are far from infallible; they occasionally generate inaccurate facts, outdated information, or misleading references. Excessive reliance on screens can also widen inequality when students lack reliable internet access, while reducing meaningful face-to-face mentorship with teachers and collaborative discussion with classmates.
+
+Therefore, schools should promote responsible and balanced AI usage rather than banning technology altogether or accepting it blindly. Students should always think through problems independently first, use AI purely to clarify concepts or check mistakes, and verify every important fact against official textbooks and teachers' instruction.
+
+In conclusion, artificial intelligence holds tremendous potential to enrich education, yet it cannot replace human curiosity, self-discipline, or compassionate teachers. When guided by clear ethics and independent effort, AI becomes a valuable servant rather than a harmful crutch.`
+  },
+  {
+    kind: "Essay",
+    title: "The Importance of Good Manners in Society (Unit 1)",
+    prompt: "The Importance of Good Manners in Society",
+    outline: [
+      "Introduction: Define good manners (courtesy, respect, polite conduct) + link to Unit 1 theme + thesis.",
+      "Body 1 (Harmony & respect): Simple politeness ('please', 'thank you', respecting elders) reduces conflict and builds warmth.",
+      "Body 2 (Where manners are learned): Vital role of parents at home and teachers at school as role models.",
+      "Body 3 (Public & digital spaces): Respecting queues, keeping spaces clean, and polite online behaviour in modern society.",
+      "Conclusion: Good manners cost nothing yet create a peaceful, dignified, and admirable society."
+    ],
+    vocab: ["courtesy", "etiquette", "social harmony", "role models", "considerate", "mutual respect", "civilised"],
+    tipMm: "Unit 1 (Good Manners) နှင့် ချိတ်ဆက်ပြီး အိမ်၊ ကျောင်း၊ အများပြည်သူဆိုင်ရာနေရာနှင့် အွန်လိုင်းယဉ်ကျေးမှုများတွင် ယဉ်ကျေးလိမ္မာခြင်း၏ အရေးပါပုံကို စနစ်တကျ ဖော်ပြပါ။",
+    model: `Good manners are the invisible threads that hold a peaceful, dignified, and civilised society together. Far from being old-fashioned or rigid rules, manners express genuine consideration, humility, and mutual respect in our everyday interactions. Whether shown through a warm greeting, a thoughtful gesture, or patient listening, good manners reflect both an individual's inner character and the finest cultural values of a community.
+
+Firstly, courteous behaviour promotes social harmony and prevents unnecessary conflict in daily life. Simple, sincere expressions such as "please," "thank you," and "excuse me" soften everyday communication and make the people around us feel genuinely valued. In Myanmar culture, showing respect to parents, grandparents, elders, and teachers through polite speech, gentle tone, and attentive conduct strengthens bonds across generations. When citizens treat strangers, neighbours, shopkeepers, and colleagues with patience and dignity, petty misunderstandings shrink and community cooperation naturally flourishes.
+
+Secondly, good manners are not inherited automatically at birth; they must be carefully nurtured from early childhood. The home is always the first school of etiquette, where children absorb kindness, honesty, and table manners primarily by observing their parents' daily actions. Schools then reinforce these vital foundations by teaching students to greet teachers respectfully, wait patiently in queues, listen attentively without interrupting during class, and keep shared classrooms tidy. When adults serve as consistent role models, young people naturally carry courteous habits into adulthood.
+
+In today's fast-paced, interconnected world, good manners are equally essential in public places and online spaces. Speaking softly on buses, offering seats to elderly or pregnant passengers, and refraining from littering demonstrate true civic responsibility. Likewise, practising digital etiquette—avoiding cyberbullying, respecting others' privacy, and commenting constructively on social media—prevents online hostility and builds safer, kinder virtual communities.
+
+In conclusion, good manners cost nothing at all, yet they earn priceless trust, respect, and goodwill wherever we go. By practising courtesy consistently at home, at school, in public, and online, every citizen helps build a kinder, more harmonious, and deeply admirable society.`
+  },
+  {
+    kind: "Essay",
+    title: "The Key to True Happiness (Unit 2)",
+    prompt: "The Key to True Happiness",
+    outline: [
+      "Introduction: Hook contrasting material wealth with lasting inner joy + thesis (relationships, meaningful work, kindness, gratitude).",
+      "Body 1 (Close relationships): Supportive family and trustworthy friends ease stress and protect health.",
+      "Body 2 (Meaningful work & mindset): Enjoying what we do, practising gratitude, and avoiding envy.",
+      "Body 3 (Kindness & generosity): Helping others enriches both the giver and the community.",
+      "Conclusion: True happiness comes from within and from meaningful connection, not from possessions alone."
+    ],
+    vocab: ["contentment", "prosperous", "gratitude", "compassion", "meaningful", "generosity", "inner peace"],
+    tipMm: "Unit 2 (Key to Happiness) ၏ အဓိကအချက်များဖြစ်သော မိသားစုနှင့်မိတ်ဆွေကောင်း၊ မိမိအလုပ်ကိုချစ်မြတ်နိုးခြင်း၊ ကျေးဇူးတင်တတ်ခြင်းနှင့် သူတစ်ပါးအားကူညီခြင်းတို့ကို ထည့်သွင်းရေးသားပါ။",
+    model: `Every human being longs for happiness, yet people often search for it in the wrong places. Many assume that wealth, luxury goods, or social fame automatically guarantee a joyful life. Although financial stability can satisfy basic needs, lasting happiness rarely comes from material possessions alone. Instead, true happiness grows from strong human relationships, purposeful living, and a generous heart.
+
+First of all, warm and supportive relationships with family and close friends lie at the core of emotional well-being. Sharing joys multiplies our delight, while confiding in loved ones during difficult seasons releases stress and loneliness. Studies consistently reveal that people with caring families and loyal friends tend to be healthier and happier than wealthy individuals who live in isolation. Investing time and affection in those around us therefore brings richer rewards than chasing possessions.
+
+Secondly, finding meaning in our daily work and adopting a grateful mindset nurture deep contentment. Students and workers who take pride in accomplishing honest tasks experience a quiet sense of fulfilment. On the contrary, constantly comparing ourselves with richer or more famous people breeds envy and dissatisfaction. Practising daily gratitude—appreciating good health, education, a loving home, and small everyday blessings—shifts our attention from what we lack to what we already possess.
+
+Finally, kindness and generosity are surprisingly powerful keys to personal joy. Helping an elderly neighbour, tutoring a younger classmate, or donating to families in need makes the world brighter while lifting our own spirits. Psychologists have found that altruistic acts trigger genuine feelings of warmth and purpose, proving that giving often brings greater joy than receiving.
+
+In conclusion, true happiness is not a distant prize waiting to be bought with money. It is a daily practice rooted in loving relationships, meaningful effort, gratitude, and compassion. When we cultivate these inner qualities, we discover a steady, enduring peace that no material fortune can match.`
+  },
+  {
+    kind: "Essay",
+    title: "Healthy Diet and Nutrition for Teenagers (Unit 3)",
+    prompt: "Healthy Diet and Nutrition for Teenagers",
+    outline: [
+      "Introduction: Adolescence is a period of rapid growth and intense study + thesis on importance of a balanced diet.",
+      "Body 1 (Building blocks of a balanced diet): Carbohydrates, proteins, vitamins, minerals, healthy fats, and water.",
+      "Body 2 (Dangers of junk food & skipping meals): Processed snacks, sugary drinks, fatigue, obesity, and poor concentration.",
+      "Body 3 (Practical habits for teens): Eating breakfast, choosing fresh local produce, reading labels, and family support.",
+      "Conclusion: Nutritious choices during teenage years build lifelong health, vitality, and academic strength."
+    ],
+    vocab: ["nutritious", "balanced diet", "processed food", "malnutrition", "immunity", "vitality", "eating habits"],
+    tipMm: "Unit 3 (Diet and Nutrition) မှ အာဟာရဓာတ်များ၊ အသင့်စားအစားအစာ (junk food) ၏ ဆိုးကျိုးများနှင့် ဆယ်ကျော်သက်များ လိုက်နာသင့်သော စားသောက်မှုအလေ့အကျင့်ကောင်းများကို စနစ်တကျ ဖော်ပြပါ။",
+    model: `Adolescence is one of the most dynamic stages of human life, marked by rapid physical growth, major brain development, and demanding academic responsibilities. Because teenagers burn enormous energy every day both in classrooms and on sports fields, eating a healthy, well-balanced diet is essential for maintaining strong immunity, steady concentration, emotional stability, and lifelong vitality.
+
+A truly nutritious diet supplies the growing body with all essential food groups in sensible proportions. Whole grains and rice provide steady energy for morning lessons and revision, while protein-rich foods such as fish, eggs, lean meat, beans, and tofu build strong muscles and repair body tissues. Equally important are fresh green vegetables and colourful seasonal fruits, which supply vital vitamins, iron, calcium, and dietary fibre that protect against everyday illness. In addition, drinking plenty of clean water throughout the day keeps the body properly hydrated and supports alert, clear thinking.
+
+Unfortunately, many modern teenagers fall into unhealthy eating habits due to rushed schedules and persuasive online advertising. Skipping breakfast before school leaves students sluggish, dizzy, and irritable during important morning classes. Meanwhile, frequent consumption of ultra-processed snacks, deep-fried fast foods, and sugary soft drinks loads the body with excess fat, salt, and artificial additives while offering very little nutritional value. Over time, such poor diets increase the risk of obesity, tooth decay, weakened immunity, and serious chronic diseases such as diabetes later in life.
+
+Developing healthier habits does not require expensive imported foods or complicated menus. Teenagers can start by never skipping a wholesome breakfast, packing fresh local fruit or roasted nuts instead of packaged crisps, and replacing sweetened beverages with plain water. Parents and school canteens also play a vital role by preparing clean, colourful, affordable home-style meals and teaching students how to read food labels wisely.
+
+In conclusion, the food teenagers eat today directly shapes their strength, mood, and health tomorrow. By choosing fresh, balanced meals over empty junk food, young people empower themselves to excel in their studies and enjoy an active, healthy adulthood.`
+  },
+  {
+    kind: "Essay",
+    title: "How to Manage Stress and Maintain Emotional Wellbeing (Unit 4)",
+    prompt: "How to Manage Stress and Maintain Emotional Wellbeing",
+    outline: [
+      "Introduction: Stress is common among modern students and adults + thesis that healthy coping strategies protect emotional wellbeing.",
+      "Body 1 (Identify causes & organise time): Academic pressure, unrealistic expectations; planning ahead and setting realistic goals.",
+      "Body 2 (Physical & mindfulness habits): Deep breathing, regular exercise, adequate sleep, and limiting negative social media.",
+      "Body 3 (Emotional expression & positive outlook): Talking to trusted people, practising self-compassion, and focusing on solutions.",
+      "Conclusion: While stress cannot be erased completely, managing it wisely builds emotional resilience and calm."
+    ],
+    vocab: ["emotional wellbeing", "overwhelmed", "coping strategies", "mindfulness", "self-compassion", "resilience", "positive outlook"],
+    tipMm: "Unit 4 (Emotional Wellbeing) နှင့်အညီ စိတ်ဖိစီးမှုဖြစ်ရသည့်အကြောင်းရင်းနှင့် စိတ်ကျန်းမာရေးကောင်းမွန်စေရန် လက်တွေ့ဖြေရှင်းနည်း (အချိန်စီမံခြင်း၊ အားကစား၊ စိတ်ငြိမ်လေ့ကျင့်ခန်း၊ ရင်ဖွင့်ခြင်း) ကို ရှင်းပြပါ။",
+    model: `Stress is an unavoidable part of modern life, affecting teenagers and working adults alike. High school students in particular often feel overwhelmed by heavy workloads, strict examination expectations, family hopes, and uncertainty about the future. While a small amount of positive pressure can motivate us to stay disciplined, unmanaged chronic stress gradually damages both physical health and emotional wellbeing. Fortunately, practical daily strategies can help anyone keep stress firmly under control.
+
+The first step in managing stress effectively is identifying its root causes and organising daily responsibilities realistically. Procrastination frequently turns ordinary homework or revision into frantic midnight emergencies that trigger unnecessary panic. By designing a sensible weekly timetable, dividing large syllabuses into smaller daily milestones, and accepting that human perfection is impossible, individuals regain a reassuring sense of control over their time and effort.
+
+Secondly, caring faithfully for the body directly calms an anxious mind. Regular physical exercise such as brisk walking, jogging, cycling, or simple stretching releases natural mood-lifting chemicals that wash away built-up tension. Equally effective are brief mindfulness habits, including slow deep breathing, quiet meditation, writing in a personal journal, or listening to soothing music for ten minutes each evening. Getting seven to eight hours of restful sleep and limiting endless scrolling on stressful social media feeds also protect emotional stability.
+
+Thirdly, maintaining emotional wellbeing requires open communication and a compassionate inner outlook. Bottling up private worries only makes fear and sadness grow heavier over time. Confiding in a supportive parent, teacher, school counsellor, or close friend lightens the emotional load and often reveals practical solutions we might overlook alone. Furthermore, practising self-compassion—treating ourselves with the same patience we gladly offer a good friend after a setback—prevents harsh self-criticism and nurtures quiet, lasting confidence.
+
+In conclusion, we cannot eliminate every stressful situation from life, yet we can always choose how we respond to pressure. Through smart planning, healthy physical routines, mindful rest, and open communication, we can protect our emotional wellbeing and face life's challenges with calm resilience.`
+  },
+  {
+    kind: "Essay",
+    title: "Artificial Intelligence: Benefits and Challenges (Unit 6)",
+    prompt: "Artificial Intelligence: Benefits and Challenges",
+    outline: [
+      "Introduction: Define AI (Industry 4.0) + widespread presence in daily life + balanced thesis.",
+      "Body 1 (Transformative benefits): Healthcare diagnostics/robots, safer transport, weather/space research, environmental clean-up.",
+      "Body 2 (Serious challenges): Job displacement/unemployment, privacy & surveillance risks, high costs, ethical misuse.",
+      "Body 3 (Way forward): Lifelong reskilling, strict safety regulations, and human-centred ethics.",
+      "Conclusion: AI's future depends on human wisdom—harnessing innovation while safeguarding jobs and dignity."
+    ],
+    vocab: ["Industry 4.0", "breakthrough", "precision", "job displacement", "surveillance", "ethical guidelines", "human oversight"],
+    tipMm: "Unit 6 (Artificial Intelligence) မှ ဆေးပညာ၊ သယ်ယူပို့ဆောင်ရေး၊ အာကာသနှင့် ပတ်ဝန်းကျင်ထိန်းသိမ်းရေးတို့တွင် AI ၏ အကျိုးကျေးဇူးများနှင့် အလုပ်အကိုင်ဆုံးရှုံးမှု၊ ကိုယ်ရေးလုံခြုံမှုစသည့် စိန်ခေါ်မှုများကို နှိုင်းယှဉ်ရေးသားပါ။",
+    model: `Artificial intelligence (AI), the driving force of the Fourth Industrial Revolution, refers to computer systems designed to perform tasks that normally require human reasoning, learning, and decision-making. From smartphone voice assistants to advanced medical scanners, AI is reshaping almost every sphere of modern society. While its breakthroughs bring extraordinary benefits, its rapid expansion also introduces serious social and ethical challenges.
+
+The benefits of artificial intelligence are already visible across countless industries. In healthcare, intelligent algorithms detect diseases earlier with remarkable precision, while hospital robots safely deliver medicine and meals to infectious patients. In everyday life, navigation apps ease traffic congestion, translation tools bridge language barriers, and automated sensors monitor water quality or clear plastic waste from rivers. In hazardous fields such as deep-sea exploration and unmanned space missions, AI machines accomplish vital scientific work without endangering human lives.
+
+Despite these impressive achievements, AI poses substantial challenges that cannot be ignored. One major concern is job displacement: as factories and offices adopt automated machinery, millions of routine workers risk unemployment unless they receive new training. Another serious issue involves data privacy, surveillance, and misinformation, since powerful algorithms can be misused to spread convincing fake news or collect personal information without consent. Moreover, developing and maintaining AI infrastructure requires heavy investment, which may widen the economic gap between wealthy and developing nations.
+
+To ensure that artificial intelligence benefits all humanity, governments, scientists, and educators must establish clear ethical regulations and maintain strict human oversight. Schools and universities should emphasise creativity, empathy, and adaptable digital skills so future workers can collaborate alongside intelligent machines rather than be replaced by them.
+
+In conclusion, artificial intelligence is neither purely a miracle nor purely a threat; it is a powerful tool whose impact reflects human choices. By combining technological innovation with wise governance and compassion, society can enjoy AI's rewards while overcoming its challenges.`
+  },
+  {
+    kind: "Essay",
+    title: "Environmental Pollution: Causes and Practical Solutions (Unit 7)",
+    prompt: "Environmental Pollution: Causes and Practical Solutions",
+    outline: [
+      "Introduction: Pollution as a grave hazard to ecosystems and human health + thesis linking human causes to practical solutions.",
+      "Body 1 (Major types & causes): Air pollution (fossil fuels, factories), water & soil pollution (plastics, toxic chemicals, pesticides), noise & light pollution.",
+      "Body 2 (Harmful consequences): Global warming, respiratory diseases, dying aquatic life, soil erosion, disrupted wildlife.",
+      "Body 3 (Practical solutions): Reduce-Reuse-Recycle, renewable energy, reforestation, strict laws, and everyday youth action.",
+      "Conclusion: Protecting the planet is a shared duty; urgent action today secures a liveable tomorrow."
+    ],
+    vocab: ["hazardous", "greenhouse gases", "contaminated", "deforestation", "biodegradable", "reforestation", "collective responsibility"],
+    tipMm: "Unit 7 (Pollution) မှ လေထု၊ ရေထု၊ မြေထု၊ အသံနှင့် အလင်းညစ်ညမ်းမှုတို့၏ အကြောင်းရင်းနှင့် အကျိုးဆက်များကို ဖော်ပြပြီး လက်တွေ့လုပ်ဆောင်နိုင်သော ဖြေရှင်းနည်းများဖြင့် အဆုံးသတ်ပါ။",
+    model: `Environmental pollution has become one of the most urgent hazards threatening human health, wildlife, and the stability of our planet. Rapid industrialisation, unchecked urbanisation, and wasteful consumption have contaminated the air we breathe, the water we drink, and the soil that grows our food. Understanding both the root causes of pollution and practical solutions is essential if we wish to safeguard Earth for future generations.
+
+Human activities are the primary drivers of multiple forms of pollution. Burning fossil fuels in power plants, factories, and motor vehicles releases toxic smoke and greenhouse gases, causing respiratory illnesses and accelerating global warming. Meanwhile, untreated factory sewage and millions of tonnes of single-use plastic dumped into rivers and oceans poison aquatic ecosystems. On land, excessive chemical fertilisers, pesticides, and improper disposal of electronic waste degrade fertile soil, while widespread deforestation worsens soil erosion. Even excessive city noise and unnecessary outdoor lighting disrupt human sleep and nocturnal wildlife.
+
+Fortunately, practical and effective solutions are within our reach when governments, businesses, and citizens act together. At the national level, authorities must enforce strict environmental regulations on industrial waste, expand clean public transport, and invest heavily in renewable energy such as solar and wind power. Large-scale reforestation campaigns can absorb carbon dioxide and restore natural habitats.
+
+At the same time, individual daily choices create tremendous collective impact. Families and students can practise the three Rs—reducing unnecessary purchases, reusing cloth bags and water bottles, and recycling paper, glass, and metal. Switching off unused electrical appliances, composting organic kitchen waste, and joining community clean-up drives transform environmental awareness into visible action.
+
+In conclusion, pollution is a human-made crisis that demands human-led solutions. Every small eco-friendly habit counts. By combining firm environmental policies with responsible everyday living, we can heal our damaged ecosystems and leave a cleaner, greener planet for the generations to come.`
+  },
+  {
+    kind: "Essay",
+    title: "Renewable Energy for a Sustainable Future (Unit 8)",
+    prompt: "Renewable Energy for a Sustainable Future",
+    outline: [
+      "Introduction: Dependence on limited, polluting fossil fuels + thesis on shifting to clean renewable energy.",
+      "Body 1 (Main renewable sources): Solar (photovoltaic panels), wind (turbines), hydropower, biomass, and geothermal.",
+      "Body 2 (Environmental & economic benefits): Inexhaustible supply, dramatically lower carbon emissions, rural electrification, green jobs.",
+      "Body 3 (Challenges & realistic transition): Weather dependency, high initial installation cost, need for battery storage & smart mix.",
+      "Conclusion: Embracing renewable energy wisely is the brightest path toward energy security and a sustainable planet."
+    ],
+    vocab: ["inexhaustible", "fossil fuels", "photovoltaic", "carbon emissions", "energy security", "installation costs", "sustainable"],
+    tipMm: "Unit 8 (Renewable Energy) မှ နေရောင်ခြည်၊ လေအား၊ ရေအား၊ ဇီဝလောင်စာနှင့် မြေအောက်အပူစွမ်းအင်တို့၏ အားသာချက်များနှင့် ကနဦးကုန်ကျစရိတ်စသည့် စိန်ခေါ်မှုများကို မျှတစွာ ရှင်းပြပါ။",
+    model: `For over two centuries, human progress has relied heavily on fossil fuels such as coal, oil, and natural gas. However, these non-renewable resources took hundreds of millions of years to form and are rapidly being depleted. Worse still, burning them emits vast quantities of greenhouse gases that pollute our air and destabilise the global climate. Consequently, transitioning to renewable energy has become vital for building a clean and sustainable future.
+
+Renewable energy comes from natural resources that are continuously replenished, including sunlight, wind, flowing water, organic biomass, and Earth's internal geothermal heat. Solar photovoltaic panels convert abundant sunlight quietly into electricity, making them especially valuable for sunny rural villages far from the national power grid. Wind turbines generate affordable electricity using moving air, while hydropower harnesses flowing rivers to supply large populations. Together, these clean technologies produce virtually no air pollution during operation.
+
+Beyond protecting the environment, renewable energy delivers lasting economic and social benefits. Because sunlight and wind are free and inexhaustible, countries that invest in clean power strengthen their energy security and reduce expensive fuel imports. Furthermore, manufacturing, installing, and maintaining green energy systems create thousands of skilled jobs for young engineers and technicians.
+
+Nevertheless, expanding renewable energy involves practical challenges that must be solved thoughtfully. Solar and wind power depend on weather conditions, requiring improved battery storage and balanced energy grids. Hydropower dams and geothermal plants also involve high initial installation costs and careful environmental planning to protect local ecosystems. Therefore, nations should combine several renewable sources suited to their local geography while encouraging energy conservation at home and in industry.
+
+In conclusion, renewable energy represents far more than an alternative fuel; it is an investment in clean air, economic resilience, and climate stability. By accelerating the shift toward green power today, humanity can secure a brighter, healthier, and truly sustainable future.`
+  },
+  {
+    kind: "Essay",
+    title: "Why Effective Communication Skills Matter (Unit 10)",
+    prompt: "Why Effective Communication Skills Matter",
+    outline: [
+      "Introduction: Define communication (verbal, non-verbal, active listening) + thesis on its vital role in every area of life.",
+      "Body 1 (Academic & career success): Expressing ideas clearly, teamwork, interviews, and leadership.",
+      "Body 2 (Stronger relationships & conflict resolution): Active listening, empathy, and appropriate body language prevent misunderstandings.",
+      "Body 3 (How to improve): Practising clarity, listening without interrupting, reading widely, and adapting tone to audience.",
+      "Conclusion: Mastering communication unlocks personal confidence, cooperation, and lifelong opportunity."
+    ],
+    vocab: ["active listening", "non-verbal cues", "articulate", "misunderstandings", "empathy", "collaboration", "mutual understanding"],
+    tipMm: "Unit 10 (Communication Skills) မှ နှုတ်ဖြင့်ပြောဆိုမှု (verbal)၊ ကိုယ်အမူအရာ (non-verbal) နှင့် ဂရုတစိုက်နားထောင်ခြင်း (active listening) တို့၏ အရေးပါပုံကို လက်တွေ့ဥပမာများဖြင့် ရေးသားပါ။",
+    model: `Communication is far more than simply exchanging spoken or written words; it is the vital bridge that connects human minds, builds lasting trust, and turns promising ideas into collective action. Effective communication combines clear expression, thoughtful body language, and genuine active listening. In both personal life and the modern workplace, strong communication skills are among the most valuable abilities anyone can develop.
+
+Firstly, effective communication is essential for academic achievement and future career advancement. At school and university, students who can articulate their ideas clearly participate confidently in class discussions, compose persuasive essays, deliver engaging presentations, and collaborate smoothly on group projects. Later in professional life, technical qualifications alone are rarely sufficient. Employers consistently seek team members who can present proposals logically, write polite and accurate emails, negotiate fairly with clients, and inspire colleagues through steady, empathetic leadership.
+
+Secondly, skilled communication nurtures healthy relationships and resolves everyday conflicts peacefully. Many painful arguments between parents, teenagers, classmates, or close friends occur not because of bad intentions, but because of hasty remarks, defensive tones, or poor listening. When we practise active listening—maintaining warm eye contact, avoiding interruptions, and paying careful attention to facial expressions and feelings—we demonstrate sincere empathy. Taking a moment to understand another person's perspective before replying prevents bitter misunderstandings and deepens mutual respect.
+
+Fortunately, communication is not a mysterious talent reserved for a lucky few; it is a practical skill anyone can strengthen through steady effort. Reading widely expands vocabulary and organises thought, while joining school debate clubs or practising aloud builds poise and confidence. Equally important is adapting our language and non-verbal cues—such as posture, gestures, and respectful tone—to suit our audience and cultural setting.
+
+In conclusion, effective communication empowers individuals to learn faster, work harmoniously, and build lasting bonds with others. By learning to speak thoughtfully and listen with an open heart, young people equip themselves for success, leadership, and meaningful connection throughout life.`
+  },
+  {
+    kind: "Essay",
+    title: "Intercultural Understanding in a Globalised World (Unit 12)",
+    prompt: "Intercultural Understanding in a Globalised World",
+    outline: [
+      "Introduction: Rapid globalisation brings diverse cultures together through travel, study, trade, and the internet + thesis.",
+      "Body 1 (Why misunderstandings happen): Different customs, greetings, gestures, dining norms, and stereotypes.",
+      "Body 2 (Benefits of cultural awareness): Mutual respect, peaceful coexistence, international cooperation, and broader perspectives.",
+      "Body 3 (How to build intercultural competence): Learning languages, staying open-minded, asking respectfully, and appreciating diversity.",
+      "Conclusion: Celebrating cultural differences while recognising shared humanity makes our globalised world stronger and more peaceful."
+    ],
+    vocab: ["globalisation", "cultural diversity", "stereotypes", "open-mindedness", "mutual respect", "coexistence", "shared humanity"],
+    tipMm: "Unit 12 (Intercultural Communication) မှ မတူညီသောယဉ်ကျေးမှုဓလေ့များ၊ ဘက်လိုက်အမြင် (stereotypes) ကို ရှောင်ရှားခြင်းနှင့် ပွင့်လင်းသောစိတ်ထားဖြင့် လေးစားနားလည်ခြင်း၏ အရေးပါပုံကို ဖော်ပြပါ။",
+    model: `Thanks to rapid advances in international travel, global trade, overseas education, and digital media, our planet has truly become a closely connected global village. People from diverse ethnic, linguistic, and religious backgrounds now study, work, and collaborate side by side more frequently than at any previous point in history. In this globalised era, intercultural understanding is essential for preventing prejudice, avoiding costly misunderstandings, and fostering peaceful coexistence.
+
+Every culture gradually develops its own unique traditions, greetings, gestures, dining habits, and social norms. A gesture or communication style considered warm and polite in one country may accidentally seem awkward or disrespectful in another. For instance, steady direct eye contact signals honesty and confidence in many Western societies, whereas gently lowering one's gaze often expresses humility and deep respect toward elders across Asian cultures. Without cultural awareness, people easily misjudge unfamiliar customs or rely on unfair stereotypes that fuel unnecessary tension, hurt feelings, and social division.
+
+Conversely, developing intercultural understanding brings rich rewards to both individuals and entire nations. Within culturally diverse nations like Myanmar, appreciating the festivals, languages, traditional arts, and cuisine of every ethnic community strengthens national harmony and mutual trust. On the international stage, culturally sensitive diplomats, scientists, business leaders, and students communicate more effectively, cooperate on shared global challenges such as climate change and public health, and borrow creative ideas from one another.
+
+Building intercultural competence begins with genuine curiosity, humility, and open-mindedness. Learning foreign languages, reading world literature, listening patiently to people from unfamiliar backgrounds, and attending cultural exchanges help us see life through fresh eyes. Rather than assuming our own habits are the only correct standard, we learn to ask polite questions and value diversity as a source of collective strength.
+
+In conclusion, globalisation makes contact between cultures inevitable, yet lasting harmony requires deliberate understanding. By replacing narrow stereotypes with curiosity and respect, we honour our rich cultural differences while celebrating our shared humanity.`
+  },
+  {
+    kind: "Essay",
+    title: "The Value of Reading Books and Libraries (Poem 1)",
+    prompt: "The Value of Reading Books and Libraries",
+    outline: [
+      "Introduction: Hook echoing Poem 1 ('The Library' — ordinary building outside, magical wonderment within) + thesis.",
+      "Body 1 (Knowledge & imagination): Books let readers travel across time and continents, expand vocabulary, and spark creativity.",
+      "Body 2 (Role of libraries): Quiet, free, equitable spaces that unite communities and support deep study without distractions.",
+      "Body 3 (Reading in the digital age): Why deep reading still matters alongside smartphones; building a daily reading habit.",
+      "Conclusion: Books and libraries remain timeless treasures that illuminate young minds and shape wise citizens."
+    ],
+    vocab: ["wonderment", "imagination", "intellectual growth", "equitable access", "broadens horizons", "sanctuary", "lifelong learning"],
+    tipMm: "Poem 1 (The Library) ၏ အတွေးအခေါ်ဖြစ်သော စာကြည့်တိုက်နှင့် စာအုပ်များမှရရှိသည့် အံ့ဩဖွယ်ဗဟုသုတ၊ စိတ်ကူးဉာဏ်နှင့် ဒစ်ဂျစ်တယ်ခေတ်တွင် စာဖတ်ခြင်း၏ တန်ဖိုးကို ပေါ်လွင်အောင် ရေးသားပါ။",
+    model: `From the outside, a library may look like any ordinary building constructed of stone, glass, iron, and concrete. Yet, as Barbara A. Huff reminds us in her celebrated poem "The Library," stepping through its doors unlocks an astonishing world of wonderment. Books and libraries hold timeless value because they expand human knowledge, awaken imagination, deepen empathy, and provide equal opportunities for lifelong learning.
+
+Firstly, reading books enriches the human mind in ways that brief social-media clips rarely match. Through the pages of a well-written book, a student sitting quietly in a small town can explore ancient civilisations, witness distant galaxies, discover how aeroplanes fly, and walk in the shoes of remarkable historical figures. Regular reading naturally strengthens vocabulary, grammatical accuracy, writing fluency, and independent critical thinking. Moreover, immersing ourselves in literature cultivates compassion by helping us experience unfamiliar cultures, struggles, and emotions.
+
+Secondly, public and school libraries serve as welcoming sanctuaries for equitable education across society. Not every family can afford to buy shelves of expensive reference manuals, dictionaries, encyclopaedias, or classic novels. Libraries bridge this gap fairly by offering free access to reliable books, calm study tables, and thoughtful guidance from trained librarians. Away from the constant notifications of mobile phones and household noise, learners can concentrate deeply, research school assignments, and uncover inspiring new interests.
+
+In today's fast-paced digital age, nurturing a daily reading habit is more vital than ever. While short online videos entertain us for a few fleeting seconds, reading full books builds patience, sustained focus, and balanced judgement. Even dedicating twenty quiet minutes before bedtime to a favourite novel, biography, or science periodical can gradually broaden a young learner's horizons.
+
+In conclusion, books are loyal companions that never grow old, and libraries are treasure houses open to all. By cherishing reading and supporting school and community libraries, society invests in thoughtful, imaginative, and well-informed future generations.`
+  }
+];
+
+const skills = [
+  ["Summary", "Unit 2E", "Read twice, identify key ideas, omit examples and opinions, paraphrase.", "စာကို နှစ်ကြိမ်ဖတ်ပါ။ အဓိကအချက်များကိုသာ မိမိစကားဖြင့် ရေးပါ။", "Summarize this passage in about 50 words: Students often study for hours without resting. Short breaks help them concentrate. A regular sleep schedule improves memory. Planning tasks in advance reduces stress. Reviewing a little each day is more effective than leaving everything until the last night.", "Identify four benefits; combine related ideas; remove repetition.", "Effective study depends on healthy habits and planning. Short breaks improve concentration, while regular sleep supports memory. Planning tasks reduces stress, and daily revision helps students learn more effectively than last-minute preparation.", "Summarize in 40–50 words: Trees provide shade and absorb carbon dioxide. Their roots protect soil from erosion. Forests also provide habitats for animals. Cutting down trees destroys these benefits. Planting and protecting trees can help communities preserve their environment."],
+  ["Opinion essay", "Unit 3E", "Introduce the issue, consider arguments for and against, conclude with your position.", "အကြောင်းအရာကို မိတ်ဆက်ပြီး ထောက်ခံချက်နှင့် ဆန့်ကျင်ချက်များကို ရေးပါ။ နိဂုံးတွင် မိမိအမြင်ကို ဖော်ပြပါ။", "Should students eat school lunches instead of fast food?", "Introduction; benefits and drawbacks; reasoned opinion.", "Students need nutritious meals to concentrate at school. School lunches can provide balanced food at a reasonable price. However, some students prefer fast food because it is convenient and tasty. Schools should offer varied, healthy meals so that students have attractive choices. In my view, a balanced school lunch is preferable because good nutrition supports learning and long-term health.", "Should students use smartphones for learning?"],
+  ["Advice essay", "Unit 4E", "Explain the problem and give practical solutions with reasons.", "ပြဿနာကို ရှင်းပြပြီး လက်တွေ့ကျသော ဖြေရှင်းနည်းများကို အကြောင်းပြချက်နှင့် ရေးပါ။", "How to deal with stress", "Causes; time management; rest and support; conclusion.", "Stress is common among students, especially before examinations. To manage it, students should make a realistic timetable and divide difficult tasks into smaller steps. Regular exercise and enough sleep can also improve well-being. Talking to a trusted friend or teacher may help when problems seem overwhelming. In conclusion, healthy habits and support can make stress easier to manage.", "How to develop good study habits"],
+  ["Argumentative essay", "Unit 6E", "State a clear thesis, support each reason with examples, address an opposing view and conclude.", "မိမိရပ်တည်ချက်ကို ရှင်းလင်းစွာရေးပြီး အကြောင်းပြချက်နှင့် ဥပမာများဖြင့် ထောက်ခံပါ။", "AI should be used in education. Do you agree?", "Thesis; two reasons; opposing view and response; conclusion.", "Artificial intelligence can support education when it is used responsibly. Firstly, it can explain difficult concepts in different ways. Secondly, it can provide immediate feedback on practice questions. Critics argue that students may become dependent on AI. This risk can be reduced by requiring students to solve problems independently before checking their answers. Therefore, AI should complement teachers and independent study rather than replace them.", "Schools should encourage students to read every day. Discuss."],
+  ["Cause and effect essay", "Unit 7E", "Separate causes from effects; connect them logically using because, therefore and as a result.", "အကြောင်းရင်းနှင့် အကျိုးဆက်ကို ခွဲခြားပြီး ဆက်စပ်စကားလုံးများ သုံးပါ။", "Causes and effects of climate change", "Main causes; direct effects; further consequences; conclusion.", "Climate change is a serious environmental issue. Burning fossil fuels releases greenhouse gases, while deforestation reduces the number of trees that absorb carbon dioxide. As a result, global temperatures rise. Higher temperatures can increase heat risks and contribute to changing rainfall patterns. These changes may affect agriculture and human health. Reducing emissions and protecting forests are important ways to address the problem.", "Causes and effects of water pollution"],
+  ["Expository essay", "Unit 8E", "Explain advantages and disadvantages objectively, organizing by energy source or theme.", "အားသာချက်နှင့် အားနည်းချက်များကို ဘက်မလိုက်ဘဲ စနစ်တကျ ရှင်းပြပါ။", "Advantages and disadvantages of renewable energy", "Solar; hydro; wind; balanced conclusion.", "Renewable energy offers alternatives to fossil fuels. Solar panels generate electricity from sunlight, but output falls at night. Hydropower can supply large amounts of electricity, although dams may affect rivers and communities. Wind turbines generate power without burning fuel, but their output depends on wind conditions. Each source has benefits and limitations. Choosing suitable technologies depends on local resources and environmental needs.", "Advantages and disadvantages of online learning"],
+  ["Encouragement letter", "Unit 9E", "Use a greeting, purpose, personal support, practical encouragement and a friendly closing.", "နှုတ်ဆက်စကား၊ စာရေးရသည့် ရည်ရွယ်ချက်၊ အားပေးစကားနှင့် အဆုံးသတ်တို့ ပါဝင်ပါစေ။", "Write to Kyaw Kyaw, encouraging him to continue studying despite poor eyesight.", "Greeting; empathy; Helen Keller example; practical help; closing.", "Dear Kyaw Kyaw,\nI am sorry to hear that studying has become difficult for you. Please do not lose hope. Helen Keller overcame major barriers with education and support. You could ask your teachers about accessible reading materials and seek advice from an eye-care professional. I would be happy to share my notes and revise lessons with you. Remember that you do not have to face this alone.\nYour friend,\nAung Aung", "Write to a friend who failed an examination and wants to give up."],
+  ["Learning experience blog", "Unit 10E", "Describe personal experiences, challenges, strategies and lessons learned.", "မိမိအတွေ့အကြုံ၊ အခက်အခဲ၊ လေ့လာနည်းနှင့် သင်ယူရရှိချက်များကို ရေးပါ။", "My experience of learning English", "Opening; past difficulty; strategies; progress; advice.", "Learning English: My Journey\nI used to find English vocabulary difficult. At first, I tried to memorize long lists, but I quickly forgot many words. Later, I began reading short stories and writing new words in example sentences. I also listened to English videos and reviewed my mistakes. Gradually, I became more confident. My advice is to practise a little every day and enjoy the process.", "Describe how you improved a difficult school subject."],
+  ["Narrative", "Unit 11E", "Establish time, place and characters; develop a conflict; resolve it with an unexpected ending.", "အချိန်၊ နေရာ၊ ဇာတ်ကောင်များကို ဖော်ပြပါ။ ပြဿနာနှင့် မမျှော်လင့်သော အဆုံးသတ်ကို ရေးပါ။", "A story with an unexpected ending", "Setting; rising action; problem; twist; resolution.", "One rainy afternoon, I found a small box outside our classroom. It had my name on it. I was worried because I had never seen it before. My friends gathered around as I slowly opened the lid. Inside was a photograph of our class and a note. I suddenly remembered that we had made a time capsule three years earlier. Our teacher had returned it as a surprise. What began as a mystery ended as a happy memory.", "Write a story beginning with: I heard a strange noise behind the door."],
+  ["Festival blog", "Unit 12E", "Introduce the festival, explain its time and place, describe activities and their meaning, share personal reflections.", "ပွဲတော်အမည်၊ အချိန်၊ နေရာ၊ ကျင်းပပုံနှင့် အဓိပ္ပာယ်ကို ဖော်ပြပါ။", "Write a blog post about Thingyan.", "Introduction; activities and meaning; personal reflection.", "Thingyan: A Time for Renewal\nThingyan is Myanmar’s traditional New Year water festival, usually celebrated in April. People splash water as a symbol of cleansing and renewal. Many also visit monasteries, offer food and help older people. I enjoy spending time with my family and taking part in community activities. For me, Thingyan is not only a joyful celebration but also an opportunity to practise kindness and begin a new year with hope.", "Write a blog post about a festival in your community."]
+];
+
+const panel = document.getElementById('panel');
+let mode = 'learn', selected = 0, filterKind = 'All';
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count = s => s.trim() ? s.trim().split(/\s+/).length : 0;
+const isLetter = k => k === 'Formal Letter' || k === 'Informal Letter';
+
+function badgeHtml(k) {
+  const cls = k === 'Formal Letter' ? 'b-formal' : (k === 'Informal Letter' ? 'b-informal' : 'b-essay');
+  const marks = isLetter(k) ? 'Section VIII · 10 Marks (Max 300 words)' : 'Section IX · 15 Marks (Max 500 words)';
+  return `<span class="badge ${cls}">${esc(k)}</span><span class="badge b-marks">${marks}</span>`;
+}
+
+function guide(k) {
+  if (k === 'Formal Letter') {
+    return 'Sender address (top-right) → Date → Receiver title & address (top-left) → Dear Sir/Madam (Yours faithfully) OR Dear U/Daw Name (Yours sincerely) → Subject line → 3 formal paragraphs (no contractions). တရားဝင်စာပုံစံ အတိအကျ လိုက်နာပါ (စကားလုံး ၃၀၀ ထက် မကျော်စေရ)။';
+  }
+  if (k === 'Informal Letter') {
+    return 'Sender address (top-right) → Date → Dear [First Name], → Warm opening → Clear details/advice → Friendly closing → Yours lovingly / Your friend, + First Name. ရင်းနှီးနွေးထွေးသော လေသံဖြင့် ရေးပါ (စကားလုံး ၃၀၀ ထက် မကျော်စေရ)။';
+  }
+  return 'Introduction (Hook + Thesis) → 2–3 Structured Body Paragraphs (Topic Sentence + Reasons + Examples) → Strong Conclusion. နိဒါန်း၊ စာကိုယ်နှင့် နိဂုံးကို ဆက်စပ်စကားလုံးများဖြင့် စနစ်တကျ ရေးပါ။';
+}
+
+function extrasHtml(d) {
+  let html = '';
+  if (d.outline && d.outline.length) {
+    html += `<div class="outline-box"><strong>Structured Outline (စာစီကုံးမှုအစီအစဉ်):</strong><ol style="margin:6px 0 0;padding-left:20px">${d.outline.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>`;
+  }
+  if (d.vocab && d.vocab.length) {
+    html += `<div style="margin:8px 0"><strong>High-Scoring Key Vocabulary:</strong><div class="vocab-wrap">${d.vocab.map(v => `<span class="vocab-chip">${esc(v)}</span>`).join('')}</div></div>`;
+  }
+  if (d.tipMm) {
+    html += `<div class="tip-mm"><strong>Myanmar Exam Tip:</strong> ${esc(d.tipMm)}</div>`;
+  }
+  return html;
+}
+
+function setActiveNav(m) {
+  document.querySelectorAll('#navRow button').forEach(b => b.classList.toggle('active', b.dataset.m === m));
+}
+
+function filteredIndices() {
+  return items.map((x, i) => ({x, i})).filter(o => filterKind === 'All' || o.x.kind === filterKind).map(o => o.i);
+}
+
+function workspace(i, id) {
+  const d = items[i];
+  const letter = isLetter(d.kind);
+  const limit = letter ? 300 : 500;
+  const marks = letter ? 10 : 15;
+  const modelWords = count(d.model);
+  const rubricCriteria = letter
+    ? [['Content & Task Completion (အကြောင်းအရာပြည့်စုံမှု)', 4], ['Layout, Format & Organization (စာပုံစံနှင့် ဖွဲ့စည်းပုံ)', 3], ['Grammar, Vocabulary & Spelling (သဒ္ဒါနှင့် ဝေါဟာရ)', 3]]
+    : [['Content, Relevance & Examples (အကြောင်းအရာနှင့် ဥပမာ)', 5], ['Structure, Paragraphing & Connectors (ဖွဲ့စည်းပုံနှင့် ဆက်စပ်စကားလုံး)', 5], ['Vocabulary, Grammar & Mechanics (ဝေါဟာရနှင့် သဒ္ဒါတိကျမှု)', 5]];
+
+  return `
+    <div style="margin-bottom:8px">${badgeHtml(d.kind)}</div>
+    <h3 style="margin-top:6px">${esc(d.title)}</h3>
+    <p><strong>Prompt:</strong> ${esc(d.prompt)}</p>
+    ${mode === 'foundation' ? `<div class="rules-banner">${esc(guide(d.kind))}</div>${extrasHtml(d)}` : (mode === 'mastery' ? `<div class="tip-mm">${esc(d.tipMm || guide(d.kind))}</div>` : '')}
+    <label><strong>Your answer:</strong>
+      <textarea id="${id}" placeholder="Write your ${esc(d.kind.toLowerCase())} here..." oninput="update('${id}',${limit},${letter})"></textarea>
+    </label>
+    <div><span id="${id}count" class="wc-bar">0 / ${limit} words</span></div>
+    <div style="margin:8px 0">
+      <button onclick="save('${id}',${i})">Save draft</button>
+      <button onclick="restore('${id}',${i},${limit},${letter})">Restore draft</button>
+      <button onclick="copy('${id}')">Copy answer</button>
+    </div>
+    <p id="${id}status" role="status" style="color:#166534;font-weight:600;margin:4px 0"></p>
+    <details>
+      <summary>Reveal Distinction Model Answer (${modelWords} words) + Outline &amp; Vocabulary</summary>
+      ${extrasHtml(d)}
+      <pre class="model-text">${esc(d.model)}</pre>
+    </details>
+    <div class="rubric-box">
+      <h4 style="margin-top:0">Self-Check Rubric (${marks} Marks)</h4>
+      ${rubricCriteria.map(([label, max]) => `
+        <label>
+          <span>${esc(label)}</span>
+          <span>
+            <select onchange="score('${id}',${marks})" class="${id}rubric">
+              ${Array.from({length: max + 1}, (_, n) => `<option value="${n}">${n}</option>`).join('')}
+            </select> / ${max}
+          </span>
+        </label>
+      `).join('')}
+      <p id="${id}score" style="font-weight:700;margin:8px 0 0">0 / ${marks} marks (self-assessed)</p>
+    </div>
+  `;
+}
+
+function renderRulesPanel() {
+  return `
+    <h2>Myanmar Matriculation Writing Rules &amp; Marking Guide</h2>
+    <p class="mm">အင်္ဂလိပ်စာ စာမေးပွဲတွင် Section VIII (Letter · 10 marks) နှင့် Section IX (Essay · 15 marks) သည် စုစုပေါင်း <strong>25 Marks</strong> ဖြစ်သောကြောင့် ဂုဏ်ထူး (Distinction) ရရန် အရေးကြီးဆုံးအပိုင်းဖြစ်သည်။</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Section VIII · Formal vs. Informal Checklist</h3>
+        <table>
+          <thead><tr><th>Feature</th><th>Formal Letter</th><th>Informal Letter</th></tr></thead>
+          <tbody>
+            <tr><td>Sender's Address</td><td>Top-right (no name above)</td><td>Top-right (no name above)</td></tr>
+            <tr><td>Date</td><td>Below sender's address</td><td>Below sender's address</td></tr>
+            <tr><td>Receiver's Address</td><td><strong>Required</strong> (top-left)</td><td>Not used</td></tr>
+            <tr><td>Salutation</td><td>Dear Sir / Madam,<br>OR Dear U/Daw [Name],</td><td>Dear [First Name],</td></tr>
+            <tr><td>Subject Line</td><td><strong>Required</strong> (concise)</td><td>Not used</td></tr>
+            <tr><td>Tone &amp; Contractions</td><td>Polite, formal; NO contractions</td><td>Warm, friendly; natural</td></tr>
+            <tr><td>Sign-off</td><td>Yours faithfully, (Sir/Madam)<br>Yours sincerely, (Named)</td><td>Yours lovingly, / Your friend,</td></tr>
+            <tr><td>Name at bottom</td><td>Full Name (+ title if relevant)</td><td>First Name only</td></tr>
+            <tr><td>Word Limit</td><td><strong>Max 300 words</strong> (Aim: 200–280)</td><td><strong>Max 300 words</strong> (Aim: 200–280)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>2. Section IX · Distinction Essay Formula (15 Marks)</h3>
+        <ol>
+          <li><strong>Paragraph 1 — Introduction (50–70 words):</strong> Start with a strong Hook (general truth, contrast, or vivid scene), add 1–2 context sentences, and finish with a clear <strong>Thesis Statement</strong>.</li>
+          <li><strong>Paragraph 2 — Body 1 (80–100 words):</strong> <em>Firstly / First and foremost</em> + Topic Sentence + explanation + concrete real-world example.</li>
+          <li><strong>Paragraph 3 — Body 2 (80–100 words):</strong> <em>Secondly / Furthermore</em> + Topic Sentence + supporting reasoning + impact.</li>
+          <li><strong>Paragraph 4 — Body 3 / Counterpoint (70–90 words):</strong> <em>Finally / On the other hand / Nevertheless</em> + third point or balanced solution.</li>
+          <li><strong>Paragraph 5 — Conclusion (50–65 words):</strong> <em>In conclusion / To sum up</em> + paraphrase thesis + memorable closing message.</li>
+        </ol>
+        <div class="tip-mm"><strong>Time Strategy (45–50 minutes total in exam):</strong> Spend <strong>15–18 minutes</strong> on Section VIII Letter (plan 3 min, write 12 min, check word count &amp; grammar 3 min) and <strong>27–32 minutes</strong> on Section IX Essay (outline 4 min, write 22 min, proofread 4 min).</div>
+      </div>
+    </div>
+    <p><button onclick="render('learn')">Explore 12 Model Letters &amp; 14 Model Essays →</button> <button onclick="exam()">Start 25-Mark Exam Simulation →</button></p>
+  `;
+}
+
+function setFilter(k) {
+  filterKind = k;
+  const list = filteredIndices();
+  if (!list.includes(selected) && list.length) selected = list[0];
+  render(mode);
+}
+
+function render(m) {
+  mode = m;
+  setActiveNav(m);
+  if (m === 'rules') {
+    panel.innerHTML = renderRulesPanel();
+    return;
+  }
+  if (m === 'library') {
+    panel.innerHTML = '<h2>Textbook-Related Writing Skills (Units 2–12)</h2>' + skills.map(d => `
+      <details>
+        <summary>${esc(d[0])} · ${esc(d[1])}</summary>
+        <p>${esc(d[2])}</p>
+        <p class="mm">${esc(d[3])}</p>
+        <p><strong>Task:</strong> ${esc(d[4])}</p>
+        <p><strong>Plan:</strong> ${esc(d[5])}</p>
+        <pre class="model-text">${esc(d[6])}</pre>
+        <p><strong>Try yourself:</strong> ${esc(d[7])}</p>
+      </details>
+    `).join('');
+    return;
+  }
+
+  const list = filteredIndices();
+  if (!list.includes(selected) && list.length) selected = list[0];
+  const d = items[selected];
+  const counts = {
+    All: items.length,
+    'Formal Letter': items.filter(x => x.kind === 'Formal Letter').length,
+    'Informal Letter': items.filter(x => x.kind === 'Informal Letter').length,
+    Essay: items.filter(x => x.kind === 'Essay').length
+  };
+
+  const filterBar = `
+    <div class="filter-row">
+      <strong>Filter:</strong>
+      ${['All', 'Formal Letter', 'Informal Letter', 'Essay'].map(k => `
+        <button class="filter-btn ${filterKind === k ? 'active' : ''}" onclick="setFilter('${k}')">${k} (${counts[k]})</button>
+      `).join('')}
+    </div>
+  `;
+
+  const selector = `
+    <label><strong>Choose a topic (${list.length} shown):</strong>
+      <select onchange="selected=+this.value;render(mode)" style="width:100%;margin-top:4px">
+        ${list.map(i => `<option value="${i}" ${i === selected ? 'selected' : ''}>[${items[i].kind}] ${esc(items[i].title)} (${count(items[i].model)}w)</option>`).join('')}
+      </select>
+    </label>
+  `;
+
+  const titleMap = {
+    learn: 'Distinction Model Library (12 Letters · 14 Essays)',
+    foundation: 'Foundation Guided Practice (Full Outline + Vocabulary + Tips)',
+    mastery: 'Mastery Practice (Myanmar Tips + Self-Check Rubric)',
+    distinction: 'Distinction Timed Practice (Exam Conditions — Model Hidden)'
+  };
+
+  if (m === 'learn') {
+    const wc = count(d.model);
+    panel.innerHTML = `
+      <h2>${titleMap[m]}</h2>
+      ${filterBar}
+      ${selector}
+      <div style="margin:10px 0">${badgeHtml(d.kind)} <span class="badge" style="background:#e2e8f0;color:#1e293b">Model length: ${wc} words</span></div>
+      <div class="rules-banner">${esc(guide(d.kind))}</div>
+      <p><strong>Exam Prompt:</strong> ${esc(d.prompt)}</p>
+      ${extrasHtml(d)}
+      <pre class="model-text">${esc(d.model)}</pre>
+      <p><button onclick="render('foundation')">Practise this topic (Guided) →</button> <button onclick="render('distinction')">Practise under Exam Conditions →</button></p>
+    `;
+  } else {
+    panel.innerHTML = `<h2>${titleMap[m]}</h2>${filterBar}${selector}` + workspace(selected, 'practice');
+  }
+}
+
+function exam() {
+  mode = 'exam';
+  setActiveNav('exam');
+  const formals = items.map((x, i) => ({x, i})).filter(o => o.x.kind === 'Formal Letter').map(o => o.i);
+  const informals = items.map((x, i) => ({x, i})).filter(o => o.x.kind === 'Informal Letter').map(o => o.i);
+  const essays = items.map((x, i) => ({x, i})).filter(o => o.x.kind === 'Essay').map(o => o.i);
+
+  const letterPair = [
+    formals[Math.floor(Math.random() * formals.length)],
+    informals[Math.floor(Math.random() * informals.length)]
+  ];
+  const essayTrio = essays.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+
+  panel.innerHTML = `
+    <h2>Official Format Simulation · Sections VIII &amp; IX (25 Marks)</h2>
+    <p>Choose <strong>ONE</strong> letter (1 Formal or 1 Informal, max 300 words) and <strong>ONE</strong> essay (out of 3 choices, max 500 words). Suggested time: <strong>45 minutes</strong>.
+    <button onclick="exam()" style="margin-left:8px;font-size:14px">Draw New Random Paper</button></p>
+    ${[[letterPair, 'letter', 'Section VIII · Letter Writing (10 Marks · Max 300 words)'], [essayTrio, 'essay', 'Section IX · Essay Writing (15 Marks · Max 500 words)']].map(([arr, id, heading]) => `
+      <div class="card" style="margin:14px 0">
+        <h3>${heading}</h3>
+        <label><strong>Select your option:</strong>
+          <select style="width:100%;margin-top:4px" onchange="document.getElementById('${id}box').innerHTML=workspace(+this.value,'${id}')">
+            ${arr.map((i, idx) => `<option value="${i}">(${String.fromCharCode(97 + idx)}) [${items[i].kind}] ${esc(items[i].title)}</option>`).join('')}
+          </select>
+        </label>
+        <div id="${id}box">${workspace(arr[0], id)}</div>
+      </div>
+    `).join('')}
+    <p id="total" style="font-size:18px;font-weight:700;color:#143a63">Total self-assessment: 0 / 25 marks</p>
+  `;
+}
+
+function update(id, limit, letter) {
+  const n = count(document.getElementById(id).value);
+  const el = document.getElementById(id + 'count');
+  el.className = 'wc-bar';
+  if (n > limit) {
+    el.classList.add('wc-over');
+    el.textContent = `${n} / ${limit} words — WARNING: OVER LIMIT! ${letter ? 'Letters over 300 words lose marks in the national exam!' : 'Exceeds 500-word maximum.'}`;
+  } else if ((letter && n >= 200 && n <= 280) || (!letter && n >= 300 && n <= 450)) {
+    el.classList.add('wc-ok');
+    el.textContent = `${n} / ${limit} words — Ideal Distinction length!`;
+  } else {
+    el.textContent = `${n} / ${limit} words`;
+  }
+}
+
+function save(id, i) {
+  try {
+    localStorage.setItem('writingV2:' + i, document.getElementById(id).value);
+    status(id, 'Draft saved locally.');
+  } catch (e) {
+    status(id, 'Storage unavailable. Please copy your draft.');
+  }
+}
+
+function restore(id, i, limit, letter) {
+  try {
+    document.getElementById(id).value = localStorage.getItem('writingV2:' + i) || '';
+    update(id, limit, letter);
+    status(id, 'Saved draft restored.');
+  } catch (e) {
+    status(id, 'Storage unavailable.');
+  }
+}
+
+function status(id, s) {
+  document.getElementById(id + 'status').textContent = s;
+}
+
+async function copy(id) {
+  try {
+    await navigator.clipboard.writeText(document.getElementById(id).value);
+    status(id, 'Copied to clipboard.');
+  } catch (e) {
+    document.getElementById(id).select();
+    status(id, 'Selected text — use Ctrl+C / Cmd+C to copy.');
+  }
+}
+
+function sum(id) {
+  return [...document.querySelectorAll('.' + id + 'rubric')].reduce((a, x) => a + Number(x.value), 0);
+}
+
+function score(id, max) {
+  document.getElementById(id + 'score').textContent = sum(id) + ' / ' + max + ' marks (self-assessed)';
+  if (mode === 'exam') {
+    document.getElementById('total').textContent = 'Total self-assessment: ' + (sum('letter') + sum('essay')) + ' / 25 marks';
+  }
+}
+
+render('learn');
+</script>
+</body>
+</html>

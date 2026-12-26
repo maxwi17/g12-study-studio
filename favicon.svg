@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Think Education">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF" />
+  <g fill="none" stroke-width="6.8" stroke-linecap="butt">
+    <!-- Top-right Lime segment (#C9F445): 282° to 348° -->
+    <path d="M 36.37 11.46 A 21 21 0 0 1 52.54 27.63" stroke="#C9F445" />
+    <!-- Bottom Emerald segment (#064E3B): 3° to 157° -->
+    <path d="M 52.97 33.10 A 21 21 0 0 1 12.67 40.21" stroke="#064E3B" />
+    <!-- Top-left Emerald segment (#064E3B): 172° to 270° -->
+    <path d="M 11.20 34.92 A 21 21 0 0 1 32.00 11.00" stroke="#064E3B" />
+  </g>
+</svg>

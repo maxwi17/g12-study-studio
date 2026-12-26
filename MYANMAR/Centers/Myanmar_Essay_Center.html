@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>စာစီစာကုံးလေ့ကျင့်ရေးစင်တာ — ဒွါဒသမတန်း မြန်မာစာ</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab-btn {
+  font: inherit; font-size: 15px; font-weight: 700;
+  padding: 9px 16px; border-radius: 12px;
+  border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer;
+}
+.tab-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+.filter-bar input, .filter-bar select {
+  font: inherit; font-size: 15px; padding: 9px 12px;
+  border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--ink);
+}
+.filter-bar input { flex: 1 1 220px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.pill {
+  font: inherit; font-size: 13.5px; font-weight: 600;
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer;
+}
+.pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.stats-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  background: var(--surface-alt); padding: 12px 16px; border-radius: 12px; margin-bottom: 14px;
+  font-weight: 700; color: var(--navy);
+}
+.card-meta { font-size: 12.5px; color: var(--brand); font-weight: 700; margin-bottom: 4px; }
+.weak-btn {
+  margin-top: 8px; font: inherit; font-size: 13px; padding: 4px 10px;
+  border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--muted); cursor: pointer;
+}
+.weak-btn.is-weak { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-alt); color: var(--navy); font-weight: 700; }
+.correct-word { color: var(--good); font-weight: 700; }
+.wrong-word { color: var(--bad); text-decoration: line-through; }
+.essay-box { background: #fffbf5; border: 1px solid #f0dfd0; border-radius: 14px; padding: 18px 20px; margin: 12px 0; }
+.essay-box p { text-indent: 1.8em; margin-bottom: 10px; }
+.bank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.bank-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.bank-card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--brand); }
+.bank-card ul { margin: 0; padding-left: 18px; }
+textarea.draft-area {
+  width: 100%; min-height: 120px; font: inherit; padding: 12px;
+  border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px;
+}
+.check-item { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.check-item input { margin-top: 6px; transform: scale(1.15); }
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="nav-pair">
+      <a href="Myanmar_Spelling_Center.html">← သတ်ပုံစင်တာ</a>
+      <a href="Myanmar_Question_Answer_Center.html">မေးခွန်းနှင့်အဖြေ →</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">CENTER 05 · ဒွါဒသမတန်း မြန်မာစာ (၂၀ မှတ်ကဏ္ဍ)</div>
+    <h1>စာစီစာကုံးလေ့ကျင့်ရေးစင်တာ (Essay Center)</h1>
+    <div class="hero-meta">
+      <span>အပိုင်း (၃) အရေးသင်ခန်းစာ လမ်းညွှန်</span>
+      <span>ဝေါဟာရနှင့် ဆက်စပ်စကားဘဏ်</span>
+      <span>နမူနာစာစီစာကုံး (၄) ပုဒ် + လက်တွေ့ရေးသားခန်း</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabGuide">ရေးသားနည်းနှင့် ဝေါဟာရဘဏ်</button>
+    <button type="button" class="tab-btn" id="tabModels">နမူနာစာစီစာကုံးများ (၄ ပုဒ်)</button>
+    <button type="button" class="tab-btn" id="tabWrite">ကိုယ်တိုင်ရေးသားလေ့ကျင့်ရန်</button>
+  </div>
+
+  <section id="guidePanel" class="card">
+    <h2>တက္ကသိုလ်ဝင်တန်း စာစီစာကုံး အမှတ်ပြည့်ရရှိရန် လမ်းညွှန် (အပိုင်း ၃ အခြေခံ)</h2>
+    <div class="keypoints">
+      <h3>စာစီစာကုံးကောင်းတစ်ပုဒ်၏ အခြေခံမူ (၄) ရပ်</h3>
+      <ul>
+        <li><strong>၁။ နယ်နိမိတ်ကန့်သတ်မှု —</strong> ပေးထားသောခေါင်းစဉ်နှင့် ပေးထားသောအချက်အလက် (အစီအစဉ်) ဘောင်အတွင်းမှ တိကျစွာ ရေးသားပါ။</li>
+        <li><strong>၂။ စည်းလုံးညီညွတ်မှု (Unity) —</strong> စာပိုဒ်တိုင်းရှိ အချက်အလက်အားလုံးသည် ခေါင်းစဉ်၏ ပင်မရည်ရွယ်ချက်တစ်ခုတည်းသို့သာ ဦးတည်ရမည်။</li>
+        <li><strong>၃။ အဆက်အစပ်ပြေပြစ်မှု (Coherence) —</strong> စာပိုဒ်တစ်ခုနှင့်တစ်ခု ဆက်စပ်စကားများ (‘ပထမဦးစွာ’၊ ‘ထို့ပြင်’၊ ‘သို့ရာတွင်’၊ ‘အချုပ်အားဖြင့်’) ဖြင့် ချောမွေ့စွာ ချိတ်ဆက်ပါ။</li>
+        <li><strong>၄။ အနေအထားမှန်ကန်မှုနှင့် ရေးဟန်ကောင်း —</strong> သဒ္ဒါနှင့် သတ်ပုံမှန်ကန်စွာဖြင့် ဝါကျတိုဝါကျရှည် မျှတအောင် ရေးသားပြီး ဆောင်ပုဒ်/သာဓက ထည့်သွင်းပါ။</li>
+      </ul>
+    </div>
+
+    <h3 style="margin-top:20px;">စာစီစာကုံး အသုံးဝင် ဝေါဟာရနှင့် ဆက်စပ်စကားဘဏ်</h3>
+    <div class="bank-grid">
+      <div class="bank-card">
+        <h3>နိဒါန်း အစချီစကားများ</h3>
+        <ul>
+          <li>... ဟူသော ဆိုရိုးစကားနှင့်အညီ ...</li>
+          <li>ယနေ့ခေတ် လူမှုအသိုင်းအဝိုင်းတွင် ...</li>
+          <li>... သည် လူသားတိုင်းအတွက် မရှိမဖြစ်လိုအပ်သော ...</li>
+          <li>... ဟူ၍ ပညာရှိတို့ မိန့်ဆိုခဲ့ကြသည်။</li>
+        </ul>
+      </div>
+      <div class="bank-card">
+        <h3>စာကိုယ် အဆက်အစပ်စကားများ</h3>
+        <ul>
+          <li>ပထမဦးစွာ / ဒုတိယအနေဖြင့် / တစ်ဖန်</li>
+          <li>ထို့ပြင် / ထို့အတူ / ယင်းအပြင်</li>
+          <li>သို့ရာတွင် / တစ်ဖက်တွင်မူ / အခြားတစ်ဖက်၌</li>
+          <li>သာဓကအားဖြင့် / ယင်း၏အကျိုးဆက်အဖြစ်</li>
+        </ul>
+      </div>
+      <div class="bank-card">
+        <h3>အသုံးဝင် မြန်မာဆောင်ပုဒ်များ</h3>
+        <ul>
+          <li>စာအုပ်စာပေ လူ့မိတ်ဆွေ။</li>
+          <li>နှိုင်းနှိုင်းချိန်ချိန် သုခမိန်။</li>
+          <li>စည်းကမ်းသည် လူ၏တန်ဖိုး။</li>
+          <li>တန်လျှင်ဆေး၊ လွန်လျှင်ဘေး။</li>
+          <li>အမျိုးသားစည်းကမ်းအစ စာသင်ကျောင်းက။</li>
+        </ul>
+      </div>
+      <div class="bank-card">
+        <h3>နိဂုံး အဆုံးသတ်စကားများ</h3>
+        <ul>
+          <li>အချုပ်အားဖြင့် ဆိုရသော် ...</li>
+          <li>နိဂုံးချုပ်အနေဖြင့် တင်ပြရလျှင် ...</li>
+          <li>ထို့ကြောင့် ကျောင်းသားလူငယ်တိုင်းသည် ...</li>
+          <li>... ကြိုးပမ်းဆောင်ရွက်ကြပါစို့ဟု တိုက်တွန်းနိဂုံးချုပ်အပ်ပါသည်။</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="modelsPanel" class="card" hidden>
+    <h2>တက္ကသိုလ်ဝင်တန်း နမူနာစာစီစာကုံးနှင့် အချက်အလက်အစီအစဉ်များ</h2>
+    <div id="modelsList"></div>
+  </section>
+
+  <section id="writePanel" class="card" hidden>
+    <h2>ကိုယ်တိုင် စာစီစာကုံး ရေးသားလေ့ကျင့်ခန်း</h2>
+    <div class="filter-bar">
+      <select id="topicSelect" aria-label="ခေါင်းစဉ်ရွေးပါ" style="flex:1 1 300px;">
+        <option>၁။ စာဖတ်ခြင်း၏ အကျိုးကျေးဇူး</option>
+        <option>၂။ ကျောင်းသားနှင့် စည်းကမ်း</option>
+        <option>၃။ စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်မှုနှင့် လူငယ်</option>
+        <option>၄။ မြန်မာ့ရိုးရာယဉ်ကျေးမှု ထိန်းသိမ်းစောင့်ရှောက်ရေး</option>
+        <option>၅။ သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေးနှင့် လူသားတို့တာဝန်</option>
+        <option>၆။ အချိန်ကို အကျိုးရှိစွာ အသုံးချခြင်း</option>
+        <option>၇။ ခေတ်မီနည်းပညာနှင့် လူငယ်တို့၏ အနာဂတ်</option>
+        <option>၈။ ကျန်းမာခြင်းသည် လာဘ်တစ်ပါး</option>
+      </select>
+    </div>
+
+    <label for="fPlan"><strong>အကြောင်းအရာ အစီအစဉ် (Outline)</strong></label>
+    <textarea id="fPlan" class="draft-area" placeholder="နိဒါန်း၊ စာကိုယ်အချက်များနှင့် နိဂုံးအကြမ်းဖျင်း ချရေးပါ..."></textarea>
+
+    <label for="fIntro"><strong>နိဒါန်း (Introduction)</strong></label>
+    <textarea id="fIntro" class="draft-area" placeholder="ခေါင်းစဉ်ကို ဆောင်ပုဒ် သို့မဟုတ် အဓိကသဘောဖြင့် မိတ်ဆက်ပါ..."></textarea>
+
+    <label for="fBody"><strong>စာကိုယ် (Body Paragraphs)</strong></label>
+    <textarea id="fBody" class="draft-area" style="min-height:190px;" placeholder="အချက်တစ်ချက်ချင်းကို စာပိုဒ်ခွဲ၍ သာဓက၊ ဆက်စပ်စကားများဖြင့် ရှင်းလင်းရေးသားပါ..."></textarea>
+
+    <label for="fConcl"><strong>နိဂုံး (Conclusion)</strong></label>
+    <textarea id="fConcl" class="draft-area" placeholder="အဓိကဆိုလိုရင်းကို ချုပ်ဆို၍ တိုက်တွန်းနိဂုံးချုပ်ပါ..."></textarea>
+
+    <div class="stats-bar">
+      <span id="wordStats">စာလုံးအရေအတွက် — ၀ · စာပိုဒ် — ၀</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="saveDraft">သိမ်းဆည်းမည်</button>
+        <button type="button" class="btn btn-outline" id="clearDraft">ရှင်းလင်းမည်</button>
+      </div>
+    </div>
+    <p id="saveStatus" role="status" style="color:var(--good);font-weight:700;"></p>
+
+    <h3>တက္ကသိုလ်ဝင်တန်း စာစီစာကုံး မိမိကိုယ်ကို စစ်ဆေးရန် (၁၀ ချက်)</h3>
+    <div id="rubricBox"></div>
+    <p id="rubricScore" style="font-weight:800;color:var(--navy);"></p>
+  </section>
+</div>
+
+<script>
+const ESSAYS = [{"title": "စာဖတ်ခြင်း၏ အကျိုးကျေးဇူး", "level": "အခြေခံ — ကျွမ်းကျင်", "outline": ["နိဒါန်း — ‘စာအုပ်စာပေ လူ့မိတ်ဆွေ’ ဟူသော ဆောင်ပုဒ်ဖြင့် စာဖတ်ခြင်း၏ အရေးပါပုံကို မိတ်ဆက်ခြင်း။", "စာကိုယ် (၁) — အသိပညာဗဟုသုတ တိုးပွားစေခြင်းနှင့် မရောက်ဖူးသောဒေသ၊ မကြုံဖူးသော အတွေ့အကြုံများကို သိမြင်နိုင်ခြင်း။", "စာကိုယ် (၂) — ဘာသာစကား၊ ဝေါဟာရကြွယ်ဝ၍ အတွေးအခေါ်ရင့်ကျက်ကာ စကားပြောနှင့် စာရေးစွမ်းရည် တိုးတက်ခြင်း။", "စာကိုယ် (၃) — စာရိတ္တနှင့် စိတ်ဓာတ်မြင့်မားစေခြင်း၊ ကျောင်းသားလူငယ်များ ရွေးချယ်ဖတ်ရှုသင့်သော စာပေအမျိုးအစားများ။", "နိဂုံး — နေ့စဉ်စာဖတ်သည့် အလေ့အကျင့်ကောင်းကို မွေးမြူ၍ ပညာပြည့်ဝသော နိုင်ငံ့သားကောင်းများဖြစ်အောင် ကြိုးပမ်းသင့်ကြောင်း တိုက်တွန်းချုပ်ဆိုခြင်း။"], "body": ["‘စာအုပ်စာပေ လူ့မိတ်ဆွေ’ ဟူသော ဆိုရိုးစကားနှင့်အညီ စာဖတ်ခြင်းသည် လူသားတိုင်းအတွက် အကောင်းဆုံးသော ဉာဏ်ပညာအာဟာရ ဖြစ်သည်။ ခန္ဓာကိုယ်ကျန်းမာသန်စွမ်းရန် အစာအာဟာရ လိုအပ်သကဲ့သို့ ဦးနှောက်နှင့် စိတ်နှလုံးဖွံ့ဖြိုးရင့်ကျက်ရန်အတွက်လည်း စာပေအာဟာရ မရှိမဖြစ် လိုအပ်ပေသည်။ ထို့ကြောင့် စာဖတ်ခြင်းသည် လူတစ်ဦးချင်းသာမက တိုင်းပြည်တစ်ပြည်လုံး၏ တိုးတက်မှုကို ဖန်တီးပေးနိုင်သော အလေ့အကျင့်ကောင်းတစ်ရပ် ဖြစ်သည်။", "ပထမဦးစွာ စာဖတ်ခြင်းဖြင့် အသိပညာဗဟုသုတ အမြောက်အမြား တိုးပွားရရှိနိုင်သည်။ လူတစ်ဦး၏ သက်တမ်းသည် အကန့်အသတ်ရှိသဖြင့် ကမ္ဘာပေါ်ရှိ အရာအားလုံးကို ကိုယ်တိုင်ကြုံတွေ့လေ့လာရန် မဖြစ်နိုင်ပေ။ သို့သော် ပညာရှင်များ၊ စာရေးဆရာကြီးများ၏ ဘဝအတွေ့အကြုံနှင့် သုတေသနရလဒ်များကို စာအုပ်စာပေမှတစ်ဆင့် အချိန်တိုအတွင်း လေ့လာသင်ယူနိုင်သည်။ သမိုင်း၊ သိပ္ပံ၊ ပထဝီနှင့် လူမှုရေးစာအုပ်များကို ဖတ်ရှုခြင်းဖြင့် မိမိနေထိုင်ရာအရပ်မှပင် ကမ္ဘာတစ်ဝန်း၏ အခြေအနေများကို ထွင်းဖောက်သိမြင်နိုင်ပေသည်။", "ဒုတိယအနေဖြင့် စာဖတ်ခြင်းသည် အတွေးအခေါ်ရင့်ကျက်စေပြီး ဘာသာစကားစွမ်းရည်ကို မြှင့်တင်ပေးသည်။ စာကောင်းပေမွန်များကို ပုံမှန်ဖတ်ရှုသူသည် ဝေါဟာရအသုံးအနှုန်း ကြွယ်ဝလာပြီး မိမိ၏အတွေးအမြင်ကို ရှင်းလင်းပြေပြစ်စွာ ရေးသားပြောဆိုနိုင်လာသည်။ အမှားနှင့်အမှန်၊ အကြောင်းနှင့်အကျိုးကို ဝေဖန်ပိုင်းခြားနိုင်သော ဆင်ခြင်တုံတရား တိုးပွားလာသဖြင့် ဘဝအခက်အခဲများကို တည်ငြိမ်စွာ ဖြေရှင်းနိုင်စွမ်း ရှိလာသည်။", "ထို့ပြင် ရသစာပေနှင့် ကိုယ်ကျင့်တရားဆိုင်ရာ စာအုပ်များကို ဖတ်ရှုခြင်းဖြင့် စာနာစိတ်၊ ကိုယ်ချင်းစာစိတ်နှင့် စိတ်ဓာတ်ကြံ့ခိုင်မှုတို့ကိုပါ ပျိုးထောင်နိုင်သည်။ ကျောင်းသားလူငယ်များအနေဖြင့် ကျောင်းသင်ခန်းစာများသာမက သုတစာပေ၊ ရသစာပေနှင့် အတ္ထုပ္ပတ္တိစာအုပ်ကောင်းများကိုပါ ရွေးချယ်ဖတ်ရှုပြီး အဓိကအချက်များကို မှတ်စုထုတ်လေ့ကျင့်သင့်ပေသည်။", "အချုပ်အားဖြင့်ဆိုသော် စာဖတ်ခြင်းသည် အသိပညာတိုးပွားစေခြင်း၊ တွေးခေါ်မှုရင့်ကျက်စေခြင်းနှင့် စိတ်ဓာတ်မြင့်မားစေခြင်းဟူသော အကျိုးကျေးဇူးများစွာကို ပေးစွမ်းနိုင်သည်။ ထို့ကြောင့် ကျောင်းသားလူငယ်တိုင်းသည် အချိန်အားလပ်တိုင်း စာအုပ်ကောင်းများနှင့် မိတ်ဆွေဖွဲ့ကာ နေ့စဉ်စာဖတ်သည့် အလေ့အကျင့်ကောင်းကို စွဲမြဲစွာ မွေးမြူကျင့်သုံးကြပါစို့ဟု တိုက်တွန်းနိဂုံးချုပ်အပ်ပါသည်။"]}, {"title": "စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်မှုနှင့် လူငယ်", "level": "ကျွမ်းကျင် — ဂုဏ်ထူး", "outline": ["နိဒါန်း — လူငယ်ဘဝ၏ အရေးပါပုံနှင့် ကိုယ်ကာယဖွံ့ဖြိုးမှုနည်းတူ စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်မှု လိုအပ်ပုံ။", "စာကိုယ် (၁) — စိတ်ဓာတ်ရင့်ကျက်သူ၏ လက္ခဏာများ (ကိုယ့်ကိုယ်ကိုယ် ထိန်းချုပ်နိုင်မှု၊ ‘နှိုင်းနှိုင်းချိန်ချိန် သုခမိန်’ ဆင်ခြင်တုံတရား)။", "စာကိုယ် (၂) — လောကဓံအခက်အခဲနှင့် ကျရှုံးမှုများကို သည်းခံတည်ကြည်စွာ ရင်ဆိုင်နိုင်စွမ်းနှင့် ကြိုးစားအားထုတ်မှု။", "စာကိုယ် (၃) — တာဝန်သိခြင်း၊ တာဝန်ယူခြင်းနှင့် ပရဟိတစိတ်ဓာတ် မွေးမြူခြင်း။", "နိဂုံး — စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်သော လူငယ်များသာ အနာဂတ်နိုင်ငံတော်၏ အားထားရာ ခေါင်းဆောင်ကောင်းများ ဖြစ်လာနိုင်ကြောင်း ချုပ်ဆိုခြင်း။"], "body": ["လူငယ်များသည် အနာဂတ်နိုင်ငံတော်ကို ပခုံးပြောင်းတာဝန်ယူကြမည့် တန်ဖိုးမဖြတ်နိုင်သော လူ့စွမ်းအားအရင်းအမြစ်များ ဖြစ်ကြသည်။ လူငယ်တစ်ဦး ဘဝတွင် အောင်မြင်တင့်တယ်စွာ ရပ်တည်နိုင်ရန် ကိုယ်ကာယကျန်းမာသန်စွမ်းခြင်းနှင့် အတတ်ပညာတတ်မြောက်ခြင်းသာမက ‘စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်မှု’ ရှိရန်လည်း အထူးပင် လိုအပ်လှပေသည်။", "စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း၏ ပထမဆုံးအခြေခံမှာ ကိုယ့်ကိုယ်ကိုယ် ထိန်းသိမ်းချုပ်တည်းနိုင်စွမ်း ရှိခြင်းဖြစ်သည်။ အသက်အရွယ်ကြီးလာရုံမျှဖြင့် စိတ်ဓာတ်ရင့်ကျက်သည်ဟု မဆိုနိုင်ပေ။ စိတ်လိုက်မာန်ပါ တစ်ဇွတ်ထိုးပြုမူခြင်း၊ ဒေါသအလျောက် ပြောဆိုလုပ်ကိုင်ခြင်းတို့သည် နောင်တနှင့် ဆုံးရှုံးမှုကိုသာ ဖြစ်စေသည်။ စိတ်ဓာတ်ရင့်ကျက်သော လူငယ်သည် ‘နှိုင်းနှိုင်းချိန်ချိန် သုခမိန်’ ဟူသော စကားနှင့်အညီ မည်သည့်ကိစ္စကိုမဆို ခေတ္တဆိုင်းငံ့စဉ်းစားဆင်ခြင်ပြီးမှ ဆောင်ရွက်တတ်သည်။", "ထို့ပြင် စိတ်ဓာတ်ရင့်ကျက်သော လူငယ်သည် ဘဝ၏ လောကဓံအဆိုးအကောင်းများကို တည်ငြိမ်စွာ ရင်ဆိုင်နိုင်စွမ်းရှိသည်။ အောင်မြင်သောဘဝသည် အချောင်ရသည်မဟုတ်ဘဲ ဇွဲလုံ့လဝီရိယဖြင့် ကြိုးစားအားထုတ်မှုမှသာ ရရှိကြောင်း နားလည်လက်ခံသည်။ လိုချင်သည်မရသည့်အခါ သို့မဟုတ် ဝေဖန်ထောက်ပြခံရသည့်အခါ စိတ်ဓာတ်မကျဘဲ အမှားကိုသင်ခန်းစာယူကာ ပိုမိုကောင်းမွန်အောင် ပြုပြင်ကြိုးပမ်းတတ်သည်။", "တစ်ဖန် တာဝန်သိတတ်ခြင်း၊ တာဝန်ယူတတ်ခြင်းနှင့် ပရဟိတစိတ်ထားရှိခြင်းတို့သည်လည်း ရင့်ကျက်သောလူငယ်၏ ဂုဏ်ရည်များဖြစ်သည်။ မိမိ၏ပညာရေးတာဝန်၊ မိသားစုတာဝန်နှင့် လူမှုဝန်းကျင်တာဝန်များကို သူတစ်ပါးအပေါ် ပုံမချဘဲ ကိုယ်တိုင်ကျေပွန်အောင် ထမ်းဆောင်တတ်ရမည်။ အတ္တကိုလျှော့၍ အများအကျိုး ပရဟိတကို စာနာကူညီတတ်မှသာ လူချစ်လူခင်ပေါများပြီး ဂုဏ်သိက္ခာရှိသော လူသားတစ်ဦး ဖြစ်လာပေမည်။", "နိဂုံးချုပ်အားဖြင့် ဆိုရသော် စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်မှုသည် ဘဝအောင်မြင်ပျော်ရွှင်ရေး၏ သော့ချက်ပင်ဖြစ်သည်။ ထို့ကြောင့် ယနေ့ခေတ်လူငယ်တိုင်းသည် ကိုယ့်ကိုယ်ကိုယ် ထိန်းချုပ်ခြင်း၊ သည်းခံကြိုးစားခြင်း၊ တာဝန်ယူခြင်းနှင့် ပရဟိတစိတ်မွေးမြူခြင်းတို့ဖြင့် စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်သော နိုင်ငံ့သားကောင်းများ ဖြစ်အောင် အစဉ်လေ့ကျင့်ပျိုးထောင်ကြရမည် ဖြစ်ပေသည်။"]}, {"title": "မြန်မာ့ရိုးရာယဉ်ကျေးမှု ထိန်းသိမ်းစောင့်ရှောက်ရေး", "level": "ကျွမ်းကျင် — ဂုဏ်ထူး", "outline": ["နိဒါန်း — ယဉ်ကျေးမှုသည် လူမျိုးတစ်မျိုး၏ အသက်ဝိညာဉ်ဖြစ်ကြောင်းနှင့် မြန်မာ့ရိုးရာယဉ်ကျေးမှု၏ ရှေးကျကြွယ်ဝပုံ။", "စာကိုယ် (၁) — မြန်မာ့ရိုးရာ သုခုမအနုပညာများ (ပန်းဆယ်မျိုး၊ ရုပ်သေးသဘင်၊ ဂီတ၊ စာပေ) ၏ တန်ဖိုးမဖြတ်နိုင်ပုံ။", "စာကိုယ် (၂) — မြန်မာ့လူမှုဓလေ့ကောင်းများ (မိဘဆရာရိုသေမှု၊ ယဉ်ကျေးချေငံသော စကားပြောဟန်၊ တိုင်းရင်းသားချစ်ကြည်မှု)။", "စာကိုယ် (၃) — ခေတ်မီတိုးတက်မှုနှင့်အတူ ‘ကောင်းသောခေတ်ဆန်ခြင်း’ ကိုယူ၍ မိမိရိုးရာအမွေအနှစ် မပျောက်ကွယ်အောင် ထိန်းသိမ်းနည်းများ။", "နိဂုံး — ဘိုးဘွားအမွေအနှစ် ရိုးရာယဉ်ကျေးမှုကို မျိုးဆက်သစ်လူငယ်များက ဂုဏ်ယူစွာ လက်ဆင့်ကမ်းထိန်းသိမ်းကြရန် တိုက်တွန်းခြင်း။"], "body": ["‘ယဉ်ကျေးမှုပျောက်လျှင် လူမျိုးပျောက်မည်’ ဟူသော စကားနှင့်အညီ ရိုးရာယဉ်ကျေးမှုသည် လူမျိုးတစ်မျိုး၏ ဂုဏ်သိက္ခာနှင့် အသက်ဝိညာဉ်ပင် ဖြစ်သည်။ ကျွန်ုပ်တို့မြန်မာနိုင်ငံသည် ပုဂံခေတ်မှစတင်၍ နှစ်ပေါင်းတစ်ထောင်ကျော် ရှည်လျားခမ်းနားသော စာပေ၊ ဗိသုကာ၊ သုခုမအနုပညာနှင့် လူမှုဓလေ့ထုံးတမ်းများကို ပိုင်ဆိုင်ထားသော နိုင်ငံတစ်နိုင်ငံ ဖြစ်ပေသည်။", "မြန်မာ့ရိုးရာယဉ်ကျေးမှုတွင် ပန်းပု၊ ပန်းချီ၊ ရွှေချည်ထိုး၊ ယွန်းထည်စသည့် ပန်းဆယ်မျိုးအနုပညာနှင့် မြန်မာ့ရုပ်သေးသဘင်ပညာတို့သည် ကမ္ဘာပေါ်တွင် ဂုဏ်ယူဝင့်ကြွားဖွယ်ရာ လက်ရာမွန်များ ဖြစ်ကြသည်။ ရုပ်သေးသဘင်ကဲ့သို့သော ရှေးလက်ရာကောင်းများသည် ဖျော်ဖြေရေးသက်သက်မဟုတ်ဘဲ နိပါတ်တော်လာ ဘဝသင်ခန်းစာများကိုပါ ပေးစွမ်းနိုင်သည်။ ထို့အတူ ရတု၊ ပျို့၊ အိုင်ချင်း၊ သံချို၊ စကားပြေနှင့် ပြဇာတ်စသော မြန်မာစာပေအမွေအနှစ်များသည်လည်း မြန်မာတို့၏ ဉာဏ်ပညာနှင့် စိတ်နှလုံးသိမ်မွေ့မှုကို ဖော်ညွှန်းလျက်ရှိသည်။", "ထို့ပြင် ဘာသာတရားအဆုံးအမအပေါ် အခြေခံထားသော မြန်မာ့လူမှုယဉ်ကျေးမှုဓလေ့များမှာလည်း အလွန်မြတ်နိုးဖွယ်ကောင်းသည်။ သက်ကြီးရွယ်အို၊ မိဘဆရာတို့ကို ရိုသေလေးစားခြင်း၊ အပြောအဆိုတွင် ယဉ်ကျေးချေငံ၍ နိဝါတတရားထားခြင်း၊ အလှူအတန်းရက်ရောခြင်းနှင့် တိုင်းရင်းသားညီအစ်ကိုမောင်နှမအချင်းချင်း ချစ်ကြည်ရင်းနှီးစွာ စုပေါင်းနေထိုင်ကြခြင်းတို့သည် မြန်မာတို့၏ ထူးခြားသော ဝိသေသလက္ခဏာများ ဖြစ်ကြသည်။", "ယနေ့ကမ္ဘာ့ရွာခေတ်တွင် နိုင်ငံတကာယဉ်ကျေးမှုများ အလွယ်တကူ စီးဝင်လာလျက်ရှိရာ ခေတ်နှင့်အညီ တိုးတက်သော သိပ္ပံနှင့်နည်းပညာများကို လေ့လာဆည်းပူးရမည်ဖြစ်သော်လည်း မိမိတို့၏ အမျိုးသားယဉ်ကျေးမှု အနှစ်သာရကိုမူ မပျောက်ပျက်အောင် ထိန်းသိမ်းရမည်ဖြစ်သည်။ ဘိုးဘွားတို့၏ ရှေးလက်ရာကောင်းများကို ဟောင်းသော်လည်း မဆွေးမြည့်စေဘဲ လေ့လာတန်ဖိုးထား၍ ခေတ်သစ်နည်းပညာများဖြင့်ပင် မှတ်တမ်းတင်ဖြန့်ဝေ ထိန်းသိမ်းသင့်ပေသည်။", "အချုပ်အားဖြင့်ဆိုသော် မြန်မာ့ရိုးရာယဉ်ကျေးမှုသည် ကျွန်ုပ်တို့အားလုံး၏ ဘုံအမွေအနှစ်ဖြစ်သည်။ ထို့ကြောင့် မျိုးဆက်သစ်လူငယ်တိုင်းသည် မြန်မာ့စာပေ၊ အနုပညာနှင့် ယဉ်ကျေးမှုဓလေ့ကောင်းများကို ချစ်မြတ်နိုးတန်ဖိုးထားလျက် နောင်မျိုးဆက်များသို့ ဂုဏ်ယူစွာ လက်ဆင့်ကမ်းထိန်းသိမ်းစောင့်ရှောက်ကြပါစို့ဟု တိုက်တွန်းနိဂုံးချုပ်အပ်ပါသည်။"]}, {"title": "သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေးနှင့် လူသားတို့တာဝန်", "level": "ကျွမ်းကျင် — ဂုဏ်ထူး", "outline": ["နိဒါန်း — သဘာဝပတ်ဝန်းကျင် (လေ၊ ရေ၊ မြေ၊ သစ်တော) နှင့် သက်ရှိလူသားတို့ အပြန်အလှန်မှီခိုနေပုံ။", "စာကိုယ် (၁) — လူသားတို့၏ စည်းကမ်းမဲ့လုပ်ရပ်များကြောင့် ဖြစ်ပေါ်နေသော ပတ်ဝန်းကျင်ညစ်ညမ်းမှုနှင့် ရာသီဥတုဖောက်ပြန်မှု။", "စာကိုယ် (၂) — သစ်ပင်စိုက်ပျိုးခြင်း၊ ပလတ်စတစ်လျှော့ချခြင်း (3Rs — Reduce, Reuse, Recycle) နှင့် ရေအရင်းအမြစ်ကာကွယ်ခြင်း။", "စာကိုယ် (၃) — ကျောင်းသားလူငယ်တစ်ဦးချင်းစီမှစ၍ မိသားစုနှင့် ရပ်ရွာအတွင်း လက်တွေ့ပါဝင်ဆောင်ရွက်နိုင်ပုံ။", "နိဂုံး — စိမ်းလန်းသာယာသော ကမ္ဘာမြေကြီး ရေရှည်တည်တံ့စေရန် အားလုံးစုပေါင်းကာကွယ်ကြရမည်ဟု ချုပ်ဆိုခြင်း။"], "body": ["သဘာဝပတ်ဝန်းကျင်ဆိုသည်မှာ ကျွန်ုပ်တို့သက်ရှိလူသားများ နေ့စဉ်မှီခိုအသက်ရှင်နေရသော လေထု၊ ရေထု၊ မြေထု၊ သစ်တောသစ်ပင်နှင့် ဇီဝမျိုးစုံမျိုးကွဲများ စုပေါင်းတည်ရှိရာ ကမ္ဘာ့ဂေဟစနစ်ကြီးပင် ဖြစ်သည်။ သဘာဝပတ်ဝန်းကျင် သန့်ရှင်းစိမ်းလန်းမှသာ လူသားတို့၏ ကျန်းမာရေး၊ စားနပ်ရိက္ခာဖူလုံရေးနှင့် ဘဝသာယာအေးချမ်းရေးတို့ တည်တံ့နိုင်မည်ဖြစ်သည်။", "သို့ရာတွင် ယနေ့ခေတ်၌ စက်မှုလုပ်ငန်းများ တိုးချဲ့လာခြင်း၊ သစ်တောများကို စည်းကမ်းမဲ့ခုတ်ထွင်ခြင်း၊ စွန့်ပစ်အမှိုက်နှင့် ပလတ်စတစ်များကို စနစ်တကျမစွန့်ပစ်ခြင်းတို့ကြောင့် လေထု၊ ရေထုနှင့် မြေထုညစ်ညမ်းမှုများ ဆိုးရွားစွာ ဖြစ်ပေါ်လျက်ရှိသည်။ ယင်း၏အကျိုးဆက်အဖြစ် ကမ္ဘာကြီးပူနွေးလာခြင်း၊ မိုးခေါင်ရေရှားခြင်း၊ ရေကြီးရေလျှံခြင်းနှင့် ပြင်းထန်သောမုန်တိုင်းများ ကျရောက်ခြင်းစသည့် သဘာဝဘေးအန္တရာယ်များကို ကမ္ဘာတစ်ဝန်း ခံစားနေကြရသည်။", "ဤပြဿနာများကို ဖြေရှင်းရန်မှာ လူသားအားလုံး၏ မဖြစ်မနေတာဝန်ဖြစ်သည်။ ဦးစွာ သစ်ပင်သစ်တောများကို ထိန်းသိမ်းကာကွယ်ပြီး မိုးရာသီတိုင်း သစ်ပင်များ တိုးချဲ့စိုက်ပျိုးကြရမည်။ ထို့ပြင် အမှိုက်များကို စနစ်တကျ ခွဲခြားစွန့်ပစ်ခြင်း၊ တစ်ခါသုံးပလတ်စတစ်အိတ်များကို လျှော့ချသုံးစွဲခြင်း၊ ပြန်လည်အသုံးပြုခြင်းနှင့် ပြန်လည်ပြုပြင်ထုတ်လုပ်ခြင်း (Reduce, Reuse, Recycle) နည်းလမ်းများကို နေ့စဉ်ဘဝတွင် ကျင့်သုံးကြရမည် ဖြစ်သည်။", "ကျောင်းသားလူငယ်များအနေဖြင့်လည်း မိမိစာသင်ကျောင်းနှင့် အိမ်ပတ်ဝန်းကျင် သန့်ရှင်းသာယာရေးတွင် ကိုယ်တိုင်ပါဝင်ဆောင်ရွက်ခြင်း၊ ရေနှင့်လျှပ်စစ်စွမ်းအင်ကို ချွေတာသုံးစွဲခြင်းနှင့် ပတ်ဝန်းကျင်ထိန်းသိမ်းရေး အသိပညာများကို မိသားစုနှင့် ပတ်ဝန်းကျင်သို့ မျှဝေခြင်းဖြင့် အရေးပါသောအခန်းကဏ္ဍမှ ပါဝင်ကူညီနိုင်ပေသည်။", "နိဂုံးချုပ်အားဖြင့်ဆိုသော် ကျွန်ုပ်တို့တွင် နေထိုင်စရာ ဤကမ္ဘာမြေကြီးတစ်ခုတည်းသာ ရှိသည်။ ထို့ကြောင့် သန့်ရှင်းစိမ်းလန်း၍ သာယာလှပသော သဘာဝပတ်ဝန်းကျင်ကို အနာဂတ်မျိုးဆက်များထံ လက်ဆင့်ကမ်းပေးနိုင်ရန် ယနေ့မှစ၍ ကျွန်ုပ်တို့အားလုံး တာဝန်သိစိတ်ဖြင့် ဝိုင်းဝန်းထိန်းသိမ်းစောင့်ရှောက်ကြပါစို့ဟု တိုက်တွန်းအပ်ပါသည်။"]}];
+const modelsList = document.getElementById('modelsList');
+ESSAYS.forEach((es, idx) => {
+  const det = document.createElement('details');
+  det.className = 'qa-item';
+  if (idx === 0) det.open = true;
+  const sum = document.createElement('summary');
+  sum.textContent = (idx + 1) + '။ ' + es.title + ' (' + es.level + ')';
+  const body = document.createElement('div');
+  body.className = 'qa-ans';
+
+  const olBox = document.createElement('div');
+  olBox.className = 'keypoints';
+  const olH = document.createElement('h3');
+  olH.textContent = 'အကြောင်းအရာ အစီအစဉ် (Outline)';
+  const ul = document.createElement('ul');
+  es.outline.forEach(pt => { const li = document.createElement('li'); li.textContent = pt; ul.append(li); });
+  olBox.append(olH, ul);
+
+  const esBox = document.createElement('div');
+  esBox.className = 'essay-box';
+  es.body.forEach(pText => { const p = document.createElement('p'); p.textContent = pText; esBox.append(p); });
+
+  body.append(olBox, esBox);
+  det.append(sum, body);
+  modelsList.append(det);
+});
+
+const RUBRIC = [
+  'ခေါင်းစဉ်နှင့် နယ်နိမိတ်အတိအကျ ကိုက်ညီသည်။',
+  'နိဒါန်းသည် ဆွဲဆောင်မှုရှိပြီး အကြောင်းအရာကို ကောင်းစွာမိတ်ဆက်နိုင်သည်။',
+  'စာကိုယ်အချက်အလက်များ စည်းလုံးညီညွတ်မှု (Unity) ရှိသည်။',
+  'စာပိုဒ်တစ်ခုနှင့်တစ်ခု ဆက်စပ်စကားများဖြင့် ပြေပြစ်စွာ ချိတ်ဆက်ထားသည်။',
+  'သင့်လျော်သော ဆောင်ပုဒ် သို့မဟုတ် သာဓကများ ထည့်သွင်းထားသည်။',
+  'ဝါကျဖွဲ့ထုံးနှင့် သဒ္ဒါစည်းကမ်း မှန်ကန်သည်။',
+  'မြန်မာသတ်ပုံ အမှားအယွင်းကင်းစင်အောင် စစ်ဆေးပြီးသည်။',
+  'စာပိုဒ်ခွဲပုံ စနစ်ကျ၍ ဖတ်ရှုရလွယ်ကူသည်။',
+  'နိဂုံးသည် စာကိုယ်အချက်များကို ထိမိစွာ ချုပ်ဆိုနိုင်သည်။',
+  'တက္ကသိုလ်ဝင်တန်း ၂၀ မှတ်တန် စာစီစာကုံး အတိုင်းအဆ ပြည့်မီသည်။'
+];
+const rubricBox = document.getElementById('rubricBox');
+RUBRIC.forEach(txt => {
+  const lbl = document.createElement('label');
+  lbl.className = 'check-item';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.onchange = updateRubric;
+  lbl.append(cb, document.createTextNode(txt));
+  rubricBox.append(lbl);
+});
+
+function updateRubric() {
+  const n = rubricBox.querySelectorAll('input:checked').length;
+  document.getElementById('rubricScore').textContent = 'စစ်ဆေးပြီးသော အရည်အသွေးအချက် — ' + n + ' / ' + RUBRIC.length;
+}
+
+const FIELDS = ['fPlan', 'fIntro', 'fBody', 'fConcl'];
+function draftKey() { return 'g12_mya_essay_v2_' + document.getElementById('topicSelect').selectedIndex; }
+
+function updateStats() {
+  const text = ['fIntro', 'fBody', 'fConcl'].map(id => document.getElementById(id).value.trim()).filter(Boolean).join('\n');
+  const chars = text.replace(/\s+/g, '').length;
+  const paras = text ? text.split(/\n+/).filter(Boolean).length : 0;
+  document.getElementById('wordStats').textContent = 'စာလုံးရေ (အက္ခရာ) — ' + chars + ' · စာပိုဒ် — ' + paras;
+}
+
+function loadDraft() {
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(draftKey()) || '{}') || {}; } catch (e) {}
+  FIELDS.forEach(id => document.getElementById(id).value = d[id] || '');
+  rubricBox.querySelectorAll('input').forEach((cb, i) => cb.checked = !!(d.checks && d.checks[i]));
+  document.getElementById('saveStatus').textContent = '';
+  updateStats();
+  updateRubric();
+}
+
+function saveDraft() {
+  const data = {};
+  FIELDS.forEach(id => data[id] = document.getElementById(id).value);
+  data.checks = [...rubricBox.querySelectorAll('input')].map(cb => cb.checked);
+  try {
+    localStorage.setItem(draftKey(), JSON.stringify(data));
+    document.getElementById('saveStatus').textContent = '✓ စာစီစာကုံးမူကြမ်းကို သိမ်းဆည်းပြီးပါပြီ။';
+  } catch (e) {
+    document.getElementById('saveStatus').textContent = 'သိမ်းဆည်း၍ မရပါ။';
+  }
+}
+
+FIELDS.forEach(id => document.getElementById(id).addEventListener('input', updateStats));
+document.getElementById('topicSelect').onchange = loadDraft;
+document.getElementById('saveDraft').onclick = saveDraft;
+document.getElementById('clearDraft').onclick = () => {
+  FIELDS.forEach(id => document.getElementById(id).value = '');
+  rubricBox.querySelectorAll('input').forEach(cb => cb.checked = false);
+  saveDraft();
+  updateStats();
+  updateRubric();
+};
+
+function showTab(tab) {
+  ['tabGuide', 'tabModels', 'tabWrite'].forEach(id => document.getElementById(id).classList.toggle('active', id === tab));
+  document.getElementById('guidePanel').hidden = tab !== 'tabGuide';
+  document.getElementById('modelsPanel').hidden = tab !== 'tabModels';
+  document.getElementById('writePanel').hidden = tab !== 'tabWrite';
+}
+document.getElementById('tabGuide').onclick = () => showTab('tabGuide');
+document.getElementById('tabModels').onclick = () => showTab('tabModels');
+document.getElementById('tabWrite').onclick = () => showTab('tabWrite');
+
+loadDraft();
+</script>
+</body>
+</html>

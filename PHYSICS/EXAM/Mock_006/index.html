@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Physics Mock Examination 006 — National Prediction A (Mastery–Distinction)</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f0f4fa;color:#18283f;font:16px/1.65 system-ui,"Noto Sans Myanmar",sans-serif}
+    header{background:linear-gradient(110deg,#173b62,#286b9c);color:white;padding:24px 16px}
+    .wrap{max-width:1060px;margin:auto}
+    main{max-width:1060px;margin:20px auto;padding:0 15px 60px}
+    .card{background:white;border:1px solid #dce5ef;border-radius:15px;padding:21px;margin:17px 0;box-shadow:0 2px 9px #193a5b0a}
+    h1{margin:0;font-size:clamp(24px,4vw,37px)}
+    h2{margin:0 0 12px}
+    h3{margin:18px 0 6px}
+    .muted{color:#64758b}
+    .small{font-size:13px}
+    .badge{display:inline-block;background:#dceafb;color:#205789;border-radius:15px;padding:3px 9px;font-size:12px;font-weight:700}
+    .bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .button{background:#2365a0;color:white;border:0;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:700}
+    .button:disabled{opacity:.5;cursor:not-allowed}
+    .button.secondary{background:#64768b}
+    .button.danger{background:#ad4444}
+    .q{border-top:1px solid #e0e7ef;padding:14px 0}
+    .opts{display:flex;gap:8px;flex-wrap:wrap}
+    .opts label{border:1px solid #cddbe9;border-radius:8px;padding:7px 12px;cursor:pointer}
+    .opts label:has(input:checked){background:#e0efff;border-color:#4a86c4}
+    input[type=text],textarea{font:inherit;border:1px solid #b8c8d9;border-radius:8px;padding:10px;width:100%}
+    textarea{min-height:130px;resize:vertical}
+    .feedback{padding:9px;border-radius:8px;margin-top:8px}
+    .good{background:#e5f5ec;color:#155b3a}
+    .bad{background:#fff0ed;color:#963b2e}
+    .warning{padding:14px;border:1px solid #e7c77f;background:#fff9e8;border-radius:10px}
+    .paper{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+    .stat{background:#f2f7fc;padding:12px;border-radius:10px}
+    .stat strong{display:block;font-size:23px}
+    .hidden{display:none!important}
+    .rubric{background:#eef7f1;border:1px solid #c7e4d0;border-radius:9px;padding:12px;margin-top:10px}
+    details{margin:8px 0}
+    summary{cursor:pointer;font-weight:650}
+    .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .nav a{color:#e5f2ff}
+    .timer{font-variant-numeric:tabular-nums;font-size:24px;font-weight:800}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+    label{display:block}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffb03a}
+    @media print{header,.button,.nav,.controls{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}.rubric{display:none}}
+  </style>
+<!-- think-theme --><link rel="stylesheet" href="../../../brand/think-theme.css"><script src="../../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">NATIONAL PREDICTION A • MASTERY–DISTINCTION • 2024–2025 DME FORMAT</span>
+    <h1>Myanmar Grade 12 — Physics</h1>
+    <p>Physics Mock Examination 006 — National Prediction A (Mastery–Distinction) • 3 hours • 100 marks</p>
+    <div class="nav">
+      <a href="#sectionA">Section A</a>
+      <a href="#sectionB">Section B</a>
+      <a href="#result">Results</a>
+      <a href="../index.html">All eight papers</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2>Exam instructions / စာမေးပွဲညွှန်ကြားချက်</h2>
+    <p>Section A: answer all questions (40 marks). Section B: answer any FOUR numbered questions out of 4–9; each question has parts (a) and (b), worth 15 marks together (60 marks). Write all Section B answers in a separate notebook.</p>
+    <p>အပိုင်း (A) မေးခွန်းအားလုံးဖြေပါ။ အပိုင်း (B) တွင် မေးခွန်း ၄ မှ ၉ အထိ ၆ ပုဒ်အနက် ၄ ပုဒ်သာ ရွေးချယ်ဖြေပါ။</p>
+    <div class="paper">
+      <div class="stat">Time remaining<strong class="timer" id="clock">03:00:00</strong></div>
+      <div class="stat">Section A<strong>40 marks</strong></div>
+      <div class="stat">Section B<strong>60 marks</strong></div>
+      <div class="stat">Written selected<strong id="chosen">0 / 4</strong></div>
+    </div>
+    <div class="bar controls" style="margin-top:15px">
+      <button class="button" id="start" onclick="startExam()">Start 3-hour examination</button>
+      <button class="button secondary" onclick="saveNow()">Save progress</button>
+      <button class="button secondary" onclick="exportAnswers()">Export answers</button>
+      <button class="button danger" onclick="resetExam()">Reset attempt</button>
+    </div>
+    <p class="small muted" id="status">You can read questions before starting. Your answers are stored in this browser when available.</p>
+    <div class="warning"><b>Important:</b> This is an original National Prediction practice examination aligned with the 2024–2025 Myanmar DME Grade 12 Physics matriculation blueprint across all 13 textbook chapters. Section A is auto-marked; Section B provides step-by-step worked model solutions and a best-4-of-6 self-marking calculator. The exam timer starts when you press Start.</div>
+  </section>
+
+  <section class="card" id="sectionA">
+    <h2>SECTION (A) — Answer ALL questions (40 marks)</h2>
+    <h3>1. True or False (10 marks)</h3>
+    <div id="tf"></div>
+    <h3>2. Fill in the blanks (15 marks)</h3>
+    <div id="fill"></div>
+    <h3>3. Choose the correct answer (15 marks)</h3>
+    <div id="mcq"></div>
+  </section>
+
+  <section class="card" id="sectionB">
+    <h2>SECTION (B) — Answer any FOUR questions (60 marks)</h2>
+    <p>Select exactly four of the six numbered questions (Q4–Q9). Each contains parts (a) [7 marks] and (b) [8 marks] for 15 marks per question. Written answers are self-marked against step-by-step worked solutions after submission (best 4 of 6 counted).</p>
+    <div id="written"></div>
+  </section>
+
+  <section class="card" id="result">
+    <h2>Submit and review</h2>
+    <p>Section A is automatically graded out of 40. For Section B, compare your notebook solutions with the worked model answers and enter your self-assessed marks (0–15 per question); the best 4 of 6 scores are totaled out of 60.</p>
+    <div class="bar controls">
+      <button class="button" id="submit" onclick="submitExam()">Submit examination</button>
+      <button class="button secondary" onclick="window.print()">Print questions</button>
+    </div>
+    <div id="results"></div>
+  </section>
+
+  <section class="card">
+    <h2>About this mock examination</h2>
+    <p>Mock Examination 006 (National Prediction A — Mastery–Distinction) spans Chapters 1–13 with balanced conceptual checks and high-yield matriculation calculations including banked curves, vertical circular motion, Bernoulli flow, wind turbines, Carnot engines, Doppler effect, optical fibres, double-slit interference, parallel-plate capacitors, line voltage drops, oblique magnetic flux, HV power transmission, digital logic, de Broglie wavelength, and radioactive half-life.</p>
+    <p><a href="../index.html">Return to eight-paper examination dashboard</a></p>
+  </section>
+
+  <footer class="small muted">Offline practice suite • Physics Mock Examination 006 — National Prediction A • 2024–2025 DME Blueprint.</footer>
+</main>
+<script>
+const DATA={
+  "tf":[
+    ["In uniform circular motion, the tangential acceleration of the moving object is zero while its centripetal acceleration is non-zero.",true,"Because speed is constant, a_T = 0, while the changing velocity direction produces inward centripetal acceleration a_c = v²/r."],
+    ["On a frictionless banked curved road, the horizontal component of the normal force provides the required centripetal force.",true,"F_N sinθ acts horizontally toward the centre of curvature to supply mv²/r."],
+    ["According to the equation of continuity for an incompressible ideal fluid, fluid speed decreases where the cross-sectional area of a pipe becomes narrower.",false,"By A₁v₁ = A₂v₂, fluid speed increases where cross-sectional area decreases."],
+    ["The maximum theoretical power available from a wind turbine is directly proportional to the cube of the wind speed.",true,"Wind power is P = ½ρAv³, which varies as v³."],
+    ["In an adiabatic process, no heat enters or leaves the thermodynamic system.",true,"By definition Q = 0 in an adiabatic process, so ΔU = −W."],
+    ["If a sound source moves away from a stationary observer, the observed frequency is higher than the emitted frequency.",false,"A receding source stretches the sound wavelengths, giving a lower observed frequency."],
+    ["In a step-index optical fibre, the refractive index of the core must be smaller than that of the cladding for total internal reflection to occur.",false,"Total internal reflection requires the core refractive index n₁ to be greater than the cladding refractive index n₂."],
+    ["Two light waves are coherent only if they have the same frequency and maintain a constant phase difference.",true,"Coherence requires identical frequency and a constant phase relationship between the two waves."],
+    ["When identical resistors are connected in parallel across a constant voltage source, the total electrical power dissipated is smaller than for a single resistor.",false,"Parallel connection reduces equivalent resistance, so total power P = V²/R_eq increases."],
+    ["A step-up transformer increases alternating voltage while ideally decreasing alternating current in the secondary coil.",true,"For an ideal transformer, V_p I_p = V_s I_s, so stepping up voltage steps down current."]
+  ],
+  "fill":[
+    ["The rate of change of angular velocity with respect to time is called angular ______.",["acceleration"],"Angular acceleration α = Δω/Δt is the rate of change of angular velocity (SI unit: rad/s²)."],
+    ["The fictitious outward force experienced in a rotating frame of reference is called the ______ force.",["centrifugal"],"Centrifugal force is the apparent outward force in a rotating frame."],
+    ["The upward movement of a liquid in a narrow glass tube due to surface tension and adhesion is called ______ action.",["capillary","capillarity"],"Capillary action (capillarity) draws wetting liquids up narrow tubes."],
+    ["Energy extracted from underground hot rocks and steam beneath the Earth's surface is called ______ energy.",["geothermal"],"Geothermal energy harnesses thermal energy stored inside the Earth."],
+    ["The SI unit of the Stefan–Boltzmann constant σ is W m⁻² ______⁻⁴.",["k","kelvin"],"σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴ uses absolute temperature in kelvin (K)."],
+    ["The sound intensity level is measured in ______.",["decibel","decibels","db"],"Sound intensity level β = 10 log₁₀(I/I₀) is expressed in decibels (dB)."],
+    ["The SI unit of luminous intensity is the ______.",["candela","cd"],"Luminous intensity is an SI base quantity measured in candelas (cd)."],
+    ["The bending and spreading of light waves around the edges of a small obstacle or slit is called ______.",["diffraction"],"Diffraction is the spreading of waves around obstacles or apertures."],
+    ["Inserting a dielectric slab of dielectric constant κ between the plates of a parallel-plate capacitor multiplies its capacitance by ______.",["κ","k","kappa","dielectric constant"],"C = κC₀ = κε₀A/d."],
+    ["The product of resistance R and capacitance C in an RC circuit is called the ______ constant.",["time","rc time"],"The time constant τ = RC governs charging and discharging rates."],
+    ["The rate of conversion of electrical energy into other forms of energy is called electric ______.",["power"],"Electric power P = E/t = VI."],
+    ["The product of magnetic field strength B, surface area A, and cosθ is called magnetic ______.",["flux"],"Magnetic flux Φ_B = BA cosθ is measured in webers (Wb)."],
+    ["A logic gate whose output is 0 only when all its inputs are 1 is a ______ gate.",["nand"],"NAND is the complement of AND: output is 0 only when all inputs are 1."],
+    ["A ______ is a light-emitting semiconductor p–n junction diode used as an indicator or display source.",["led","light emitting diode","light-emitting diode"],"An LED emits light when forward-biased."],
+    ["The splitting of a heavy atomic nucleus into two lighter nuclei with the release of energy is called nuclear ______.",["fission"],"Nuclear fission splits heavy nuclei such as uranium-235."]
+  ],
+  "mcq":[
+    ["A flywheel accelerates uniformly from rest to 12 rad/s in 4.0 s. Its angular acceleration is:",["3.0 rad/s²","4.0 rad/s²","48 rad/s²"],0,"α = (ω − ω₀)/t = (12 − 0)/4.0 = 3.0 rad/s²."],
+    ["A 1200 kg car travels around a flat circular track of radius 60 m at 15 m/s. The centripetal force required is:",["3000 N","4500 N","9000 N"],1,"F_c = mv²/r = (1200 × 15²)/60 = 4500 N."],
+    ["Water flows at 2.0 m/s through a pipe of cross-sectional area 12 cm². When the pipe narrows to 4.0 cm², the water speed becomes:",["0.67 m/s","4.0 m/s","6.0 m/s"],2,"By A₁v₁ = A₂v₂, v₂ = (12/4.0) × 2.0 = 6.0 m/s."],
+    ["Which energy source is classified as a non-renewable fossil fuel?",["Natural gas","Biomass","Tidal energy"],0,"Natural gas is a finite non-renewable fossil fuel."],
+    ["A Carnot engine operates between a hot reservoir at 500 K and a cold reservoir at 300 K. Its maximum theoretical efficiency is:",["30%","40%","60%"],1,"η = 1 − T_C/T_H = 1 − 300/500 = 0.40 = 40%."],
+    ["If the intensity of a sound wave is 10⁻⁶ W/m² and the threshold of hearing is I₀ = 10⁻¹² W/m², the sound intensity level is:",["6 dB","60 dB","120 dB"],1,"β = 10 log₁₀(10⁻⁶/10⁻¹²) = 10 × 6 = 60 dB."],
+    ["A point light source has luminous intensity 200 cd. The illuminance on a surface placed perpendicularly at 2.0 m from the source is:",["50 lx","100 lx","400 lx"],0,"E = I/r² = 200 / 2.0² = 50 lx."],
+    ["In a single-slit diffraction pattern, the first minimum occurs at angle θ satisfying:",["a sinθ = λ/2","a sinθ = λ","a cosθ = λ"],1,"Single-slit diffraction minima occur at a sinθ = mλ; for m = 1, a sinθ = λ."],
+    ["Two capacitors of 6 μF and 3 μF are connected in series. Their equivalent capacitance is:",["2 μF","4.5 μF","9 μF"],0,"1/C_eq = 1/6 + 1/3 = 3/6 ⇒ C_eq = 2 μF."],
+    ["An electric kettle rated at 2000 W is operated for 1.5 hours. The electrical energy consumed is:",["1.5 kWh","3.0 kWh","3000 kWh"],1,"E = P t = 2.0 kW × 1.5 h = 3.0 kWh."],
+    ["The root-mean-square (rms) value of a sinusoidal AC voltage with peak value V₀ = 311 V is approximately:",["155.5 V","220 V","440 V"],1,"V_rms = V₀/√2 = 311 / 1.414 ≈ 220 V."],
+    ["In a three-pin domestic plug, the earth wire provides safety primarily by:",["increasing line voltage","directing fault current safely to ground to blow the fuse","reducing energy consumption"],1,"The earth wire grounds the metal casing so a live fault blows the fuse immediately."],
+    ["For an XOR gate with inputs A = 1 and B = 1, the output is:",["0","1","undefined"],0,"An XOR gate outputs 1 only when its two inputs differ; 1 ⊕ 1 = 0."],
+    ["Which type of nuclear radiation has the highest penetrating power?",["Alpha particles","Beta particles","Gamma rays"],2,"Gamma rays are high-energy electromagnetic waves with the greatest penetrating power."],
+    ["A photon has frequency 5.0 × 10¹⁴ Hz. Taking h = 6.63 × 10⁻³⁴ J·s, its energy is:",["1.33 × 10⁻¹⁹ J","3.315 × 10⁻¹⁹ J","6.63 × 10⁻¹⁹ J"],1,"E = hf = 6.63 × 10⁻³⁴ × 5.0 × 10¹⁴ = 3.315 × 10⁻¹⁹ J."]
+  ],
+  "written":[
+    ["4(a)","7 marks","Define centripetal force and banking angle of a curved road. Derive the expression tan θ = v²/(rg) for a frictionless banked curve of radius r and design speed v. A highway curve of radius 180 m is banked for a design speed of 24 m/s without relying on friction. Calculate the required banking angle θ (g = 9.8 m/s²).","Centripetal force is the net inward force directed toward the centre of a circular path that keeps an object moving in a circle. The banking angle θ is the angle at which the outer edge of a curved road is raised above the inner edge relative to the horizontal. Derivation: On a frictionless banked road, vertical equilibrium gives F_N cosθ = mg and horizontal centripetal force gives F_N sinθ = mv²/r. Dividing the two equations yields tan θ = v²/(rg). Calculation: tan θ = 24² / (180 × 9.8) = 576 / 1764 = 0.32653. Therefore θ = tan⁻¹(0.32653) = 18.08°.","Definitions of centripetal force & banking angle (2); force resolution & derivation of tan θ = v²/(rg) (3); substitution & final angle 18.08° (2)."],
+    ["4(b)","8 marks","Explain why water stays inside a bucket whirled in a vertical circle at sufficiently high speed, and state the minimum speed condition at the highest point. A 4.0 kg bucket of water is whirled in a vertical circle at the end of a 0.90 m rope. (i) Calculate the minimum speed at the highest point so that the water does not spill. (ii) If the bucket moves at 5.0 m/s at the lowest point, find the rope tension at the lowest point (g = 9.8 m/s²).","At the highest point, both gravity mg and the downward normal force/tension act toward the centre: T + mg = mv²/r. If speed is large enough that v²/r ≥ g, gravity alone is at most sufficient to supply the required centripetal acceleration, so the water stays pressed against the bucket bottom instead of falling freely out. Minimum speed occurs when T = 0 (or N = 0): mg = mv_min²/r ⇒ v_min = √(gr). Calculation: (i) v_min = √(9.8 × 0.90) = √8.82 = 2.97 m/s (2.970 m/s). (ii) At the lowest point, T − mg = mv²/r ⇒ T = m(g + v²/r) = 4.0 × (9.8 + 5.0²/0.90) = 39.2 + 111.11 = 150.31 N.","Physical explanation & minimum speed condition v_min = √(gr) (3); (i) calculation 2.97 m/s (2); (ii) lowest-point equation T = mg + mv²/r & result 150.31 N (3)."],
+    ["5(a)","7 marks","State Bernoulli's theorem for steady, incompressible, non-viscous fluid flow and write Bernoulli's equation. Mention two practical applications of Bernoulli's principle. Water (ρ = 1000 kg/m³) flows steadily through a horizontal pipe whose diameter tapers from 10 cm (Section 1) to 5.0 cm (Section 2). If the speed at Section 1 is 1.5 m/s and the pressure is 1.80 × 10⁵ Pa, calculate (i) the speed at Section 2 and (ii) the pressure at Section 2.","Bernoulli's theorem states that for steady, incompressible, non-viscous streamline flow, the sum of pressure, kinetic energy per unit volume, and gravitational potential energy per unit volume is constant: P + ½ρv² + ρgh = constant. Practical applications: Venturi meter, aeroplane wing lift, atomizer/perfume sprayer, Bunsen burner (any two). Calculation: (i) By continuity A₁v₁ = A₂v₂, since A ∝ d², v₂ = v₁(d₁/d₂)² = 1.5 × (10/5.0)² = 1.5 × 4 = 6.0 m/s. (ii) For a horizontal pipe (h₁ = h₂): P₂ = P₁ + ½ρ(v₁² − v₂²) = 1.80×10⁵ + 0.5(1000)(1.5² − 6.0²) = 180,000 + 500(2.25 − 36.0) = 180,000 − 16,875 = 163,125 Pa = 1.631 × 10⁵ Pa.","Bernoulli statement & equation (2); two applications (1); (i) continuity & v₂ = 6.0 m/s (2); (ii) Bernoulli substitution & P₂ = 1.631 × 10⁵ Pa (2)."],
+    ["5(b)","8 marks","State the energy transformation occurring in a wind turbine and list two advantages and two environmental or operational limitations of wind power. A wind turbine has blades of radius 25 m operating in a steady wind of speed 12 m/s (air density ρ = 1.25 kg/m³). (i) Calculate the swept area A and the total wind power incident on the blades. (ii) If the overall conversion efficiency of the turbine–generator system is 32%, calculate the electrical power output in kW and the electrical energy produced in 5.0 hours in kWh.","Energy transformation: kinetic energy of moving air (wind) → mechanical rotational kinetic energy of turbine blades/shaft → electrical energy via generator. Advantages: renewable, zero greenhouse gas emissions during operation, low fuel cost (any two). Limitations: intermittent/weather-dependent supply, visual/noise impact, threat to birds, high initial capital cost (any two). Calculation: (i) A = πr² = π × 25² = 625π = 1963.50 m². P_wind = ½ρAv³ = 0.5 × 1.25 × 1963.495 × 12³ = 0.625 × 1963.495 × 1728 = 2,120,575 W = 2120.58 kW (2.121 MW). (ii) P_out = η P_wind = 0.32 × 2120.575 kW = 678.58 kW. Energy in 5.0 h: E = P_out × t = 678.584 × 5.0 = 3392.92 kWh.","Transformation, two advantages & two limitations (3); (i) swept area 1963.50 m² & P_wind = 2120.58 kW (3); (ii) P_out = 678.58 kW & E = 3392.92 kWh (2)."],
+    ["6(a)","7 marks","State the First Law of Thermodynamics and define the thermal efficiency of a heat engine. Explain why a practical heat engine can never achieve 100% efficiency. A Carnot engine absorbs 4800 J of heat per cycle from a hot reservoir at 327 °C and rejects heat to a cold reservoir at 27 °C. Calculate (i) the Carnot efficiency, (ii) the useful work output per cycle, and (iii) the heat rejected to the cold reservoir per cycle.","First Law: The heat Q supplied to a system equals the increase in its internal energy ΔU plus the external work W done by the system (Q = ΔU + W, or ΔU = Q − W). Thermal efficiency η = W/Q_H = 1 − Q_C/Q_H is the ratio of net work output to heat absorbed from the hot reservoir. A practical engine cannot reach 100% efficiency because by the Second Law of Thermodynamics some waste heat must always be rejected to a cold reservoir (T_C > 0 K), plus friction and heat losses occur. Calculation: T_H = 327 + 273 = 600 K; T_C = 27 + 273 = 300 K. (i) η = 1 − T_C/T_H = 1 − 300/600 = 0.50 = 50%. (ii) W = η Q_H = 0.50 × 4800 = 2400 J. (iii) Q_C = Q_H − W = 4800 − 2400 = 2400 J.","First law, efficiency definition & Second-Law reason (3); kelvin conversion & (i) η = 50% (2); (ii) W = 2400 J & (iii) Q_C = 2400 J (2)."],
+    ["6(b)","8 marks","Distinguish between infrasound, audible sound, and ultrasound by frequency range, and state two medical or industrial applications of ultrasound. An ambulance siren emits sound of frequency 680 Hz while travelling at 25 m/s along a straight road (speed of sound in air v = 340 m/s). Calculate the frequency heard by a stationary pedestrian (i) as the ambulance approaches, and (ii) after it passes and recedes.","Infrasound: f < 20 Hz; audible sound (human hearing): 20 Hz to 20,000 Hz (20 kHz); ultrasound: f > 20 kHz. Ultrasound applications: prenatal/medical diagnostic imaging (sonography), breaking kidney stones (lithotripsy), ultrasonic cleaning, non-destructive flaw detection in metals, sonar depth sounding (any two). Calculation (v_o = 0, v_s = 25 m/s, v = 340 m/s, f = 680 Hz): (i) Approaching: f' = f [v / (v − v_s)] = 680 × [340 / (340 − 25)] = 680 × (340 / 315) = 733.97 Hz. (ii) Receding: f'' = f [v / (v + v_s)] = 680 × [340 / (340 + 25)] = 680 × (340 / 365) = 633.42 Hz.","Frequency ranges & two applications (3); Doppler formula & signs (1); (i) approaching 733.97 Hz (2); (ii) receding 633.42 Hz (2)."],
+    ["7(a)","7 marks","State the two conditions required for total internal reflection and explain how an optical fibre transmits light signals around bends. State two advantages of optical fibre cables over copper wires. An optical fibre has a glass core of refractive index n₁ = 1.52 and cladding of refractive index n₂ = 1.44. Calculate (i) the critical angle θ_c at the core–cladding boundary, and (ii) the speed of light inside the core (c = 3.0 × 10⁸ m/s).","Conditions for TIR: (1) light must travel from an optically denser medium to a less dense medium (n₁ > n₂), and (2) the angle of incidence must exceed the critical angle (i > θ_c). In an optical fibre, light entering the higher-index core strikes the core–cladding boundary at angles greater than θ_c and undergoes repeated total internal reflections, guiding signals along gentle bends with minimal loss. Advantages over copper: much higher bandwidth/data capacity, lower signal attenuation over long distances, immunity to electromagnetic interference, lighter weight (any two). Calculation: (i) sin θ_c = n₂/n₁ = 1.44 / 1.52 = 0.94737 ⇒ θ_c = sin⁻¹(0.94737) = 71.33°. (ii) v = c / n₁ = 3.0×10⁸ / 1.52 = 1.974 × 10⁸ m/s.","Two TIR conditions & guiding explanation (2); two advantages (1); (i) sin θ_c = n₂/n₁ & θ_c = 71.33° (2); (ii) v = c/n₁ = 1.974 × 10⁸ m/s (2)."],
+    ["7(b)","8 marks","Distinguish between constructive and destructive interference in Young's double-slit experiment in terms of path difference and phase difference. Monochromatic light of wavelength 540 nm falls on two parallel slits separated by 0.60 mm, and an interference pattern is formed on a screen 1.80 m away. Calculate (i) the fringe width (fringe spacing) β, (ii) the distance of the 4th bright fringe from the central maximum, and (iii) the distance between the 2nd dark fringe and the 5th bright fringe on the same side of the central maximum (counting the 1st dark fringe as order 1 at 0.5β).","Constructive interference (bright fringes): path difference Δx = mλ and phase difference Δφ = 2mπ (m = 0, 1, 2, …); waves arrive in phase. Destructive interference (dark fringes): path difference Δx = (m + ½)λ and phase difference Δφ = (2m + 1)π (m = 0, 1, 2, …); waves arrive out of phase by π. Calculation: λ = 540 × 10⁻⁹ m, d = 0.60 × 10⁻³ m, D = 1.80 m. (i) β = λD/d = (540×10⁻⁹ × 1.80) / (0.60×10⁻³) = 1.62 × 10⁻³ m = 1.62 mm. (ii) y_(4,bright) = 4β = 4 × 1.62 = 6.48 mm. (iii) 2nd dark fringe is at y_(2,dark) = 1.5β = 2.43 mm; 5th bright fringe is at y_(5,bright) = 5β = 8.10 mm; separation Δy = 8.10 − 2.43 = 3.5β = 5.67 mm.","Path & phase difference comparison (2); (i) β = 1.62 mm (2); (ii) 4th bright = 6.48 mm (2); (iii) 2nd dark & 5th bright positions and separation 5.67 mm (2)."],
+    ["8(a)","7 marks","Define capacitance and derive the expression for the equivalent capacitance of two capacitors connected in parallel. A parallel-plate capacitor has plates of area 0.040 m² separated by 0.50 mm of air (ε₀ = 8.85 × 10⁻¹² F/m) and is connected to a 200 V DC supply. Calculate (i) its capacitance in pF, (ii) the charge stored on each plate, and (iii) the electrostatic energy stored in the capacitor.","Capacitance C = Q/V is the charge stored per unit potential difference between the plates. Parallel derivation: both capacitors share the same voltage V, and total charge Q = Q₁ + Q₂ = C₁V + C₂V = (C₁ + C₂)V; since C_eq = Q/V, C_eq = C₁ + C₂. Calculation: (i) C = ε₀A/d = (8.85×10⁻¹² × 0.040) / (0.50×10⁻³) = 7.08 × 10⁻¹⁰ F = 708 pF. (ii) Q = CV = 7.08×10⁻¹⁰ × 200 = 1.416 × 10⁻⁷ C = 141.6 nC (0.1416 μC). (iii) U = ½CV² = 0.5 × 7.08×10⁻¹⁰ × 200² = 1.416 × 10⁻⁵ J = 14.16 μJ.","Definition & parallel derivation (3); (i) C = 708 pF (2); (ii) Q = 141.6 nC & (iii) U = 14.16 μJ (2)."],
+    ["8(b)","8 marks","State Joule's law of electrical heating and explain why heating elements of electric stoves are made of nichrome rather than copper. An electric stove rated at 2200 W, 220 V is connected to a 220 V supply via a pair of copper connecting leads having total resistance 0.80 Ω. Assuming the stove's heating element retains its rated resistance: (i) find the resistance of the stove element, (ii) find the actual current flowing in the circuit, (iii) calculate the voltage drop across the connecting leads and the actual voltage across the stove, and (iv) calculate the power wasted in the leads.","Joule's law states that the heat H produced in a conductor of resistance R carrying current I for time t is H = I²Rt. Nichrome is chosen over copper because nichrome has high electrical resistivity (producing strong heating in a compact coil), a high melting point, and resists oxidation when red-hot. Calculation: (i) R_stove = V²/P = 220² / 2200 = 48,400 / 2200 = 22.0 Ω. (ii) R_total = 22.0 + 0.80 = 22.80 Ω; I = V / R_total = 220 / 22.80 = 9.649 A (≈ 9.65 A). (iii) V_leads = I R_leads = 9.6491 × 0.80 = 7.72 V; V_stove = 220 − 7.72 = 212.28 V. (iv) P_loss = I² R_leads = (9.6491)² × 0.80 = 74.48 W.","Joule's law & nichrome properties (2); (i) R_stove = 22.0 Ω (1); (ii) I = 9.65 A (2); (iii) V_leads = 7.72 V, V_stove = 212.28 V (2); (iv) P_loss = 74.48 W (1)."],
+    ["9(a)","7 marks","Define magnetic flux and explain why high voltage is used for long-distance AC power transmission. (i) A rectangular coil of 150 turns and area 0.025 m² is placed in a uniform magnetic field of 0.40 T such that the plane of the coil makes an angle of 30° with the magnetic field. Calculate the magnetic flux through one turn and the total flux linkage. (ii) An ideal step-up transformer raises voltage from 11 kV to 132 kV to transmit 26.4 MW along transmission lines of total resistance 10 Ω. Calculate the transmission current and power lost as heat in the lines.","Magnetic flux Φ_B = BA cosθ is the product of magnetic field B, surface area A, and cosine of the angle θ between B and the normal to the surface. High voltage is used in transmission because for a given power P = VI, raising V reduces current I, dramatically lowering resistive heat loss P_loss = I²R in the cables. Calculation: (i) Since the plane makes 30° with B, the angle between the normal and B is θ = 90° − 30° = 60°. Φ_B = BA cos 60° = 0.40 × 0.025 × 0.5 = 0.0050 Wb (5.0 mWb). Total flux linkage NΦ_B = 150 × 0.0050 = 0.750 Wb-turns. (ii) I = P/V = 26.4×10⁶ / (132×10³) = 200 A. P_loss = I²R = 200² × 10 = 4.0 × 10⁵ W = 400 kW.","Flux definition & HV transmission explanation (2); (i) θ = 60°, Φ_B = 0.0050 Wb & NΦ_B = 0.750 Wb-turns (3); (ii) I = 200 A & P_loss = 400 kW (2)."],
+    ["9(b)","8 marks","Write the truth table for a 2-input NOR gate and state de Broglie's hypothesis of matter waves. (i) Calculate the de Broglie wavelength of a proton (mass m_p = 1.67 × 10⁻²⁷ kg) moving at 2.0 × 10⁶ m/s (h = 6.63 × 10⁻³⁴ J·s). (ii) A radioactive cobalt sample has a half-life of 5.2 years. If its initial activity is 6400 Bq, find its activity after 20.8 years and the fraction of original nuclei that has decayed.","2-input NOR truth table (Y = (A + B)'): A=0,B=0 → Y=1; A=0,B=1 → Y=0; A=1,B=0 → Y=0; A=1,B=1 → Y=0. De Broglie hypothesis: every moving particle of momentum p = mv has an associated wave of wavelength λ = h/p = h/(mv). Calculation: (i) λ = h/(m_p v) = 6.63×10⁻³⁴ / (1.67×10⁻²⁷ × 2.0×10⁶) = 6.63×10⁻³⁴ / 3.34×10⁻²¹ = 1.985 × 10⁻¹³ m. (ii) Number of half-lives n = t / T_(1/2) = 20.8 / 5.2 = 4. Remaining activity A = A₀ / 2⁴ = 6400 / 16 = 400 Bq. Remaining fraction = 1/16, so decayed fraction = 1 − 1/16 = 15/16 (93.75%).","NOR truth table & de Broglie statement (3); (i) λ = 1.985 × 10⁻¹³ m (2); (ii) n = 4, A = 400 Bq & decayed fraction 15/16 (3)."]
+  ]
+};
+const KEY='mm_g12_physics_mock006';
+let state={answers:{},selected:[],startedAt:null,deadline:null,submitted:false,marks:{}};
+let ticker=null;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object')state={...state,...d}}catch(e){}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function saveNow(){collect();persist();document.getElementById('status').textContent='Progress saved locally (if browser storage is available).'}
+function collect(){document.querySelectorAll('input[data-answer],textarea[data-answer]').forEach(el=>{if(el.type==='radio'){if(el.checked)state.answers[el.dataset.answer]=el.value}else state.answers[el.dataset.answer]=el.value});state.selected=Array.from(document.querySelectorAll('input[data-select]:checked')).map(x=>x.value);persist()}
+function render(){
+  document.getElementById('tf').innerHTML=DATA.tf.map((q,i)=>`<div class="q"><b>1(${i+1}). ${esc(q[0])}</b><div class="opts"><label><input type="radio" name="t${i}" data-answer="t${i}" value="true"> True</label><label><input type="radio" name="t${i}" data-answer="t${i}" value="false"> False</label></div><div id="ft${i}"></div></div>`).join('');
+  document.getElementById('fill').innerHTML=DATA.fill.map((q,i)=>`<div class="q"><label for="f${i}"><b>2(${i+1}).</b> ${esc(q[0])}</label><input type="text" id="f${i}" data-answer="f${i}" placeholder="Type missing word(s)" autocomplete="off"><div id="ff${i}"></div></div>`).join('');
+  document.getElementById('mcq').innerHTML=DATA.mcq.map((q,i)=>`<div class="q"><b>3(${i+1}). ${esc(q[0])}</b><div class="opts">${q[1].map((o,j)=>`<label><input type="radio" name="m${i}" data-answer="m${i}" value="${j}"> ${'ABC'[j]}. ${esc(o)}</label>`).join('')}</div><div id="fm${i}"></div></div>`).join('');
+  const w=[];
+  for(let k=4;k<=9;k++){
+    const entries=DATA.written.filter(x=>x[0].startsWith(k+'('));
+    w.push(`<div class="card" style="box-shadow:none"><label><input type="checkbox" data-select value="${k}" onchange="updateChosen()"> <b>Question ${k} — Select this question (15 marks)</b></label>${entries.map(x=>`<div class="q"><span class="badge">${x[0]} • ${x[1]}</span><p>${esc(x[2])}</p><p class="small muted">Write your answer, equations and diagrams in your notebook. / စာရွက်ပေါ်တွင် ဖြေဆိုပါ။</p><div class="rubric hidden" id="rw${x[0]}"><b>Worked model answer</b><p>${esc(x[3])}</p><b>Marking points (15-mark rubric breakdown)</b><p>${esc(x[4])}</p></div></div>`).join('')}</div>`);
+  }
+  document.getElementById('written').innerHTML=w.join('');
+  for(const [k,v] of Object.entries(state.answers)){const els=document.querySelectorAll(`[data-answer="${CSS.escape(k)}"]`);els.forEach(el=>{if(el.type==='radio')el.checked=el.value===v;else el.value=v})}
+  document.querySelectorAll('input[data-select]').forEach(el=>el.checked=state.selected.includes(el.value));
+  document.querySelectorAll('input[data-answer],textarea[data-answer]').forEach(el=>el.addEventListener('change',saveNow));
+  document.querySelectorAll('textarea[data-answer],input[type=text][data-answer]').forEach(el=>el.addEventListener('input',()=>{state.answers[el.dataset.answer]=el.value;persist()}));
+  updateChosen();
+  if(state.submitted)showResults();
+  if(state.startedAt&&!state.submitted){document.getElementById('start').disabled=true;tick();ticker=setInterval(tick,1000)}
+}
+function updateChosen(){state.selected=Array.from(document.querySelectorAll('input[data-select]:checked')).map(x=>x.value);document.getElementById('chosen').textContent=state.selected.length+' / 4';document.querySelectorAll('input[data-select]').forEach(x=>x.disabled=!x.checked&&state.selected.length>=4);persist()}
+function startExam(){if(state.startedAt||state.submitted)return;state.startedAt=Date.now();state.deadline=state.startedAt+3*3600*1000;persist();document.getElementById('start').disabled=true;ticker=setInterval(tick,1000);tick()}
+function tick(){if(!state.deadline)return;const sec=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));document.getElementById('clock').textContent=[Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':');if(sec===0&&!state.submitted){clearInterval(ticker);collect();state.submitted=true;persist();showResults();document.getElementById('status').textContent='Time expired. Answers have been submitted.'}}
+function normalize(s){return String(s||'').normalize("NFKC").toLowerCase().trim().replace(/[.]$/,'').replace(/\s+/g,' ').replace(/²/g,'2').replace(/⁻/g,'-').replace(/\s*\/\s*/g,'/')}
+function gradeA(){let t=0,f=0,m=0;DATA.tf.forEach((q,i)=>{if(state.answers['t'+i]===String(q[1]))t++});DATA.fill.forEach((q,i)=>{if(q[1].some(x=>normalize(x)===normalize(state.answers['f'+i])))f++});DATA.mcq.forEach((q,i)=>{if(state.answers['m'+i]===String(q[2]))m++});return {t,f,m,total:t+f+m}}
+function submitExam(){if(state.submitted)return;collect();if(state.selected.length!==4&&!confirm('Fewer than four written questions selected. Submit Section A anyway? (You can still self-mark any of Q4–Q9 using the Best 4 of 6 calculator.)'))return;if(!confirm('Submit this attempt? Objective answers and Section B worked solutions will be revealed.'))return;collect();state.submitted=true;persist();clearInterval(ticker);showResults();document.getElementById('result').scrollIntoView({behavior:'smooth'})}
+function showResults(){
+  const g=gradeA();
+  document.getElementById('results').innerHTML=`<div class="paper" style="margin:15px 0"><div class="stat">True/False<strong>${g.t}/10</strong></div><div class="stat">Fill blanks<strong>${g.f}/15</strong></div><div class="stat">MCQ<strong>${g.m}/15</strong></div><div class="stat">Section A<strong>${g.total}/40</strong></div></div><p><b>Section B (Best 4 of 6 calculator):</b> Compare your notebook answers with the worked solutions above and enter your self-assessed mark (0–15) per question.</p><div id="markinputs"></div><div class="stat" id="overall"></div><button class="button secondary" onclick="exportAnswers()" style="margin-top:10px">Download result and answers</button>`;
+  for(let i=0;i<10;i++){const q=DATA.tf[i],correct=state.answers['t'+i]===String(q[1]);document.getElementById('ft'+i).innerHTML=`<div class="feedback ${correct?'good':'bad'}">${correct?'✓ Correct':'✗ Incorrect or unanswered'} — ${correct?'1/1':'0/1'} — Expected: ${q[1]?'True':'False'}. ${esc(q[2])}</div>`}
+  for(let i=0;i<15;i++){const q=DATA.fill[i],correct=q[1].some(x=>normalize(x)===normalize(state.answers['f'+i]));document.getElementById('ff'+i).innerHTML=`<div class="feedback ${correct?'good':'bad'}">${correct?'✓ Correct':'✗ Incorrect or unanswered'} — ${correct?'1/1':'0/1'} — Expected: ${esc(q[1][0])}. ${esc(q[2])}</div>`}
+  for(let i=0;i<15;i++){const q=DATA.mcq[i],correct=state.answers['m'+i]===String(q[2]);document.getElementById('fm'+i).innerHTML=`<div class="feedback ${correct?'good':'bad'}">${correct?'✓ Correct':'✗ Incorrect or unanswered'} — ${correct?'1/1':'0/1'} — Expected: ${'ABC'[q[2]]}. ${esc(q[1][q[2]])}. ${esc(q[3])}</div>`}
+  document.querySelectorAll('.rubric').forEach(x=>x.classList.remove('hidden'));
+  const keysToMark=state.selected.length===4?state.selected:['4','5','6','7','8','9'];
+  document.getElementById('markinputs').innerHTML=keysToMark.map(k=>`<label class="q">Question ${k}: <input type="number" min="0" max="15" step="0.5" value="${state.marks[k]??''}" data-mark="${k}" style="width:90px" onchange="updateMarks()"> / 15</label>`).join('');
+  const summary=document.createElement('div');
+  summary.className='stat';
+  summary.innerHTML=`<strong>Automatic score: ${g.total}/40 (${(g.total/40*100).toFixed(1)}%)</strong><p>${g.total} correct; ${40-g.total} incorrect or unanswered. Section B is self-assessed (best 4 of 6 counted).</p>`;
+  document.getElementById('results').prepend(summary);
+  updateMarks();
+  document.getElementById('submit').disabled=true;
+  document.querySelectorAll('input[data-answer],textarea[data-answer],input[data-select]').forEach(x=>x.disabled=true);
+  document.getElementById('status').textContent='Submitted. Section A graded; Section B awaits self-assessment.';
+}
+function updateMarks(){
+  document.querySelectorAll('[data-mark]').forEach(x=>{const n=Number(x.value);if(x.value!==''&&Number.isFinite(n)&&n>=0&&n<=15)state.marks[x.dataset.mark]=n;else delete state.marks[x.dataset.mark]});
+  persist();
+  const g=gradeA();
+  const keys=state.selected.length===4?state.selected:['4','5','6','7','8','9'];
+  const entered=keys.map(k=>state.marks[k]).filter(v=>v!==undefined).sort((a,b)=>b-a);
+  const best4=entered.slice(0,4);
+  const b=best4.reduce((s,v)=>s+v,0);
+  const count=best4.length;
+  document.getElementById('overall').innerHTML=`<strong>${count===4 ? `Self-assessed total: ${g.total+b} / 100` : `Section A: ${g.total} / 40 — Section B not fully assessed`}</strong><br>Section A: ${g.total} / 40; Section B (best 4 of 6): ${b} / 60 (${count}/4 counted from ${entered.length} marked). This is not an official grade.`;
+}
+function exportAnswers(){
+  collect();
+  const g=gradeA();
+  const lines=['Physics Mock Examination 006 — National Prediction A (Mastery–Distinction)','Submitted: '+state.submitted,'Section A: '+(state.submitted?g.total+'/40':'not submitted'),'Selected Section B: '+state.selected.join(', '),'Section B self-marks: '+JSON.stringify(state.marks),'',...DATA.tf.map((q,i)=>`1(${i+1}) ${q[0]}\nAnswer: ${state.answers['t'+i]||'(blank)'}`),...DATA.fill.map((q,i)=>`2(${i+1}) ${q[0]}\nAnswer: ${state.answers['f'+i]||'(blank)'}`),...DATA.mcq.map((q,i)=>`3(${i+1}) ${q[0]}\nAnswer: ${state.answers['m'+i]===undefined?'(blank)':'ABC'[Number(state.answers['m'+i])]}`),...DATA.written.map(q=>`${q[0]} ${q[2]}\nAnswer: Written on paper; not collected digitally`)];
+  const blob=new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='Physics_Mock_006_Answers.txt';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function resetExam(){if(!confirm('Delete this attempt and all locally saved answers?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+load();render();
+</script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း — ဒွါဒသမတန်း မြန်မာစာ</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-alt: #f4f1ea;
+  --ink: #1e2433;
+  --muted: #556070;
+  --brand: #7c2d12;
+  --brand-dark: #5c1f0c;
+  --brand-soft: #fff3ec;
+  --accent: #b45309;
+  --navy: #172554;
+  --border: #e5dfd5;
+  --good: #15803d;
+  --good-bg: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 64px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.topbar a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .15s, border-color .15s;
+}
+.topbar a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.nav-pair { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero {
+  background: linear-gradient(135deg, #172554 0%, #3b1d2e 55%, #7c2d12 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 10px;
+}
+.hero-meta span {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jump-nav a {
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jump-nav a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(30, 36, 51, 0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--navy);
+  border-left: 4px solid var(--brand);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.keypoints {
+  background: var(--brand-soft);
+  border: 1px solid #f4d5c4;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.keypoints h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.02rem; }
+.keypoints ul { margin: 0; padding-left: 20px; }
+.keypoints li { margin: 5px 0; }
+
+.vocab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.vocab-controls input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.vocab-item:hover { border-color: var(--brand); background: #fff; }
+.vocab-word { font-weight: 700; color: var(--navy); font-size: 16px; }
+.vocab-meaning { color: var(--ink); font-size: 15px; margin-top: 4px; }
+.vocab-grid.flash-mode .vocab-meaning {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter .2s;
+}
+.vocab-grid.flash-mode .vocab-item.revealed .vocab-meaning {
+  filter: none;
+  user-select: text;
+}
+
+.appreciation-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.poem-quote {
+  background: #fffbeb;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 12px 12px 0;
+  white-space: pre-line;
+  font-weight: 600;
+  color: #451a03;
+  margin: 10px 0;
+}
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: #fff;
+  overflow: hidden;
+}
+.qa-item summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  list-style: none;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::before {
+  content: "▸ ";
+  color: var(--brand);
+  font-weight: 800;
+}
+.qa-item[open] summary::before { content: "▾ "; }
+.qa-ans {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+}
+.btn-outline:hover { background: var(--brand-soft); }
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+}
+.score-pill {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+}
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt {
+  text-align: left;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.q-opt.selected-good { background: var(--good-bg); border-color: var(--good); color: #14532d; font-weight: 700; }
+.q-opt.selected-bad { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+.q-opt.reveal-good { background: var(--good-bg); border-color: var(--good); color: #14532d; }
+.q-fb {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14.5px;
+}
+.q-fb.good { background: var(--good-bg); color: #14532d; border: 1px solid #bbf7d0; }
+.q-fb.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+.scan-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.scan-details > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  background: var(--surface-alt);
+  font-size: 16px;
+}
+.scan-list {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.scan-fig {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.scan-fig figcaption {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.scan-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 12px 12px 48px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 16px 16px; }
+  .vocab-grid { grid-template-columns: 1fr; }
+}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="သင်ခန်းစာ လမ်းညွှန်">
+    <a href="../index.html">← မြန်မာစာ ပင်မစာမျက်နှာ</a>
+    <div class="nav-pair"><a href="Myanmar_Writing01.html">← အရေး (၁) အကြောင်းအရာရွေးချယ်မှု</a><a href="Myanmar_Writing03.html">အရေး (၃) ရေးဟန်အမျိုးမျိုးအသုံးပြုခြင်း →</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">အပိုင်း (၃) · အရေးသင်ခန်းစာ · အခန်း (၂)</div>
+    <h1>စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း</h1>
+    <div class="hero-meta">
+      <span>စာရေးသူ/စာဆို — မောင်ခင်မင် (ဓနုဖြူ) — စကားပြေသဘောတရား စကားပြေအတတ်ပညာ</span>
+      <span>ခေတ်/အမျိုးအစား — ခေတ်သစ်စာပေသဘောတရား (အရေးသင်ခန်းစာ)</span>
+      <span>သင်ရိုးစာမျက်နှာ — ၁၂၉–၁၃၈</span>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="အပိုင်းအလိုက် သွားရန်">
+    <a href="#overview">အနှစ်ချုပ်</a>
+    <a href="#vocab">ခက်ဆစ်</a>
+    <a href="#appreciation">စာပေအနုပညာ</a>
+    <a href="#qa">မေးခွန်းနှင့်အဖြေ</a>
+    <a href="#quiz-sec">လေ့ကျင့်ခန်း Quiz</a>
+    <a href="#scans">မူရင်းစာမျက်နှာ</a>
+  </nav>
+
+  <section id="overview" class="card">
+    <h2>သင်ခန်းစာ အနှစ်ချုပ်နှင့် အဓိကအချက်များ</h2>
+    <p>အပိုင်း (၃) အရေးသင်ခန်းစာ အခန်း (၂) တွင် ‘အချက်အလက်စီစဉ်မှု’ နှင့် ‘အစီအစဉ်ကောင်း၏ သဘောလက္ခဏာသုံးရပ်’ တို့ကို သာဓကစာပိုဒ်များဖြင့် စနစ်တကျ ရှင်းလင်းထားသည်။</p><p>စာတစ်ပုဒ်တွင် ဝါကျတစ်ခုချင်း အဓိပ္ပာယ်ရှိသော်လည်း အချက်အလက်များကို စနစ်တကျမစီစဉ်ဘဲ ခုန်သည်ခုန် ရှေ့နောက်မညီရေးသားပါက အဓိပ္ပာယ်ရှုပ်ထွေးသွားတတ်သည်။ (ပီမိုးနင်း၏ ‘ပီမိုးနင်း၏ပီမိုးနင်း’ ကိုယ်တိုင်ရေးအတ္ထုပ္ပတ္တိစာပိုဒ်ကို အစီအစဉ်ဖျက်ထားပုံနှင့် မူရင်းအစီအစဉ်ကောင်းမွန်ပုံကို နှိုင်းယှဉ်ပြထားသည်။)</p><p>အစီအစဉ်ကောင်းတစ်ခုတွင် ရှိအပ်သော သဘောလက္ခဏာသုံးရပ်မှာ — (၁) စည်းလုံးညီညွတ်မှုသဘော (Unity) — ပါဝင်သောအချက်အလက်အားလုံးက ပင်မရည်ရွယ်ချက်တစ်ခုတည်းသို့ တညီတညွတ်တည်း ဝိုင်းဝန်းထောက်ကူခြင်း၊ (၂) အဆက်အစပ်ပြေပြစ်မှုသဘော (Coherence) — ဝါကျတစ်ခုနှင့်တစ်ခု၊ စာပိုဒ်တစ်ခုနှင့်တစ်ခု ဆက်စပ်စကားများ၊ နာမ်စားများဖြင့် ချောမွေ့ပြေပြစ်စွာ ဆက်စပ်နေခြင်း၊ (၃) အနေအထားမှန်ကန်မှုသဘော (Emphasis) — အရေးပါသော အဓိကအချက်ကို အတိအလင်းဖော်ပြခြင်း၊ ရှေ့ဆုံး သို့မဟုတ် နောက်ဆုံး၌ နေရာချထားခြင်း၊ ပုံစံတူဝါကျများ ထပ်ကာထပ်ကာသုံးခြင်းဖြင့် အလေးအနက်ပေါ်လွင်စေခြင်းတို့ ဖြစ်သည်။</p>
+    <div class="keypoints">
+      <h3>သင်ခန်းစာဆိုလိုရင်း (စာမေးပွဲအတွက် မဖြစ်မနေ မှတ်သားရန်)</h3>
+      <ul><li>အစီအစဉ်ကောင်း၏ သဘောလက္ခဏာ (၃) ရပ် — (၁) စည်းလုံးညီညွတ်မှုသဘော၊ (၂) အဆက်အစပ်ပြေပြစ်မှုသဘော၊ (၃) အနေအထားမှန်ကန်မှုသဘော။</li><li>စည်းလုံးညီညွတ်မှုသဘော — မြစ်ကြီး ၅ သွယ် မြစ်ငယ် ၅၀၀ မဟာသမုဒ္ဒရာသို့ စီးဝင်သကဲ့သို့ အချက်အလက်အားလုံး ပင်မသဘောတစ်ခုတည်းသို့ ဦးတည်ရမည်။</li><li>အဆက်အစပ်ပြေပြစ်မှုသဘော — ရှေ့နောက်ဆက်စပ်စကားများ (‘ထိုအခါ’၊ ‘သို့သော်’၊ ‘ထို့ကြောင့်’၊ ‘တစ်ဖန်’) နှင့် နာမ်စားများဖြင့် မျက်ခြည်မပြတ် ဆက်စပ်ရမည်။</li><li>အနေအထားမှန်ကန်မှုသဘော — အရေးကြီးကြောင်း အတိအလင်းဖော်ပြခြင်း၊ ရှေ့ဆုံး/နောက်ဆုံး နေရာချထားခြင်းနှင့် ပုံစံတူဝါကျများ ထပ်သုံးခြင်းဖြင့် အလေးအနက်ထင်ရှားစေရမည်။</li></ul>
+    </div>
+  </section>
+
+  <section id="vocab" class="card">
+    <h2>အစီအစဉ်ဖွဲ့စည်းမှု သဘောတရားများ</h2>
+    <div class="vocab-controls">
+      <input id="vocabSearch" type="search" placeholder="ခက်ဆစ် သို့မဟုတ် အဓိပ္ပာယ် ရှာဖွေရန်..." aria-label="ခက်ဆစ်ရှာဖွေရန်">
+      <button type="button" class="btn btn-outline" id="toggleFlash">အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်</button>
+    </div>
+    <div id="vocabGrid" class="vocab-grid"></div>
+  </section>
+
+  <section id="appreciation" class="card">
+    <h2>သဘောလက္ခဏာ (၃) ရပ် သာဓကရှင်းလင်းချက်</h2>
+    <div class="appreciation-box"><h3>၁။ စည်းလုံးညီညွတ်မှုနှင့် အဆက်အစပ်ပြေပြစ်မှု ကွာခြားချက်</h3><p>စာတစ်ပုဒ်တွင် အချက်အလက်အားလုံး ပေါင်းစည်း၍ ပင်မရည်ရွယ်ချက်တစ်ခုတည်းကို ထောက်ကူနေခြင်းသည် ‘စည်းလုံးညီညွတ်မှုသဘော’ ဖြစ်သည်။ ဥပမာ- ‘ဆီလိမ်းခြင်း၏ အကျိုးကျေးဇူးများ’ အကြောင်းရေးနေစဉ် ‘လေနာအမျိုးမျိုးအကြောင်း’ ကို ဘေးထွက်ရေးမိလျှင် စည်းလုံးညီညွတ်မှု ပျက်သွားမည်။</p><p>အချက်အလက်တစ်ခုနှင့်တစ်ခု (ဝါကျတစ်ခုနှင့်တစ်ခု) ရှေ့နောက်ချောမွေ့စွာ ဆက်စပ်နေခြင်းသည် ‘အဆက်အစပ်ပြေပြစ်မှုသဘော’ ဖြစ်သည်။ ဇူဇကာပုဏ္ဏားစာပိုဒ်တွင် ‘ထိုအခါ’၊ ‘တစ်ဖန်’၊ ‘နောက်မှ’၊ ‘ထို’၊ ‘မိမိ’ စသည့် စကားများဖြင့် ရှေ့နောက်ဆက်စပ်ထားပုံကို သာဓကပြထားသည်။</p></div><div class="appreciation-box"><h3>၂။ အနေအထားမှန်ကန်မှုသဘော (အလေးအနက်ထင်ရှားစေသော နည်းများ)</h3><p>(၁) အရေးကြီးကြောင်း အတိအလင်းဖော်ပြခြင်း (‘အရေးအကြီးဆုံးမှာ’၊ ‘အဓိကအချက်ကား’၊ ‘မရှိမဖြစ်သော’)။</p><p>(၂) နေရာအနေအထားအရ လေးနက်ထင်ရှားစေခြင်း — ချက်ချင်းသိစေလိုသောအချက်ကို ရှေ့ဆုံးတွင်ထားပြီး၊ တဖြည်းဖြည်းဆွဲယူလိုသောအချက်ကို နောက်ဆုံးတွင်ထားခြင်း။</p><p>(၃) ပုံစံတူဝါကျများ ထပ်ကာထပ်ကာသုံးခြင်း (‘ကြီးပွားရန် လမ်းအခွင့်ဖြစ်၏’ ဟု ဝါကျတိုင်းအဆုံးသတ်ခြင်း)။</p></div>
+  </section>
+
+  <section id="qa" class="card">
+    <h2>စာမေးပွဲပုံစံ မေးခွန်းနှင့် နမူနာအဖြေများ</h2>
+    <div style="margin-bottom:10px;">
+      <button type="button" class="btn btn-outline" id="toggleAllQa">နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်</button>
+    </div>
+    <div id="qaList"><details class="qa-item"><summary>1။ အစီအစဉ်ကောင်း၏ သဘောလက္ခဏာ (၃) ရပ်ကို ဖော်ပြ၍ စည်းလုံးညီညွတ်မှုသဘောကို ရှင်းပြပါ။</summary><div class="qa-ans">အစီအစဉ်ကောင်း၏ သဘောလက္ခဏာ (၃) ရပ်မှာ (၁) စည်းလုံးညီညွတ်မှုသဘော၊ (၂) အဆက်အစပ်ပြေပြစ်မှုသဘောနှင့် (၃) အနေအထားမှန်ကန်မှုသဘောတို့ ဖြစ်သည်။ စည်းလုံးညီညွတ်မှုသဘောဆိုသည်မှာ မြစ်ကြီး ၅ သွယ် မြစ်ငယ် ၅၀၀ တို့ မဟာသမုဒ္ဒရာအတွင်းသို့ ပေါင်းဆုံစီးဝင်သကဲ့သို့ စာတစ်ပုဒ်တွင် ပါဝင်သော အချက်အလက်အားလုံးသည် ပင်မရည်ရွယ်ချက်တစ်ခုတည်းသို့ တညီတညွတ်တည်း ဝိုင်းဝန်းထောက်ကူနေခြင်းဖြစ်သည်။ မူလဦးတည်ချက်မှ ဘေးထွက်သွားပါက စည်းလုံးညီညွတ်မှု ပျက်သွားသည်။</div></details><details class="qa-item"><summary>2။ အဆက်အစပ်ပြေပြစ်မှုသဘောကို ရှင်းပြ၍ မည်သည့်စကားများက အထောက်အကူပြုကြောင်း ဖော်ပြပါ။</summary><div class="qa-ans">စာတစ်ပုဒ်တွင် ပါဝင်သော အချက်အလက်များ၊ ဝါကျများနှင့် စာပိုဒ်များသည် တစ်ခုနှင့်တစ်ခု အဆင်ပြေပြေ လိုက်ဖက်ညီစွာ ချောမွေ့ဆက်စပ်နေခြင်းကို အဆက်အစပ်ပြေပြစ်မှုသဘောဟု ခေါ်သည်။ ထိုသို့ပြေပြစ်စေရန် အဓိကစကားလုံးများကို လိုအပ်သလို ထပ်မံရည်ညွှန်းခြင်း၊ နာမ်စားများ (‘ထို’၊ ‘ယင်း’၊ ‘မိမိ’၊ ‘သူတို့’) ဖြင့် ပြန်ညွှန်းခြင်းနှင့် ရှေ့နောက်ဆက်စပ်စကားများ (‘ထိုအခါ’၊ ‘တစ်ဖန်’၊ ‘နောက်မှ’၊ ‘သို့သော်’၊ ‘ထို့ကြောင့်’၊ ‘ပထမအနေနှင့်’) ကို အသုံးပြုခြင်းတို့က များစွာအထောက်အကူပြုသည်။</div></details><details class="qa-item"><summary>3။ အနေအထားမှန်ကန်မှုသဘောအရ အဓိကအချက်ကို အလေးအနက်ထင်ရှားစေရန် မည်သည့်နည်းလမ်းများ သုံးနိုင်သနည်း။</summary><div class="qa-ans">(၁) အရေးကြီးကြောင်း အတိအလင်းဖော်ပြခြင်း (‘အရေးအကြီးဆုံးမှာ’၊ ‘အဓိကအချက်ကား’၊ ‘မရှိမဖြစ်သော’ စသည့်စကားများသုံးခြင်း)၊ (၂) နေရာအနေအထားအရ အလေးအနက်ထင်ရှားစေခြင်း (အဓိကအချက်ကို စာ၏ရှေ့ဆုံးပိုင်း သို့မဟုတ် နောက်ဆုံးပိုင်းတွင် ထားရှိခြင်း)၊ (၃) ပုံစံတူဝါကျများ၊ စကားနှင်များကို ထပ်ကာထပ်ကာ အသုံးပြုခြင်းတို့ ဖြစ်သည်။</div></details><details class="qa-item"><summary>4။ စည်းလုံးညီညွတ်မှုသဘောနှင့် အဆက်အစပ်ပြေပြစ်မှုသဘောတို့ မည်သို့ကွာခြားသနည်း။</summary><div class="qa-ans">စာတစ်ပုဒ်တွင် ပါဝင်သော အချက်အလက်အားလုံးသည် ပင်မရည်ရွယ်ချက်တစ်ခုတည်းအောက်၌ ပေါင်းစည်းနေခြင်းမှာ ‘စည်းလုံးညီညွတ်မှုသဘော’ ဖြစ်ပြီး၊ ထိုအချက်အလက်တစ်ခုနှင့်တစ်ခု (ဝါကျတစ်ခုနှင့်တစ်ခု) အကူးအဆက်ချောမွေ့ပြေပြစ်စွာ ဆက်စပ်နေခြင်းမှာ ‘အဆက်အစပ်ပြေပြစ်မှုသဘော’ ဖြစ်သည်။</div></details></div>
+  </section>
+
+  <section id="quiz-sec" class="card">
+    <h2>အလိုအလျောက် အမှတ်ပေး လေ့ကျင့်ခန်း (Interactive Quiz)</h2>
+    <div class="quiz-header">
+      <span class="score-pill" id="quizScore">ရမှတ် — ၀ / 6</span>
+      <button type="button" class="btn btn-outline" id="quizReset">ပြန်လည်ဖြေဆိုရန်</button>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <section id="scans">
+    <details class="scan-details">
+      <summary>မူရင်းသင်ရိုးစာမျက်နှာများ ကြည့်ရန် (သင်ရိုးစာမျက်နှာ ၁၂၉–၁၃၈ · စာမျက်နှာ 10 မျက်နှာ)</summary>
+      <div class="scan-list"><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 139</figcaption><img loading="lazy" src="../Centers/qa_pages/139.jpg" alt="စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း စာမျက်နှာ 139"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 140</figcaption><img loading="lazy" src="../Centers/qa_pages/140.jpg" alt="စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း စာမျက်နှာ 140"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 141</figcaption><img loading="lazy" src="../Centers/qa_pages/141.jpg" alt="စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း စာမျက်နှာ 141"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 142</figcaption><img loading="lazy" src="../Centers/qa_pages/142.jpg" alt="စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း စာမျက်နှာ 142"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 143</figcaption><img loading="lazy" src="../Centers/qa_pages/143.jpg" alt="စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း စာမျက်နှာ 143"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 144</figcaption><img loading="lazy" src="../Centers/qa_pages/144.jpg" alt="စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း စာမျက်နှာ 144"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 145</figcaption><img loading="lazy" src="../Centers/qa_pages/145.jpg" alt="စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း စာမျက်နှာ 145"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 146</figcaption><img loading="lazy" src="../Centers/qa_pages/146.jpg" alt="စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း စာမျက်နှာ 146"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 147</figcaption><img loading="lazy" src="../Centers/qa_pages/147.jpg" alt="စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း စာမျက်နှာ 147"></figure><figure class="scan-fig"><figcaption>သင်ရိုးစာအုပ် ဖိုင်စာမျက်နှာ 148</figcaption><img loading="lazy" src="../Centers/qa_pages/148.jpg" alt="စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း စာမျက်နှာ 148"></figure></div>
+    </details>
+  </section>
+</div>
+
+<script>
+const VOCAB = [["အချက်အလက်စီစဉ်မှု", "အကြောင်းအရာတစ်ခုမှ ရရှိသော အချက်အလက်များကို အဓိပ္ပာယ်မရှုပ်ထွေးဘဲ ရှေ့နောက်စနစ်တကျ ဖွဲ့စည်းခြင်း။"], ["စည်းလုံးညီညွတ်မှုသဘော (Unity)", "စာတစ်ပုဒ်တွင် ပါဝင်သောအချက်အလက်အားလုံးက ပင်မရည်ရွယ်ချက်တစ်ခုတည်းသို့ ဝိုင်းဝန်းအထောက်အကူပြုခြင်း။"], ["အဆက်အစပ်ပြေပြစ်မှုသဘော (Coherence)", "ပါဝင်သောအချက်အလက်များ တစ်ခုနှင့်တစ်ခု အဆင်ပြေပြေ ချောမွေ့စွာ ဆက်စပ်နေခြင်း။"], ["အနေအထားမှန်ကန်မှုသဘော (Emphasis)", "အရေးပါမှုအလိုက် အဓိကအချက်ကို အလေးပေး၍ သာမန်အချက်ကို မှိန်ထားကာ သူ့နေရာနှင့်သူ အံဝင်ခွင်ကျ ရှိစေခြင်း။"], ["ရှေ့နောက်ဆက်စပ်စကားများ", "‘ထိုအခါ’၊ ‘တစ်ဖန်’၊ ‘နောက်မှ’၊ ‘သို့သော်’၊ ‘ထို့ကြောင့်’၊ ‘ပထမအနေနှင့်’ စသည့် တံတားထိုးပေးသော စကားများ။"], ["ပုံစံတူဝါကျများ", "အလေးအနက်ထင်ရှားစေရန် တူညီသောစကားနှင်ချည်း ထပ်ကာထပ်ကာ အဆုံးသတ်ဖွဲ့ဆိုသော ဝါကျများ။"]];
+const QUIZ = [{"q": "အစီအစဉ်ကောင်း၏ သဘောလက္ခဏာ (၃) ရပ်မှာ အဘယ်နည်း။", "opts": ["စည်းလုံးညီညွတ်မှု၊ အဆက်အစပ်ပြေပြစ်မှု၊ အနေအထားမှန်ကန်မှု", "အနိမ့်အမြင့်၊ အလေးအပေါ့၊ အနှေးအမြန်", "ခေတ်သွင်ပြင်၊ ပင်ကိုစရိုက်သွင်ပြင်၊ စေတနာသွင်ပြင်", "နိဒါန်း၊ စာကိုယ်၊ နိဂုံး"], "ans": 0, "exp": "အစီအစဉ်ကောင်း၏ သဘောလက္ခဏာ ၃ ရပ်မှာ စည်းလုံးညီညွတ်မှု၊ အဆက်အစပ်ပြေပြစ်မှုနှင့် အနေအထားမှန်ကန်မှုတို့ ဖြစ်သည်။"}, {"q": "“မြစ်ကြီး ၅ သွယ်၊ မြစ်ငယ် ၅၀၀ တို့သည် မဟာသမုဒ္ဒရာအတွင်းသို့သာ ပေါင်းဆုံစီးဝင်သည်” ဟု မည်သည့်သဘောလက္ခဏာကို ဥပမာပြထားသနည်း။", "opts": ["စည်းလုံးညီညွတ်မှုသဘော", "အဆက်အစပ်ပြေပြစ်မှုသဘော", "အနေအထားမှန်ကန်မှုသဘော", "ရေးဟန်သွင်ပြင်"], "ans": 0, "exp": "အချက်အလက်အားလုံး ပင်မရည်ရွယ်ချက်တစ်ခုတည်းသို့ ဦးတည်သည့် စည်းလုံးညီညွတ်မှုသဘောကို ဥပမာပြထားသည်။"}, {"q": "‘ထိုအခါ’၊ ‘တစ်ဖန်’၊ ‘သို့သော်’၊ ‘ထို့ကြောင့်’ စသည့်စကားများသည် မည်သည့်သဘောလက္ခဏာကို အဓိကအထောက်အကူပြုသနည်း။", "opts": ["စည်းလုံးညီညွတ်မှုသဘော", "အဆက်အစပ်ပြေပြစ်မှုသဘော", "အနေအထားမှန်ကန်မှုသဘော", "နယ်နိမိတ်ကန့်သတ်မှု"], "ans": 1, "exp": "ရှေ့နောက်ဆက်စပ်စကားများသည် စာပိုဒ်နှင့် ဝါကျများ အဆက်အစပ်ပြေပြစ်စေရန် တံတားထိုးပေးသည်။"}, {"q": "စာဖတ်သူကို အရင်ဆုံးအသိပေးရန် လိုအပ်သည့် အဓိကအချက်မျိုးကို မည်သည့်နေရာတွင် ထားလေ့ရှိသနည်း။", "opts": ["စာ၏အလယ်ပိုင်း", "စာ၏ရှေ့ဆုံးပိုင်း", "အောက်ခြေမှတ်စု", "မည်သည့်နေရာတွင်မဆို"], "ans": 1, "exp": "အရင်ဆုံးအသိပေးလိုသည့်အချက်ကို စာ၏ရှေ့ဆုံးပိုင်း၌ထားပြီး တဖြည်းဖြည်းဆွဲယူလိုသည့်အချက်ကို နောက်ဆုံးပိုင်း၌ ထားလေ့ရှိသည်။"}, {"q": "အချက်အလက်စီစဉ်မှု အရေးပါပုံကို ပြသရန် မည်သည့်စာရေးဆရာ၏ ကိုယ်တိုင်ရေးအတ္ထုပ္ပတ္တိစာပိုဒ်ကို သာဓကပြထားသနည်း။", "opts": ["သိပ္ပံမောင်ဝ", "ပီမိုးနင်း (ပီမိုးနင်း၏ပီမိုးနင်း)", "ဦးဖေမောင်တင်", "ဇော်ဂျီ"], "ans": 1, "exp": "ဆရာကြီး ပီမိုးနင်း၏ ‘ပီမိုးနင်း၏ပီမိုးနင်း’ မှ စာပိုဒ်ကို အစီအစဉ်ဖျက်၍ နှိုင်းယှဉ်သာဓကပြထားသည်။"}, {"q": "ဝါကျတိုင်းကို ‘ကြီးပွားရန် လမ်းအခွင့်ဖြစ်၏’ ဟု ပုံစံတူထပ်ကာထပ်ကာ အဆုံးသတ်ခြင်းသည် မည်သည့်သဘောလက္ခဏာနည်း။", "opts": ["အနေအထားမှန်ကန်မှုသဘော (အလေးအနက်ထင်ရှားစေခြင်း)", "အကြောင်းအရာရွေးချယ်မှု", "ခေတ်၏သွင်ပြင်", "နယ်နိမိတ်ကန့်သတ်မှု"], "ans": 0, "exp": "ပုံစံတူဝါကျများ ထပ်ကာထပ်ကာသုံးခြင်းသည် အဓိကအချက်ကို အလေးအနက်ထင်ရှားစေသော အနေအထားမှန်ကန်မှုသဘော ဖြစ်သည်။"}];
+const STORE_KEY = "g12_mya_quiz_Myanmar_Writing02.html";
+
+const vocabGrid = document.getElementById('vocabGrid');
+const vocabSearch = document.getElementById('vocabSearch');
+const toggleFlash = document.getElementById('toggleFlash');
+let flashMode = false;
+
+function renderVocab() {
+  const q = vocabSearch.value.trim();
+  vocabGrid.replaceChildren();
+  vocabGrid.className = 'vocab-grid' + (flashMode ? ' flash-mode' : '');
+  const filtered = VOCAB.filter(([w, m]) => !q || w.includes(q) || m.includes(q));
+  if (!filtered.length) {
+    const p = document.createElement('p');
+    p.textContent = 'ရှာဖွေသော ခက်ဆစ် မတွေ့ပါ။';
+    vocabGrid.append(p);
+    return;
+  }
+  filtered.forEach(([w, m]) => {
+    const item = document.createElement('div');
+    item.className = 'vocab-item';
+    item.title = flashMode ? 'နှိပ်၍ အဓိပ္ပာယ်ကြည့်ရန်' : '';
+    const wd = document.createElement('div');
+    wd.className = 'vocab-word';
+    wd.textContent = w;
+    const mn = document.createElement('div');
+    mn.className = 'vocab-meaning';
+    mn.textContent = m;
+    item.append(wd, mn);
+    item.onclick = () => { if (flashMode) item.classList.toggle('revealed'); };
+    vocabGrid.append(item);
+  });
+}
+
+vocabSearch.addEventListener('input', renderVocab);
+toggleFlash.addEventListener('click', () => {
+  flashMode = !flashMode;
+  toggleFlash.textContent = flashMode ? 'အဓိပ္ပာယ်အားလုံး ပြန်ပြမည်' : 'အဓိပ္ပာယ်ဖျောက်၍ ကျက်မှတ်မည်';
+  renderVocab();
+});
+
+const toggleAllQa = document.getElementById('toggleAllQa');
+let qaExpanded = false;
+toggleAllQa.addEventListener('click', () => {
+  qaExpanded = !qaExpanded;
+  document.querySelectorAll('#qaList details').forEach(d => { d.open = qaExpanded; });
+  toggleAllQa.textContent = qaExpanded ? 'နမူနာအဖြေအားလုံး ပိတ်ရန်' : 'နမူနာအဖြေအားလုံး ဖွင့်ကြည့်ရန်';
+});
+
+let answers = Array(QUIZ.length).fill(-1);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (Array.isArray(saved) && saved.length === QUIZ.length) answers = saved;
+} catch (e) {}
+
+function saveAnswers() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizBox');
+  box.replaceChildren();
+  let right = 0;
+  let done = 0;
+  QUIZ.forEach((item, idx) => {
+    const chosen = answers[idx];
+    if (chosen >= 0) {
+      done++;
+      if (chosen === item.ans) right++;
+    }
+    const blk = document.createElement('div');
+    blk.className = 'q-block';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (idx + 1) + '။ ' + item.q;
+    blk.append(title);
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-opt';
+      btn.textContent = optText;
+      if (chosen >= 0) {
+        btn.disabled = true;
+        if (oIdx === chosen && oIdx === item.ans) btn.classList.add('selected-good');
+        else if (oIdx === chosen && oIdx !== item.ans) btn.classList.add('selected-bad');
+        else if (oIdx === item.ans) btn.classList.add('reveal-good');
+      }
+      btn.onclick = () => {
+        answers[idx] = oIdx;
+        saveAnswers();
+        renderQuiz();
+      };
+      opts.append(btn);
+    });
+    blk.append(opts);
+    if (chosen >= 0) {
+      const fb = document.createElement('div');
+      const ok = chosen === item.ans;
+      fb.className = 'q-fb ' + (ok ? 'good' : 'bad');
+      fb.textContent = (ok ? '✓ မှန်ကန်ပါသည်။ ' : '✕ မှားယွင်းပါသည်။ ') + item.exp;
+      blk.append(fb);
+    }
+    box.append(blk);
+  });
+  document.getElementById('quizScore').textContent = 'ရမှတ် — ' + right + ' / ' + QUIZ.length + ' (ဖြေဆိုပြီး ' + done + '/' + QUIZ.length + ')';
+}
+
+document.getElementById('quizReset').addEventListener('click', () => {
+  answers = Array(QUIZ.length).fill(-1);
+  saveAnswers();
+  renderQuiz();
+});
+
+renderVocab();
+renderQuiz();
+</script>
+</body>
+</html>

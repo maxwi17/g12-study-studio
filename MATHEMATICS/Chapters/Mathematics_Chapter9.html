@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 9 | Application of Differentiation</title>
+<style>
+body{font:16.5px/1.68 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7fc;color:#172554;margin:0}
+main{max-width:900px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;padding:26px 24px;border-radius:16px;box-shadow:0 4px 14px rgba(23,37,84,.15)}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.25}
+header p{margin:4px 0 0;color:#dbeafe}
+.topnav,.bottomnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:14px 0;font-weight:600}
+.topnav a,.bottomnav a{color:#1d4ed8;text-decoration:none;background:#fff;border:1px solid #dbe4f0;padding:8px 14px;border-radius:10px}
+.topnav a:hover,.bottomnav a:hover{border-color:#1d4ed8;background:#eff6ff}
+section,article{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:22px;margin:16px 0}
+h2{margin:0 0 12px;font-size:22px;color:#172554;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+h3{margin:16px 0 8px;font-size:18px;color:#1e3a8a}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.formula-box p,.formula-box li{margin:5px 0}
+.formula-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.formula-table th,.formula-table td{border:1px solid #dbe4f0;padding:9px 11px;text-align:left;vertical-align:top}
+.formula-table th{background:#eff6ff;color:#172554;font-weight:700}
+.formula-table tr:nth-child(even) td{background:#f8fafc}
+.my-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 14px;margin:10px 0;color:#1e3a8a;font-size:15.5px}
+.trap-box{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:10px;padding:14px 16px;margin:12px 0}
+.trap-box ul{margin:6px 0 0;padding-left:20px}
+.trap-box li{margin:6px 0}
+.ex-card{background:#fbfdff;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:14px 0}
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+.badge-f{background:#dcfce7;color:#166534}
+.badge-m{background:#dbeafe;color:#1d4ed8}
+.badge-d{background:#fef3c7;color:#92400e}
+.steps{margin:8px 0 0;padding-left:20px}
+.steps li{margin:6px 0}
+details{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fff}
+summary{cursor:pointer;font-weight:650;color:#1d4ed8}
+button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #94a3b8;border-radius:8px}
+button{background:#1d4ed8;color:#fff;border-color:#1d4ed8;cursor:pointer;font-weight:600;margin:4px 6px 4px 0}
+button:hover{background:#1e40af}
+button.sec{background:#fff;color:#172554;border-color:#94a3b8}
+button.sec:hover{background:#f1f5f9}
+input[type=text],input:not([type]){width:min(100%,320px)}
+textarea{width:100%;box-sizing:border-box}
+svg{width:100%;max-width:380px;display:block;margin:10px 0}
+small{color:#475569}
+output{display:block;margin-top:8px}
+.q-item{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:14px 16px;margin:12px 0}
+.q-item label{display:block;font-weight:600;margin-bottom:6px}
+.q-fb{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:15px}
+.q-fb.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.q-fb.err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+.q-fb.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.score-box{font-weight:700;font-size:18px;margin-top:12px;color:#172554}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+code{background:#eff6ff;padding:2px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+@media(max-width:600px){main{padding:12px}section,article{padding:16px}}
+</style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<main>
+<header>
+  <h1>Chapter 9 — Application of Differentiation</h1>
+  <p>Tangents/Normals, Implicit, Related Rates, Linearization & Optimization · Foundation / Mastery / Distinction</p>
+</header>
+
+<nav class="topnav" aria-label="Chapter navigation">
+  <a href="../index.html">← Mathematics Home</a>
+  <a href="../Centers/Mathematics_Formula_Center.html">Formula Center</a>
+  <a href="../Centers/Mathematics_Common_Mistakes_Center.html">Common Mistakes</a>
+</nav>
+
+<p><small>Aligned with Myanmar Grade 12 Mathematics Textbook (Ch 9, pp. 144–168). Verified supplementary worked examples and drills.</small></p>
+
+<section>
+  <h2>Learning Objectives / သင်ယူမှုရည်ရွယ်ချက်</h2>
+  <p>Find tangent and normal lines, differentiate implicitly, solve related-rates and linearization problems, classify extrema and concavity via derivative tests, and solve optimization & curve-sketching problems.</p>
+  <div class="my-note" lang="my">Tangent & Normal lines များ၊ Implicit differentiation၊ Related rates၊ Linearization ခန့်မှန်းတွက်ချက်ခြင်း၊ First/Second derivative test များ၊ Optimization နှင့် Curve sketching တို့ကို ကျွမ်းကျင်စွာတွက်ချက်နိုင်ရန်။</div>
+</section>
+
+
+<section>
+  <h2>9.1 Tangent/Normal Lines, Implicit Differentiation &amp; Related Rates</h2>
+  <table class="formula-table">
+    <thead><tr><th>Topic</th><th>Formula / Procedure</th><th>Myanmar Note / မှတ်ချက်</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Tangent &amp; Normal Lines</strong> at <code>(a, f(a))</code></td><td>Tangent: <code>y − f(a) = f′(a)(x − a)</code><br>Normal (<code>f′(a) ≠ 0</code>): <code>y − f(a) = −(1/f′(a))(x − a)</code><br>(If <code>f′(a) = 0</code>, tangent is <code>y = f(a)</code>, normal is <code>x = a</code>.)</td><td>Normal slope ဟာ Tangent slope ရဲ့ <strong>negative reciprocal</strong> (<code>−1/m</code>) ဖြစ်ပါတယ်။ Sign ပြောင်းရုံသာမက ပြောင်းပြန်လှန်ဖို့ပါ မမေ့ပါနဲ့။</td></tr>
+      <tr><td><strong>Implicit Differentiation</strong></td><td>Differentiate both sides w.r.t. <code>x</code>, multiplying every <code>y</code>-term derivative by <code>dy/dx</code> via Chain Rule; collect <code>dy/dx</code> terms and solve.</td><td><code>d(y²)/dx = 2y(dy/dx)</code>; <code>d(xy)/dx = y + x(dy/dx)</code> (Product Rule!)။</td></tr>
+      <tr><td><strong>Related Rates</strong></td><td>Write geometric equation relating variables (e.g., <code>V = (4/3)πr³</code>, <code>x² + y² = L²</code>), differentiate w.r.t. time <code>t</code>, then substitute instantaneous values <strong>last</strong>.</td><td>Instantaneous value တွေကို differentiate မလုပ်ခင် ကြိုအစားမထိုးပါနဲ့။ <code>d/dt</code> လုပ်ပြီးမှ အစားထိုးပါ။</td></tr>
+      <tr><td><strong>Linearization &amp; Differentials</strong></td><td><code>L(x) = f(a) + f′(a)(x − a)</code>; &nbsp;<code>Δy ≈ dy = f′(a) dx</code>.</td><td>တွက်ရလွယ်တဲ့ <code>a</code> (ဥပမာ <code>√9.12</code> အတွက် <code>a = 9</code>) ကို ရွေးပြီး ခန့်မှန်းပါ။</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>9.2 Extrema, Derivative Tests, Optimization &amp; Curve Sketching</h2>
+  <div class="formula-box">
+    <p><strong>Critical Numbers:</strong> Interior points <code>c</code> in the domain where <code>f′(c) = 0</code> or <code>f′(c)</code> is undefined.</p>
+    <p><strong>First Derivative Test:</strong></p>
+    <ul>
+      <li><code>f′ &gt; 0</code> ⇒ increasing; &nbsp;<code>f′ &lt; 0</code> ⇒ decreasing.</li>
+      <li><code>f′</code> changes <code>+ → −</code> at <code>c</code> ⇒ <strong>local maximum</strong>; &nbsp;<code>− → +</code> ⇒ <strong>local minimum</strong>; no sign change ⇒ neither.</li>
+    </ul>
+    <p><strong>Second Derivative Test &amp; Concavity:</strong></p>
+    <ul>
+      <li><code>f″ &gt; 0</code> ⇒ concave upward (∪); &nbsp;<code>f″ &lt; 0</code> ⇒ concave downward (∩).</li>
+      <li>If <code>f′(c) = 0</code> and <code>f″(c) &gt; 0</code> ⇒ local minimum; if <code>f″(c) &lt; 0</code> ⇒ local maximum; if <code>f″(c) = 0</code> ⇒ test inconclusive (use First Derivative Test).</li>
+      <li><strong>Inflection Point:</strong> Point where concavity changes sign (<code>f″</code> changes from <code>+</code> to <code>−</code> or vice versa).</li>
+    </ul>
+    <p><strong>Closed-Interval Absolute Extrema on <code>[a, b]</code>:</strong> Evaluate <code>f</code> at ALL critical numbers in <code>(a, b)</code> AND at both endpoints <code>a</code> and <code>b</code>; the largest value is the absolute maximum, the smallest is the absolute minimum.</p>
+  </div>
+  <div class="my-note" lang="my">Curve Sketching နှင့် Optimization ပုစ္ဆာတွေမှာ <code>f′(x) = 0</code> ရှာရုံနဲ့ မပြီးပါဘူး။ First/Second derivative test နဲ့ Maximum လား Minimum လား သေချာအတည်ပြုပေးမှ စာမေးပွဲမှာ အမှတ်ပြည့်ရပါမယ်။</div>
+</section>
+
+
+<section>
+  <h2>Step-by-Step Worked Examples / အဆင့်ဆင့်တွက်ချက်ပြသခြင်း</h2>
+  <p>Study all six Matriculation-grade worked examples from Foundation to Distinction before attempting the self-check practice.</p>
+  <div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 1: Tangent and Normal Lines to a Cubic Curve</strong></div><p><strong>Problem:</strong> Find the equations of the tangent and normal lines to y = x³ − 3x + 4 at x = 2.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Find the point of tangency: y(2) = 2³ − 3(2) + 4 = 8 − 6 + 4 = 6 ⇒ P(2, 6).</li><li>Differentiate: dy/dx = 3x² − 3.</li><li>Tangent slope at x = 2: m_t = 3(2)² − 3 = 12 − 3 = 9.</li><li>Tangent line: y − 6 = 9(x − 2) ⇒ y = 9x − 12.</li><li>Normal slope: m_n = −1/9. Normal line: y − 6 = −(1/9)(x − 2) ⇒ x + 9y = 56.</li></ol><p><strong>Final Answer:</strong> Tangent: y = 9x − 12; &nbsp;Normal: x + 9y = 56 (or y − 6 = −(1/9)(x − 2)).</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Tangent slope m = 9 ဖြစ်လို့ Normal slope က −1/9 ဖြစ်ပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-f">Foundation</span><strong>Example 2: Linearization Approximation</strong></div><p><strong>Problem:</strong> Use linear approximation at a = 27 to estimate ∛27.54.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Let f(x) = x^(1/3) and choose nearby exact cube a = 27.</li><li>f(27) = 27^(1/3) = 3.</li><li>Differentiate: f′(x) = (1/3)x^(−2/3). At a = 27: f′(27) = 1 / (3 · 27^(2/3)) = 1 / (3 · 9) = 1/27.</li><li>Linearization: L(x) = 3 + (1/27)(x − 27).</li><li>Substitute x = 27.54: L(27.54) = 3 + (0.54)/27 = 3 + 0.02 = 3.02.</li></ol><p><strong>Final Answer:</strong> ∛27.54 ≈ 3.02.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> 27^(2/3) = (∛27)² = 3² = 9 လို့ အရင် root ယူပြီးမှ square တင်ရင် တွက်ရလွယ်ပါတယ်။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 3: Implicit Differentiation &amp; Slope on a Curve</strong></div><p><strong>Problem:</strong> Find dy/dx for x² + xy + y² = 7, and find the tangent equation at the point (1, 2).</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Verify (1, 2) lies on the curve: 1² + (1)(2) + 2² = 1 + 2 + 4 = 7 ✓.</li><li>Differentiate implicitly w.r.t. x (use Product Rule on xy): 2x + (y + x dy/dx) + 2y(dy/dx) = 0.</li><li>Collect dy/dx terms: (x + 2y)(dy/dx) = −(2x + y).</li><li>Solve: dy/dx = −(2x + y) / (x + 2y).</li><li>At (1, 2): slope m = −(2(1) + 2) / (1 + 2(2)) = −4/5.</li><li>Tangent line: y − 2 = −(4/5)(x − 1) ⇒ 4x + 5y = 14.</li></ol><p><strong>Final Answer:</strong> dy/dx = −(2x + y)/(x + 2y); &nbsp;Tangent at (1, 2): 4x + 5y = 14.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> xy ကို differentiate လုပ်တဲ့အခါ Product Rule သုံးပြီး y + x(dy/dx) နှစ်ကိန်းလုံးထည့်ဖို့ မမေ့ပါနဲ့။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-m">Mastery</span><strong>Example 4: Related Rates (Sliding Ladder &amp; Expanding Sphere)</strong></div><p><strong>Problem:</strong> A 10 m ladder leans against a vertical wall. Its base slides away from the wall at 0.6 m/s. How fast is the top of the ladder sliding down when the base is 6 m from the wall?</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Let x(t) = distance of base from wall, y(t) = height of top on wall. By Pythagoras: x² + y² = 10² = 100.</li><li>Differentiate w.r.t. time t: 2x(dx/dt) + 2y(dy/dt) = 0 ⇒ x(dx/dt) + y(dy/dt) = 0.</li><li>At the instant x = 6 m, find y: y = √(100 − 36) = √64 = 8 m.</li><li>Substitute x = 6, y = 8, dx/dt = +0.6 m/s: 6(0.6) + 8(dy/dt) = 0 ⇒ 3.6 + 8(dy/dt) = 0.</li><li>Solve: dy/dt = −3.6 / 8 = −0.45 m/s (negative sign confirms height is decreasing).</li></ol><p><strong>Final Answer:</strong> The top slides down at 0.45 m/s (dy/dt = −0.45 m/s).</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> y လျော့ကျနေတာမို့ dy/dt က အနုတ် (−0.45) ထွက်ပါတယ်။ 'sliding down at 0.45 m/s' လို့ အဓိပ္ပာယ်ဖော်ပြပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 5: Optimization — Open-Top Box of Maximum Volume</strong></div><p><strong>Problem:</strong> Equal squares of side x cm are cut from the four corners of a 12 cm × 12 cm square sheet of cardboard, and the sides are folded up to form an open-top box. Find x for maximum volume and the maximum volume.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>Box dimensions: length = 12 − 2x, width = 12 − 2x, height = x, with domain 0 < x < 6.</li><li>Volume function: V(x) = x(12 − 2x)² = 4x(6 − x)² = 4x(36 − 12x + x²) = 4x³ − 48x² + 144x.</li><li>Find critical points: V′(x) = 12x² − 96x + 144 = 12(x² − 8x + 12) = 12(x − 2)(x − 6) = 0.</li><li>Only x = 2 lies in the open domain (0, 6) (x = 6 gives zero volume).</li><li>Second Derivative Test: V″(x) = 24x − 96. At x = 2, V″(2) = 48 − 96 = −48 < 0 ⇒ local (and absolute) maximum.</li><li>Maximum volume: V(2) = 2(12 − 4)² = 2 × 64 = 128 cm³.</li></ol><p><strong>Final Answer:</strong> x = 2 cm; Maximum volume = 128 cm³.</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Domain 0 < x < 6 ကို စရေးပြီး x = 6 ကို ပယ်ရပါမယ်။ V″(2) < 0 ပြပြီးမှ Maximum ဖြစ်ကြောင်း အတည်ပြုပါ။</div></details></div>
+<div class="ex-card"><div class="ex-head"><span class="badge badge-d">Distinction</span><strong>Example 6: Complete Curve Sketching (Extrema &amp; Inflection Point)</strong></div><p><strong>Problem:</strong> Analyze f(x) = x³ − 3x² − 9x + 5: find intervals of increase/decrease, local extrema, concavity, and inflection point.</p><details open><summary>Step-by-step solution / အဆင့်ဆင့်တွက်ချက်ပုံ</summary><ol class="steps"><li>First derivative: f′(x) = 3x² − 6x − 9 = 3(x − 3)(x + 1). Critical numbers: x = −1 and x = 3.</li><li>Sign of f′: (+) on (−∞, −1), (−) on (−1, 3), (+) on (3, ∞). So f increases on (−∞, −1) ∪ (3, ∞) and decreases on (−1, 3).</li><li>Local maximum at x = −1: f(−1) = −1 − 3 + 9 + 5 = 10 ⇒ (−1, 10).</li><li>Local minimum at x = 3: f(3) = 27 − 27 − 27 + 5 = −22 ⇒ (3, −22).</li><li>Second derivative: f″(x) = 6x − 6 = 6(x − 1). Concave down on (−∞, 1) (f″ < 0); concave up on (1, ∞) (f″ > 0).</li><li>Inflection point at x = 1: f(1) = 1 − 3 − 9 + 5 = −6 ⇒ (1, −6).</li></ol><p><strong>Final Answer:</strong> Local max (−1, 10); Local min (3, −22); Inflection point (1, −6); Concave up on (1, ∞), down on (−∞, 1).</p><div class="my-note" lang="my"><strong>မှတ်ချက်:</strong> Cubic curve တိုင်းရဲ့ Inflection point (1, −6) ဟာ Local max (−1, 10) နဲ့ Local min (3, −22) ရဲ့ အလယ်မှတ်အတိအကျ ဖြစ်နေတတ်ပါတယ်!</div></details></div>
+</section>
+
+
+<section>
+  <h2>Interactive Tangent &amp; Normal Explorer on y = x²</h2>
+  <p>Drag point <code>x = a</code> along <code>y = x²</code> to see the tangent line (green), normal line (orange), and instantaneous slopes update live.</p>
+  <div class="ctrl-row">
+    <label>Point x = a: <input id="tn_a" type="range" min="-2" max="2" step="0.1" value="1"> <strong id="tn_av">1.0</strong></label>
+  </div>
+  <svg id="tn_plot" viewBox="0 0 320 300" style="background:#fff;border:1px solid #cbd5e1;border-radius:10px" aria-label="Parabola with tangent and normal"></svg>
+  <output id="tn_out" class="formula-box"></output>
+</section>
+
+
+
+
+<section>
+  <h2>Common Exam Traps / မှားလေ့ရှိသောအချက်များ</h2>
+  <div class="trap-box">
+    <ul>
+  <li><strong>Using −m instead of −1/m for normal slope:</strong> If tangent slope is <code>3</code>, normal slope is <code>−1/3</code>, NOT <code>−3</code>.</li>
+  <li><strong>Assuming f′(c) = 0 guarantees an extremum:</strong> For <code>f(x) = x³</code>, <code>f′(0) = 0</code>, yet <code>x = 0</code> is an inflection point, NOT a max or min!</li>
+  <li><strong>Substituting numbers too early in related rates:</strong> Always differentiate the general geometric formula w.r.t. <code>t</code> BEFORE plugging in instantaneous values.</li>
+  <li><strong>Forgetting endpoints on closed intervals:</strong> Absolute max/min on <code>[a, b]</code> can occur at <code>x = a</code> or <code>x = b</code>, where <code>f′ ≠ 0</code>.</li>
+  <li><strong>Omitting dy/dx in implicit differentiation:</strong> Every derivative of a <code>y</code>-expression requires the Chain Rule factor <code>dy/dx</code>.</li>
+</ul>
+  </div>
+</section>
+
+<section>
+  <h2>Interactive Self-Check Practice / လေ့ကျင့်ခန်း (12 Questions)</h2>
+  <p>Enter exact integers, decimals, or fractions (e.g., <code>-1/3</code>, <code>32/3</code>, <code>2.5</code>). Full worked solutions appear when you check your answers.</p>
+  <div class="ctrl-row">
+    <label for="level"><strong>Difficulty filter:</strong></label>
+    <select id="level">
+      <option value="All">All Levels (12)</option>
+      <option value="Foundation">Foundation (4)</option>
+      <option value="Mastery">Mastery (4)</option>
+      <option value="Distinction">Distinction (4)</option>
+    </select>
+  </div>
+  <div id="questions"></div>
+  <div class="ctrl-row">
+    <button id="grade" type="button">Check Answers</button>
+    <button id="reveal" type="button" class="sec">Show All Solutions</button>
+    <button id="reset" type="button" class="sec">Reset</button>
+  </div>
+  <output id="score" class="score-box" aria-live="polite"></output>
+</section>
+
+<nav class="bottomnav" aria-label="Adjacent chapters">
+  <a href="Mathematics_Chapter8.html">← Chapter 8</a>
+  <a href="../index.html">Mathematics Home</a>
+  <a href="Mathematics_Chapter10.html">Chapter 10 →</a>
+</nav>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+function draw(){
+  const a=+$('tn_a').value;
+  $('tn_av').textContent=a.toFixed(1);
+  const X=x=>160+45*x, Y=y=>245-45*y;
+  let g='';
+  for(let i=-3;i<=3;i++) g+=`<path d="M${X(i)} 0 V300" stroke="#e2e8f0"/>`;
+  for(let j=-1;j<=5;j++) g+=`<path d="M0 ${Y(j)} H320" stroke="#e2e8f0"/>`;
+  g+=`<path d="M0 ${Y(0)} H320 M${X(0)} 0 V300" stroke="#475569"/>`;
+  const curves=[[x=>x*x,'#1d4ed8'],[x=>a*a+2*a*(x-a),'#15803d']];
+  if(Math.abs(a)>1e-6) curves.push([x=>a*a-(x-a)/(2*a),'#d97706']);
+  for(const [fn,col] of curves){
+    let p='';
+    for(let i=0;i<=320;i+=2){const x=(i-160)/45;p+=`${i?'L':'M'}${X(x)} ${Y(fn(x)).toFixed(1)} `;}
+    g+=`<path d="${p}" stroke="${col}" stroke-width="2.2" fill="none"/>`;
+  }
+  if(Math.abs(a)<=1e-6) g+=`<path d="M${X(0)} 0 V300" stroke="#d97706" stroke-width="2.2"/>`;
+  g+=`<circle cx="${X(a)}" cy="${Y(a*a)}" r="5" fill="#172554"/>`;
+  $('tn_plot').innerHTML=g;
+  const mt=2*a, mn=Math.abs(a)<=1e-6?'vertical (x = 0)':(-1/(2*a)).toFixed(3);
+  $('tn_out').innerHTML=`Point <strong>(${a.toFixed(1)}, ${(a*a).toFixed(2)})</strong> &nbsp;|&nbsp; <span style="color:#15803d">Tangent slope = ${mt.toFixed(2)}</span> &nbsp;|&nbsp; <span style="color:#b45309">Normal slope = ${mn}</span>`;
+}
+$('tn_a').oninput=draw;
+draw();
+})();
+(()=>{
+const Q=[{"tier": "Foundation", "q": "Find the slope of the tangent line to y = x³ − 2x at x = 2.", "ans": "10", "sol": "y′ = 3x² − 2 ⇒ y′(2) = 3(4) − 2 = 10."}, {"tier": "Foundation", "q": "If the tangent line has slope 4, what is the slope of the normal line?", "ans": "-0.25", "display": "-1/4", "sol": "Normal slope = −1/4 = −0.25."}, {"tier": "Foundation", "q": "Find the critical x-value of f(x) = 2x² − 12x + 7.", "ans": "3", "sol": "f′(x) = 4x − 12 = 0 ⇒ x = 3."}, {"tier": "Foundation", "q": "Use linearization of √x at a = 9 to approximate √9.18.", "ans": "3.03", "sol": "L(x) = 3 + (x − 9)/6 ⇒ L(9.18) = 3 + 0.18/6 = 3.03."}, {"tier": "Mastery", "q": "For the curve x² + y² = 25, find dy/dx at the point (3, 4).", "ans": "-0.75", "display": "-3/4", "sol": "2x + 2y(dy/dx) = 0 ⇒ dy/dx = −x/y = −3/4 = −0.75."}, {"tier": "Mastery", "q": "Find the inflection point x-coordinate of f(x) = x³ − 6x² + 5x − 2.", "ans": "2", "sol": "f′(x) = 3x² − 12x + 5; f″(x) = 6x − 12 = 0 ⇒ x = 2 (sign changes − to +)."}, {"tier": "Mastery", "q": "A circle's radius grows at dr/dt = 2 cm/s. Find dA/dt divided by π when r = 5 cm.", "ans": "20", "sol": "A = πr² ⇒ dA/dt = 2πr(dr/dt) = 2π(5)(2) = 20π ⇒ (dA/dt)/π = 20."}, {"tier": "Mastery", "q": "Find the maximum area of a rectangle with perimeter 36 cm.", "ans": "81", "sol": "Width x, length 18 − x ⇒ A = 18x − x² ⇒ A′ = 18 − 2x = 0 ⇒ x = 9 ⇒ A = 9 × 9 = 81."}, {"tier": "Distinction", "q": "Find the absolute maximum value of f(x) = x³ − 3x on [−2, 2].", "ans": "2", "sol": "f′(x) = 3(x² − 1) = 0 ⇒ x = ±1. Check: f(−2)=−2, f(−1)=2, f(1)=−2, f(2)=2 ⇒ absolute max = 2."}, {"tier": "Distinction", "q": "Find dy/dx for x² + xy + y² = 7 at (1, 2).", "ans": "-0.8", "display": "-4/5", "sol": "2x + y + (x + 2y)y′ = 0 ⇒ y′ = −(2x + y)/(x + 2y) = −4/5 = −0.8."}, {"tier": "Distinction", "q": "A 10 m ladder's base slides out at 0.6 m/s. Find |dy/dt| (in m/s) when x = 6 m.", "ans": "0.45", "sol": "y = 8 m; x(dx/dt) + y(dy/dt) = 0 ⇒ dy/dt = −6(0.6)/8 = −0.45 ⇒ |dy/dt| = 0.45."}, {"tier": "Distinction", "q": "A rectangle has base on the x-axis and upper vertices on y = 12 − x². Find its maximum area.", "ans": "32", "sol": "A(x) = 2x(12 − x²) = 24x − 2x³ ⇒ A′ = 24 − 6x² = 0 ⇒ x = 2 ⇒ A(2) = 4(8) = 32."}];
+const $=id=>document.getElementById(id);
+function parseNum(s){
+  s=String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'');
+  if(!s)return NaN;
+  const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  const parts=s.split('/');
+  if(parts.length===2&&re.test(parts[0])&&re.test(parts[1])){
+    const den=Number(parts[1]);
+    return den!==0?Number(parts[0])/den:NaN;
+  }
+  return parts.length===1&&re.test(s)?Number(s):NaN;
+}
+function normText(s){
+  return String(s).trim().replaceAll('−','-').replaceAll('–','-').replace(/\s+/g,'').toLowerCase();
+}
+function isMatch(userVal,ans){
+  const u=normText(userVal);
+  if(!u)return false;
+  const accepted=Array.isArray(ans)?ans:[ans];
+  for(const k of accepted){
+    if(u===normText(k))return true;
+    const un=parseNum(userVal),kn=parseNum(k);
+    if(Number.isFinite(un)&&Number.isFinite(kn)){
+      const tol=Math.max(1e-4,1e-6*Math.abs(kn));
+      if(Math.abs(un-kn)<=tol)return true;
+    }
+  }
+  return false;
+}
+function badgeClass(t){return t==='Foundation'?'badge-f':t==='Mastery'?'badge-m':'badge-d';}
+function render(){
+  const lvl=$('level').value;
+  $('questions').replaceChildren();
+  Q.forEach((q,i)=>{
+    if(lvl!=='All'&&lvl!==q.tier)return;
+    const art=document.createElement('div');
+    art.className='q-item';
+    const lbl=document.createElement('label');
+    lbl.setAttribute('for','q'+i);
+    lbl.innerHTML=`<span class="badge ${badgeClass(q.tier)}">${q.tier}</span> Q${i+1}. ${q.q}`;
+    const inp=document.createElement('input');
+    inp.id='q'+i;
+    inp.type='text';
+    inp.autocomplete='off';
+    inp.placeholder=q.placeholder||'Enter integer, decimal, or fraction (e.g. 3/2)';
+    const out=document.createElement('output');
+    out.id='f'+i;
+    art.append(lbl,inp,out);
+    $('questions').append(art);
+  });
+  $('score').textContent='';
+}
+$('grade').onclick=()=>{
+  let okCount=0,total=0;
+  Q.forEach((q,i)=>{
+    const inp=$('q'+i);
+    if(!inp)return;
+    total++;
+    const ok=isMatch(inp.value,q.ans);
+    if(ok)okCount++;
+    const fb=$('f'+i);
+    fb.className='q-fb '+(ok?'ok':'err');
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>${ok?'Correct / မှန်သည်':'Review / ပြန်လေ့လာပါ'}</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+  const pct=total?Math.round((okCount/total)*100):0;
+  $('score').textContent=`Score: ${okCount} / ${total} (${pct}%)`;
+};
+$('reveal').onclick=()=>{
+  Q.forEach((q,i)=>{
+    const fb=$('f'+i);
+    if(!fb)return;
+    fb.className='q-fb info';
+    const disp=q.display||(Array.isArray(q.ans)?q.ans[0]:q.ans);
+    fb.innerHTML=`<strong>Worked Solution</strong> (Answer: <code>${disp}</code>)<br>${q.sol}`;
+  });
+};
+$('level').onchange=render;
+$('reset').onclick=render;
+render();
+})();
+</script>
+</body>
+</html>

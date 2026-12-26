@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mock 006 | Biology — 2025–2026 National Exam Prediction (Set A)</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#eef5f3;color:#18332e;font:16px/1.65 system-ui,"Noto Sans Myanmar",sans-serif}
+    header{position:sticky;top:0;z-index:100;background:linear-gradient(110deg,#145b43,#176b59);color:#fff;padding:14px 18px;box-shadow:0 3px 12px #145b4330}
+    .hdr-wrap{max-width:1060px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+    .hdr-left{display:flex;flex-direction:column;gap:4px}
+    .hdr-title{font-size:clamp(18px,2.5vw,23px);font-weight:800;margin:0;letter-spacing:-.01em}
+    .hdr-sub{font-size:13px;opacity:.92;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .hdr-sub a{color:#cef5e7;text-decoration:none;font-weight:600}
+    .hdr-sub a:hover{text-decoration:underline;color:#fff}
+    .hdr-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .timer-pill{background:#ffffff1c;border:1px solid #ffffff38;border-radius:10px;padding:6px 14px;display:flex;align-items:center;gap:8px}
+    .timer-pill span.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;opacity:.85}
+    .timer{font-variant-numeric:tabular-nums;font-size:21px;font-weight:800;color:#fff}
+    main{max-width:1060px;margin:22px auto;padding:0 16px 72px}
+    .card{background:#fff;border:1px solid #d1e4dd;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 2px 10px #145b430b}
+    h1{margin:6px 0 4px;font-size:clamp(24px,4vw,34px);color:#145b43}
+    h2{margin:0 0 10px;font-size:21px;color:#145b43}
+    h3{margin:20px 0 8px;font-size:18px;color:#176b59}
+    .muted{color:#4d6b63}
+    .small{font-size:13.5px}
+    .mm{color:#2f544a;font-size:14.5px}
+    .badge{display:inline-block;background:#daf2e8;color:#145b43;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;letter-spacing:.03em}
+    .badge.pred{background:#e7e5ff;color:#3730a3}
+    .badge.svg-tag{background:#fef3c7;color:#92400e;margin-left:6px}
+    .badge.ch{background:#e8f5f0;color:#176b59;font-weight:600}
+    .badge.counted{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
+    .badge.excluded{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+    .stat{background:#f2f9f6;border:1px solid #d4e8e0;border-radius:11px;padding:12px 14px}
+    .stat strong{display:block;font-size:22px;color:#145b43}
+    .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .btn{background:#176b59;color:#fff;border:0;padding:10px 17px;border-radius:9px;cursor:pointer;font:inherit;font-weight:700;font-size:14.5px;transition:background .15s}
+    .btn:hover{background:#145b43}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .btn.secondary{background:#476b62}
+    .btn.secondary:hover{background:#37554d}
+    .btn.outline{background:#fff;color:#145b43;border:1px solid #9fc9ba}
+    .btn.outline:hover{background:#edf7f3}
+    .btn.danger{background:#b44343}
+    .btn.danger:hover{background:#933333}
+    .q-item{border-top:1px solid #e1efe9;padding:15px 0}
+    .q-item:first-child{border-top:0;padding-top:6px}
+    .q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+    .q-text{font-weight:600;color:#16332c}
+    .opts{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+    .opts.vertical{flex-direction:column}
+    .opts label{border:1px solid #c6dfd6;border-radius:9px;padding:8px 13px;cursor:pointer;display:flex;align-items:center;gap:8px;background:#fbfefd;transition:all .12s}
+    .opts label:hover{border-color:#176b59;background:#eef8f4}
+    .opts label:has(input:checked){background:#daf2e8;border-color:#176b59;font-weight:600}
+    input[type=text],textarea,input[type=number]{font:inherit;border:1px solid #b5d4c9;border-radius:9px;padding:10px 12px;color:#18332e;background:#fff}
+    input[type=text]{width:min(100%,460px)}
+    textarea{width:100%;min-height:115px;resize:vertical;line-height:1.55}
+    input:focus-visible,textarea:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+    .feedback{padding:10px 13px;border-radius:9px;margin-top:9px;font-size:14px}
+    .feedback.good{background:#e4f7ee;border:1px solid #a7e2c3;color:#135435}
+    .feedback.bad{background:#fff0ed;border:1px solid #f3beb5;color:#8e3024}
+    .b-group{border:1px solid #cde3db;border-radius:14px;padding:18px;margin:16px 0;background:#fbfefd}
+    .b-group-hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid #dceee7;margin-bottom:12px}
+    .b-part{border-top:1px dashed #c8e0d8;padding:16px 0}
+    .b-part:first-of-type{border-top:0;padding-top:4px}
+    .b-part.is-counted{background:#f4fbf7;border-radius:12px;padding:16px;margin:10px -8px;border:1px solid #b5e0cd}
+    .b-part.is-excluded{opacity:.82}
+    .prompt-box{background:#f3faf7;border-left:4px solid #176b59;padding:12px 15px;border-radius:0 10px 10px 0;margin:8px 0 12px}
+    .prompt-box p{margin:5px 0}
+    .diagram-frame{background:#fff;border:1px solid #c7dfd7;border-radius:12px;padding:14px;margin:12px 0;text-align:center}
+    .diagram-frame svg{width:100%;max-width:640px;height:auto;display:block;margin:auto}
+    .diagram-note{font-size:13px;color:#4d6b63;margin-top:8px;font-style:italic}
+    .mode-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px;padding:10px 14px;background:#eef8f4;border:1px solid #c9e2d9;border-radius:10px}
+    .mode-btn{padding:6px 13px;border-radius:8px;border:1px solid #9cc7b8;background:#fff;color:#145b43;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700}
+    .mode-btn.active{background:#176b59;color:#fff;border-color:#176b59}
+    .pick-label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#145b43;cursor:pointer;background:#edf7f3;border:1px solid #b9dacd;padding:4px 10px;border-radius:8px}
+    .self-mark-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;padding:10px 13px;background:#f1f8f5;border:1px solid #cde2da;border-radius:10px}
+    .self-mark-row input[type=number]{width:84px;text-align:center;font-weight:700}
+    details.model-ans{margin-top:10px;border:1px solid #b4dbcb;border-radius:10px;background:#f3fbf7;overflow:hidden}
+    details.model-ans summary{cursor:pointer;padding:11px 14px;font-weight:700;color:#145b43;background:#e1f3eb;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    details.model-ans summary::-webkit-details-marker{display:none}
+    details.model-ans summary::after{content:"Show Full Model Answer ▾";font-size:12.5px;opacity:.85;white-space:nowrap}
+    details.model-ans[open] summary::after{content:"Hide Model Answer ▴"}
+    .ans-body{padding:14px 16px;font-size:14.5px;line-height:1.72}
+    .ans-body .mk{display:inline-block;background:#176b59;color:#fff;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:middle}
+    .ans-body ul{margin:6px 0;padding-left:20px}
+    .ans-body li{margin:4px 0}
+    .ans-body .label-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px;background:#fff;border:1px solid #c9e3d9;border-radius:9px;padding:10px 14px;margin:8px 0}
+    .score-banner{background:linear-gradient(110deg,#145b43,#176b59);color:#fff;border-radius:14px;padding:20px;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+    .score-cell{background:#ffffff1a;border-radius:10px;padding:12px 14px}
+    .score-cell span{font-size:12.5px;opacity:.92;display:block}
+    .score-cell strong{font-size:24px;display:block;margin-top:2px}
+    .grade-pill{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:#fff;color:#145b43}
+    .info-box{background:#f3faf7;border:1px solid #c6e0d7;border-radius:10px;padding:12px 15px;font-size:13.8px;margin-top:12px}
+    footer{text-align:center;margin-top:28px;color:#4d6b63;font-size:13.5px}
+    @media print{
+      header,.controls,.mode-bar,details.model-ans,.self-mark-row,.pick-label{display:none!important}
+      body{background:#fff}
+      .card,.b-group{box-shadow:none;break-inside:avoid}
+    }
+  </style>
+<!-- think-theme --><link rel="stylesheet" href="../../../brand/think-theme.css"><script src="../../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+<header>
+  <div class="hdr-wrap">
+    <div class="hdr-left">
+      <div class="hdr-title">Mock 006 · Biology — National Exam Prediction (Set A)</div>
+      <div class="hdr-sub">
+        <a href="../../index.html">← Biology Home</a>
+        <span>·</span>
+        <a href="../index.html">Exam Hub (All 7 Mocks)</a>
+        <span>·</span>
+        <a href="#sectionA">Section A (30m)</a>
+        <a href="#q4Group">Q4 (30m)</a>
+        <a href="#q5Group">Q5 (40m)</a>
+        <a href="#resultsCard">Scoreboard</a>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="timer-pill" aria-live="off">
+        <span class="lbl">Time</span>
+        <span class="timer" id="clock">03:00:00</span>
+      </div>
+      <button class="btn" id="hdrStartBtn" style="background:#f59e0b;color:#122b23" onclick="startExam()">Start Exam</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="bar" style="margin-bottom:8px">
+      <span class="badge pred">2025–2026 NATIONAL EXAM PREDICTION • SET A</span>
+      <span class="badge">OFFICIAL DME BLUEPRINT (30 + 30 + 40 = 100)</span>
+      <span class="badge svg-tag">2 EMBEDDED LABELS &amp; CAPTION DIAGRAMS</span>
+    </div>
+    <h1>Grade 12 Biology — Mock Examination 006</h1>
+    <p class="muted" style="margin:4px 0 6px">Full Syllabus (Chapters 1–6) • Time Allowed: 3 Hours • Total Marks: 100</p>
+    <p class="mm" style="margin:0 0 12px">မြန်မာနိုင်ငံ တက္ကသိုလ်ဝင်စာမေးပွဲ ဇီဝဗေဒ ၂၀၂၅–၂၀၂၆ တရားဝင်ပုံစံစစ်စစ် — အပိုင်း (A) ၃၀ မှတ် (အလိုအလျောက်စစ်ဆေး)၊ အပိုင်း (B) မေးခွန်း ၄ (၆ ပုဒ်လုံးဖြေ — ၃၀ မှတ်) နှင့် မေးခွန်း ၅ (၆ ပုဒ်အနက် ကြိုက်ရာ ၄ ပုဒ်ဖြေ — ၄၀ မှတ်)။ ပုံမေးခွန်းများတွင် ပုံကို ပြန်မဆွဲဘဲ နံပါတ်တပ်အမည်များနှင့် ပုံခေါင်းစဉ် (Caption) ကိုသာ ရေးပါ။</p>
+
+    <div class="stats-grid">
+      <div class="stat">Section A (Auto-Graded)<strong>30 Marks</strong><span class="small muted">10 T/F + 10 Fill + 10 MCQ</span></div>
+      <div class="stat">Q4 — Answer ALL (6 × 5)<strong>30 Marks</strong><span class="small muted">Includes Q4(c) SVG Diagram</span></div>
+      <div class="stat">Q5 — Answer ANY 4 (4 × 10)<strong>40 Marks</strong><span class="small muted">Includes Q5(c) SVG Diagram</span></div>
+      <div class="stat">Saved Best / Last<strong id="savedBanner">Not graded</strong><span class="small muted" id="savedSub">Stored in browser</span></div>
+    </div>
+
+    <div class="bar controls" style="margin-top:14px">
+      <button class="btn" id="startBtn" onclick="startExam()">▶ Start 3-Hour Exam</button>
+      <button class="btn secondary" onclick="saveState(true)">Save Progress</button>
+      <button class="btn outline" onclick="toggleAllSolutions(true)">Expand All Model Answers</button>
+      <button class="btn outline" onclick="window.print()">Print Paper</button>
+      <button class="btn danger" onclick="resetExam()">Reset Attempt</button>
+    </div>
+
+    <div class="info-box">
+      <strong>Official DME Examination Instructions:</strong> Answer <b>ALL</b> questions in Section (A) and Question 4 of Section (B). In Question 5, answer <b>any FOUR</b> out of the six questions (a–f). For diagram questions, write only the numbered labels and caption — <em>do not copy the diagram</em>.
+    </div>
+    <p class="small muted" id="statusMsg" style="margin:10px 0 0">Press <b>Start 3-Hour Exam</b> to begin the 03:00:00 countdown timer. Your answers and self-marks save automatically to this browser.</p>
+  </section>
+
+  <!-- SECTION A -->
+  <section class="card" id="sectionA">
+    <div class="bar" style="justify-content:space-between">
+      <h2>SECTION (A) — Answer ALL questions</h2>
+      <span class="badge">30 MARKS • AUTO-GRADED</span>
+    </div>
+    <p class="small muted" style="margin-top:0">Complete all 30 items spanning Chapters 1–6: Q1 True/False (10 marks), Q2 Fill in the blanks (10 marks), and Q3 Multiple Choice (10 marks). Q2 grading is case-insensitive and accepts standard biological synonyms.</p>
+
+    <h3>1. State TRUE or FALSE to the following statements. (10 marks)</h3>
+    <div id="tfBox"></div>
+
+    <h3>2. Complete the following statements with appropriate words. (10 marks)</h3>
+    <div id="fillBox"></div>
+
+    <h3>3. Choose the correct answer for the following statements. (10 marks)</h3>
+    <div id="mcqBox"></div>
+  </section>
+
+  <!-- SECTION B -->
+  <section class="card" id="sectionB">
+    <div class="bar" style="justify-content:space-between">
+      <h2>SECTION (B) — Structured &amp; Extended Essays</h2>
+      <span class="badge">70 MARKS • DISTINCTION MARKING SCHEMES</span>
+    </div>
+    <p class="small muted" style="margin-top:0">Write your responses for <b>Question 4 (all 6 parts × 5 marks = 30 marks)</b> and <b>any FOUR parts of Question 5 (4 × 10 marks = 40 marks)</b>. Expand the Distinction-Level Model Answer beneath each question to self-mark your work accurately.</p>
+    <div id="secBBox"></div>
+  </section>
+
+  <!-- RESULTS & SUBMISSION -->
+  <section class="card" id="resultsCard">
+    <h2>Submit, Grade &amp; Official 100-Mark Scoreboard</h2>
+    <p class="small muted" style="margin-top:0">Click <b>Submit &amp; Grade Section A</b> to automatically grade Q1–Q3 out of 30. Your Section B score combines all six Q4 marks (out of 30) plus your best/selected four Q5 marks (out of 40) to calculate your full 100-mark national exam score.</p>
+    <div class="bar controls">
+      <button class="btn" id="gradeBtn" onclick="gradeSectionA()">✓ Submit &amp; Grade Section A</button>
+      <button class="btn secondary" onclick="toggleAllSolutions(true)">Show All Model Answers</button>
+      <button class="btn outline" onclick="toggleAllSolutions(false)">Collapse All Model Answers</button>
+    </div>
+
+    <div class="score-banner" id="scoreBanner">
+      <div class="score-cell">
+        <span>Section A (Auto)</span>
+        <strong id="dispA">— / 30</strong>
+      </div>
+      <div class="score-cell">
+        <span>Q4 (All 6 × 5m)</span>
+        <strong id="dispQ4">0 / 30</strong>
+      </div>
+      <div class="score-cell">
+        <span>Q5 (Best 4 × 10m)</span>
+        <strong id="dispQ5">0 / 40</strong>
+      </div>
+      <div class="score-cell">
+        <span>Combined Total</span>
+        <strong id="dispTotal">— / 100</strong>
+      </div>
+      <div class="score-cell">
+        <span>Performance Band</span>
+        <strong id="dispBand">Pending</strong>
+        <span class="grade-pill" id="dispPill">Submit Section A to score</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Myanmar Grade 12 Biology (New Curriculum) • Mock 006 — 2025–2026 National Exam Prediction (Set A) • 30 + 30 + 40 = 100 Marks
+  </footer>
+</main>
+
+<script>
+const SCORE_KEY = 'bio-mock006-score';
+const STATE_KEY = 'bio-mock006-state';
+
+const TF_QS = [
+  { ch:'Ch 1', q:'Negative feedback slows down or inhibits a metabolic or physiological process when its end product accumulates in sufficient quantity.', ans:true, exp:'True. In negative feedback, accumulation of an end product inhibits an earlier step, maintaining stable internal homeostasis.' },
+  { ch:'Ch 1', q:'Sericulture refers to the commercial rearing of honeybees for honey and beeswax production.', ans:false, exp:'False. Sericulture is the cultivation of silkworms (Bombyx mori) to produce raw silk; rearing honeybees is apiculture.' },
+  { ch:'Ch 2', q:'Okazaki fragments are short DNA segments synthesized discontinuously on the lagging strand during DNA replication.', ans:true, exp:'True. Because DNA polymerase synthesizes only 5′→3′, the lagging strand is built away from the fork as short Okazaki fragments later joined by DNA ligase.' },
+  { ch:'Ch 2', q:'In Golden Rice, transgenes are inserted to enable rice endosperm to synthesize vitamin C (ascorbic acid).', ans:false, exp:'False. Golden Rice is genetically engineered to biosynthesize beta-carotene (provitamin A) in the edible endosperm to combat vitamin A deficiency.' },
+  { ch:'Ch 3', q:'The sinoatrial (SA) node in the right atrium initiates rhythmic electrical impulses and serves as the heart’s natural pacemaker.', ans:true, exp:'True. The SA node sets the intrinsic heart rate by initiating waves of depolarization across both atria before signaling the AV node.' },
+  { ch:'Ch 3', q:'In herbaceous plants, guttation occurs through open stomata at midday when transpiration rates are highest.', ans:false, exp:'False. Guttation is the exudation of liquid xylem sap through specialized leaf-margin hydathodes at night or early morning when root pressure is high and transpiration is minimal.' },
+  { ch:'Ch 4', q:'Angina pectoris is chest pain caused by reduced blood flow and inadequate oxygen supply to the myocardium.', ans:true, exp:'True. Narrowed coronary arteries restrict oxygenated blood reaching heart muscle during exertion, producing the constricting chest pain of angina.' },
+  { ch:'Ch 4', q:'Passive immunity develops when a person’s own B lymphocytes produce long-lived memory cells following vaccination.', ans:false, exp:'False. Vaccination stimulates active immunity with immunological memory; passive immunity provides temporary, pre-formed antibodies (e.g., via placenta, breast milk, or antiserum).' },
+  { ch:'Ch 5', q:'Cytokinins delay leaf senescence and act together with auxins to stimulate rapid cell division (cytokinesis).', ans:true, exp:'True. Cytokinins promote cytokinesis, encourage lateral bud growth, and retard protein and chlorophyll breakdown in aging leaves.' },
+  { ch:'Ch 6', q:'CITES (Convention on International Trade in Endangered Species) regulates international commerce in threatened wild fauna and flora.', ans:true, exp:'True. CITES is a multilateral treaty ensuring that international trade in specimens of wild animals and plants does not threaten their survival.' }
+];
+
+const FILL_QS = [
+  { ch:'Ch 1', q:'The branch of biology concerned with identifying, naming, and classifying organisms into hierarchical taxa is called ___.', accepts:['taxonomy','systematics'], display:'taxonomy', exp:'Taxonomy organizes living organisms into nested ranks from domain and kingdom down to genus and species.' },
+  { ch:'Ch 1', q:'Coarse bast fibres used to weave gunny sacks, ropes, and burlap are obtained mainly from the stem phloem of ___ plants (Corchorus species).', accepts:['jute','jute plant','jute plants'], display:'jute', exp:'Jute yields long, lustrous bast (phloem) fibres widely used in sacks, carpets, and biodegradable packaging.' },
+  { ch:'Ch 2', q:'During DNA replication, the enzyme that synthesizes a short RNA primer to provide a free 3′-OH end for DNA polymerase is ___.', accepts:['primase','rna primase','dna primase'], display:'primase (RNA primase)', exp:'DNA polymerase cannot start a chain de novo; primase lays down a short RNA primer first.' },
+  { ch:'Ch 2', q:'The laboratory technique that amplifies millions of copies of a target DNA region in vitro using heat-stable Taq polymerase is ___.', accepts:['pcr','polymerase chain reaction'], display:'PCR (polymerase chain reaction)', exp:'PCR repeats cycles of denaturation, primer annealing, and extension to amplify DNA exponentially.' },
+  { ch:'Ch 3', q:'The waterproof suberin band embedded in root endodermal cell walls that blocks the apoplastic water route is the ___ strip.', accepts:['casparian','casparian strip'], display:'Casparian', exp:'The Casparian strip forces water and dissolved minerals to cross selectively permeable plasma membranes before entering the vascular cylinder.' },
+  { ch:'Ch 3', q:'The contraction phase of the cardiac cycle during which the ventricles forcefully eject blood into the aorta and pulmonary artery is called ventricular ___.', accepts:['systole'], display:'systole', exp:'Systole is contraction of heart chambers; diastole is relaxation and refilling.' },
+  { ch:'Ch 4', q:'An abnormal stationary blood clot formed inside an intact blood vessel that narrows or blocks circulation is termed a ___.', accepts:['thrombus','thrombosis'], display:'thrombus', exp:'A thrombus formed over a ruptured atherosclerotic plaque in a coronary artery can trigger myocardial infarction.' },
+  { ch:'Ch 5', q:'The spiral, fluid-filled organ of the human inner ear that transduces sound pressure waves into auditory nerve impulses is the ___.', accepts:['cochlea'], display:'cochlea', exp:'Hair cells in the organ of Corti inside the cochlea bend in response to fluid vibrations and stimulate the auditory nerve.' },
+  { ch:'Ch 5', q:'Plants such as chrysanthemums that flower only when uninterrupted darkness exceeds a critical night length are classified as ___ plants.', accepts:['short-day','short day','short-day plants','short day plants'], display:'short-day', exp:'Short-day (long-night) plants require an unbroken dark period longer than their critical night length to initiate flowering.' },
+  { ch:'Ch 6', q:'The progressive concentration of persistent, non-biodegradable toxins such as DDT at higher trophic levels of a food chain is called ___.', accepts:['biomagnification','biological magnification'], display:'biomagnification', exp:'Persistent fat-soluble pollutants accumulate in predators at the top of food webs through biomagnification.' }
+];
+
+const MCQ_QS = [
+  { ch:'Ch 1', q:'Which fibre crop yields soft seed-coat trichome fibres composed almost entirely of pure cellulose?', opts:['Hemp','Cotton','Flax','Coir'], ans:1, exp:'Cotton fibres are elongated epidermal hairs (trichomes) growing directly on the seed coat of Gossypium species.' },
+  { ch:'Ch 1', q:'Which branch of applied biology focuses specifically on breeding, feeding, and managing domesticated farm animals such as cattle, goats, and poultry?', opts:['Olericulture','Floriculture','Livestock husbandry','Pomology'], ans:2, exp:'Livestock husbandry covers animal breeding, nutrition, housing, and disease prevention for meat, milk, eggs, and hides.' },
+  { ch:'Ch 2', q:'Which enzyme cuts double-stranded DNA at specific palindromic recognition sites to create sticky or blunt ends during gene cloning?', opts:['Restriction endonuclease','DNA topoisomerase','Reverse transcriptase','Peptidyl transferase'], ans:0, exp:'Restriction endonucleases (restriction enzymes) act as molecular scissors cutting DNA at specific 4–8 bp sequences.' },
+  { ch:'Ch 2', q:'Which property of the genetic code explains why four different mRNA codons (GGU, GGC, GGA, and GGG) all specify the same amino acid glycine?', opts:['Ambiguity','Redundancy (degeneracy)','Overlapping reading','Frame shifting'], ans:1, exp:'The genetic code is redundant (degenerate): 61 sense codons code for 20 amino acids, yet each codon specifies only one amino acid (unambiguous).' },
+  { ch:'Ch 3', q:'Which type of circulatory system pumps haemolymph into open body sinuses (haemocoels) that directly bathe internal organs, as found in insects?', opts:['Closed double circulation','Closed single circulation','Open circulatory system','Hepatic portal system'], ans:2, exp:'Arthropods such as insects have an open circulatory system where haemolymph leaves vessels to bathe tissues directly in a haemocoel.' },
+  { ch:'Ch 3', q:'According to the pressure-flow (mass-flow) hypothesis, how does sucrose enter companion cells and sieve-tube elements at a photosynthesizing leaf source?', opts:['Simple passive diffusion only','Active phloem loading requiring ATP','Root pressure generated in soil','Capillary rise in dead tracheids'], ans:1, exp:'Active loading uses ATP (proton pumps and H⁺/sucrose co-transporters) to raise solute concentration, drawing water in by osmosis to drive bulk flow.' },
+  { ch:'Ch 4', q:'Which viral infectious disease is transmitted to humans through the bite of an infected female Aedes aegypti mosquito?', opts:['Tuberculosis','Cholera','Dengue fever','Typhoid fever'], ans:2, exp:'Female Aedes aegypti (day-biting) mosquitoes transmit dengue virus, whereas Anopheles transmits Plasmodium (malaria).' },
+  { ch:'Ch 5', q:'Which part of the human hindbrain coordinates voluntary muscle balance, posture, and smooth fine-motor execution?', opts:['Medulla oblongata','Cerebellum','Hypothalamus','Corpus callosum'], ans:1, exp:'The cerebellum integrates proprioceptive and visual inputs to refine balance, posture, and coordinated muscular movements.' },
+  { ch:'Ch 5', q:'During an action potential along an axon membrane, rapid depolarization is caused primarily by the sudden opening of voltage-gated channels allowing influx of which ions?', opts:['Potassium ions (K⁺)','Chloride ions (Cl⁻)','Sodium ions (Na⁺)','Phosphate ions (PO₄³⁻)'], ans:2, exp:'Opening of voltage-gated Na⁺ channels lets Na⁺ rush into the axon, shifting the membrane potential from −70 mV toward +30 to +40 mV.' },
+  { ch:'Ch 6', q:'Which critically threatened freshwater turtle species native to Myanmar’s Chindwin and Ayeyarwady rivers has been rescued from extinction through captive assurance colonies?', opts:['Burmese roofed turtle (Batagur trivittata)','Galápagos giant tortoise','Komodo dragon','Snow leopard'], ans:0, exp:'Batagur trivittata (Burmese roofed turtle) is an endemic Myanmar freshwater turtle successfully bred in protected assurance colonies and reintroduced to the Chindwin River.' }
+];
+
+const SVG_TRANSPIRATION = `
+<svg viewBox="0 0 640 350" role="img" aria-label="Unlabelled numbered diagram of transpiration pull apparatus">
+  <defs>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#145b43"/>
+    </marker>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="50%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <linearGradient id="hgGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="350" rx="12" fill="#fbfefd"/>
+  <!-- Bench line -->
+  <line x1="80" y1="322" x2="560" y2="322" stroke="#94a3b8" stroke-width="3"/>
+  <!-- Clamp stand (left) -->
+  <rect x="132" y="310" width="110" height="12" rx="3" fill="#475569"/>
+  <rect x="150" y="72" width="10" height="238" fill="#64748b"/>
+  <rect x="160" y="180" width="136" height="8" rx="3" fill="#64748b"/>
+  <rect x="292" y="174" width="24" height="20" rx="4" fill="#334155"/>
+  <!-- Transpiration vapour wavy arrows -->
+  <path d="M268 42 Q263 32 268 22 M304 34 Q299 24 304 14 M344 44 Q339 34 344 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrT)"/>
+  <!-- Leafy shoot -->
+  <path d="M304 134 L304 54" stroke="#166534" stroke-width="5" stroke-linecap="round"/>
+  <path d="M304 106 Q272 95 256 76" fill="none" stroke="#166534" stroke-width="3.2"/>
+  <path d="M304 94 Q338 82 356 64" fill="none" stroke="#166534" stroke-width="3.2"/>
+  <path d="M304 76 Q278 62 272 44" fill="none" stroke="#166534" stroke-width="2.8"/>
+  <!-- Leaves -->
+  <ellipse cx="246" cy="72" rx="26" ry="11" transform="rotate(-24 246 72)" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/>
+  <ellipse cx="364" cy="60" rx="27" ry="11" transform="rotate(22 364 60)" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/>
+  <ellipse cx="268" cy="44" rx="22" ry="9.5" transform="rotate(-40 268 44)" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  <ellipse cx="332" cy="46" rx="22" ry="9.5" transform="rotate(35 332 46)" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  <ellipse cx="304" cy="40" rx="14" ry="20" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/>
+  <!-- Airtight rubber tubing / seal -->
+  <rect x="292" y="126" width="24" height="24" rx="4" fill="#374151" stroke="#111827" stroke-width="1.8"/>
+  <line x1="292" y1="134" x2="316" y2="134" stroke="#9ca3af" stroke-width="1.5"/>
+  <line x1="292" y1="142" x2="316" y2="142" stroke="#9ca3af" stroke-width="1.5"/>
+  <!-- Glass tube -->
+  <rect x="296" y="150" width="16" height="156" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <!-- Water column inside upper tube -->
+  <rect x="297.5" y="151" width="13" height="66" fill="url(#waterGrad)"/>
+  <!-- Rising mercury / coloured liquid column inside lower tube -->
+  <rect x="297.5" y="217" width="13" height="88" fill="url(#hgGrad)"/>
+  <!-- Upward pull arrow inside beside tube -->
+  <line x1="278" y1="252" x2="278" y2="206" stroke="#145b43" stroke-width="2.4" marker-end="url(#arrT)"/>
+  <!-- Beaker -->
+  <path d="M242 252 L248 318 Q249 322 254 322 L354 322 Q359 322 360 318 L366 252" fill="none" stroke="#1e293b" stroke-width="2.6"/>
+  <!-- Mercury / liquid inside beaker -->
+  <path d="M245 276 L248 317 Q249 320 254 320 L354 320 Q359 320 360 317 L363 276 Z" fill="url(#hgGrad)" opacity="0.88"/>
+  <line x1="245" y1="276" x2="363" y2="276" stroke="#334155" stroke-width="1.8"/>
+  <!-- Redraw submerged tube edges over beaker liquid -->
+  <line x1="296" y1="276" x2="296" y2="306" stroke="#1e293b" stroke-width="2"/>
+  <line x1="312" y1="276" x2="312" y2="306" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Numbered Callouts (1-5) -->
+  <!-- 1: Leafy shoot -->
+  <line x1="468" y1="62" x2="386" y2="62" stroke="#145b43" stroke-width="2" marker-end="url(#arrT)"/>
+  <circle cx="484" cy="62" r="15" fill="#145b43"/><text x="484" y="67" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">1</text>
+
+  <!-- 2: Airtight rubber seal -->
+  <line x1="468" y1="138" x2="322" y2="138" stroke="#145b43" stroke-width="2" marker-end="url(#arrT)"/>
+  <circle cx="484" cy="138" r="15" fill="#145b43"/><text x="484" y="143" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">2</text>
+
+  <!-- 3: Water column in glass tube -->
+  <line x1="468" y1="186" x2="316" y2="186" stroke="#145b43" stroke-width="2" marker-end="url(#arrT)"/>
+  <circle cx="484" cy="186" r="15" fill="#145b43"/><text x="484" y="191" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">3</text>
+
+  <!-- 4: Rising mercury / coloured liquid column -->
+  <line x1="468" y1="238" x2="316" y2="238" stroke="#145b43" stroke-width="2" marker-end="url(#arrT)"/>
+  <circle cx="484" cy="238" r="15" fill="#145b43"/><text x="484" y="243" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">4</text>
+
+  <!-- 5: Beaker with mercury / coloured liquid -->
+  <line x1="468" y1="296" x2="365" y2="296" stroke="#145b43" stroke-width="2" marker-end="url(#arrT)"/>
+  <circle cx="484" cy="296" r="15" fill="#145b43"/><text x="484" y="301" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">5</text>
+</svg>`;
+
+const SVG_HEART = `
+<svg viewBox="0 0 660 390" role="img" aria-label="Unlabelled numbered diagram of internal vertical section of the human heart">
+  <defs>
+    <marker id="arrH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#145b43"/>
+    </marker>
+    <marker id="flowW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffffff"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="660" height="390" rx="12" fill="#fbfefd"/>
+
+  <!-- Superior Vena Cava (viewer's left) -->
+  <path d="M235 45 L235 128 L268 128 L268 45 Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+  <!-- Inferior Vena Cava -->
+  <path d="M235 280 L235 352 L264 352 L264 280 Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+
+  <!-- Aortic Arch (curves up and over from LV) -->
+  <path d="M326 140 C326 42, 412 42, 418 118 L392 118 C388 74, 352 74, 352 140 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.2"/>
+  <!-- 3 upper aortic branches -->
+  <rect x="348" y="32" width="11" height="28" rx="3" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.6"/>
+  <rect x="368" y="28" width="11" height="30" rx="3" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.6"/>
+  <rect x="388" y="34" width="11" height="28" rx="3" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.6"/>
+
+  <!-- Pulmonary Veins entering Left Atrium (viewer's right) -->
+  <rect x="424" y="138" width="44" height="14" rx="4" fill="#f87171" stroke="#7f1d1d" stroke-width="1.8"/>
+  <rect x="424" y="160" width="44" height="14" rx="4" fill="#f87171" stroke="#7f1d1d" stroke-width="1.8"/>
+
+  <!-- Outer Myocardium Heart Wall -->
+  <path d="M230 124 C194 146, 188 228, 232 288 C264 334, 316 364, 344 364 C384 364, 434 320, 444 246 C452 192, 438 134, 404 116 C378 104, 352 108, 330 120 C306 106, 260 106, 230 124 Z" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2.8"/>
+
+  <!-- Right Atrium cavity (viewer's left, upper) -->
+  <path d="M238 128 C214 142, 210 184, 236 202 L292 202 L292 134 Z" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+  <!-- Right Ventricle cavity (viewer's left, lower, thinner wall) -->
+  <path d="M236 210 C220 242, 240 296, 304 332 L316 330 L316 210 Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+
+  <!-- Left Atrium cavity (viewer's right, upper) -->
+  <path d="M352 128 L406 128 C428 144, 428 184, 406 198 L352 198 Z" fill="#f87171" stroke="#7f1d1d" stroke-width="2"/>
+  <!-- Left Ventricle cavity (viewer's right, lower, visibly thicker outer muscular wall!) -->
+  <path d="M342 208 L342 328 C374 322, 404 282, 406 238 L404 208 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+
+  <!-- Interventricular Septum emphasis -->
+  <path d="M316 198 L342 198 L342 342 L316 342 Z" fill="#e11d48" opacity="0.35"/>
+
+  <!-- Tricuspid Valve (between RA & RV) -->
+  <path d="M238 202 L262 216 M290 202 L266 216" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M238 202 L262 216 M290 202 L266 216" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Bicuspid / Mitral Valve (between LA & LV) -->
+  <path d="M352 198 L374 214 M404 198 L382 214" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M352 198 L374 214 M404 198 L382 214" stroke="#7f1d1d" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Pulmonary Artery emerging from RV and splitting left/right -->
+  <path d="M294 212 L294 114 C294 86, 316 80, 354 80 L354 102 C330 102, 318 106, 318 122 L318 212 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.2"/>
+  <path d="M294 98 L254 88 L258 68 L302 80 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
+
+  <!-- Internal subtle flow arrows -->
+  <path d="M262 152 L262 188" stroke="#fff" stroke-width="2.2" marker-end="url(#flowW)"/>
+  <path d="M268 242 Q284 268 304 226" fill="none" stroke="#fff" stroke-width="2.2" marker-end="url(#flowW)"/>
+  <path d="M380 150 L380 186" stroke="#fff" stroke-width="2.2" marker-end="url(#flowW)"/>
+  <path d="M376 236 Q364 276 346 168" fill="none" stroke="#fff" stroke-width="2.2" marker-end="url(#flowW)"/>
+
+  <!-- Numbered Callouts (1-6) -->
+  <!-- 1: Aorta -->
+  <line x1="518" y1="62" x2="404" y2="62" stroke="#145b43" stroke-width="2" marker-end="url(#arrH)"/>
+  <circle cx="534" cy="62" r="15" fill="#145b43"/><text x="534" y="67" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">1</text>
+
+  <!-- 2: Pulmonary artery -->
+  <line x1="138" y1="78" x2="250" y2="78" stroke="#145b43" stroke-width="2" marker-end="url(#arrH)"/>
+  <circle cx="122" cy="78" r="15" fill="#145b43"/><text x="122" y="83" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">2</text>
+
+  <!-- 3: Left atrium -->
+  <line x1="518" y1="132" x2="424" y2="150" stroke="#145b43" stroke-width="2" marker-end="url(#arrH)"/>
+  <circle cx="534" cy="132" r="15" fill="#145b43"/><text x="534" y="137" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">3</text>
+
+  <!-- 4: Bicuspid (mitral) valve -->
+  <line x1="518" y1="206" x2="394" y2="206" stroke="#145b43" stroke-width="2" marker-end="url(#arrH)"/>
+  <circle cx="534" cy="206" r="15" fill="#145b43"/><text x="534" y="211" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">4</text>
+
+  <!-- 5: Left ventricle -->
+  <line x1="518" y1="286" x2="392" y2="278" stroke="#145b43" stroke-width="2" marker-end="url(#arrH)"/>
+  <circle cx="534" cy="286" r="15" fill="#145b43"/><text x="534" y="291" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">5</text>
+
+  <!-- 6: Right ventricle -->
+  <line x1="138" y1="268" x2="258" y2="268" stroke="#145b43" stroke-width="2" marker-end="url(#arrH)"/>
+  <circle cx="122" cy="268" r="15" fill="#145b43"/><text x="122" y="273" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">6</text>
+</svg>`;
+
+const Q4_PARTS = [
+  {
+    id:'4a', label:'(a)', ch:'Ch 1', marks:5,
+    prompt:'<p>Explain the unifying biological theme of <b>feedback regulation</b> by distinguishing between <b>negative feedback</b> and <b>positive feedback</b>, giving one clear biological example of each.</p>',
+    solution:`
+      <p><b>Feedback regulation</b> is a control mechanism in living systems whereby the output or end product of a biochemical pathway or physiological process regulates the rate of that very process. <span class="mk">1 mark</span></p>
+      <ul>
+        <li><b>Negative Feedback:</b> The accumulation of an end product slows down or inhibits an earlier step in the pathway, returning a deviated internal variable back to its normal set point (maintaining homeostasis). <span class="mk">1 mark</span></li>
+        <li><b>Example of Negative Feedback:</b> Blood glucose regulation — when blood glucose rises after a meal, pancreatic beta cells secrete insulin, which stimulates liver and muscle cells to absorb glucose and store it as glycogen; as blood glucose returns to normal, insulin secretion decreases. (Alternative accepted: end-product inhibition of ATP synthesis or human body thermoregulation.) <span class="mk">1 mark</span></li>
+        <li><b>Positive Feedback:</b> An end product or physiological response accelerates or amplifies its own production, pushing the system rapidly toward a definite endpoint rather than stabilizing it. <span class="mk">1 mark</span></li>
+        <li><b>Example of Positive Feedback:</b> Blood clotting at a damaged blood vessel — activated platelets release chemical signals that attract and activate even more platelets, rapidly building a platelet plug until the wound is sealed (or uterine contractions triggering oxytocin release during childbirth). <span class="mk">1 mark</span></li>
+      </ul>`
+  },
+  {
+    id:'4b', label:'(b)', ch:'Ch 2', marks:5,
+    prompt:'<p>Explain the <b>Polymerase Chain Reaction (PCR)</b> by outlining its three repeating thermal cycling steps and stating <b>two</b> practical applications in biology or medicine.</p>',
+    solution:`
+      <p><b>Polymerase Chain Reaction (PCR)</b> is an <i>in vitro</i> molecular technique that rapidly amplifies a specific target segment of DNA into millions of copies within a few hours using a thermal cycler, DNA primers, free deoxyribonucleotides (dNTPs), and heat-stable <b><i>Taq</i> DNA polymerase</b>. <span class="mk">1 mark</span></p>
+      <ul>
+        <li><b>Step 1 — Denaturation (~94–95°C):</b> Heating breaks the hydrogen bonds between complementary bases, separating the double-stranded target DNA into two single template strands. <span class="mk">1 mark</span></li>
+        <li><b>Step 2 — Annealing (~50–65°C):</b> Cooling allows short, synthetic forward and reverse DNA primers to bind by complementary base pairing to the flanking sequences on each single template strand. <span class="mk">1 mark</span></li>
+        <li><b>Step 3 — Extension / Elongation (~72°C):</b> Heat-stable <i>Taq</i> polymerase adds complementary nucleotides to the 3′ ends of the primers, synthesizing two new complementary DNA strands and doubling the DNA copy number every cycle. <span class="mk">1 mark</span></li>
+        <li><b>Two Practical Applications:</b> (i) Clinical diagnosis of infectious diseases (detecting viral or bacterial nucleic acids such as SARS-CoV-2 or HIV) and hereditary genetic disorders; (ii) Forensic DNA fingerprinting from tiny biological samples, paternity testing, or amplifying ancient DNA for evolutionary studies. <span class="mk">1 mark</span></li>
+      </ul>`
+  },
+  {
+    id:'4c', label:'(c)', ch:'Ch 3', marks:5, hasSvg:true,
+    prompt:`<p><b>Provide labels and a caption to the given diagram. (Do not copy the diagram)</b></p>
+      <div class="diagram-frame">${SVG_TRANSPIRATION}<div class="diagram-note">Official DME Format: Write labels (1)–(5) and an accurate caption in your answer box. Do not copy the diagram.</div></div>`,
+    solution:`
+      <p><b>Caption:</b> <i>Demonstration of transpiration pull apparatus (using a leafy shoot and mercury/coloured liquid column)</i> <span class="mk">1 mark</span></p>
+      <div class="label-grid">
+        <div><b>1.</b> Leafy shoot / transpiring leaves</div>
+        <div><b>2.</b> Airtight rubber tubing / vaseline seal</div>
+        <div><b>3.</b> Water column inside glass tube</div>
+        <div><b>4.</b> Rising mercury (or coloured water) column</div>
+        <div><b>5.</b> Beaker containing mercury (or coloured water)</div>
+      </div>
+      <p><b>Marking Allocation:</b> Each correctly identified label (1–5) earns <b>0.8 mark</b> (5 × 0.8 = <b>4 marks</b>), plus <b>1 mark</b> for an accurate caption (Total = <b>5 marks</b>). <span class="mk">4 + 1 = 5 marks</span></p>
+      <p><b>Distinction Conceptual Note:</b> As water vapour evaporates from mesophyll cells through leaf stomata (transpiration), a negative pressure tension (transpiration pull) is generated inside the xylem vessels. Because water molecules cohere continuously down the airtight glass tube, this upward tension pulls the dense mercury (or coloured liquid) column visibly upward above the beaker level.</p>`
+  },
+  {
+    id:'4d', label:'(d)', ch:'Ch 4', marks:5,
+    prompt:'<p>Distinguish clearly between <b>signs</b> and <b>symptoms</b> of plant diseases, giving <b>two</b> specific examples of each, and explain why distinguishing them helps farmers manage crop diseases effectively.</p>',
+    solution:`
+      <ul>
+        <li><b>Definition of Signs:</b> Signs are the actual <b>physical presence or visible structures of the pathogen itself</b> (or its reproductive/vegetative parts) observed directly on or inside the infected host plant. <span class="mk">1 mark</span></li>
+        <li><b>Two Examples of Signs:</b> (i) White powdery fungal mycelium/spores in powdery mildew; (ii) Rust pustules (uredinia), fungal fruiting bodies (mushrooms/conks), or bacterial ooze droplets exuding from cut stems. <span class="mk">1 mark</span></li>
+        <li><b>Definition of Symptoms:</b> Symptoms are the <b>visible physiological or morphological reactions of the host plant</b> showing abnormal changes in response to infection by a pathogen or abiotic stress. <span class="mk">1 mark</span></li>
+        <li><b>Two Examples of Symptoms:</b> (i) Leaf yellowing (chlorosis) or dead brown patches (necrosis/leaf spots); (ii) Wilting of shoots, stunting, leaf curling, galls, or soft rotting of fruits/tubers. <span class="mk">1 mark</span></li>
+        <li><b>Importance in Crop Management:</b> Many different biotic pathogens and abiotic stresses (such as drought or nutrient deficiency) produce similar symptoms (e.g., wilting or chlorosis). Identifying diagnostic pathogen signs enables farmers to pinpoint the exact causal agent (fungus vs bacterium vs insect/abiotic stress) and apply targeted, cost-effective control measures without misusing fungicides or pesticides. <span class="mk">1 mark</span></li>
+      </ul>`
+  },
+  {
+    id:'4e', label:'(e)', ch:'Ch 5', marks:5,
+    prompt:'<p>Distinguish between <b>plant growth</b> and <b>plant development</b>, and explain the physiological roles of <b>auxin</b> and <b>abscisic acid (ABA)</b> in coordinating plant responses.</p>',
+    solution:`
+      <ul>
+        <li><b>Plant Growth:</b> An irreversible, quantitative increase in cell number (via mitosis), cell size/volume (via cell elongation), and dry mass of a plant body or organ. <span class="mk">1 mark</span></li>
+        <li><b>Plant Development:</b> The qualitative progression of a plant through its life cycle — encompassing growth, <b>morphogenesis</b> (acquisition of body form), and <b>cellular differentiation</b> into specialized tissues and reproductive organs (flowers, fruits, seeds). <span class="mk">1 mark</span></li>
+        <li><b>Role of Auxin (IAA):</b> Synthesized mainly in shoot apical meristems and young leaves, auxin stimulates cell elongation on the shaded side of stems (mediating positive phototropism), enforces <b>apical dominance</b> by inhibiting lateral buds, stimulates adventitious root initiation on cuttings, and promotes fruit set/parthenocarpy. <span class="mk">1.5 marks</span></li>
+        <li><b>Role of Abscisic Acid (ABA):</b> Acts primarily as a growth-inhibiting stress hormone; during drought or water deficit, ABA accumulates in leaves and triggers potassium ion efflux from guard cells so <b>stomata close rapidly</b> to conserve water. ABA also maintains <b>seed and bud dormancy</b> until environmental conditions become favourable for germination. <span class="mk">1.5 marks</span></li>
+      </ul>`
+  },
+  {
+    id:'4f', label:'(f)', ch:'Ch 6', marks:5,
+    prompt:'<p>Define <b>habitat fragmentation</b>, explain <b>four</b> ecological consequences it imposes on wild populations, and suggest <b>one</b> practical conservation remedy.</p>',
+    solution:`
+      <p><b>Definition:</b> Habitat fragmentation is the process by which a large, continuous natural habitat is divided into smaller, spatially isolated patches surrounded by human-modified landscapes such as roads, farmland, dams, or urban settlements. <span class="mk">1 mark</span></p>
+      <ul>
+        <li><b>Reduced Population Size &amp; Inbreeding:</b> Smaller patches support fewer individuals, accelerating genetic drift, inbreeding depression, and loss of adaptive genetic diversity. <span class="mk">0.75 mark</span></li>
+        <li><b>Disrupted Gene Flow &amp; Dispersal:</b> Artificial barriers (highways, cleared fields) block animal migration, mate-finding, and seed dispersal between isolated fragments. <span class="mk">0.75 mark</span></li>
+        <li><b>Increased Edge Effects:</b> Fragmented patches have higher edge-to-area ratios, altering microclimate (more wind, heat, lower humidity) and exposing interior-specialist species to predators, parasites, and invasive species. <span class="mk">0.75 mark</span></li>
+        <li><b>Heightened Local Extinction Risk:</b> Wide-ranging apex predators or large herbivores (e.g., elephants, tigers) lose sufficient foraging territory and face elevated human-wildlife conflict. <span class="mk">0.75 mark</span></li>
+        <li><b>Practical Conservation Remedy:</b> Establish and protect <b>wildlife corridors</b> (forested strips, riparian buffers, or wildlife overpasses/underpasses) connecting isolated habitat fragments so animals can migrate safely and restore gene flow between subpopulations. <span class="mk">1 mark</span></li>
+      </ul>`
+  }
+];
+
+const Q5_PARTS = [
+  {
+    id:'5a', label:'(a)', ch:'Ch 1', marks:10,
+    prompt:'<p>Define <b>hydroponic culture</b>, explain how a hydroponic growing system operates (including nutrient supply, root support, and aeration), give <b>three</b> examples of crops commonly grown hydroponically, and evaluate its major advantages and limitations compared with conventional soil agriculture.</p>',
+    solution:`
+      <p><b>Definition (1 mark):</b> Hydroponic culture is a soil-free method of cultivating plants in which roots are immersed directly in, or periodically bathed by, an aerated aqueous mineral nutrient solution, with or without an inert mechanical support medium. <span class="mk">1 mark</span></p>
+      <p><b>How a Hydroponic System Operates (3 marks):</b></p>
+      <ul>
+        <li><b>Balanced Mineral Nutrient Solution:</b> Essential macronutrients (N, P, K, Ca, Mg, S) and micronutrients (Fe, Mn, Zn, B, Cu, Mo) are dissolved in precise, monitored ionic concentrations at optimal pH (typically 5.5–6.5). <span class="mk">1 mark</span></li>
+        <li><b>Inert Root Support:</b> Because soil is absent, plant stems and roots are physically anchored using chemically inert, sterile substrates such as gravel, perlite, vermiculite, expanded clay pebbles, rockwool, or coconut coir. <span class="mk">1 mark</span></li>
+        <li><b>Oxygenation / Aeration:</b> Air pumps and air stones bubble oxygen continuously through the nutrient reservoir (or nutrient film techniques expose upper roots to air) so root cells can perform aerobic respiration for active mineral uptake and avoid root rot. <span class="mk">1 mark</span></li>
+      </ul>
+      <p><b>Examples of Suitable Crops (1 mark):</b> Leafy greens such as <b>lettuce</b> and spinach, fruiting vegetables such as <b>tomatoes</b>, <b>cucumbers</b>, and bell peppers, as well as <b>strawberries</b> and culinary herbs (basil, mint). <span class="mk">1 mark</span></p>
+      <p><b>Advantages Over Soil Farming (3 marks):</b></p>
+      <ul>
+        <li>Uses up to 70–90% less water through closed-loop recirculation and prevents fertilizer runoff/leaching. <span class="mk">1 mark</span></li>
+        <li>Eliminates soil-borne pathogens, weeds, and crop-rotation limits, enabling year-round cultivation in urban rooftops, greenhouses, or arid regions with poor soil. <span class="mk">1 mark</span></li>
+        <li>Produces faster plant growth, higher yields per square metre, and cleaner, uniform produce due to exact nutrient control. <span class="mk">1 mark</span></li>
+      </ul>
+      <p><b>Limitations (2 marks):</b> High initial capital setup cost (pumps, lighting, sensors, greenhouse framing); continuous dependence on electricity and technical skill — pump failure or pH/nutrient imbalance can rapidly damage an entire crop, and water-borne root diseases can spread quickly through shared reservoirs. <span class="mk">2 marks</span></p>`
+  },
+  {
+    id:'5b', label:'(b)', ch:'Ch 2', marks:10,
+    prompt:'<p>Describe <b>three</b> fundamental characteristics of the <b>genetic code</b> (with concrete codon examples), and explain step-by-step how <b>Golden Rice</b> is produced through recombinant DNA technology and why it is significant for public health.</p>',
+    solution:`
+      <p><b>Part 1 — Three Fundamental Characteristics of the Genetic Code (5 marks):</b></p>
+      <ul>
+        <li><b>Triplet, Non-Overlapping &amp; Punctuation-Free Reading:</b> Each amino acid is specified by a sequence of <b>three consecutive mRNA nucleotides (a codon)</b>, giving 4³ = 64 possible codons. Codons are read sequentially from a fixed starting point (5′→3′) without sharing bases or skipping spaces between triplets. <span class="mk">1.5 marks</span></li>
+        <li><b>Redundant (Degenerate) Yet Unambiguous:</b> Most of the 20 amino acids are encoded by more than one synonymous codon (e.g., UUU and UUC both specify phenylalanine; GGU, GGC, GGA, GGG all specify glycine), reducing the harmful impact of silent point mutations. However, the code is strictly <b>unambiguous</b>: a single codon never codes for two different amino acids. <span class="mk">1.5 marks</span></li>
+        <li><b>Nearly Universal with Specific Start &amp; Stop Signals:</b> Across bacteria, plants, fungi, and animals, the same codons specify the same amino acids (enabling cross-species genetic engineering). <b>AUG</b> serves as the universal start codon (also coding for methionine), while <b>UAA, UAG, and UGA</b> act as stop (termination) codons signaling the end of translation. <span class="mk">2 marks</span></li>
+      </ul>
+      <p><b>Part 2 — Genetic Engineering &amp; Significance of Golden Rice (5 marks):</b></p>
+      <ul>
+        <li><b>Nutritional Problem Addressed:</b> Conventional polished white rice endosperm lacks beta-carotene (provitamin A), leading to widespread Vitamin A Deficiency (VAD) in rice-dependent developing regions, which causes childhood blindness (xerophthalmia) and weakened immunity. <span class="mk">1 mark</span></li>
+        <li><b>Source Genes Inserted:</b> Scientists isolated two key carotenoid-biosynthesis genes — phytoene synthase (<i>psy</i>, originally from daffodil and later enhanced from maize) and phytoene desaturase (<i>crtI</i>, from the soil bacterium <i>Pantoea ananatis</i> / <i>Erwinia uredovora</i>) — and linked them to an endosperm-specific promoter. <span class="mk">1.5 marks</span></li>
+        <li><b>Recombinant DNA Transfer:</b> The target genes are cut and ligated into a Ti plasmid vector and transferred into rice embryos using <i>Agrobacterium tumefaciens</i>-mediated transformation (or biolistic gene gun). Transformed cells are selected on antibiotic/marker media and regenerated via tissue culture into fertile Golden Rice plants. <span class="mk">1.5 marks</span></li>
+        <li><b>Public Health Outcome:</b> Expressing these two enzymes completes the biochemical pathway in rice endosperm to accumulate <b>beta-carotene</b> (giving the grains their golden-yellow colour), which the human body converts into vitamin A to reduce preventable blindness and child mortality. <span class="mk">1 mark</span></li>
+      </ul>`
+  },
+  {
+    id:'5c', label:'(c)', ch:'Ch 3', marks:10, hasSvg:true,
+    prompt:`<p><b>Provide labels and a caption to the given diagram</b> (do not copy the diagram), and explain the chamber structure of the human heart, the mechanical role of its valves, and how <b>double circulation</b> ensures efficient oxygen transport to body tissues.</p>
+      <div class="diagram-frame">${SVG_HEART}<div class="diagram-note">Official DME Format: Provide numbered labels (1)–(6), a clear caption, and the full written explanation. Do not copy the diagram.</div></div>`,
+    solution:`
+      <p><b>Caption:</b> <i>Internal vertical (longitudinal) section of the human heart</i> <span class="mk">1 mark</span></p>
+      <div class="label-grid">
+        <div><b>1.</b> Aorta (aortic arch)</div>
+        <div><b>2.</b> Pulmonary artery</div>
+        <div><b>3.</b> Left atrium</div>
+        <div><b>4.</b> Bicuspid (mitral) valve</div>
+        <div><b>5.</b> Left ventricle</div>
+        <div><b>6.</b> Right ventricle</div>
+      </div>
+      <p><b>Labels Marking:</b> 6 correct labels × 0.5 mark = <b>3 marks</b>. <span class="mk">3 marks</span></p>
+      <p><b>Structure of Chambers &amp; Muscular Walls (2 marks):</b></p>
+      <ul>
+        <li>The human heart is a muscular four-chambered pump divided completely into right and left halves by the thick muscular <b>septum</b>, preventing mixing of oxygenated and deoxygenated blood.</li>
+        <li>The upper thin-walled receiving chambers (<b>right and left atria</b>) pump blood only a short distance into the ventricles. The lower pumping chambers (<b>ventricles</b>) have thicker myocardium; specifically, the <b>left ventricle wall is 2–3 times thicker than the right ventricle wall</b> because it must generate high hydrostatic pressure to propel blood throughout the entire systemic body circuit, whereas the right ventricle pumps blood at lower pressure only to the nearby lungs. <span class="mk">2 marks</span></li>
+      </ul>
+      <p><b>Role of Heart Valves (2 marks):</b></p>
+      <ul>
+        <li><b>Atrioventricular (AV) valves</b> — the <b>tricuspid valve</b> (right side) and <b>bicuspid/mitral valve</b> (left side) — are anchored by tendinous cords (chordae tendineae) to papillary muscles; they open during diastole to allow ventricular filling and snap shut during ventricular systole to prevent backflow into the atria.</li>
+        <li><b>Semilunar valves</b> at the bases of the pulmonary artery and aorta open when ventricular pressure exceeds arterial pressure and close during ventricular relaxation to prevent arterial blood from flowing backward into the ventricles. <span class="mk">2 marks</span></li>
+      </ul>
+      <p><b>Double Circulation &amp; Efficiency (2 marks):</b></p>
+      <ul>
+        <li><b>Pulmonary circuit:</b> Deoxygenated blood returns via the venae cavae to the right atrium → right ventricle → pulmonary artery → lungs (gas exchange) → pulmonary veins → left atrium.</li>
+        <li><b>Systemic circuit:</b> Oxygenated blood passes from left atrium → left ventricle → aorta → all body organs → returns via venae cavae. Because blood is re-pressurized by the left ventricle immediately after passing through low-pressure lung capillaries, double circulation maintains high systemic blood pressure and rapid oxygen delivery to support high mammalian metabolic rates. <span class="mk">2 marks</span></li>
+      </ul>`
+  },
+  {
+    id:'5d', label:'(d)', ch:'Ch 4', marks:10,
+    prompt:'<p>Explain the step-by-step development of <b>atheroma and atherosclerosis</b> in coronary arteries, describe the clinical features of <b>angina</b> and <b>myocardial infarction</b>, and discuss medical/surgical treatments together with lifestyle measures for prevention.</p>',
+    solution:`
+      <p><b>1. Pathogenesis of Atheroma &amp; Atherosclerosis (3.5 marks):</b></p>
+      <ul>
+        <li><b>Endothelial Injury:</b> Factors such as chronic high blood pressure (hypertension), tobacco smoke toxins, or elevated blood glucose damage the delicate inner endothelial lining of coronary arteries. <span class="mk">1 mark</span></li>
+        <li><b>Inflammation &amp; Fatty Streak:</b> White blood cells (monocytes/macrophages) migrate into the arterial wall and engulf oxidized low-density lipoprotein (LDL) cholesterol, forming lipid-laden foam cells and fatty streaks. <span class="mk">1 mark</span></li>
+        <li><b>Fibrous Plaque (Atheroma):</b> Smooth muscle cells proliferate and deposit collagen fibres and calcium salts over the lipid core, forming a hardened, raised <b>atheromatous plaque</b>. This progressively narrows the arterial lumen, reduces elasticity (<b>atherosclerosis</b>), and restricts oxygenated blood flow. <span class="mk">1.5 marks</span></li>
+      </ul>
+      <p><b>2. Angina Pectoris vs Myocardial Infarction (2.5 marks):</b></p>
+      <ul>
+        <li><b>Angina Pectoris:</b> Partial narrowing of coronary arteries causes transient oxygen deficiency (ischaemia) in cardiac muscle during physical exertion or emotional stress, producing tight, radiating chest pain, breathlessness, and fatigue that typically subsides with rest or vasodilator medication. <span class="mk">1 mark</span></li>
+        <li><b>Myocardial Infarction (Heart Attack):</b> If an unstable plaque ruptures, platelets aggregate to form a <b>thrombus (blood clot)</b> that completely occludes the coronary artery. Deprived of oxygen and glucose, downstream myocardial cells rapidly die (necrosis), causing severe prolonged chest pain, sweating, nausea, arrhythmia, and potential cardiac arrest. <span class="mk">1.5 marks</span></li>
+      </ul>
+      <p><b>3. Medical, Surgical Treatments &amp; Prevention (4 marks):</b></p>
+      <ul>
+        <li><b>Drug Therapies:</b> <b>Statins</b> lower hepatic LDL cholesterol synthesis; <b>antihypertensives</b> (beta-blockers, ACE inhibitors) reduce blood pressure and cardiac workload; <b>antiplatelets/anticoagulants</b> (low-dose aspirin, warfarin) inhibit dangerous clot formation. <span class="mk">1.5 marks</span></li>
+        <li><b>Surgical Interventions:</b> <b>Coronary angioplasty with stenting</b> inflates a tiny balloon to widen the blocked artery and inserts a wire-mesh stent to keep it open; severe multi-vessel blockages are treated by <b>coronary artery bypass grafting (CABG)</b> using a healthy vessel segment to reroute blood around the obstruction. <span class="mk">1.5 marks</span></li>
+        <li><b>Lifestyle Prevention:</b> Smoking cessation, diet low in saturated/trans fats and sodium but rich in fruits, vegetables, and fibre, regular aerobic exercise, maintaining healthy body weight, and controlling diabetes and stress. <span class="mk">1 mark</span></li>
+      </ul>`
+  },
+  {
+    id:'5e', label:'(e)', ch:'Ch 5', marks:10,
+    prompt:'<p>Describe the five major classes of <b>plant growth regulators (plant hormones)</b> — auxins, gibberellins, cytokinins, ethylene, and abscisic acid — outlining their key physiological roles and agricultural uses, and explain the hormonal mechanism of <b>positive phototropism</b> in shoots.</p>',
+    solution:`
+      <p><b>1. Five Major Classes of Plant Growth Regulators (7.5 marks — 1.5 marks each):</b></p>
+      <ul>
+        <li><b>Auxins (e.g., IAA):</b> Produced in shoot apical meristems, young leaves, and developing seeds. Promote stem cell elongation, maintain apical dominance, and stimulate adventitious root formation. <i>Agricultural uses:</i> Rooting powders for stem cuttings, inducing seedless fruits (parthenocarpy in tomatoes), and selective broad-leaf herbicides (e.g., 2,4-D). <span class="mk">1.5 marks</span></li>
+        <li><b>Gibberellins (GAs):</b> Synthesized in young leaves, embryos, and apical buds. Stimulate dramatic stem internode elongation, break seed and bud dormancy, and trigger α-amylase secretion during cereal germination. <i>Agricultural uses:</i> Increasing grape cluster size/stalk length, boosting sugarcane yield, and accelerating malting in brewing. <span class="mk">1.5 marks</span></li>
+        <li><b>Cytokinins (e.g., Zeatin):</b> Synthesized primarily in root tips and transported upward via xylem. Stimulate rapid cell division (cytokinesis), break apical dominance to promote lateral branching, and delay leaf senescence. <i>Agricultural uses:</i> Prolonging shelf life of cut flowers and leafy vegetables, and inducing shoot regeneration in plant tissue culture. <span class="mk">1.5 marks</span></li>
+        <li><b>Ethylene (C₂H₄):</b> A gaseous hormone produced by ripening fruits, aging leaves, and stressed tissues. Accelerates fruit ripening (starch-to-sugar conversion and cell-wall softening), promotes leaf/fruit abscission, and triggers triple response in seedlings. <i>Agricultural uses:</i> Synchronizing commercial ripening of harvested bananas, mangoes, and tomatoes in storage chambers. <span class="mk">1.5 marks</span></li>
+        <li><b>Abscisic Acid (ABA):</b> Synthesized in mature leaves, roots, and seed coats under stress. Induces rapid stomatal closure during drought to minimize water loss, enforces seed/bud dormancy, and inhibits growth. <i>Agricultural uses:</i> Preventing premature sprouting (vivipary) of cereal grains on the ear and enhancing crop drought tolerance. <span class="mk">1.5 marks</span></li>
+      </ul>
+      <p><b>2. Mechanism of Positive Phototropism in Shoots (2.5 marks):</b></p>
+      <ul>
+        <li>When unidirectional light strikes a shoot tip (coleoptile), photoreceptors (phototropins) detect the blue-light gradient and trigger lateral redistribution of <b>auxin</b> away from the illuminated side toward the <b>shaded side</b>. <span class="mk">1 mark</span></li>
+        <li>Higher auxin concentration on the shaded side activates proton pumps in cell plasma membranes, acidifying cell walls (acid-growth hypothesis), loosening cellulose microfibrils, and causing cells on the shaded side to absorb water and <b>elongate much faster</b> than cells on the lit side. <span class="mk">1 mark</span></li>
+        <li>This differential cell elongation bends the shoot smoothly <b>toward the light source</b>, maximizing leaf exposure for photosynthesis. <span class="mk">0.5 mark</span></li>
+      </ul>`
+  },
+  {
+    id:'5f', label:'(f)', ch:'Ch 6', marks:10,
+    prompt:'<p>Discuss the network of <b>Protected Areas in Myanmar</b> by explaining the roles of <b>National Parks</b>, <b>Wildlife Sanctuaries</b>, <b>Nature Reserves</b>, and <b>Community Forests</b> with specific Myanmar examples, and evaluate why local community participation is vital for long-term biodiversity conservation.</p>',
+    solution:`
+      <p><b>1. Categories of Protected Areas in Myanmar with Authentic Examples (7 marks):</b></p>
+      <ul>
+        <li><b>National Parks:</b> Strictly protected large landscapes managed to conserve representative natural ecosystems, scenic landforms, and native flora/fauna while permitting regulated ecotourism and scientific research. <i>Myanmar examples:</i> <b>Alaungdaw Kathapa National Park</b> (Sagaing — moist deciduous/teak forests, Asian elephants, leopards), <b>Hkakaborazi National Park</b> (Kachin — Himalayan alpine and sub-alpine habitats, red pandas, takins), and <b>Popa Mountain Park</b> (Mandalay — medicinal plants and dry-zone primates). <span class="mk">2 marks</span></li>
+        <li><b>Wildlife Sanctuaries:</b> Protected habitats established specifically to safeguard endangered animal populations, breeding grounds, and migratory flyways against hunting and habitat conversion. <i>Myanmar examples:</i> <b>Hukaung Valley Wildlife Sanctuary</b> (Kachin — Bengal tigers and Asian elephants), <b>Inle Lake Wildlife Sanctuary</b> (Shan State — wetland waterfowl and endemic fish), <b>Meinmahla Kyun Wildlife Sanctuary</b> (Ayeyarwady Delta — mangroves and estuarine crocodiles), and <b>Shwesettaw Wildlife Sanctuary</b> (Magway — Eld’s deer / <i>Rucervus eldii</i>). <span class="mk">2 marks</span></li>
+        <li><b>Nature Reserves (Strict Nature Reserves):</b> Areas set aside primarily for preserving pristine ecosystems, watershed integrity, and rare genetic resources with minimal human disturbance, reserved chiefly for monitoring and research (e.g., <b>Hponkanrazi</b> or strict watershed reserves protecting critical river headwaters and endemic biodiversity). <span class="mk">1.5 marks</span></li>
+        <li><b>Community Forests:</b> Forest lands formally handed over under multi-year certificates (typically 30-year user rights by Myanmar’s Forest Department) to local village user groups, who plant, guard, and sustainably harvest fuelwood, bamboo, and non-timber forest products while restoring degraded watersheds. <span class="mk">1.5 marks</span></li>
+      </ul>
+      <p><b>2. Importance of Local Community Participation (3 marks):</b></p>
+      <ul>
+        <li><b>Sustainable Livelihoods &amp; Reduced Poaching:</b> When villages share benefits from community forestry, ecotourism, and agroforestry, economic pressure to log illegally or poach wildlife declines sharply. <span class="mk">1 mark</span></li>
+        <li><b>Local Ecological Knowledge &amp; Guardianship:</b> Indigenous and rural communities possess deep generational knowledge of seasonal wildlife movements, medicinal plants, and fire management, acting as frontline stewards patrolling against illegal encroachment. <span class="mk">1 mark</span></li>
+        <li><b>Long-Term Enforcement &amp; Social Ownership:</b> Top-down bans alone often fail due to limited ranger staffing; empowering local communities builds shared ownership, resolves human–wildlife conflict peacefully, and sustains conservation across generations. <span class="mk">1 mark</span></li>
+      </ul>`
+  }
+];
+
+let timerId = null;
+let state = {
+  startedAt: null,
+  remainingSec: 10800,
+  tf: {},
+  fill: {},
+  mcq: {},
+  written: {},
+  selfMarks: {},
+  q5Mode: 'auto', // 'auto' (best 4) or 'manual' (picked 4)
+  q5Picked: {},
+  gradedA: false,
+  scoreA: null
+};
+
+function normStr(s) {
+  return String(s || '').trim().toLowerCase().replace(/['’`]/g, '').replace(/\s+/g, ' ');
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function formatClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state = Object.assign(state, parsed);
+        if (!state.q5Picked) state.q5Picked = {};
+        if (!state.q5Mode) state.q5Mode = 'auto';
+      }
+    }
+  } catch (e) {}
+}
+
+function getQ5ScoringInfo() {
+  const entries = Q5_PARTS.map(p => {
+    const raw = state.selfMarks[p.id];
+    const hasVal = raw !== undefined && raw !== '' && !isNaN(Number(raw));
+    return { id: p.id, val: hasVal ? Number(raw) : 0, hasVal, picked: !!state.q5Picked[p.id] };
+  });
+  let countedIds = new Set();
+  if (state.q5Mode === 'manual') {
+    entries.filter(e => e.picked).slice(0, 4).forEach(e => countedIds.add(e.id));
+  } else {
+    const sorted = [...entries].filter(e => e.hasVal).sort((a, b) => b.val - a.val);
+    sorted.slice(0, 4).forEach(e => countedIds.add(e.id));
+  }
+  let q5Sum = 0;
+  entries.forEach(e => { if (countedIds.has(e.id)) q5Sum += e.val; });
+  q5Sum = Math.min(40, Math.round(q5Sum * 10) / 10);
+  return { countedIds, q5Sum };
+}
+
+function calcQ4() {
+  let sum = 0;
+  Q4_PARTS.forEach(p => {
+    const v = Number(state.selfMarks[p.id]);
+    if (!isNaN(v)) sum += v;
+  });
+  return Math.min(30, Math.round(sum * 10) / 10);
+}
+
+function saveState(notify) {
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    if (state.gradedA && state.scoreA !== null) {
+      const q4 = calcQ4();
+      const { q5Sum } = getQ5ScoringInfo();
+      const secB = Math.round((q4 + q5Sum) * 10) / 10;
+      const tot = Math.round((state.scoreA + secB) * 10) / 10;
+      const summary = secB > 0
+        ? `${tot}/100 (Sec A: ${state.scoreA}/30 · Q4: ${q4}/30 · Q5: ${q5Sum}/40)`
+        : `${state.scoreA}/30 (Section A)`;
+      localStorage.setItem(SCORE_KEY, summary);
+    }
+    if (notify) {
+      document.getElementById('statusMsg').textContent = 'Progress saved locally in this browser.';
+    }
+  } catch (e) {}
+  updateScoreboard();
+}
+
+function startExam() {
+  if (timerId) return;
+  if (!state.startedAt) state.startedAt = Date.now();
+  const startTime = Date.now();
+  const baseSec = state.remainingSec > 0 ? state.remainingSec : 10800;
+  document.getElementById('startBtn').disabled = true;
+  document.getElementById('hdrStartBtn').disabled = true;
+  document.getElementById('hdrStartBtn').textContent = 'Exam Running';
+  document.getElementById('statusMsg').textContent = 'Exam in progress — 3-hour countdown running. Answers save automatically.';
+  timerId = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const left = Math.max(0, baseSec - elapsed);
+    state.remainingSec = left;
+    document.getElementById('clock').textContent = formatClock(left);
+    if (left % 15 === 0) saveState(false);
+    if (left <= 0) {
+      clearInterval(timerId);
+      timerId = null;
+      gradeSectionA();
+      document.getElementById('statusMsg').textContent = 'Time is up! Section A has been graded automatically.';
+    }
+  }, 500);
+}
+
+function renderSectionA() {
+  document.getElementById('tfBox').innerHTML = TF_QS.map((item, i) => {
+    const letter = String.fromCharCode(97 + i);
+    const cur = state.tf[i];
+    return `
+      <div class="q-item" id="tf-item-${i}">
+        <div class="q-head">
+          <div class="q-text">(${letter}) ${item.q}</div>
+          <span class="badge ch">${item.ch}</span>
+        </div>
+        <div class="opts">
+          <label><input type="radio" name="tf_${i}" value="true" ${cur === true ? 'checked' : ''} onchange="setTF(${i}, true)"> TRUE</label>
+          <label><input type="radio" name="tf_${i}" value="false" ${cur === false ? 'checked' : ''} onchange="setTF(${i}, false)"> FALSE</label>
+        </div>
+        <div class="feedback" id="tf-fb-${i}" hidden></div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('fillBox').innerHTML = FILL_QS.map((item, i) => {
+    const letter = String.fromCharCode(97 + i);
+    const val = (state.fill[i] || '').replace(/"/g, '&quot;');
+    return `
+      <div class="q-item" id="fill-item-${i}">
+        <div class="q-head">
+          <div class="q-text">(${letter}) ${item.q}</div>
+          <span class="badge ch">${item.ch}</span>
+        </div>
+        <input type="text" id="fill_${i}" value="${val}" placeholder="Type your answer..." oninput="setFill(${i}, this.value)">
+        <div class="feedback" id="fill-fb-${i}" hidden></div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('mcqBox').innerHTML = MCQ_QS.map((item, i) => {
+    const letter = String.fromCharCode(97 + i);
+    const cur = state.mcq[i];
+    const optsHtml = item.opts.map((opt, j) => {
+      const optLetter = String.fromCharCode(65 + j);
+      return `<label><input type="radio" name="mcq_${i}" value="${j}" ${cur === j ? 'checked' : ''} onchange="setMCQ(${i}, ${j})"> <b>${optLetter}.</b> ${opt}</label>`;
+    }).join('');
+    return `
+      <div class="q-item" id="mcq-item-${i}">
+        <div class="q-head">
+          <div class="q-text">(${letter}) ${item.q}</div>
+          <span class="badge ch">${item.ch}</span>
+        </div>
+        <div class="opts vertical">${optsHtml}</div>
+        <div class="feedback" id="mcq-fb-${i}" hidden></div>
+      </div>`;
+  }).join('');
+}
+
+function setTF(i, val) { state.tf[i] = val; saveState(false); }
+function setFill(i, val) { state.fill[i] = val; saveState(false); }
+function setMCQ(i, val) { state.mcq[i] = val; saveState(false); }
+
+function renderSectionB() {
+  const { countedIds } = getQ5ScoringInfo();
+  const q4Html = Q4_PARTS.map(part => {
+    const ansText = state.written[part.id] || '';
+    const markVal = state.selfMarks[part.id] !== undefined ? state.selfMarks[part.id] : '';
+    return `
+      <div class="b-part" id="part-${part.id}">
+        <div class="q-head">
+          <div>
+            <strong style="font-size:16.5px;color:#145b43">Q4${part.label}</strong>
+            <span class="badge ch" style="margin-left:6px">${part.ch}</span>
+            ${part.hasSvg ? '<span class="badge svg-tag">LABELS &amp; CAPTION DIAGRAM</span>' : ''}
+          </div>
+          <span class="badge">${part.marks} marks</span>
+        </div>
+        <div class="prompt-box">${part.prompt}</div>
+        <textarea placeholder="Write your answer for Q4${part.label} here..." oninput="setWritten('${part.id}', this.value)">${escapeHtml(ansText)}</textarea>
+        <details class="model-ans">
+          <summary>Distinction-Level Model Answer &amp; Marking Scheme — Q4${part.label} (${part.marks} marks)</summary>
+          <div class="ans-body">${part.solution}</div>
+        </details>
+        <div class="self-mark-row">
+          <label for="sm_${part.id}"><strong>Self-Assessed Mark for Q4${part.label}:</strong></label>
+          <input type="number" id="sm_${part.id}" min="0" max="${part.marks}" step="0.5" value="${markVal}" placeholder="0–${part.marks}" oninput="setSelfMark('${part.id}', this.value, ${part.marks})">
+          <span class="small muted">/ ${part.marks} marks</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  const q5Html = Q5_PARTS.map(part => {
+    const ansText = state.written[part.id] || '';
+    const markVal = state.selfMarks[part.id] !== undefined ? state.selfMarks[part.id] : '';
+    const isCounted = countedIds.has(part.id);
+    const hasMark = markVal !== '';
+    const picked = !!state.q5Picked[part.id];
+    let statusBadge = '';
+    if (isCounted) statusBadge = '<span class="badge counted">✓ Counted in Q5 (40m)</span>';
+    else if (hasMark && state.q5Mode === 'auto') statusBadge = '<span class="badge excluded">Extra (Not in Best 4)</span>';
+    return `
+      <div class="b-part ${isCounted ? 'is-counted' : (hasMark && !isCounted ? 'is-excluded' : '')}" id="part-${part.id}">
+        <div class="q-head">
+          <div>
+            <strong style="font-size:16.5px;color:#145b43">Q5${part.label}</strong>
+            <span class="badge ch" style="margin-left:6px">${part.ch}</span>
+            ${part.hasSvg ? '<span class="badge svg-tag">LABELS &amp; CAPTION + ESSAY</span>' : ''}
+            ${statusBadge}
+          </div>
+          <div class="bar" style="gap:8px">
+            ${state.q5Mode === 'manual' ? `<label class="pick-label"><input type="checkbox" ${picked ? 'checked' : ''} onchange="togglePickQ5('${part.id}', this.checked)"> Pick for my 4</label>` : ''}
+            <span class="badge">${part.marks} marks</span>
+          </div>
+        </div>
+        <div class="prompt-box">${part.prompt}</div>
+        <textarea placeholder="Write your full Distinction essay for Q5${part.label} here..." oninput="setWritten('${part.id}', this.value)">${escapeHtml(ansText)}</textarea>
+        <details class="model-ans">
+          <summary>Distinction-Level Model Answer &amp; Marking Scheme — Q5${part.label} (${part.marks} marks)</summary>
+          <div class="ans-body">${part.solution}</div>
+        </details>
+        <div class="self-mark-row">
+          <label for="sm_${part.id}"><strong>Self-Assessed Mark for Q5${part.label}:</strong></label>
+          <input type="number" id="sm_${part.id}" min="0" max="${part.marks}" step="0.5" value="${markVal}" placeholder="0–${part.marks}" oninput="setSelfMark('${part.id}', this.value, ${part.marks})">
+          <span class="small muted">/ ${part.marks} marks</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('secBBox').innerHTML = `
+    <div class="b-group" id="q4Group">
+      <div class="b-group-hdr">
+        <div>
+          <h3 style="margin:0;color:#145b43">4. Answer ALL questions. (30 marks)</h3>
+          <div class="small muted">6 compulsory short-structured questions (a–f × 5 marks each, 1 per Chapter 1–6)</div>
+        </div>
+        <span class="badge">30 marks</span>
+      </div>
+      ${q4Html}
+    </div>
+    <div class="b-group" id="q5Group">
+      <div class="b-group-hdr">
+        <div>
+          <h3 style="margin:0;color:#145b43">5. Answer any FOUR questions. (40 marks)</h3>
+          <div class="small muted">6 extended essay choices (a–f × 10 marks each, 1 per Chapter 1–6) — choose any 4</div>
+        </div>
+        <span class="badge">40 marks (Best 4 / Pick 4)</span>
+      </div>
+      <div class="mode-bar">
+        <span class="small"><strong>Q5 Scoring Mode:</strong></span>
+        <button type="button" class="mode-btn ${state.q5Mode === 'auto' ? 'active' : ''}" onclick="setQ5Mode('auto')">Auto Best 4 Attempted</button>
+        <button type="button" class="mode-btn ${state.q5Mode === 'manual' ? 'active' : ''}" onclick="setQ5Mode('manual')">Pick My 4 Manually</button>
+        <span class="small muted" id="q5ModeHint">${state.q5Mode === 'auto' ? 'Automatically totals your highest 4 Q5 self-marks (max 40).' : 'Check up to 4 Q5 questions to include in your 40-mark total.'}</span>
+      </div>
+      ${q5Html}
+    </div>`;
+}
+
+function setQ5Mode(mode) {
+  state.q5Mode = mode;
+  saveState(false);
+  renderSectionB();
+}
+
+function togglePickQ5(partId, checked) {
+  if (checked) {
+    const currentPicked = Object.keys(state.q5Picked).filter(k => state.q5Picked[k]);
+    if (currentPicked.length >= 4) {
+      alert('You can select at most 4 questions in Question 5 (4 × 10 = 40 marks). Uncheck one first.');
+      renderSectionB();
+      return;
+    }
+    state.q5Picked[partId] = true;
+  } else {
+    delete state.q5Picked[partId];
+  }
+  saveState(false);
+  renderSectionB();
+}
+
+function setWritten(partId, val) {
+  state.written[partId] = val;
+  saveState(false);
+}
+
+function setSelfMark(partId, val, maxM) {
+  if (val === '') {
+    delete state.selfMarks[partId];
+  } else {
+    let n = parseFloat(val);
+    if (isNaN(n)) n = 0;
+    n = Math.max(0, Math.min(maxM, n));
+    state.selfMarks[partId] = n;
+  }
+  saveState(false);
+  updateQ5HighlightOnly();
+}
+
+function updateQ5HighlightOnly() {
+  const { countedIds } = getQ5ScoringInfo();
+  Q5_PARTS.forEach(part => {
+    const el = document.getElementById(`part-${part.id}`);
+    if (!el) return;
+    const isCounted = countedIds.has(part.id);
+    const hasMark = state.selfMarks[part.id] !== undefined && state.selfMarks[part.id] !== '';
+    el.classList.toggle('is-counted', isCounted);
+    el.classList.toggle('is-excluded', hasMark && !isCounted);
+    const headLeft = el.querySelector('.q-head > div:first-child');
+    if (headLeft) {
+      const old = headLeft.querySelector('.counted,.excluded');
+      if (old) old.remove();
+      if (isCounted) {
+        const sp = document.createElement('span');
+        sp.className = 'badge counted';
+        sp.style.marginLeft = '6px';
+        sp.textContent = '✓ Counted in Q5 (40m)';
+        headLeft.appendChild(sp);
+      } else if (hasMark && state.q5Mode === 'auto') {
+        const sp = document.createElement('span');
+        sp.className = 'badge excluded';
+        sp.style.marginLeft = '6px';
+        sp.textContent = 'Extra (Not in Best 4)';
+        headLeft.appendChild(sp);
+      }
+    }
+  });
+}
+
+function gradeSectionA() {
+  let score = 0;
+  TF_QS.forEach((item, i) => {
+    const ok = state.tf[i] === item.ans;
+    if (ok) score++;
+    const fb = document.getElementById(`tf-fb-${i}`);
+    fb.hidden = false;
+    fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = `<b>${ok ? '✓ Correct (+1)' : '✗ Incorrect (0)'}</b> — Answer: <b>${item.ans ? 'TRUE' : 'FALSE'}</b>. ${item.exp}`;
+  });
+
+  FILL_QS.forEach((item, i) => {
+    const userVal = normStr(state.fill[i]);
+    const ok = userVal.length > 0 && item.accepts.some(a => normStr(a) === userVal);
+    if (ok) score++;
+    const fb = document.getElementById(`fill-fb-${i}`);
+    fb.hidden = false;
+    fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = `<b>${ok ? '✓ Correct (+1)' : '✗ Incorrect (0)'}</b> — Accepted answer: <b>${item.display}</b>. ${item.exp}`;
+  });
+
+  MCQ_QS.forEach((item, i) => {
+    const ok = state.mcq[i] === item.ans;
+    if (ok) score++;
+    const optLetter = String.fromCharCode(65 + item.ans);
+    const fb = document.getElementById(`mcq-fb-${i}`);
+    fb.hidden = false;
+    fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = `<b>${ok ? '✓ Correct (+1)' : '✗ Incorrect (0)'}</b> — Answer: <b>${optLetter}. ${item.opts[item.ans]}</b>. ${item.exp}`;
+  });
+
+  state.gradedA = true;
+  state.scoreA = score;
+  saveState(false);
+  document.getElementById('statusMsg').textContent = `Section A graded: ${score} / 30. Review explanations above and self-mark Q4 (30m) and any 4 of Q5 (40m) below.`;
+  document.getElementById('resultsCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function updateScoreboard() {
+  const q4 = calcQ4();
+  const { q5Sum } = getQ5ScoringInfo();
+  const secB = Math.round((q4 + q5Sum) * 10) / 10;
+  document.getElementById('dispQ4').textContent = `${q4} / 30`;
+  document.getElementById('dispQ5').textContent = `${q5Sum} / 40`;
+
+  if (state.gradedA && state.scoreA !== null) {
+    const total = Math.round((state.scoreA + secB) * 10) / 10;
+    document.getElementById('dispA').textContent = `${state.scoreA} / 30`;
+    document.getElementById('dispTotal').textContent = `${total} / 100`;
+    let band = 'Needs Revision', pill = 'Review weak chapters';
+    if (total >= 80) { band = 'Distinction'; pill = 'ဂုဏ်ထူးအဆင့် (≥ 80)'; }
+    else if (total >= 60) { band = 'Credit'; pill = 'အဆင့်မီ ကောင်းမွန် (60–79)'; }
+    else if (total >= 40) { band = 'Pass'; pill = 'အောင်မှတ်ပြည့်မီ (40–59)'; }
+    document.getElementById('dispBand').textContent = band;
+    document.getElementById('dispPill').textContent = pill;
+    document.getElementById('savedBanner').textContent = `${total} / 100`;
+    document.getElementById('savedSub').textContent = `A: ${state.scoreA}/30 · Q4: ${q4}/30 · Q5: ${q5Sum}/40`;
+  } else {
+    document.getElementById('dispA').textContent = '— / 30';
+    document.getElementById('dispTotal').textContent = '— / 100';
+    document.getElementById('dispBand').textContent = 'Pending';
+    document.getElementById('dispPill').textContent = 'Submit Section A to score';
+    try {
+      const prev = localStorage.getItem(SCORE_KEY);
+      if (prev) {
+        document.getElementById('savedBanner').textContent = prev.split(' ')[0];
+        document.getElementById('savedSub').textContent = prev;
+      }
+    } catch (e) {}
+  }
+}
+
+function toggleAllSolutions(open) {
+  document.querySelectorAll('details.model-ans').forEach(d => { d.open = open; });
+}
+
+function resetExam() {
+  if (!confirm('Reset all answers, self-marks, and timer for Biology Mock 006?')) return;
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  state = { startedAt:null, remainingSec:10800, tf:{}, fill:{}, mcq:{}, written:{}, selfMarks:{}, q5Mode:'auto', q5Picked:{}, gradedA:false, scoreA:null };
+  try {
+    localStorage.removeItem(STATE_KEY);
+    localStorage.removeItem(SCORE_KEY);
+  } catch (e) {}
+  document.getElementById('clock').textContent = formatClock(10800);
+  document.getElementById('startBtn').disabled = false;
+  document.getElementById('hdrStartBtn').disabled = false;
+  document.getElementById('hdrStartBtn').textContent = 'Start Exam';
+  document.getElementById('savedBanner').textContent = 'Not graded';
+  document.getElementById('savedSub').textContent = 'Stored in browser';
+  document.getElementById('statusMsg').textContent = 'Attempt cleared. Ready to start fresh.';
+  renderSectionA();
+  renderSectionB();
+  updateScoreboard();
+}
+
+loadState();
+document.getElementById('clock').textContent = formatClock(state.remainingSec);
+renderSectionA();
+renderSectionB();
+if (state.gradedA) gradeSectionA();
+else updateScoreboard();
+</script>
+</body>
+</html>

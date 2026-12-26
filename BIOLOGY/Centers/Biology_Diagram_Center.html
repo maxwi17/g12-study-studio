@@ -1,0 +1,2313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G12 Biology | Diagram Labels &amp; Caption Trainer</title>
+  <style>
+    :root {
+      --bio-deep: #0e4432;
+      --bio-main: #145b43;
+      --bio-mid: #176b59;
+      --bio-hover: #0f4c38;
+      --mint-soft: #dff1ec;
+      --mint-tint: #eef8f5;
+      --bg: #eef5f3;
+      --card: #ffffff;
+      --border: #cde0d9;
+      --text: #132a22;
+      --muted: #49665c;
+      --ok: #137a4b;
+      --ok-bg: #e7f8ef;
+      --ok-border: #9fe0bf;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fecaca;
+      --shadow: 0 2px 10px rgba(20, 91, 67, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15.5px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Myanmar', 'Myanmar Text', sans-serif;
+    }
+    .topbar {
+      background: var(--bio-deep);
+      color: #dff2ec;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px;
+      font-size: 13.5px;
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      transition: background 0.15s;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.24); }
+    .top-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #eefaf6;
+    }
+
+    header {
+      background: linear-gradient(125deg, var(--bio-main) 0%, var(--bio-mid) 100%);
+      color: #ffffff;
+      padding: 28px 16px 40px;
+    }
+    .wrap { max-width: 1140px; margin: auto; }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    header h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(23px, 3.8vw, 34px);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    header p { margin: 4px 0; opacity: 0.95; }
+    .exam-prompt-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(14, 68, 50, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f3fcf9;
+    }
+    .mm-sub {
+      font-family: 'Noto Sans Myanmar', 'Myanmar Text', system-ui, sans-serif;
+      font-size: 14.3px;
+      opacity: 0.92;
+      margin-top: 6px;
+    }
+
+    main { max-width: 1140px; margin: -22px auto 64px; padding: 0 16px; }
+
+    .control-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      border: 1.5px solid #c9dfd7;
+      background: #f4faf8;
+      color: var(--bio-deep);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .mode-btn:hover { background: var(--mint-soft); border-color: var(--bio-mid); }
+    .mode-btn.active {
+      background: linear-gradient(120deg, var(--bio-main), var(--bio-mid));
+      color: #ffffff;
+      border-color: var(--bio-main);
+      box-shadow: 0 4px 12px rgba(20, 91, 67, 0.22);
+    }
+    .mode-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .score-big { font-size: 19px; font-weight: 800; color: var(--bio-deep); }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #dcece7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bio-main), #229377);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--bio-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      min-width: 70px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: #f5fbf9;
+      color: var(--bio-deep);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .pill:hover { border-color: var(--bio-mid); background: var(--mint-soft); }
+    .pill.active {
+      background: var(--bio-main);
+      color: #ffffff;
+      border-color: var(--bio-main);
+    }
+
+    .diagram-grid { display: grid; gap: 20px; }
+    .d-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--bio-mid);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .d-card.mastered { border-top-color: var(--ok); }
+    .d-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .d-tags { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 6px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .tag-num { background: var(--bio-main); color: #ffffff; border-radius: 6px; }
+    .tag-ch { background: #e5f3ee; color: var(--bio-deep); border: 1px solid #c5dfd6; }
+    .tag-exam { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .tag-err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+
+    .d-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--bio-deep);
+    }
+    .d-review-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bio-mid);
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: #edf7f4;
+      border: 1px solid #cde2db;
+      white-space: nowrap;
+    }
+    .d-review-link:hover { background: var(--mint-soft); }
+
+    .d-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(290px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .svg-frame {
+      background: #fafdfb;
+      border: 1px solid #d5e6df;
+      border-radius: 13px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 360px;
+    }
+    .svg-note {
+      margin: 8px 2px 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .form-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .field-group {
+      background: #f7fbf9;
+      border: 1px solid #d7e7e1;
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+    .field-group-title {
+      font-size: 12.2px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--bio-main);
+      margin: 0 0 8px;
+    }
+    .label-row {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+    .label-row:last-child { margin-bottom: 0; }
+    .badge-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bio-main);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ctrl-select, .ctrl-input {
+      width: 100%;
+      padding: 7.5px 10px;
+      border: 1.5px solid #bdd5cd;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .ctrl-select:focus, .ctrl-input:focus {
+      outline: 0;
+      border-color: var(--bio-mid);
+      box-shadow: 0 0 0 3px rgba(23, 107, 89, 0.15);
+    }
+    .ctrl-select.is-ok, .ctrl-input.is-ok {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #0e5a36;
+    }
+    .ctrl-select.is-bad, .ctrl-input.is-bad {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: #991b1b;
+    }
+
+    .caption-box {
+      background: #f1f8f5;
+      border: 1.5px solid #c3ded5;
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+    .caption-box label {
+      display: block;
+      font-size: 12.3px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--bio-deep);
+      margin-bottom: 6px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 8.5px 14px;
+      font: inherit;
+      font-size: 13.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+    .btn-primary { background: var(--bio-main); color: #ffffff; }
+    .btn-primary:hover { background: var(--bio-hover); }
+    .btn-mid { background: var(--bio-mid); color: #ffffff; }
+    .btn-mid:hover { background: var(--bio-deep); }
+    .btn-ghost {
+      background: #eef7f4;
+      color: var(--bio-deep);
+      border: 1px solid #c4dcd3;
+    }
+    .btn-ghost:hover { background: var(--mint-soft); }
+
+    .feedback-box {
+      margin-top: 6px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13.8px;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: #0f5232; }
+    .feedback-box.partial { background: var(--warn-bg); border: 1px solid #fcd34d; color: #78350f; }
+    .feedback-box.reveal { background: var(--mint-tint); border: 1px solid #bddcd2; color: var(--text); }
+
+    .answer-key-list {
+      margin: 7px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+    .answer-key-list li { margin: 2px 0; }
+
+    .hint-box {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #f3faf7;
+      border: 1px dashed #b3d4c8;
+      font-size: 13.6px;
+      color: #174334;
+    }
+    .hint-box .mm {
+      display: block;
+      margin-top: 4px;
+      font-family: 'Noto Sans Myanmar', 'Myanmar Text', system-ui, sans-serif;
+    }
+
+    @media (max-width: 880px) {
+      .d-body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .mode-switch { grid-template-columns: 1fr; }
+      .d-card { padding: 15px 14px; }
+    }
+  </style>
+<!-- think-theme --><link rel="stylesheet" href="../../brand/think-theme.css"><script src="../../brand/think-theme.js"></script><!-- /think-theme -->
+</head>
+<body>
+  <nav class="topbar" aria-label="Biology navigation">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← Biology Home</a>
+      <div class="top-stats">
+        <span class="stat-chip" id="hdrMastered">Mastered: 0 / 20</span>
+        <span class="stat-chip" id="hdrLabels">Labels Correct: 0</span>
+        <span class="stat-chip" id="hdrMode">Mode: Guided Dropdown</span>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">Myanmar Grade 12 Biology • Chapters 1–6 • 20 Exam Diagrams</span>
+      <h1>Diagram Labels &amp; Caption Trainer</h1>
+      <p>Master all 20 high-yield textbook schematics with numbered callouts, guided dropdowns, and full written Exam Mode.</p>
+      <div class="exam-prompt-pill">DME Exam Format: “Provide labels and a caption to the given diagram. (Do not copy the diagram)”</div>
+      <p class="mm-sub">စာမေးပွဲတွင် ပုံပြန်ဆွဲရန်မလိုဘဲ နံပါတ်တပ်အမည်များ (Labels) နှင့် ပုံခေါင်းစဉ် (Caption) ကို တိကျစွာ ရေးဖြေနိုင်ရန် လေ့ကျင့်ပါ။</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="control-card">
+      <div class="mode-switch" role="tablist" aria-label="Trainer mode">
+        <button type="button" class="mode-btn active" data-mode="guided" role="tab" aria-selected="true">
+          Guided Dropdown Mode
+          <span class="mode-sub">Select each numbered label + pick the official Caption</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="exam" role="tab" aria-selected="false">
+          Exam Mode (Type Labels &amp; Caption)
+          <span class="mode-sub">Write labels &amp; exact caption just like the DME answer booklet</span>
+        </button>
+      </div>
+
+      <div class="summary-row">
+        <div>
+          <div class="score-big" id="progressText">0 / 20 Diagrams Mastered (0% Complete)</div>
+          <div class="muted" id="subText">Showing 20 textbook diagrams across Chapters 1–6 • Progress auto-saves locally.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost" id="toggleHintsBtn">Show/Hide All Hints</button>
+          <button type="button" class="btn btn-ghost" id="resetAllBtn">Reset All Progress</button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressBar"></div></div>
+
+      <div class="filter-row" id="chFilters">
+        <span class="filter-label">Chapter</span>
+        <button type="button" class="pill active" data-ch="ALL">All (20)</button>
+        <button type="button" class="pill" data-ch="1">Ch 1 (2)</button>
+        <button type="button" class="pill" data-ch="2">Ch 2 (4)</button>
+        <button type="button" class="pill" data-ch="3">Ch 3 (6)</button>
+        <button type="button" class="pill" data-ch="4">Ch 4 (3)</button>
+        <button type="button" class="pill" data-ch="5">Ch 5 (4)</button>
+        <button type="button" class="pill" data-ch="6">Ch 6 (1)</button>
+      </div>
+    </div>
+
+    <div id="diagramHost" class="diagram-grid"></div>
+  </main>
+
+  <script>
+    // ==================== SHARED SVG HELPERS ====================
+    function badge(x, y, n) {
+      return `<g class="b-mark"><circle cx="${x}" cy="${y}" r="14" fill="#145b43" stroke="#ffffff" stroke-width="2.5"/><text x="${x}" y="${y + 4.5}" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">${n}</text></g>`;
+    }
+
+    function leader(x1, y1, x2, y2) {
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#145b43" stroke-width="1.8" stroke-dasharray="3,2"/><circle cx="${x2}" cy="${y2}" r="3.2" fill="#145b43"/>`;
+    }
+
+    const CHAPTER_TITLES = {
+      1: 'Ch 1: Introduction to Biology',
+      2: 'Ch 2: Molecular Biology',
+      3: 'Ch 3: Transport Systems',
+      4: 'Ch 4: Diseases & Immunity',
+      5: 'Ch 5: Coordination & Growth',
+      6: 'Ch 6: Biodiversity & Conservation'
+    };
+
+    // ==================== 20 TEXTBOOK-ALIGNED SVG DIAGRAMS ====================
+    const DIAGRAMS = [
+      // 1. Ch 1: Silkworm Life Cycle
+      {
+        id: 'D01',
+        ch: 1,
+        title: 'Silkworm Life Cycle',
+        examTag: 'Ch 1 High-Yield',
+        caption: 'Life cycle of a silkworm (Bombyx mori)',
+        captionKeys: ['silkworm', 'life cycle', 'bombyx'],
+        hintEn: 'Complete metamorphosis in sericulture: Eggs hatch into mulberry-eating larvae, spin a silk cocoon (pupa), and emerge as adult moths.',
+        hintMm: 'ပိုးစာရွက်စား ပိုးကောင် (Bombyx mori) ၏ ဘဝစက်ဝန်း — ဥ → ပိုးလောင်း (Larva) → ပိုးအိမ်/ပိုးတုံးလုံး (Pupa/Cocoon) → အရွယ်ရောက်ပိုးဖလံ (Adult moth)။',
+        labels: [
+          { text: 'Eggs', accept: ['egg', 'eggs', 'silkworm eggs'] },
+          { text: 'Larva (Silkworm)', accept: ['larva', 'silkworm', 'caterpillar', 'larva silkworm', 'larva caterpillar'] },
+          { text: 'Pupa (Cocoon)', accept: ['pupa', 'cocoon', 'pupa cocoon', 'silk cocoon', 'pupa inside cocoon'] },
+          { text: 'Adult moth', accept: ['adult', 'adult moth', 'moth', 'silk moth', 'bombyx mori'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Central cycle circle -->
+          <circle cx="320" cy="182" r="106" fill="none" stroke="#8fc1af" stroke-width="2.5" stroke-dasharray="6,5"/>
+          <!-- Directional arrows around cycle -->
+          <path d="M405 110 A106 106 0 0 1 426 168" fill="none" stroke="#176b59" stroke-width="3" marker-end="url(#arr)"/>
+          <path d="M412 238 A106 106 0 0 1 354 286" fill="none" stroke="#176b59" stroke-width="3" marker-end="url(#arr)"/>
+          <path d="M236 254 A106 106 0 0 1 214 196" fill="none" stroke="#176b59" stroke-width="3" marker-end="url(#arr)"/>
+          <path d="M230 124 A106 106 0 0 1 286 79" fill="none" stroke="#176b59" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 1 (Top): Eggs on Mulberry Leaf -->
+          <g transform="translate(260,26)">
+            <path d="M12 48 Q58 6 112 36 Q78 72 12 48 Z" fill="#a7d7b8" stroke="#2c6e49" stroke-width="2"/>
+            <path d="M12 48 Q60 40 105 36" stroke="#2c6e49" stroke-width="1.3" fill="none"/>
+            <circle cx="48" cy="36" r="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+            <circle cx="60" cy="32" r="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+            <circle cx="71" cy="39" r="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+            <circle cx="55" cy="44" r="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+            <circle cx="66" cy="48" r="4.5" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+          </g>
+
+          <!-- Stage 2 (Right): Segmented Larva on Leaf -->
+          <g transform="translate(454,132)">
+            <rect x="0" y="18" width="150" height="72" rx="14" fill="#eef7f3" stroke="#b7d8cb"/>
+            <path d="M22 62 Q40 42 58 55 Q76 68 94 52 Q112 42 132 56" fill="none" stroke="#e2e8c0" stroke-width="18" stroke-linecap="round"/>
+            <path d="M22 62 Q40 42 58 55 Q76 68 94 52 Q112 42 132 56" fill="none" stroke="#5b7a38" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="132" cy="54" r="7" fill="#c7d69b" stroke="#5b7a38" stroke-width="1.5"/>
+            <circle cx="135" cy="52" r="1.8" fill="#1e293b"/>
+            <line x1="42" y1="45" x2="42" y2="59" stroke="#5b7a38" stroke-width="1.3"/>
+            <line x1="64" y1="49" x2="64" y2="63" stroke="#5b7a38" stroke-width="1.3"/>
+            <line x1="86" y1="47" x2="86" y2="61" stroke="#5b7a38" stroke-width="1.3"/>
+            <line x1="108" y1="44" x2="108" y2="58" stroke="#5b7a38" stroke-width="1.3"/>
+          </g>
+
+          <!-- Stage 3 (Bottom): Silk Cocoon & Pupa -->
+          <g transform="translate(248,256)">
+            <ellipse cx="72" cy="42" rx="58" ry="30" fill="#fef9e7" stroke="#c8a962" stroke-width="2.5"/>
+            <path d="M26 35 Q72 22 118 36 M24 46 Q72 58 120 45 M34 26 Q72 42 110 26" fill="none" stroke="#d8be7c" stroke-width="1.3"/>
+            <ellipse cx="72" cy="42" rx="28" ry="15" fill="#d99b52" stroke="#8a541a" stroke-width="1.5" opacity="0.88"/>
+            <line x1="64" y1="29" x2="64" y2="55" stroke="#8a541a" stroke-width="1.2"/>
+            <line x1="74" y1="28" x2="74" y2="56" stroke="#8a541a" stroke-width="1.2"/>
+            <line x1="84" y1="30" x2="84" y2="54" stroke="#8a541a" stroke-width="1.2"/>
+          </g>
+
+          <!-- Stage 4 (Left): Adult Silk Moth -->
+          <g transform="translate(32,126)">
+            <rect x="0" y="16" width="152" height="82" rx="14" fill="#eef7f3" stroke="#b7d8cb"/>
+            <!-- Wings -->
+            <path d="M76 54 C46 24, 16 32, 22 58 C28 74, 52 72, 76 62 Z" fill="#f8f5e6" stroke="#8b7355" stroke-width="1.8"/>
+            <path d="M76 54 C106 24, 136 32, 130 58 C124 74, 100 72, 76 62 Z" fill="#f8f5e6" stroke="#8b7355" stroke-width="1.8"/>
+            <path d="M76 62 C52 68, 36 82, 50 88 C62 92, 72 80, 76 72 Z" fill="#efe9d1" stroke="#8b7355" stroke-width="1.5"/>
+            <path d="M76 62 C100 68, 116 82, 102 88 C90 92, 80 80, 76 72 Z" fill="#efe9d1" stroke="#8b7355" stroke-width="1.5"/>
+            <!-- Body & Antennae -->
+            <ellipse cx="76" cy="61" rx="7" ry="18" fill="#cbb799" stroke="#6b5840" stroke-width="1.5"/>
+            <path d="M72 44 Q64 31 56 30 M80 44 Q88 31 96 30" fill="none" stroke="#6b5840" stroke-width="1.8"/>
+          </g>
+
+          <text x="320" y="177" text-anchor="middle" font-size="13.5" font-weight="700" fill="#145b43">Complete</text>
+          <text x="320" y="195" text-anchor="middle" font-size="13.5" font-weight="700" fill="#145b43">Metamorphosis</text>
+
+          ${badge(410, 56, 1)}
+          ${badge(578, 152, 2)}
+          ${badge(406, 298, 3)}
+          ${badge(62, 144, 4)}
+        `
+      },
+
+      // 2. Ch 1: Feedback Regulation Mechanism
+      {
+        id: 'D02',
+        ch: 1,
+        title: 'Feedback Regulation Mechanism (Negative & Positive)',
+        examTag: 'Ch 1 Core Concept',
+        caption: 'Negative and positive feedback regulation mechanisms',
+        captionKeys: ['feedback', 'regulation', 'negative', 'positive'],
+        hintEn: 'Negative feedback slows down a process when end product accumulates (most common in cells). Positive feedback speeds up a process (e.g., blood clotting).',
+        hintMm: 'Negative feedback သည် နောက်ဆုံးထွက်ကုန်များလာလျှင် အစအင်ဇိုင်းကို ဟန့်တား၍ နှေးစေသည်။ Positive feedback သည် လုပ်ငန်းစဉ်ကို ပိုမြန်စေသည် (ဥပမာ- သွေးခဲခြင်း)။',
+        labels: [
+          { text: 'Initial substrate (A)', accept: ['initial substrate', 'substrate', 'substrate a', 'a', 'initial substrate a'] },
+          { text: 'Enzyme 1', accept: ['enzyme 1', 'enzyme', 'first enzyme'] },
+          { text: 'Intermediate product (B/C)', accept: ['intermediate', 'intermediate product', 'intermediate b', 'intermediate c', 'intermediate product b/c'] },
+          { text: 'End product (D)', accept: ['end product', 'final product', 'product d', 'end product d', 'd'] },
+          { text: 'Negative feedback (inhibition)', accept: ['negative feedback', 'inhibition', 'negative feedback inhibition', 'feedback inhibition'] },
+          { text: 'Positive feedback (amplification)', accept: ['positive feedback', 'amplification', 'positive feedback amplification', 'stimulation'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Left Panel: Negative Feedback -->
+          <rect x="24" y="26" width="356" height="308" rx="12" fill="#ffffff" stroke="#c7dfd5" stroke-width="1.6"/>
+          <text x="202" y="49" text-anchor="middle" font-size="13.5" font-weight="800" fill="#145b43">Metabolic Pathway (Inhibitory Loop)</text>
+
+          <rect x="150" y="64" width="104" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="202" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Substrate A</text>
+
+          <line x1="202" y1="98" x2="202" y2="142" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr)"/>
+          <rect x="218" y="106" width="84" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="260" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Enz. 1</text>
+
+          <rect x="140" y="144" width="124" height="34" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="202" y="166" text-anchor="middle" font-size="12.5" font-weight="700" fill="#075985">Intermediate B → C</text>
+
+          <line x1="202" y1="178" x2="202" y2="232" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr)"/>
+          <text x="255" y="210" font-size="11.5" fill="#475569" font-weight="600">Enz. 2 &amp; 3</text>
+
+          <rect x="142" y="234" width="120" height="38" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+          <text x="202" y="258" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">Product D</text>
+
+          <!-- Negative feedback curved red inhibition line -->
+          <path d="M142 253 H64 V118 H194" fill="none" stroke="#dc2626" stroke-width="2.8" stroke-dasharray="5,3"/>
+          <line x1="194" y1="108" x2="194" y2="128" stroke="#dc2626" stroke-width="3.5"/>
+          <rect x="40" y="172" width="48" height="24" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="64" y="188" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">STOP −</text>
+
+          <!-- Right Panel: Positive Feedback -->
+          <rect x="396" y="26" width="220" height="308" rx="12" fill="#ffffff" stroke="#c7dfd5" stroke-width="1.6"/>
+          <text x="506" y="49" text-anchor="middle" font-size="13.5" font-weight="800" fill="#145b43">Amplifying Loop</text>
+          <text x="506" y="66" text-anchor="middle" font-size="11.5" fill="#4b665c">(e.g., Blood Clotting)</text>
+
+          <rect x="424" y="84" width="164" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="506" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Vessel Injury /</text>
+          <text x="506" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Platelets Adhere</text>
+
+          <line x1="506" y1="126" x2="506" y2="168" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <rect x="424" y="170" width="164" height="44" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+          <text x="506" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Release Chemicals</text>
+          <text x="506" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Attract More Platelets</text>
+
+          <path d="M588 192 H604 V105 H590" fill="none" stroke="#15803d" stroke-width="2.8" marker-end="url(#arr)"/>
+          <rect x="434" y="246" width="144" height="38" rx="10" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>
+          <text x="506" y="270" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">Rapid Clot Forms</text>
+          <line x1="506" y1="214" x2="506" y2="244" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          ${badge(124, 80, 1)}
+          ${badge(324, 118, 2)}
+          ${badge(292, 160, 3)}
+          ${badge(290, 254, 4)}
+          ${badge(64, 294, 5)}
+          ${badge(560, 148, 6)}
+        `
+      },
+
+      // 3. Ch 2: DNA Double Helix & Complementary Base Pairing
+      {
+        id: 'D03',
+        ch: 2,
+        title: 'DNA Double Helix & Complementary Base Pairing',
+        examTag: 'Ch 2 Exam Classic',
+        caption: 'Structure of DNA double helix and complementary base pairing',
+        captionKeys: ['dna', 'double helix', 'base pairing', 'complementary'],
+        hintEn: 'DNA strands are antiparallel (5′→3′ and 3′→5′). Adenine pairs with Thymine via 2 H-bonds; Cytosine pairs with Guanine via 3 H-bonds.',
+        hintMm: 'DNA ကြိုးနှစ်ချောင်းသည် ဆန့်ကျင်ဘက် (5′→3′ နှင့် 3′→5′) ပြေးနေသည်။ A နှင့် T (H-bond ၂ ခု)၊ C နှင့် G (H-bond ၃ ခု) တွဲဖက်သည်။',
+        labels: [
+          { text: 'Sugar-phosphate backbone', accept: ['sugar-phosphate backbone', 'sugar phosphate backbone', 'backbone'] },
+          { text: '5′ end (Phosphate group)', accept: ['5\' end', '5 end', '5 prime end', 'phosphate group', '5\' end phosphate group'] },
+          { text: '3′ end (Deoxyribose OH)', accept: ['3\' end', '3 end', '3 prime end', 'deoxyribose', '3\' end deoxyribose oh'] },
+          { text: 'Adenine – Thymine (A–T)', accept: ['adenine thymine', 'adenine-thymine', 'a-t', 'a t', 'thymine', 'adenine and thymine'] },
+          { text: 'Cytosine – Guanine (C–G)', accept: ['cytosine guanine', 'cytosine-guanine', 'c-g', 'c g', 'guanine', 'cytosine and guanine'] },
+          { text: 'Hydrogen bonds', accept: ['hydrogen bond', 'hydrogen bonds', 'h-bond', 'h-bonds', 'h bonds'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Left mini double helix illustration -->
+          <g transform="translate(24,30)">
+            <path d="M40 16 C110 56, 10 116, 80 156 C130 196, 20 246, 80 286" fill="none" stroke="#145b43" stroke-width="6"/>
+            <path d="M80 16 C10 56, 110 116, 40 156 C-10 196, 100 246, 40 286" fill="none" stroke="#2563eb" stroke-width="6"/>
+            <line x1="46" y1="44" x2="74" y2="44" stroke="#f59e0b" stroke-width="4"/>
+            <line x1="46" y1="88" x2="74" y2="88" stroke="#10b981" stroke-width="4"/>
+            <line x1="46" y1="132" x2="74" y2="132" stroke="#f59e0b" stroke-width="4"/>
+            <line x1="46" y1="176" x2="74" y2="176" stroke="#10b981" stroke-width="4"/>
+            <line x1="46" y1="220" x2="74" y2="220" stroke="#f59e0b" stroke-width="4"/>
+            <line x1="46" y1="264" x2="74" y2="264" stroke="#10b981" stroke-width="4"/>
+            <text x="60" y="308" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">3D Helix</text>
+          </g>
+
+          <!-- Right Unwound Antiparallel Ladder -->
+          <rect x="192" y="42" width="22" height="270" rx="11" fill="#145b43" opacity="0.22" stroke="#145b43" stroke-width="2.5"/>
+          <rect x="498" y="42" width="22" height="270" rx="11" fill="#2563eb" opacity="0.18" stroke="#2563eb" stroke-width="2.5"/>
+
+          <!-- Phosphate circles & pentose sugars -->
+          <circle cx="203" cy="54" r="10" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/><text x="203" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P</text>
+          <polygon points="195,94 203,82 211,94 208,108 198,108" fill="#86efac" stroke="#145b43" stroke-width="1.5"/>
+          <circle cx="203" cy="138" r="10" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/><text x="203" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P</text>
+          <polygon points="195,180 203,168 211,180 208,194 198,194" fill="#86efac" stroke="#145b43" stroke-width="1.5"/>
+          <circle cx="203" cy="226" r="10" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/><text x="203" y="230" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P</text>
+          <polygon points="195,268 203,256 211,268 208,282 198,282" fill="#86efac" stroke="#145b43" stroke-width="1.5"/>
+
+          <!-- Right strand inverted -->
+          <polygon points="501,108 509,94 517,108 514,82 504,82" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
+          <circle cx="509" cy="138" r="10" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/><text x="509" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P</text>
+          <polygon points="501,194 509,180 517,194 514,168 504,168" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
+          <circle cx="509" cy="226" r="10" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/><text x="509" y="230" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P</text>
+          <polygon points="501,282 509,268 517,282 514,256 504,256" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
+          <circle cx="509" cy="304" r="10" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/><text x="509" y="308" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">P</text>
+
+          <!-- Base pair 1: A == T -->
+          <rect x="218" y="82" width="114" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="275" y="101" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">A</text>
+          <line x1="334" y1="91" x2="378" y2="91" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+          <line x1="334" y1="101" x2="378" y2="101" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+          <rect x="380" y="82" width="114" height="28" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="437" y="101" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991b1b">T</text>
+
+          <!-- Base pair 2: C === G -->
+          <rect x="218" y="168" width="114" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+          <text x="275" y="187" text-anchor="middle" font-size="13.5" font-weight="800" fill="#14532d">C</text>
+          <line x1="334" y1="175" x2="378" y2="175" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>
+          <line x1="334" y1="182" x2="378" y2="182" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>
+          <line x1="334" y1="189" x2="378" y2="189" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>
+          <rect x="380" y="168" width="114" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="437" y="187" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">G</text>
+
+          <!-- Base pair 3: T == A -->
+          <rect x="218" y="256" width="114" height="28" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="275" y="275" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991b1b">T</text>
+          <line x1="334" y1="265" x2="378" y2="265" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+          <line x1="334" y1="275" x2="378" y2="275" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+          <rect x="380" y="256" width="114" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="437" y="275" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">A</text>
+
+          ${leader(166, 182, 192, 182)}
+          ${badge(152, 182, 1)}
+          ${leader(248, 30, 211, 46)}
+          ${badge(256, 28, 2)}
+          ${leader(246, 326, 211, 304)}
+          ${badge(256, 326, 3)}
+          ${badge(568, 96, 4)}
+          ${leader(554, 96, 496, 96)}
+          ${badge(568, 182, 5)}
+          ${leader(554, 182, 496, 182)}
+          ${badge(356, 134, 6)}
+          ${leader(356, 148, 356, 174)}
+        `
+      },
+
+      // 4. Ch 2: Semi-Conservative DNA Replication Fork
+      {
+        id: 'D04',
+        ch: 2,
+        title: 'Semi-Conservative DNA Replication Fork',
+        examTag: 'Ch 2 High-Yield',
+        caption: 'Semi-conservative DNA replication at the replication fork',
+        captionKeys: ['replication', 'fork', 'dna', 'semi-conservative'],
+        hintEn: 'Helicase unwinds the DNA duplex. DNA polymerase synthesizes new strands ONLY in the 5′→3′ direction: continuously on the leading strand and in Okazaki fragments on the lagging strand.',
+        hintMm: 'Helicase သည် DNA ကိုဖြေသည်။ DNA polymerase သည် 5′→3′ ဦးတည်ချက်ဖြင့် Leading strand တွင် တဆက်တည်း၊ Lagging strand တွင် Okazaki fragments များအဖြစ် ပေါင်းစပ်ပြီး Ligase ဖြင့် ဆက်ပေးသည်။',
+        labels: [
+          { text: 'Helicase', accept: ['helicase', 'dna helicase'] },
+          { text: 'Leading strand', accept: ['leading strand', 'leading'] },
+          { text: 'Lagging strand', accept: ['lagging strand', 'lagging'] },
+          { text: 'Okazaki fragments', accept: ['okazaki fragments', 'okazaki fragment', 'okazaki'] },
+          { text: 'DNA polymerase', accept: ['dna polymerase', 'polymerase', 'dna polymerase iii'] },
+          { text: 'DNA ligase', accept: ['dna ligase', 'ligase'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Parental DNA on left -->
+          <path d="M36 168 H210 C258 168, 286 98, 352 94 H596" fill="none" stroke="#1e3a8a" stroke-width="7"/>
+          <path d="M36 196 H210 C258 196, 286 266, 352 270 H596" fill="none" stroke="#1e3a8a" stroke-width="7"/>
+          <!-- Base rungs in parental duplex -->
+          <line x1="65" y1="168" x2="65" y2="196" stroke="#64748b" stroke-width="2.5"/>
+          <line x1="95" y1="168" x2="95" y2="196" stroke="#64748b" stroke-width="2.5"/>
+          <line x1="125" y1="168" x2="125" y2="196" stroke="#64748b" stroke-width="2.5"/>
+          <line x1="155" y1="168" x2="155" y2="196" stroke="#64748b" stroke-width="2.5"/>
+          <line x1="185" y1="168" x2="185" y2="196" stroke="#64748b" stroke-width="2.5"/>
+          <text x="42" y="156" font-size="11.5" font-weight="800" fill="#1e3a8a">3′</text>
+          <text x="42" y="216" font-size="11.5" font-weight="800" fill="#1e3a8a">5′</text>
+          <text x="580" y="84" font-size="11.5" font-weight="800" fill="#1e3a8a">5′</text>
+          <text x="580" y="290" font-size="11.5" font-weight="800" fill="#1e3a8a">3′</text>
+
+          <!-- Helicase wedge at fork -->
+          <polygon points="205,182 260,152 260,212" fill="#f59e0b" stroke="#92400e" stroke-width="2.2"/>
+          <text x="242" y="186" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">H</text>
+
+          <!-- Leading strand (continuous 5' -> 3' toward fork) -->
+          <path d="M582 118 H326" fill="none" stroke="#16a34a" stroke-width="6" marker-end="url(#arr)"/>
+          <text x="568" y="136" font-size="11" font-weight="800" fill="#15803d">5′</text>
+          <text x="336" y="136" font-size="11" font-weight="800" fill="#15803d">3′</text>
+
+          <!-- DNA Polymerase on leading strand -->
+          <ellipse cx="305" cy="114" rx="26" ry="17" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+          <text x="305" y="118" text-anchor="middle" font-size="10" font-weight="800" fill="#082f49">Pol</text>
+
+          <!-- Lagging strand (discontinuous Okazaki fragments 5' -> 3' away from fork) -->
+          <path d="M312 246 H386" fill="none" stroke="#dc2626" stroke-width="6" marker-end="url(#arr)"/>
+          <path d="M406 246 H480" fill="none" stroke="#dc2626" stroke-width="6" marker-end="url(#arr)"/>
+          <path d="M500 246 H574" fill="none" stroke="#dc2626" stroke-width="6" marker-end="url(#arr)"/>
+          <text x="312" y="234" font-size="11" font-weight="800" fill="#b91c1c">5′</text>
+          <text x="380" y="234" font-size="11" font-weight="800" fill="#b91c1c">3′</text>
+
+          <!-- DNA Ligase joining gap -->
+          <circle cx="490" cy="246" r="14" fill="#a855f7" stroke="#581c87" stroke-width="2"/>
+          <text x="490" y="250" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Lig</text>
+
+          <text x="115" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Parental DNA</text>
+
+          ${leader(200, 260, 232, 206)}
+          ${badge(190, 274, 1)}
+
+          ${leader(470, 52, 470, 114)}
+          ${badge(470, 42, 2)}
+
+          ${leader(350, 316, 350, 274)}
+          ${badge(350, 322, 3)}
+
+          ${leader(438, 198, 438, 240)}
+          ${badge(438, 186, 4)}
+
+          ${leader(268, 56, 296, 98)}
+          ${badge(262, 44, 5)}
+
+          ${leader(534, 312, 498, 260)}
+          ${badge(542, 320, 6)}
+        `
+      },
+
+      // 5. Ch 2: Protein Synthesis — Transcription & Translation
+      {
+        id: 'D05',
+        ch: 2,
+        title: 'Protein Synthesis — Transcription & Translation',
+        examTag: 'Ch 2 Exam Classic',
+        caption: 'Stages of protein synthesis: transcription and translation',
+        captionKeys: ['protein synthesis', 'transcription', 'translation'],
+        hintEn: 'Transcription occurs in the nucleus (DNA → mRNA). mRNA exits via nuclear pores to ribosomes in the cytoplasm where tRNA delivers amino acids during translation.',
+        hintMm: 'Transcription သည် နျူကလိယပ်အတွင်း (DNA → mRNA) ဖြစ်ပွားပြီး Translation သည် ဆိုက်တိုပလာဇမ်ရှိ Ribosome တွင် tRNA များက အမိုင်နိုအက်ဆစ်သယ်ဆောင်ကာ Polypeptide ဖွဲ့စည်းသည်။',
+        labels: [
+          { text: 'DNA template', accept: ['dna', 'dna template', 'dna strand'] },
+          { text: 'mRNA strand', accept: ['mrna', 'mrna strand', 'messenger rna'] },
+          { text: 'Nuclear membrane / pore', accept: ['nuclear pore', 'nuclear membrane', 'nuclear envelope', 'nuclear membrane pore', 'nucleus'] },
+          { text: 'Ribosome', accept: ['ribosome', 'ribosomal subunit'] },
+          { text: 'tRNA carrying amino acid', accept: ['trna', 'transfer rna', 'trna carrying amino acid', 'trna with amino acid', 'trna anticodon'] },
+          { text: 'Polypeptide chain', accept: ['polypeptide', 'polypeptide chain', 'protein', 'growing polypeptide', 'amino acid chain'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Nucleus zone (left) -->
+          <rect x="24" y="28" width="234" height="304" rx="18" fill="#eef2ff" stroke="#4f46e5" stroke-width="3" stroke-dasharray="18,12"/>
+          <text x="140" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#3730a3">NUCLEUS (Transcription)</text>
+
+          <!-- DNA inside nucleus -->
+          <path d="M52 120 C82 96, 112 144, 142 120 C172 96, 202 144, 224 120" fill="none" stroke="#1e3a8a" stroke-width="5"/>
+          <path d="M52 142 C82 166, 112 118, 142 142 C172 166, 202 118, 224 142" fill="none" stroke="#2563eb" stroke-width="5"/>
+
+          <!-- Transcription arrow -->
+          <line x1="138" y1="158" x2="138" y2="206" stroke="#145b43" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- mRNA exiting through nuclear pore into cytoplasm -->
+          <path d="M68 224 H568" fill="none" stroke="#dc2626" stroke-width="5"/>
+          <!-- Codon ticks on mRNA -->
+          <line x1="360" y1="214" x2="360" y2="224" stroke="#dc2626" stroke-width="2.2"/>
+          <line x1="374" y1="214" x2="374" y2="224" stroke="#dc2626" stroke-width="2.2"/>
+          <line x1="388" y1="214" x2="388" y2="224" stroke="#dc2626" stroke-width="2.2"/>
+          <line x1="418" y1="214" x2="418" y2="224" stroke="#dc2626" stroke-width="2.2"/>
+          <line x1="432" y1="214" x2="432" y2="224" stroke="#dc2626" stroke-width="2.2"/>
+          <line x1="446" y1="214" x2="446" y2="224" stroke="#dc2626" stroke-width="2.2"/>
+          <text x="374" y="241" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">AUG</text>
+          <text x="432" y="241" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">GGC</text>
+
+          <!-- Cytoplasm label -->
+          <text x="444" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#145b43">CYTOPLASM (Translation)</text>
+
+          <!-- Ribosome (large & small subunits) -->
+          <ellipse cx="408" cy="186" rx="84" ry="44" fill="#bbf7d0" stroke="#15803d" stroke-width="2.2"/>
+          <ellipse cx="408" cy="240" rx="68" ry="22" fill="#86efac" stroke="#15803d" stroke-width="2.2"/>
+
+          <!-- tRNA molecules inside ribosome -->
+          <g transform="translate(362,148)">
+            <rect x="4" y="22" width="18" height="36" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+            <circle cx="13" cy="14" r="9" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
+          </g>
+          <g transform="translate(420,148)">
+            <rect x="4" y="22" width="18" height="36" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+            <circle cx="13" cy="14" r="9" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5"/>
+          </g>
+
+          <!-- Growing Polypeptide chain -->
+          <path d="M375 154 Q395 110 434 100 Q482 88 532 96" fill="none" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="398" cy="118" r="10" fill="#a855f7" stroke="#581c87" stroke-width="1.5"/>
+          <circle cx="426" cy="103" r="10" fill="#ec4899" stroke="#9d174d" stroke-width="1.5"/>
+          <circle cx="458" cy="96" r="10" fill="#10b981" stroke="#065f46" stroke-width="1.5"/>
+          <circle cx="490" cy="94" r="10" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+          <circle cx="522" cy="96" r="10" fill="#3b82f6" stroke="#1e40af" stroke-width="1.5"/>
+
+          ${badge(82, 86, 1)}
+          ${leader(94, 94, 114, 112)}
+
+          ${badge(140, 276, 2)}
+          ${leader(140, 262, 140, 228)}
+
+          ${badge(258, 294, 3)}
+          ${leader(258, 280, 258, 240)}
+
+          ${badge(408, 304, 4)}
+          ${leader(408, 290, 408, 262)}
+
+          ${badge(526, 168, 5)}
+          ${leader(512, 168, 444, 174)}
+
+          ${badge(568, 96, 6)}
+          ${leader(554, 96, 534, 96)}
+        `
+      },
+
+      // 6. Ch 2: Recombinant DNA Technology
+      {
+        id: 'D06',
+        ch: 2,
+        title: 'Recombinant DNA Technology',
+        examTag: 'Ch 2 Biotech',
+        caption: 'Steps in recombinant DNA technology (gene cloning)',
+        captionKeys: ['recombinant dna', 'genetic engineering', 'cloning', 'plasmid'],
+        hintEn: 'Restriction enzymes cut both the plasmid vector and donor DNA at matching sites; DNA ligase seals the foreign gene into the plasmid to form recombinant DNA.',
+        hintMm: 'Restriction enzyme ဖြင့် Plasmid နှင့် ပြင်ပဗီဇ (Foreign gene) ကိုဖြတ်တောက်ကာ DNA ligase ဖြင့်ဆက်၍ Recombinant DNA ပြုလုပ်ပြီး ဘက်တီးရီးယားဆဲလ်ထဲသို့ ထည့်သွင်းပွားများသည်။',
+        labels: [
+          { text: 'Plasmid vector', accept: ['plasmid', 'plasmid vector', 'bacterial plasmid', 'vector'] },
+          { text: 'Restriction enzyme', accept: ['restriction enzyme', 'restriction endonuclease', 'endonuclease'] },
+          { text: 'Foreign gene (target DNA)', accept: ['foreign gene', 'target gene', 'foreign dna', 'desired gene', 'gene of interest', 'foreign gene target dna'] },
+          { text: 'DNA ligase', accept: ['dna ligase', 'ligase'] },
+          { text: 'Recombinant DNA (plasmid)', accept: ['recombinant dna', 'recombinant plasmid', 'recombinant dna plasmid'] },
+          { text: 'Host bacterial cell', accept: ['host cell', 'host bacterial cell', 'bacterial cell', 'bacterium', 'e. coli'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Step 1: Plasmid (top left) -->
+          <circle cx="96" cy="96" r="42" fill="none" stroke="#2563eb" stroke-width="8"/>
+          <text x="96" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Circular DNA</text>
+
+          <!-- Step 2: Foreign DNA (bottom left) -->
+          <rect x="42" y="232" width="118" height="16" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <rect x="74" y="230" width="54" height="20" rx="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+          <text x="101" y="244" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">GENE</text>
+
+          <!-- Scissors / Restriction enzyme in middle-left -->
+          <rect x="184" y="140" width="84" height="46" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="226" y="160" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">Cut at</text>
+          <text x="226" y="175" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">sticky ends</text>
+          <path d="M144 106 L184 150 M162 238 L184 176" stroke="#145b43" stroke-width="2.2" marker-end="url(#arr)"/>
+
+          <!-- Ligase joining box -->
+          <path d="M268 163 H314" stroke="#145b43" stroke-width="2.5" marker-end="url(#arr)"/>
+          <circle cx="344" cy="163" r="24" fill="#a855f7" stroke="#581c87" stroke-width="2"/>
+          <text x="344" y="167" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Seal</text>
+
+          <!-- Recombinant Plasmid -->
+          <path d="M368 163 H406" stroke="#145b43" stroke-width="2.5" marker-end="url(#arr)"/>
+          <path d="M454 121 A42 42 0 1 1 416 146" fill="none" stroke="#2563eb" stroke-width="8"/>
+          <path d="M416 146 A42 42 0 0 1 454 121" fill="none" stroke="#dc2626" stroke-width="9"/>
+
+          <!-- Transformation arrow into Host Bacterium -->
+          <path d="M498 163 H526" stroke="#145b43" stroke-width="2.5" marker-end="url(#arr)"/>
+          <rect x="528" y="96" width="84" height="134" rx="40" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+          <!-- Bacterial chromosome -->
+          <path d="M552 184 C542 172, 578 166, 588 182 C598 198, 558 212, 552 196 Z" fill="none" stroke="#475569" stroke-width="2.5"/>
+          <!-- Recombinant plasmid inside host -->
+          <circle cx="570" cy="136" r="18" fill="none" stroke="#2563eb" stroke-width="4"/>
+          <path d="M554 128 A18 18 0 0 1 576 119" fill="none" stroke="#dc2626" stroke-width="5"/>
+
+          ${badge(96, 36, 1)}
+          ${badge(226, 98, 2)}
+          ${leader(226, 112, 226, 140)}
+          ${badge(101, 290, 3)}
+          ${leader(101, 276, 101, 252)}
+          ${badge(344, 240, 4)}
+          ${leader(344, 226, 344, 189)}
+          ${badge(454, 72, 5)}
+          ${leader(454, 86, 454, 118)}
+          ${badge(570, 274, 6)}
+          ${leader(570, 260, 570, 232)}
+        `
+      },
+
+      // 7. Ch 3: Plant Transport Tissues (Xylem vs Phloem)
+      {
+        id: 'D07',
+        ch: 3,
+        title: 'Plant Transport Tissues (Xylem vs Phloem)',
+        examTag: 'Ch 3 Core Anatomy',
+        caption: 'Longitudinal structure of xylem vessel and phloem sieve tube',
+        captionKeys: ['xylem', 'phloem', 'plant transport', 'vascular'],
+        hintEn: 'Xylem vessels are dead, hollow, lignified tubes transporting water/minerals one-way upward. Phloem consists of living sieve tube elements (with sieve plates) and nucleated companion cells for two-way translocation.',
+        hintMm: 'Xylem သည် လစ်ဂနင်ထူသော ဆဲလ်အသေပြွန်ဖြစ်ပြီး ရေနှင့်သတ္တုဓာတ်ကို အပေါ်သို့သာ သယ်သည်။ Phloem သည် သက်ရှိ sieve tube နှင့် companion cell များပါဝင်ပြီး အစာကို အပေါ်အောက် နှစ်ဖက်လုံး သယ်ဆောင်သည်။',
+        labels: [
+          { text: 'Xylem vessel (lumen)', accept: ['xylem', 'xylem vessel', 'xylem tube', 'xylem vessel lumen'] },
+          { text: 'Lignified cell wall', accept: ['lignin', 'lignified wall', 'lignified cell wall', 'thick cell wall'] },
+          { text: 'One-way upward water flow', accept: ['upward flow', 'water transport', 'one-way transport', 'one-way upward water flow', 'water and minerals'] },
+          { text: 'Phloem sieve tube element', accept: ['phloem', 'sieve tube', 'sieve tube element', 'phloem sieve tube', 'phloem sieve tube element'] },
+          { text: 'Sieve plate', accept: ['sieve plate', 'perforated sieve plate', 'sieve pores'] },
+          { text: 'Companion cell', accept: ['companion cell', 'companion cells'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Left: Xylem Vessel -->
+          <text x="165" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#145b43">Tissue A (Dead, Hollow)</text>
+          <rect x="106" y="58" width="118" height="248" rx="12" fill="#e0f2fe" stroke="#92400e" stroke-width="14"/>
+          <!-- Spiral/annular lignin thickening -->
+          <path d="M112 94 L218 112 M112 138 L218 156 M112 182 L218 200 M112 226 L218 244 M112 270 L218 288" stroke="#b45309" stroke-width="4" opacity="0.55"/>
+          <!-- Upward flow arrow -->
+          <line x1="165" y1="276" x2="165" y2="92" stroke="#0284c7" stroke-width="5" marker-end="url(#arr)"/>
+          <text x="165" y="330" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">No end walls • Water &amp; Minerals</text>
+
+          <!-- Right: Phloem Sieve Tube + Companion Cell -->
+          <text x="456" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#145b43">Tissue B (Living)</text>
+          <!-- Sieve tube -->
+          <rect x="372" y="58" width="110" height="248" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+          <!-- Perforated Sieve plates -->
+          <line x1="374" y1="142" x2="480" y2="142" stroke="#92400e" stroke-width="6" stroke-dasharray="10,7"/>
+          <line x1="374" y1="226" x2="480" y2="226" stroke="#92400e" stroke-width="6" stroke-dasharray="10,7"/>
+          <!-- Two-way translocation arrows -->
+          <line x1="414" y1="280" x2="414" y2="86" stroke="#15803d" stroke-width="3.2" marker-end="url(#arr)"/>
+          <line x1="442" y1="86" x2="442" y2="280" stroke="#15803d" stroke-width="3.2" marker-end="url(#arr)"/>
+
+          <!-- Companion cell beside sieve tube -->
+          <rect x="486" y="58" width="54" height="124" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+          <ellipse cx="513" cy="118" rx="12" ry="20" fill="#15803d" opacity="0.72"/>
+          <rect x="486" y="184" width="54" height="122" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+          <ellipse cx="513" cy="246" rx="12" ry="20" fill="#15803d" opacity="0.72"/>
+          <text x="456" y="330" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Two-way translocation of sucrose</text>
+
+          ${badge(60, 128, 1)}
+          ${leader(74, 128, 124, 128)}
+
+          ${badge(60, 224, 2)}
+          ${leader(74, 224, 102, 224)}
+
+          ${badge(270, 176, 3)}
+          ${leader(256, 176, 176, 176)}
+
+          ${badge(328, 98, 4)}
+          ${leader(342, 98, 378, 98)}
+
+          ${badge(328, 226, 5)}
+          ${leader(342, 226, 382, 226)}
+
+          ${badge(586, 122, 6)}
+          ${leader(572, 122, 536, 122)}
+        `
+      },
+
+      // 8. Ch 3: Water Movement Pathways in Root
+      {
+        id: 'D08',
+        ch: 3,
+        title: 'Water Movement Pathways in Root',
+        examTag: 'Ch 3 High-Yield',
+        caption: 'Apoplast and symplast pathways of water movement across a root',
+        captionKeys: ['water movement', 'apoplast', 'symplast', 'root', 'casparian'],
+        hintEn: 'Water enters via root hairs and moves across the cortex via cell walls (apoplast) or cytoplasm/plasmodesmata (symplast). The waxy Casparian strip blocks the apoplast pathway at the endodermis.',
+        hintMm: 'ရေသည် အမြစ်မွေးမှဝင်၍ ဆဲလ်နံရံလမ်းကြောင်း (Apoplast) နှင့် ဆိုက်တိုပလာဇမ်လမ်းကြောင်း (Symplast) ဖြင့်ဖြတ်ကာ Endodermis ရှိ Casparian strip ကြောင့် Symplast မှတဆင့် Xylem ထဲသို့ ဝင်ရောက်သည်။',
+        labels: [
+          { text: 'Root hair cell', accept: ['root hair', 'root hair cell', 'epidermis'] },
+          { text: 'Apoplast pathway (cell walls)', accept: ['apoplast', 'apoplast pathway', 'apoplastic pathway', 'apoplast pathway cell walls'] },
+          { text: 'Symplast pathway (cytoplasm)', accept: ['symplast', 'symplast pathway', 'symplastic pathway', 'symplast pathway cytoplasm'] },
+          { text: 'Endodermis', accept: ['endodermis', 'endodermal cell'] },
+          { text: 'Casparian strip', accept: ['casparian strip', 'casparian band', 'suberin strip'] },
+          { text: 'Xylem vessel', accept: ['xylem', 'xylem vessel', 'stele'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Soil zone -->
+          <rect x="20" y="54" width="90" height="240" rx="10" fill="#ede4d3" stroke="#b9a585"/>
+          <text x="65" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b5332">Soil Water</text>
+
+          <!-- Root hair epidermis cell -->
+          <path d="M110 106 H166 V246 H110 V192 H42 C28 192, 28 164, 42 164 H110 Z" fill="#dcfce7" stroke="#15803d" stroke-width="3.5"/>
+          <!-- Cortex cells (3 columns) -->
+          <rect x="168" y="96" width="64" height="78" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="3.5"/>
+          <rect x="168" y="176" width="64" height="78" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="3.5"/>
+          <rect x="234" y="96" width="64" height="78" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="3.5"/>
+          <rect x="234" y="176" width="64" height="78" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="3.5"/>
+          <rect x="300" y="96" width="64" height="78" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="3.5"/>
+          <rect x="300" y="176" width="64" height="78" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="3.5"/>
+
+          <!-- Endodermis cell column -->
+          <rect x="372" y="88" width="54" height="174" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3.5"/>
+          <!-- Casparian strip (waxy suberin blocks) -->
+          <rect x="394" y="88" width="10" height="32" fill="#dc2626"/>
+          <rect x="394" y="230" width="10" height="32" fill="#dc2626"/>
+          <rect x="394" y="160" width="10" height="22" fill="#dc2626"/>
+
+          <!-- Pericycle + Xylem vessel -->
+          <rect x="432" y="96" width="44" height="158" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+          <rect x="488" y="64" width="96" height="222" rx="14" fill="#bae6fd" stroke="#0369a1" stroke-width="6"/>
+          <line x1="536" y1="262" x2="536" y2="92" stroke="#0284c7" stroke-width="4" marker-end="url(#arr)"/>
+
+          <!-- Apoplast pathway (blue dashed along cell walls, diverted at Casparian strip) -->
+          <path d="M56 164 H168 V96 H392 V134 H504" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+          <text x="274" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Cell wall route (blocked at strip)</text>
+
+          <!-- Symplast pathway (orange solid through cytoplasm & plasmodesmata) -->
+          <path d="M58 182 H198 V215 H504" fill="none" stroke="#ea580c" stroke-width="3.8" marker-end="url(#arr)"/>
+          <text x="274" y="274" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">Cytoplasmic route (plasmodesmata)</text>
+
+          ${badge(66, 232, 1)}
+          ${leader(66, 218, 66, 194)}
+
+          ${badge(200, 44, 2)}
+          ${leader(200, 58, 200, 94)}
+
+          ${badge(200, 314, 3)}
+          ${leader(200, 300, 200, 222)}
+
+          ${badge(399, 44, 4)}
+          ${leader(399, 58, 399, 86)}
+
+          ${badge(399, 314, 5)}
+          ${leader(399, 300, 399, 262)}
+
+          ${badge(536, 314, 6)}
+          ${leader(536, 300, 536, 286)}
+        `
+      },
+
+      // 9. Ch 3: Demonstration of Transpiration Pull Apparatus (Real 2025 Exam Diagram!)
+      {
+        id: 'D09',
+        ch: 3,
+        title: 'Demonstration of Transpiration Pull Apparatus',
+        examTag: '2025 DME Exam Diagram',
+        caption: 'Apparatus demonstrating transpiration pull in a leafy shoot (potometer)',
+        captionKeys: ['transpiration pull', 'transpiration', 'potometer', 'apparatus'],
+        hintEn: 'Featured in the 2025 Myanmar Grade 12 Biology exam! As water evaporates from the leafy shoot, transpiration pull draws water up the capillary tube, moving the air bubble toward the shoot.',
+        hintMm: '၂၀၂၅ ခုနှစ် စာမေးပွဲမေးခွန်းပုံ! အရွက်များမှ ရေငွေ့ပျံခြင်း (Transpiration pull) ကြောင့် ရေစုပ်တင်ကာ Capillary tube အတွင်းရှိ လေပူဖောင်း (Air bubble) သည် အပင်ဘက်သို့ ရွေ့လျားသွားသည်။',
+        labels: [
+          { text: 'Leafy shoot', accept: ['leafy shoot', 'shoot', 'twig', 'plant shoot', 'leafy twig'] },
+          { text: 'Rubber tubing (watertight seal)', accept: ['rubber tubing', 'rubber tube', 'airtight seal', 'watertight seal', 'rubber tubing watertight seal'] },
+          { text: 'Graduated capillary tube', accept: ['capillary tube', 'graduated capillary tube', 'glass capillary tube', 'glass tube'] },
+          { text: 'Air bubble', accept: ['air bubble', 'bubble', 'water meniscus'] },
+          { text: 'Beaker of water (reservoir)', accept: ['beaker', 'water beaker', 'water reservoir', 'beaker of water', 'beaker of water reservoir', 'water'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Retort stand (left) -->
+          <rect x="52" y="302" width="130" height="12" rx="4" fill="#475569"/>
+          <rect x="86" y="64" width="10" height="240" fill="#64748b"/>
+          <rect x="96" y="152" width="66" height="8" fill="#475569"/>
+
+          <!-- Leafy Shoot -->
+          <path d="M168 188 V92" stroke="#3f6212" stroke-width="6" stroke-linecap="round"/>
+          <path d="M168 134 C132 114, 114 82, 134 68 C154 58, 168 92, 168 134 Z" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+          <path d="M168 124 C204 102, 224 72, 206 58 C186 48, 170 84, 168 124 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+          <path d="M168 100 C150 68, 158 34, 174 34 C190 34, 194 68, 168 100 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+          <!-- Transpiration vapor wavy lines -->
+          <path d="M116 56 Q106 44 116 32 M224 54 Q234 42 224 30" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="3,2"/>
+          <text x="262" y="54" font-size="11.5" font-weight="700" fill="#0369a1">Water vapour lost</text>
+
+          <!-- Rubber tubing airtight seal -->
+          <rect x="155" y="182" width="26" height="36" rx="5" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+
+          <!-- Horizontal & bent Capillary Tube filled with water -->
+          <path d="M168 218 V246 H498 V288" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linejoin="round"/>
+          <path d="M162 218 V252 H492 V288 M174 218 V240 H504 V288" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- Scale graduations along horizontal tube -->
+          <rect x="220" y="258" width="210" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+          <path d="M235 258 V270 M255 258 V266 M275 258 V270 M295 258 V266 M315 258 V270 M335 258 V266 M355 258 V270 M375 258 V266 M395 258 V270 M415 258 V266" stroke="#334155" stroke-width="1.5"/>
+          <text x="325" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Scale (mm) • ← Movement of bubble</text>
+
+          <!-- Air Bubble inside capillary tube -->
+          <ellipse cx="352" cy="246" rx="12" ry="5" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+          <line x1="334" y1="226" x2="294" y2="226" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+
+          <!-- Water Beaker on right -->
+          <path d="M448 258 V318 H554 V258" fill="none" stroke="#334155" stroke-width="3"/>
+          <rect x="450" y="274" width="102" height="42" fill="#7dd3fc" opacity="0.72"/>
+          <line x1="450" y1="274" x2="552" y2="274" stroke="#0284c7" stroke-width="2"/>
+
+          ${badge(76, 86, 1)}
+          ${leader(90, 86, 134, 86)}
+
+          ${badge(252, 198, 2)}
+          ${leader(238, 198, 183, 198)}
+
+          ${badge(284, 152, 3)}
+          ${leader(284, 166, 284, 240)}
+
+          ${badge(386, 178, 4)}
+          ${leader(380, 192, 355, 240)}
+
+          ${badge(576, 224, 5)}
+          ${leader(566, 236, 536, 280)}
+        `
+      },
+
+      // 10. Ch 3: Structure of the Human Heart — Frontal Section
+      {
+        id: 'D10',
+        ch: 3,
+        title: 'Structure of the Human Heart (Frontal Section)',
+        examTag: 'Ch 3 Exam Classic',
+        caption: 'Frontal section showing internal structure of the human heart',
+        captionKeys: ['human heart', 'heart', 'frontal section', 'internal structure'],
+        hintEn: 'Remember anatomical orientation: viewer’s left is the heart’s RIGHT side (deoxygenated blood). Notice the Left Ventricle wall is much thicker than the Right Ventricle!',
+        hintMm: 'ပုံ၏ဘယ်ဘက်သည် နှလုံး၏ ညာဘက်အခန်းများ (Right atrium/ventricle) ဖြစ်သည်။ ဘယ်ဘက်အောက်ခန်း (Left ventricle) နံရံသည် ခန္ဓာကိုယ်တစ်ခုလုံးသို့ သွေးညှစ်ပို့ရ၍ အထူဆုံးဖြစ်သည်။',
+        labels: [
+          { text: 'Vena cava', accept: ['vena cava', 'superior vena cava', 'inferior vena cava'] },
+          { text: 'Right atrium', accept: ['right atrium', 'right auricle'] },
+          { text: 'Right ventricle', accept: ['right ventricle'] },
+          { text: 'Septum', accept: ['septum', 'interventricular septum', 'muscular septum'] },
+          { text: 'Pulmonary artery', accept: ['pulmonary artery'] },
+          { text: 'Left atrium', accept: ['left atrium', 'left auricle'] },
+          { text: 'Left ventricle (thick muscular wall)', accept: ['left ventricle', 'left ventricle thick wall', 'left ventricle thick muscular wall'] },
+          { text: 'Aorta', accept: ['aorta'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Major Vessels at top -->
+          <!-- Vena Cava (left) -->
+          <rect x="176" y="42" width="34" height="92" rx="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.5"/>
+          <!-- Aorta arch (center-right) -->
+          <path d="M332 132 V56 C332 24, 412 24, 412 66 V108" fill="none" stroke="#ef4444" stroke-width="26" stroke-linecap="round"/>
+          <path d="M332 132 V56 C332 24, 412 24, 412 66 V108" fill="none" stroke="#991b1b" stroke-width="2"/>
+          <!-- Pulmonary artery crossing -->
+          <path d="M294 148 V86 H238" fill="none" stroke="#3b82f6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Pulmonary veins (right side entering LA) -->
+          <rect x="438" y="122" width="54" height="16" rx="5" fill="#f87171" stroke="#991b1b" stroke-width="2"/>
+          <rect x="438" y="146" width="54" height="16" rx="5" fill="#f87171" stroke="#991b1b" stroke-width="2"/>
+
+          <!-- Outer Heart Silhouette -->
+          <path d="M174 148 C164 234, 240 318, 326 326 C418 318, 474 234, 456 146 C444 106, 386 98, 354 118 C320 100, 186 100, 174 148 Z" fill="#fda4af" stroke="#881337" stroke-width="3.5"/>
+
+          <!-- Right Atrium (Blue) -->
+          <path d="M188 124 H296 V186 H188 Z" rx="18" fill="#93c5fd" stroke="#1e40af" stroke-width="2.5"/>
+          <!-- Right Ventricle (Blue, thinner outer wall) -->
+          <path d="M196 196 H300 V296 C246 290, 200 248, 196 196 Z" fill="#60a5fa" stroke="#1e40af" stroke-width="2.5"/>
+
+          <!-- Left Atrium (Red) -->
+          <path d="M336 124 H442 V186 H336 Z" fill="#fca5a5" stroke="#991b1b" stroke-width="2.5"/>
+          <!-- Left Ventricle (Red, visibly MUCH THICKER muscular wall) -->
+          <path d="M332 196 H414 C408 248, 376 286, 332 294 Z" fill="#f87171" stroke="#991b1b" stroke-width="2.5"/>
+          <!-- Thick LV myocardium shading -->
+          <path d="M414 196 H448 C438 262, 388 312, 332 318 V294 C376 286, 408 248, 414 196 Z" fill="#be123c" opacity="0.72"/>
+
+          <!-- Muscular Septum -->
+          <rect x="302" y="130" width="28" height="178" rx="10" fill="#9f1239"/>
+
+          <!-- Valves (tricuspid & bicuspid) -->
+          <path d="M232 186 L246 202 L260 186" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <path d="M366 186 L380 202 L394 186" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+
+          ${badge(96, 72, 1)}
+          ${leader(110, 72, 176, 72)}
+
+          ${badge(96, 154, 2)}
+          ${leader(110, 154, 208, 154)}
+
+          ${badge(96, 244, 3)}
+          ${leader(110, 244, 232, 244)}
+
+          ${badge(316, 330, 4)}
+          ${leader(316, 316, 316, 294)}
+
+          ${badge(234, 42, 5)}
+          ${leader(244, 52, 260, 78)}
+
+          ${badge(540, 154, 6)}
+          ${leader(526, 154, 416, 154)}
+
+          ${badge(540, 244, 7)}
+          ${leader(526, 244, 396, 244)}
+
+          ${badge(496, 54, 8)}
+          ${leader(482, 54, 414, 54)}
+        `
+      },
+
+      // 11. Ch 3: Mammalian Double Circulation
+      {
+        id: 'D11',
+        ch: 3,
+        title: 'Mammalian Double Circulation',
+        examTag: 'Ch 3 High-Yield',
+        caption: 'Double circulatory system of mammals (pulmonary and systemic circuits)',
+        captionKeys: ['double circulation', 'double circulatory', 'pulmonary', 'systemic'],
+        hintEn: 'Blood passes through the heart TWICE in one complete circuit: Right side pumps deoxygenated blood to lungs (pulmonary circuit); Left side pumps oxygenated blood to body (systemic circuit).',
+        hintMm: 'သွေးသည် နှလုံးကို နှစ်ကြိမ်ဖြတ်သန်းသည် — အဆုတ်လမ်းကြောင်း (Pulmonary circuit: ညာဘက်နှလုံး → အဆုတ် → ဘယ်ဘက်နှလုံး) နှင့် ခန္ဓာကိုယ်လမ်းကြောင်း (Systemic circuit)။',
+        labels: [
+          { text: 'Lungs (pulmonary capillaries)', accept: ['lungs', 'lung', 'pulmonary capillaries', 'lungs pulmonary capillaries'] },
+          { text: 'Pulmonary artery', accept: ['pulmonary artery'] },
+          { text: 'Pulmonary vein', accept: ['pulmonary vein'] },
+          { text: 'Heart (4-chambered)', accept: ['heart', 'four-chambered heart', '4-chambered heart', 'heart 4-chambered'] },
+          { text: 'Aorta (systemic artery)', accept: ['aorta', 'systemic artery', 'aorta systemic artery'] },
+          { text: 'Body tissues (systemic capillaries)', accept: ['body', 'body tissues', 'body organs', 'systemic capillaries', 'body tissues systemic capillaries'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Lungs Box (Top) -->
+          <rect x="220" y="26" width="200" height="58" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="320" y="52" text-anchor="middle" font-size="13.5" font-weight="800" fill="#075985">Gas Exchange</text>
+          <text x="320" y="70" text-anchor="middle" font-size="11.5" fill="#0369a1">O₂ enters • CO₂ leaves</text>
+
+          <!-- Heart Box (Center) -->
+          <rect x="242" y="138" width="78" height="86" rx="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.5"/>
+          <rect x="320" y="138" width="78" height="86" rx="8" fill="#f87171" stroke="#b91c1c" stroke-width="2.5"/>
+          <line x1="242" y1="180" x2="398" y2="180" stroke="#ffffff" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="281" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">RA</text>
+          <text x="281" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">RV</text>
+          <text x="359" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">LA</text>
+          <text x="359" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">LV</text>
+
+          <!-- Body Tissues Box (Bottom) -->
+          <rect x="210" y="274" width="220" height="56" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="320" y="300" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">Respiring Cells</text>
+          <text x="320" y="317" text-anchor="middle" font-size="11.5" fill="#92400e">O₂ delivered • CO₂ picked up</text>
+
+          <!-- Pulmonary Artery (Blue: RV -> Lungs) -->
+          <path d="M242 204 H128 V55 H216" fill="none" stroke="#2563eb" stroke-width="6" marker-end="url(#arr)"/>
+          <!-- Pulmonary Vein (Red: Lungs -> LA) -->
+          <path d="M420 55 H512 V158 H402" fill="none" stroke="#dc2626" stroke-width="6" marker-end="url(#arr)"/>
+          <!-- Aorta (Red: LV -> Body) -->
+          <path d="M398 204 H512 V302 H434" fill="none" stroke="#dc2626" stroke-width="6" marker-end="url(#arr)"/>
+          <!-- Vena Cava (Blue: Body -> RA) -->
+          <path d="M210 302 H128 V158 H238" fill="none" stroke="#2563eb" stroke-width="6" marker-end="url(#arr)"/>
+
+          <text x="72" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Deoxygenated</text>
+          <text x="568" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">Oxygenated</text>
+
+          ${badge(458, 42, 1)}
+          ${leader(444, 42, 418, 42)}
+
+          ${badge(172, 92, 2)}
+          ${leader(158, 92, 128, 92)}
+
+          ${badge(468, 92, 3)}
+          ${leader(482, 92, 512, 92)}
+
+          ${badge(190, 182, 4)}
+          ${leader(204, 182, 240, 182)}
+
+          ${badge(468, 256, 5)}
+          ${leader(482, 256, 512, 256)}
+
+          ${badge(164, 326, 6)}
+          ${leader(178, 320, 212, 308)}
+        `
+      },
+
+      // 12. Ch 3: Human Lymphatic System (Real 2025 Exam Diagram!)
+      {
+        id: 'D12',
+        ch: 3,
+        title: 'Human Lymphatic System',
+        examTag: '2025 DME Exam Diagram',
+        caption: 'Major organs and vessels of the human lymphatic system',
+        captionKeys: ['lymphatic', 'lymphatic system', 'human lymphatic'],
+        hintEn: 'Featured in the 2025 Myanmar DME Biology exam! The lymphatic system returns tissue fluid via lymphatic vessels & the thoracic duct while lymph nodes, thymus, and spleen defend against pathogens.',
+        hintMm: '၂၀၂၅ ခုနှစ် စာမေးပွဲမေးခွန်းပုံ! Lymphatic system သည် တစ်ရှူးအရည်ပိုများကို သွေးကြောထဲပြန်ပို့ပြီး Lymph nodes, Thymus နှင့် Spleen တို့က ရောဂါပိုးများကို တိုက်ဖျက်ကာကွယ်ပေးသည်။',
+        labels: [
+          { text: 'Tonsils', accept: ['tonsils', 'tonsil'] },
+          { text: 'Thymus gland', accept: ['thymus', 'thymus gland'] },
+          { text: 'Thoracic duct', accept: ['thoracic duct'] },
+          { text: 'Spleen', accept: ['spleen'] },
+          { text: 'Lymph nodes', accept: ['lymph node', 'lymph nodes', 'cervical lymph nodes', 'axillary lymph nodes', 'inguinal lymph nodes'] },
+          { text: 'Lymphatic vessels', accept: ['lymphatic vessel', 'lymphatic vessels', 'lymph vessel', 'lymph vessels'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Clean human silhouette centered at x=320 -->
+          <circle cx="320" cy="58" r="28" fill="#e6f2ed" stroke="#648a7c" stroke-width="2.2"/>
+          <path d="M306 84 V98 L254 114 L232 204 L254 208 L272 138 L278 214 L268 332 H298 L314 238 H326 L342 332 H372 L362 214 L368 138 L386 208 L408 204 L386 114 L334 98 V84 Z" fill="#e6f2ed" stroke="#648a7c" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- Tonsils (in throat/head) -->
+          <circle cx="312" cy="70" r="4.5" fill="#dc2626"/>
+          <circle cx="328" cy="70" r="4.5" fill="#dc2626"/>
+
+          <!-- Thymus (upper chest) -->
+          <path d="M310 116 Q320 108 330 116 Q328 136 320 138 Q312 136 310 116 Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/>
+
+          <!-- Thoracic Duct (main vertical green vessel draining to left subclavian) -->
+          <path d="M324 198 V108 L342 104" fill="none" stroke="#15803d" stroke-width="4.5"/>
+
+          <!-- Spleen (left abdominal side = viewer's right) -->
+          <ellipse cx="348" cy="176" rx="13" ry="18" fill="#9f1239" stroke="#4c0519" stroke-width="1.8"/>
+
+          <!-- Lymphatic Vessels network -->
+          <path d="M276 122 L316 120 M364 122 L324 120 M284 222 L324 198 M356 222 L324 198 M284 222 L282 316 M356 222 L358 316 M276 122 L248 192 M364 122 L392 192" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+
+          <!-- Lymph Nodes clusters (cervical, axillary, inguinal) -->
+          <circle cx="305" cy="96" r="4.2" fill="#145b43"/><circle cx="335" cy="96" r="4.2" fill="#145b43"/>
+          <circle cx="274" cy="126" r="4.5" fill="#145b43"/><circle cx="282" cy="134" r="4" fill="#145b43"/>
+          <circle cx="366" cy="126" r="4.5" fill="#145b43"/><circle cx="358" cy="134" r="4" fill="#145b43"/>
+          <circle cx="290" cy="222" r="4.5" fill="#145b43"/><circle cx="298" cy="230" r="4" fill="#145b43"/>
+          <circle cx="350" cy="222" r="4.5" fill="#145b43"/><circle cx="342" cy="230" r="4" fill="#145b43"/>
+
+          ${badge(176, 68, 1)}
+          ${leader(190, 68, 306, 70)}
+
+          ${badge(176, 128, 2)}
+          ${leader(190, 128, 308, 126)}
+
+          ${badge(468, 102, 3)}
+          ${leader(454, 102, 338, 106)}
+
+          ${badge(468, 176, 4)}
+          ${leader(454, 176, 362, 176)}
+
+          ${badge(176, 224, 5)}
+          ${leader(190, 224, 286, 224)}
+
+          ${badge(468, 284, 6)}
+          ${leader(454, 284, 360, 284)}
+        `
+      },
+
+      // 13. Ch 4: Plant Disease Triangle
+      {
+        id: 'D13',
+        ch: 4,
+        title: 'Plant Disease Triangle',
+        examTag: 'Ch 4 Exam Classic',
+        caption: 'The plant disease triangle showing three interacting factors',
+        captionKeys: ['disease triangle', 'plant disease triangle', 'plant disease'],
+        hintEn: 'Plant disease only develops when ALL THREE sides are present simultaneously: a susceptible host plant, a virulent pathogen, and a favourable environment.',
+        hintMm: 'အပင်ရောဂါဖြစ်ပွားရန် (၁) ရောဂါခံနိုင်ရည်နည်းသော အပင် (Susceptible host)၊ (၂) ရောဂါပိုး (Pathogen) နှင့် (၃) သင့်လျော်သော ပတ်ဝန်းကျင်အခြေအနေ (Favourable environment) သုံးခုလုံး တပြိုင်တည်းရှိရမည်။',
+        labels: [
+          { text: 'Susceptible host', accept: ['host', 'susceptible host', 'host plant'] },
+          { text: 'Virulent pathogen', accept: ['pathogen', 'virulent pathogen', 'disease agent'] },
+          { text: 'Favourable environment', accept: ['environment', 'favourable environment', 'favorable environment', 'suitable environment'] },
+          { text: 'Plant disease', accept: ['disease', 'plant disease', 'infection'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Main Triangle -->
+          <polygon points="320,66 138,296 502,296" fill="#dcfce7" stroke="#145b43" stroke-width="5" stroke-linejoin="round"/>
+          <!-- Inner disease circle -->
+          <circle cx="320" cy="212" r="52" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+          <text x="320" y="206" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">Interaction</text>
+          <text x="320" y="223" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Zone</text>
+
+          <!-- Top Vertex Icon: Host Leaf -->
+          <circle cx="320" cy="66" r="34" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+          <path d="M304 82 Q314 44 338 50 Q332 76 304 82 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/>
+          <line x1="304" y1="82" x2="332" y2="55" stroke="#14532d" stroke-width="1.3"/>
+
+          <!-- Bottom-Left Vertex Icon: Pathogen -->
+          <circle cx="138" cy="296" r="34" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+          <circle cx="138" cy="296" r="14" fill="#f87171" stroke="#991b1b" stroke-width="2"/>
+          <line x1="138" y1="274" x2="138" y2="282" stroke="#991b1b" stroke-width="2.5"/>
+          <line x1="138" y1="310" x2="138" y2="318" stroke="#991b1b" stroke-width="2.5"/>
+          <line x1="116" y1="296" x2="124" y2="296" stroke="#991b1b" stroke-width="2.5"/>
+          <line x1="152" y1="296" x2="160" y2="296" stroke="#991b1b" stroke-width="2.5"/>
+
+          <!-- Bottom-Right Vertex Icon: Environment (Sun & Rain) -->
+          <circle cx="502" cy="296" r="34" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="494" cy="288" r="9" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+          <path d="M496 304 H518 C524 304, 524 294, 516 294 C514 286, 502 288, 500 296 C494 296, 492 304, 496 304 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>
+          <line x1="502" y1="308" x2="499" y2="315" stroke="#0284c7" stroke-width="2"/>
+          <line x1="512" y1="308" x2="509" y2="315" stroke="#0284c7" stroke-width="2"/>
+
+          ${badge(410, 66, 1)}
+          ${leader(396, 66, 356, 66)}
+
+          ${badge(66, 296, 2)}
+          ${leader(80, 296, 102, 296)}
+
+          ${badge(576, 296, 3)}
+          ${leader(562, 296, 538, 296)}
+
+          ${badge(320, 152, 4)}
+          ${leader(320, 166, 320, 186)}
+        `
+      },
+
+      // 14. Ch 4: Formation of Atheroma & Atherosclerosis
+      {
+        id: 'D14',
+        ch: 4,
+        title: 'Formation of Atheroma & Atherosclerosis in Coronary Artery',
+        examTag: 'Ch 4 Cardiovascular',
+        caption: 'Formation of atheroma and thrombus causing atherosclerosis in a coronary artery',
+        captionKeys: ['atheroma', 'atherosclerosis', 'coronary artery', 'thrombus'],
+        hintEn: 'Damage to the artery endothelium allows cholesterol/fatty deposits (atheroma) to build up, narrowing the lumen. If the plaque ruptures, a blood clot (thrombus) blocks blood flow.',
+        hintMm: 'သွေးလွှတ်ကြောအတွင်းလွှာ (Endothelium) ပျက်စီးရာမှ အဆီချပ် (Atheroma) စုပုံလာပြီး သွေးကြောပေါက် (Lumen) ကျဉ်းသွားကာ သွေးခဲ (Thrombus) ပိတ်ဆို့နိုင်သည်။',
+        labels: [
+          { text: 'Artery muscular wall', accept: ['artery wall', 'muscular wall', 'smooth muscle', 'artery muscular wall'] },
+          { text: 'Endothelium', accept: ['endothelium', 'endothelial lining', 'endothelial layer'] },
+          { text: 'Fatty plaque (atheroma)', accept: ['atheroma', 'plaque', 'fatty plaque', 'cholesterol plaque', 'fatty plaque atheroma'] },
+          { text: 'Narrowed lumen', accept: ['narrowed lumen', 'lumen', 'constricted lumen'] },
+          { text: 'Red blood cells', accept: ['red blood cell', 'red blood cells', 'rbc', 'rbcs', 'erythrocytes'] },
+          { text: 'Blood clot (thrombus)', accept: ['thrombus', 'blood clot', 'clot', 'blood clot thrombus'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <text x="150" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#145b43">Normal Blood Flow</text>
+          <text x="456" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">Plaque &amp; Clot Obstruction</text>
+
+          <!-- Outer Artery Wall (Top & Bottom) -->
+          <rect x="40" y="92" width="560" height="26" rx="6" fill="#fda4af" stroke="#9f1239" stroke-width="2.5"/>
+          <rect x="40" y="236" width="560" height="26" rx="6" fill="#fda4af" stroke="#9f1239" stroke-width="2.5"/>
+
+          <!-- Endothelium lining -->
+          <rect x="40" y="118" width="560" height="10" fill="#fecdd3" stroke="#be123c" stroke-width="1.5"/>
+          <rect x="40" y="226" width="560" height="10" fill="#fecdd3" stroke="#be123c" stroke-width="1.5"/>
+
+          <!-- Lumen background -->
+          <rect x="40" y="128" width="560" height="98" fill="#fff1f2"/>
+
+          <!-- Atheroma / Fatty Plaque bulges narrowing the lumen -->
+          <path d="M264 226 C296 164, 434 156, 488 226 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>
+          <path d="M300 128 C332 162, 412 164, 456 128 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>
+          <!-- Lipid droplets inside atheroma -->
+          <circle cx="348" cy="204" r="6" fill="#f59e0b"/>
+          <circle cx="378" cy="196" r="7" fill="#f59e0b"/>
+          <circle cx="408" cy="206" r="6" fill="#f59e0b"/>
+
+          <!-- Blood Clot (Thrombus) + fibrin mesh blocking narrowed gap -->
+          <ellipse cx="446" cy="168" rx="34" ry="20" fill="#991b1b" stroke="#450a0a" stroke-width="2"/>
+          <path d="M418 164 L472 172 M424 176 L468 158 M434 154 L456 182" stroke="#fca5a5" stroke-width="1.8"/>
+
+          <!-- Red Blood Cells flowing from left -->
+          <ellipse cx="94" cy="156" rx="14" ry="9" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+          <ellipse cx="144" cy="194" rx="14" ry="9" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+          <ellipse cx="204" cy="164" rx="14" ry="9" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+          <ellipse cx="268" cy="176" rx="13" ry="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+          <line x1="68" y1="176" x2="124" y2="176" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arr)"/>
+
+          ${badge(124, 62, 1)}
+          ${leader(124, 76, 124, 102)}
+
+          ${badge(224, 62, 2)}
+          ${leader(224, 76, 224, 122)}
+
+          ${badge(376, 304, 3)}
+          ${leader(376, 290, 376, 208)}
+
+          ${badge(350, 62, 4)}
+          ${leader(350, 76, 350, 166)}
+
+          ${badge(144, 304, 5)}
+          ${leader(144, 290, 144, 204)}
+
+          ${badge(540, 168, 6)}
+          ${leader(526, 168, 480, 168)}
+        `
+      },
+
+      // 15. Ch 4: Malaria Transmission Cycle
+      {
+        id: 'D15',
+        ch: 4,
+        title: 'Malaria Transmission Cycle',
+        examTag: 'Ch 4 Infectious Disease',
+        caption: 'Transmission cycle of malaria caused by Plasmodium via female Anopheles mosquito',
+        captionKeys: ['malaria', 'plasmodium', 'anopheles', 'transmission'],
+        hintEn: 'An infected female Anopheles mosquito injects Plasmodium sporozoites into human blood → multiplies in liver cells → infects & ruptures red blood cells (fever) → another mosquito ingests gametocytes.',
+        hintMm: 'ရောဂါပိုးသယ်ဆောင်သော Anopheles ခြင်မကိုက်ခြင်းဖြင့် Plasmodium ပိုးသည် လူ၏အသည်းဆဲလ်များနှင့် သွေးနီဥများတွင် ပွားများပြီး အခြားခြင်တစ်ကောင်မှ သွေးစုပ်ယူကာ ဆက်လက်ကူးစက်သည်။',
+        labels: [
+          { text: 'Infected female Anopheles mosquito', accept: ['anopheles', 'anopheles mosquito', 'female anopheles', 'female anopheles mosquito', 'infected female anopheles mosquito', 'mosquito'] },
+          { text: 'Plasmodium sporozoites injected', accept: ['plasmodium', 'sporozoites', 'plasmodium sporozoites', 'plasmodium sporozoites injected'] },
+          { text: 'Human liver cells', accept: ['liver', 'liver cells', 'human liver', 'human liver cells'] },
+          { text: 'Red blood cells (rupture & fever)', accept: ['red blood cells', 'rbc', 'rbcs', 'erythrocytes', 'red blood cells rupture and fever'] },
+          { text: 'Mosquito ingests gametocytes', accept: ['gametocytes', 'mosquito ingests gametocytes', 'uninfected mosquito', 'second mosquito', 'transmission to mosquito'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Cycle path -->
+          <ellipse cx="320" cy="182" rx="224" ry="112" fill="none" stroke="#8fc1af" stroke-width="2.5" stroke-dasharray="6,4"/>
+
+          <!-- Stage 1 (Top Left): Infected Mosquito -->
+          <rect x="56" y="42" width="166" height="74" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <ellipse cx="122" cy="78" rx="22" ry="7" fill="#451a03"/>
+          <path d="M116 74 L96 54 M124 74 L144 54" stroke="#92400e" stroke-width="2"/>
+          <line x1="144" y1="78" x2="176" y2="86" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="139" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">Vector Bite</text>
+
+          <!-- Stage 2 (Top Right): Sporozoites enter blood -->
+          <rect x="392" y="42" width="180" height="74" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <path d="M430 72 Q445 64 460 72 M450 86 Q465 78 480 86 M484 72 Q499 64 514 72" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+          <text x="482" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#075985">Parasite enters blood</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="224" y1="78" x2="386" y2="78" stroke="#145b43" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 3 (Bottom Right): Liver cells -->
+          <rect x="418" y="218" width="166" height="84" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+          <path d="M454 268 C450 238, 496 232, 536 244 C544 262, 512 278, 454 268 Z" fill="#b91c1c" opacity="0.82"/>
+          <text x="501" y="293" text-anchor="middle" font-size="11" font-weight="800" fill="#7f1d1d">Asexual multiplication</text>
+
+          <!-- Arrow 2->3 -->
+          <path d="M510 118 Q542 164 522 212" fill="none" stroke="#145b43" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 4 (Bottom Center-Left): Red blood cells -->
+          <rect x="196" y="226" width="176" height="82" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+          <circle cx="242" cy="260" r="16" fill="#e11d48"/>
+          <circle cx="242" cy="260" r="5" fill="#fef08a"/>
+          <circle cx="288" cy="260" r="16" fill="#e11d48" stroke-dasharray="5,3" stroke="#881337" stroke-width="2"/>
+          <circle cx="328" cy="260" r="12" fill="#e11d48"/>
+          <text x="284" y="298" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Cells burst → Chills &amp; Fever</text>
+
+          <!-- Arrow 3->4 -->
+          <line x1="416" y1="266" x2="378" y2="266" stroke="#145b43" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 5 (Middle Left): Uptake by another mosquito -->
+          <rect x="28" y="156" width="144" height="72" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+          <text x="100" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d">Blood Meal</text>
+          <text x="100" y="204" text-anchor="middle" font-size="10.8" fill="#166534">Cycle continues</text>
+
+          <!-- Arrow 4->5 and 5->1 -->
+          <path d="M194 256 Q142 252 126 232" fill="none" stroke="#145b43" stroke-width="3" marker-end="url(#arr)"/>
+          <line x1="100" y1="154" x2="100" y2="120" stroke="#145b43" stroke-width="3" marker-end="url(#arr)"/>
+
+          ${badge(56, 42, 1)}
+          ${badge(572, 42, 2)}
+          ${badge(584, 218, 3)}
+          ${badge(284, 224, 4)}
+          ${badge(28, 156, 5)}
+        `
+      },
+
+      // 16. Ch 5: Structure of a Motor Neuron
+      {
+        id: 'D16',
+        ch: 5,
+        title: 'Structure of a Motor Neuron',
+        examTag: 'Ch 5 Exam Classic',
+        caption: 'Structure of a multipolar motor neuron',
+        captionKeys: ['motor neuron', 'neuron', 'nerve cell'],
+        hintEn: 'Dendrites receive impulses into the cell body; the long axon carries impulses away, insulated by myelin sheaths with Nodes of Ranvier for rapid saltatory conduction.',
+        hintMm: 'Dendrites များက အာရုံကြောလှိုင်းကို လက်ခံပြီး Axon မှတဆင့် Axon terminals သို့ ပို့ဆောင်သည်။ Myelin sheath နှင့် Nodes of Ranvier တို့က လှိုင်းသွားနှုန်းကို ပိုမြန်စေသည်။',
+        labels: [
+          { text: 'Dendrites', accept: ['dendrite', 'dendrites'] },
+          { text: 'Cell body (nucleus)', accept: ['cell body', 'soma', 'nucleus', 'cell body nucleus'] },
+          { text: 'Axon', accept: ['axon', 'nerve fibre', 'nerve fiber'] },
+          { text: 'Myelin sheath', accept: ['myelin sheath', 'myelin', 'schwann cell'] },
+          { text: 'Node of Ranvier', accept: ['node of ranvier', 'nodes of ranvier', 'ranvier node'] },
+          { text: 'Axon terminals', accept: ['axon terminal', 'axon terminals', 'synaptic knobs', 'synaptic terminals', 'motor end plate'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Dendrites branching from cell body -->
+          <g stroke="#145b43" stroke-width="4" fill="none" stroke-linecap="round">
+            <path d="M110 176 L56 108 M56 108 L36 88 M56 108 L68 78"/>
+            <path d="M104 176 L44 156 M44 156 L26 144 M44 156 L30 176"/>
+            <path d="M108 184 L48 228 M48 228 L30 220 M48 228 L52 256"/>
+            <path d="M134 148 L112 92 M134 212 L114 268"/>
+          </g>
+
+          <!-- Cell Body (Soma) -->
+          <path d="M104 152 C118 128, 164 130, 178 158 C190 176, 188 190, 176 206 C158 232, 114 230, 102 204 C92 186, 94 166, 104 152 Z" fill="#bbf7d0" stroke="#145b43" stroke-width="3"/>
+          <!-- Nucleus -->
+          <circle cx="138" cy="180" r="19" fill="#176b59" stroke="#0e4432" stroke-width="2"/>
+          <circle cx="143" cy="176" r="6" fill="#a7f3d0"/>
+
+          <!-- Long Axon -->
+          <line x1="184" y1="180" x2="520" y2="180" stroke="#0f766e" stroke-width="9"/>
+
+          <!-- Myelin Sheath segments (Schwann cells) -->
+          <rect x="206" y="158" width="66" height="44" rx="18" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+          <rect x="288" y="158" width="66" height="44" rx="18" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+          <rect x="370" y="158" width="66" height="44" rx="18" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+          <rect x="452" y="158" width="52" height="44" rx="18" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+
+          <!-- Axon Terminals -->
+          <g stroke="#145b43" stroke-width="4" fill="none" stroke-linecap="round">
+            <path d="M520 180 L566 124 M520 180 L584 156 M520 180 L588 188 M520 180 L578 222 M520 180 L558 248"/>
+          </g>
+          <circle cx="568" cy="122" r="6" fill="#0f766e"/>
+          <circle cx="586" cy="156" r="6" fill="#0f766e"/>
+          <circle cx="590" cy="188" r="6" fill="#0f766e"/>
+          <circle cx="580" cy="222" r="6" fill="#0f766e"/>
+          <circle cx="560" cy="250" r="6" fill="#0f766e"/>
+
+          <!-- Impulse direction indicator -->
+          <line x1="220" y1="306" x2="464" y2="306" stroke="#176b59" stroke-width="2.5" marker-end="url(#arr)"/>
+          <text x="342" y="328" text-anchor="middle" font-size="12" font-weight="700" fill="#145b43">Direction of Nerve Impulse →</text>
+
+          ${badge(66, 54, 1)}
+          ${leader(66, 68, 60, 102)}
+
+          ${badge(148, 282, 2)}
+          ${leader(148, 268, 144, 218)}
+
+          ${badge(240, 266, 3)}
+          ${leader(240, 252, 200, 184)}
+
+          ${badge(321, 96, 4)}
+          ${leader(321, 110, 321, 158)}
+
+          ${badge(362, 266, 5)}
+          ${leader(362, 252, 362, 186)}
+
+          ${badge(546, 76, 6)}
+          ${leader(552, 90, 566, 118)}
+        `
+      },
+
+      // 17. Ch 5: Reflex Arc & Chemical Synapse
+      {
+        id: 'D17',
+        ch: 5,
+        title: 'Reflex Arc & Chemical Synapse',
+        examTag: 'Ch 5 High-Yield',
+        caption: 'Spinal reflex arc pathway and chemical synapse',
+        captionKeys: ['reflex arc', 'reflex', 'synapse', 'spinal cord'],
+        hintEn: 'A reflex arc bypasses conscious brain processing for rapid protection: Receptor → Sensory neuron → Relay neuron (in spinal cord grey matter) → Motor neuron → Effector.',
+        hintMm: 'Reflex arc သည် ဦးနှောက်၏သိစိတ်မပါဘဲ လျင်မြန်စွာကာကွယ်တုံ့ပြန်သည့်လမ်းကြောင်းဖြစ်သည် — Receptor → Sensory neuron → Relay neuron (Spinal cord) → Motor neuron → Effector။',
+        labels: [
+          { text: 'Receptor (pain/heat in skin)', accept: ['receptor', 'skin receptor', 'pain receptor', 'receptor pain heat in skin', 'receptor skin'] },
+          { text: 'Sensory neuron', accept: ['sensory neuron', 'sensory neurone', 'afferent neuron'] },
+          { text: 'Relay neuron (in spinal cord)', accept: ['relay neuron', 'interneuron', 'relay neurone', 'relay neuron in spinal cord', 'spinal cord'] },
+          { text: 'Motor neuron', accept: ['motor neuron', 'motor neurone', 'efferent neuron'] },
+          { text: 'Effector (muscle)', accept: ['effector', 'muscle', 'effector muscle', 'skeletal muscle'] },
+          { text: 'Chemical synapse', accept: ['synapse', 'chemical synapse', 'synaptic cleft'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Spinal Cord Cross Section (center-right) -->
+          <ellipse cx="436" cy="148" rx="98" ry="82" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+          <!-- H-shaped Grey Matter -->
+          <path d="M394 102 C410 100, 420 124, 436 124 C452 124, 462 100, 478 102 C486 116, 468 136, 468 148 C468 160, 486 182, 476 196 C460 198, 452 170, 436 170 C420 170, 412 198, 396 196 C386 182, 404 160, 404 148 C404 136, 386 116, 394 102 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <text x="436" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Spinal Cord</text>
+
+          <!-- Receptor (Skin + Hot pin on top left) -->
+          <rect x="44" y="54" width="94" height="58" rx="12" fill="#fed7aa" stroke="#c2410c" stroke-width="2.2"/>
+          <text x="91" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">Skin /</text>
+          <text x="91" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">Stimulus</text>
+
+          <!-- Effector (Muscle on bottom left) -->
+          <ellipse cx="98" cy="242" rx="54" ry="28" fill="#fda4af" stroke="#be123c" stroke-width="2.2"/>
+          <text x="98" y="246" text-anchor="middle" font-size="12" font-weight="800" fill="#881337">Muscle</text>
+
+          <!-- Sensory Neuron (blue, dorsal root with ganglion) -->
+          <path d="M138 84 H260 C310 84, 344 108, 402 124" fill="none" stroke="#2563eb" stroke-width="4.5" marker-end="url(#arr)"/>
+          <circle cx="284" cy="90" r="11" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+
+          <!-- Relay Neuron (green, inside grey matter) -->
+          <path d="M408 128 L412 170" fill="none" stroke="#16a34a" stroke-width="4.5" marker-end="url(#arr)"/>
+
+          <!-- Motor Neuron (red, ventral root to muscle) -->
+          <path d="M404 176 C336 184, 286 242, 156 242" fill="none" stroke="#dc2626" stroke-width="4.5" marker-end="url(#arr)"/>
+
+          <!-- Zoomed Synapse Inset (bottom right) -->
+          <rect x="378" y="248" width="234" height="86" rx="12" fill="#ffffff" stroke="#145b43" stroke-width="2"/>
+          <text x="495" y="266" text-anchor="middle" font-size="11.5" font-weight="800" fill="#145b43">Magnified Junction</text>
+          <path d="M402 296 H468 C482 296, 482 318, 468 318 H402" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+          <circle cx="456" cy="306" r="4" fill="#15803d"/>
+          <circle cx="468" cy="303" r="3" fill="#dc2626"/>
+          <circle cx="486" cy="302" r="3" fill="#dc2626"/>
+          <circle cx="490" cy="312" r="3" fill="#dc2626"/>
+          <path d="M584 296 H512 C500 296, 500 318, 512 318 H584" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="495" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Neurotransmitter diffuses across cleft</text>
+          <line x1="414" y1="178" x2="462" y2="248" stroke="#145b43" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+          ${badge(91, 34, 1)}
+          ${badge(256, 52, 2)}
+          ${leader(256, 66, 256, 84)}
+
+          ${badge(568, 148, 3)}
+          ${leader(554, 148, 418, 148)}
+
+          ${badge(262, 286, 4)}
+          ${leader(262, 272, 262, 224)}
+
+          ${badge(98, 304, 5)}
+          ${leader(98, 290, 98, 272)}
+
+          ${badge(582, 248, 6)}
+        `
+      },
+
+      // 18. Ch 5: Organization of the Human Nervous System (Real 2025 Exam Diagram!)
+      {
+        id: 'D18',
+        ch: 5,
+        title: 'Organization of the Human Nervous System',
+        examTag: '2025 DME Exam Diagram',
+        caption: 'Organization of the human nervous system',
+        captionKeys: ['nervous system', 'organization', 'human nervous system', 'cns', 'pns'],
+        hintEn: 'Featured in the 2025 Myanmar Grade 12 Biology exam! Nervous System divides into CNS (Brain & Spinal cord) and PNS (Somatic = voluntary; Autonomic = involuntary → Sympathetic & Parasympathetic).',
+        hintMm: '၂၀၂၅ ခုနှစ် စာမေးပွဲမေးခွန်းပုံ! လူ့အာရုံကြောစနစ်ကို CNS (ဦးနှောက်နှင့် ကျောရိုးအာရုံကြောမကြီး) နှင့် PNS (Somatic နှင့် Autonomic → Sympathetic & Parasympathetic) ဟု ခွဲခြားထားသည်။',
+        labels: [
+          { text: 'Central Nervous System (CNS)', accept: ['cns', 'central nervous system', 'central nervous system cns'] },
+          { text: 'Brain and spinal cord', accept: ['brain and spinal cord', 'brain spinal cord', 'brain & spinal cord'] },
+          { text: 'Peripheral Nervous System (PNS)', accept: ['pns', 'peripheral nervous system', 'peripheral nervous system pns'] },
+          { text: 'Somatic nervous system', accept: ['somatic', 'somatic nervous system', 'somatic division', 'voluntary nervous system'] },
+          { text: 'Sympathetic division', accept: ['sympathetic', 'sympathetic division', 'sympathetic nervous system'] },
+          { text: 'Parasympathetic division', accept: ['parasympathetic', 'parasympathetic division', 'parasympathetic nervous system'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Root Node -->
+          <rect x="196" y="24" width="248" height="44" rx="10" fill="#145b43"/>
+          <text x="320" y="51" text-anchor="middle" font-size="14.5" font-weight="800" fill="#ffffff">HUMAN NERVOUS SYSTEM</text>
+
+          <!-- Branches to CNS and PNS -->
+          <path d="M320 68 V88 H148 V112 M320 88 H466 V112" fill="none" stroke="#145b43" stroke-width="2.8"/>
+
+          <!-- Box 1: CNS -->
+          <rect x="52" y="112" width="192" height="52" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+          <text x="148" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Main Processing Centre</text>
+
+          <!-- Line 1 -> 2 -->
+          <line x1="148" y1="164" x2="148" y2="210" stroke="#145b43" stroke-width="2.6" marker-end="url(#arr)"/>
+          <!-- Box 2: Brain & Spinal cord -->
+          <rect x="44" y="212" width="208" height="62" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+          <text x="148" y="239" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">Command organs inside</text>
+          <text x="148" y="257" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">skull &amp; vertebral column</text>
+
+          <!-- Box 3: PNS -->
+          <rect x="358" y="112" width="216" height="52" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+          <text x="466" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Cranial &amp; Spinal Nerves</text>
+
+          <!-- PNS splits to Somatic & Autonomic -->
+          <path d="M466 164 V184 H354 V206 M466 184 H532 V206" fill="none" stroke="#145b43" stroke-width="2.6"/>
+
+          <!-- Box 4: Somatic -->
+          <rect x="282" y="206" width="144" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+          <text x="354" y="229" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">Voluntary</text>
+          <text x="354" y="246" text-anchor="middle" font-size="11" fill="#92400e">(Skeletal muscles)</text>
+
+          <!-- Autonomic Box -->
+          <rect x="448" y="206" width="164" height="44" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2.2"/>
+          <text x="530" y="226" text-anchor="middle" font-size="12" font-weight="800" fill="#831843">Autonomic (Involuntary)</text>
+          <text x="530" y="241" text-anchor="middle" font-size="10.5" fill="#9d174d">Smooth/cardiac &amp; glands</text>
+
+          <!-- Autonomic splits to 5 & 6 -->
+          <path d="M530 250 V266 H452 V282 M530 266 H564 V282" fill="none" stroke="#be185d" stroke-width="2.4"/>
+
+          <!-- Box 5: Sympathetic -->
+          <rect x="374" y="282" width="124" height="52" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="436" y="305" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">“Fight or Flight”</text>
+          <text x="436" y="322" text-anchor="middle" font-size="10.5" fill="#991b1b">↑ Heart rate</text>
+
+          <!-- Box 6: Parasympathetic -->
+          <rect x="506" y="282" width="112" height="52" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="562" y="305" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">“Rest &amp; Digest”</text>
+          <text x="562" y="322" text-anchor="middle" font-size="10.5" fill="#1e3a8a">↓ Heart rate</text>
+
+          ${badge(52, 112, 1)}
+          ${badge(44, 212, 2)}
+          ${badge(574, 112, 3)}
+          ${badge(282, 206, 4)}
+          ${badge(374, 282, 5)}
+          ${badge(614, 282, 6)}
+        `
+      },
+
+      // 19. Ch 5: Structure of the Human Eye
+      {
+        id: 'D19',
+        ch: 5,
+        title: 'Structure of the Human Eye',
+        examTag: 'Ch 5 Sense Organs',
+        caption: 'Vertical sagittal section of the human eye',
+        captionKeys: ['human eye', 'eye', 'structure of the eye'],
+        hintEn: 'Light passes through the cornea and pupil, is focused by the lens onto the retina (sharpest vision at the fovea packed with cones), and signals travel to the brain via the optic nerve.',
+        hintMm: 'အလင်းသည် Cornea နှင့် Pupil မှဖြတ်၍ Lens ဖြင့် Retina (အထူးသဖြင့် Fovea) ပေါ်သို့ စုဆုံကျရောက်ကာ Optic nerve မှတဆင့် ဦးနှောက်သို့ ပို့ဆောင်သည်။',
+        labels: [
+          { text: 'Cornea', accept: ['cornea'] },
+          { text: 'Iris', accept: ['iris'] },
+          { text: 'Pupil', accept: ['pupil'] },
+          { text: 'Lens', accept: ['lens', 'crystalline lens'] },
+          { text: 'Retina', accept: ['retina'] },
+          { text: 'Fovea (yellow spot)', accept: ['fovea', 'yellow spot', 'fovea centralis', 'fovea yellow spot'] },
+          { text: 'Optic nerve', accept: ['optic nerve'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Main Eyeball (Sclera outer, Choroid mid, Retina inner) -->
+          <circle cx="332" cy="178" r="120" fill="#ffffff" stroke="#475569" stroke-width="7"/>
+          <circle cx="332" cy="178" r="112" fill="none" stroke="#7f1d1d" stroke-width="5"/>
+          <!-- Inner Retina layer (yellow-orange) -->
+          <path d="M242 114 A106 106 0 1 1 242 242" fill="#fefce8" stroke="#eab308" stroke-width="5"/>
+
+          <!-- Cornea bulge on left -->
+          <path d="M224 114 C180 132, 180 224, 224 242" fill="#e0f2fe" stroke="#0284c7" stroke-width="4.5"/>
+
+          <!-- Iris (top & bottom flaps leaving Pupil gap) -->
+          <path d="M226 118 L226 156" stroke="#15803d" stroke-width="10" stroke-linecap="round"/>
+          <path d="M226 200 L226 238" stroke="#15803d" stroke-width="10" stroke-linecap="round"/>
+          <!-- Pupil opening indicator -->
+          <line x1="226" y1="162" x2="226" y2="194" stroke="#0f172a" stroke-width="3" stroke-dasharray="3,2"/>
+
+          <!-- Biconvex Lens & Suspensory ligaments -->
+          <ellipse cx="262" cy="178" rx="18" ry="42" fill="#bae6fd" stroke="#0369a1" stroke-width="2.5"/>
+          <line x1="262" y1="112" x2="262" y2="136" stroke="#64748b" stroke-width="2"/>
+          <line x1="262" y1="220" x2="262" y2="244" stroke="#64748b" stroke-width="2"/>
+
+          <!-- Light rays focusing on Fovea -->
+          <path d="M132 164 H256 L434 178 M132 192 H256 L434 178" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>
+          <!-- Fovea pit -->
+          <circle cx="436" cy="178" r="7" fill="#dc2626"/>
+
+          <!-- Optic Nerve exiting at blind spot (lower right) -->
+          <path d="M428 214 L528 242 L520 272 L418 240 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+
+          ${badge(146, 118, 1)}
+          ${leader(160, 122, 198, 142)}
+
+          ${badge(174, 62, 2)}
+          ${leader(184, 74, 224, 134)}
+
+          ${badge(132, 228, 3)}
+          ${leader(146, 222, 222, 182)}
+
+          ${badge(262, 36, 4)}
+          ${leader(262, 50, 262, 146)}
+
+          ${badge(448, 62, 5)}
+          ${leader(438, 74, 398, 102)}
+
+          ${badge(520, 178, 6)}
+          ${leader(506, 178, 444, 178)}
+
+          ${badge(554, 268, 7)}
+          ${leader(540, 266, 514, 258)}
+        `
+      },
+
+      // 20. Ch 6: Levels of Biodiversity & Conservation Strategies
+      {
+        id: 'D20',
+        ch: 6,
+        title: 'Levels of Biodiversity & Conservation Strategies',
+        examTag: 'Ch 6 Exam Classic',
+        caption: 'Three levels of biodiversity and in-situ versus ex-situ conservation strategies',
+        captionKeys: ['biodiversity', 'conservation', 'in-situ', 'ex-situ', 'levels'],
+        hintEn: 'Biodiversity spans Genetic, Species, and Ecosystem diversity. In-situ protects species inside natural habitats (National Parks, Wildlife Sanctuaries); Ex-situ protects outside natural habitats (Seed banks, Botanical gardens, Zoos).',
+        hintMm: 'ဇီဝမျိုးစုံမျိုးကွဲ အဆင့် (၃) ဆင့်မှာ Genetic, Species နှင့် Ecosystem diversity တို့ဖြစ်သည်။ In-situ သည် သဘာဝနေရင်းဒေသတွင် ထိန်းသိမ်းခြင်းဖြစ်ပြီး Ex-situ သည် ပြင်ပနေရာ (မျိုးစေ့ဘဏ်၊ တိရစ္ဆာန်ဥယျာဉ်) တွင် ထိန်းသိမ်းခြင်းဖြစ်သည်။',
+        labels: [
+          { text: 'Genetic diversity', accept: ['genetic diversity', 'genetic'] },
+          { text: 'Species diversity', accept: ['species diversity', 'species'] },
+          { text: 'Ecosystem diversity', accept: ['ecosystem diversity', 'ecosystem', 'ecological diversity'] },
+          { text: 'In-situ conservation', accept: ['in-situ', 'in situ', 'in-situ conservation', 'in situ conservation'] },
+          { text: 'Ex-situ conservation', accept: ['ex-situ', 'ex situ', 'ex-situ conservation', 'ex situ conservation'] }
+        ],
+        svg: `
+          <rect x="12" y="12" width="616" height="336" rx="14" fill="#f7fbf9" stroke="#d8eae2"/>
+          <!-- Left Panel: 3 Concentric Levels of Biodiversity -->
+          <rect x="24" y="26" width="294" height="308" rx="12" fill="#ffffff" stroke="#c7dfd5" stroke-width="1.6"/>
+          <text x="171" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#145b43">3 Levels of Biodiversity</text>
+
+          <circle cx="171" cy="196" r="118" fill="#d1fae5" stroke="#047857" stroke-width="2.5"/>
+          <circle cx="171" cy="196" r="78" fill="#a7f3d0" stroke="#059669" stroke-width="2.5"/>
+          <circle cx="171" cy="196" r="38" fill="#34d399" stroke="#065f46" stroke-width="2.5"/>
+
+          <text x="171" y="200" text-anchor="middle" font-size="11.5" font-weight="800" fill="#064e3b">Genes / DNA</text>
+          <text x="171" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Variety of Species</text>
+          <text x="171" y="98" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Forests, Coral, Wetlands</text>
+
+          <!-- Right Panel: In-situ vs Ex-situ Conservation -->
+          <rect x="334" y="26" width="282" height="308" rx="12" fill="#ffffff" stroke="#c7dfd5" stroke-width="1.6"/>
+          <text x="475" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#145b43">Conservation Strategies</text>
+
+          <!-- Top Box: In-situ -->
+          <rect x="354" y="72" width="242" height="114" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+          <text x="475" y="98" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">Inside Natural Habitat</text>
+          <text x="475" y="122" text-anchor="middle" font-size="11.5" fill="#166534">• National Parks (e.g. Natma Taung)</text>
+          <text x="475" y="142" text-anchor="middle" font-size="11.5" fill="#166534">• Wildlife Sanctuaries (Shwesettaw)</text>
+          <text x="475" y="162" text-anchor="middle" font-size="11.5" fill="#166534">• Nature Reserves &amp; Community Forests</text>
+
+          <!-- Bottom Box: Ex-situ -->
+          <rect x="354" y="202" width="242" height="114" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+          <text x="475" y="228" text-anchor="middle" font-size="13" font-weight="800" fill="#075985">Outside Natural Habitat</text>
+          <text x="475" y="252" text-anchor="middle" font-size="11.5" fill="#0369a1">• Seed Banks &amp; Gene Banks</text>
+          <text x="475" y="272" text-anchor="middle" font-size="11.5" fill="#0369a1">• Botanical Gardens</text>
+          <text x="475" y="292" text-anchor="middle" font-size="11.5" fill="#0369a1">• Zoological Gardens &amp; Captive Breeding</text>
+
+          ${badge(171, 224, 1)}
+          ${badge(171, 260, 2)}
+          ${badge(171, 298, 3)}
+          ${badge(354, 72, 4)}
+          ${badge(354, 202, 5)}
+        `
+      }
+    ];
+
+    // ==================== STORAGE & GRADING ====================
+    const STORAGE_KEY = 'bio-diagrams-v2';
+    let saved = {}; // { [id]: { mastered: bool, bestScore: number, total: number } }
+    let currentMode = 'guided'; // 'guided' | 'exam'
+    let currentCh = 'ALL';
+    let showAllHints = false;
+
+    function loadProgress() {
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+      } catch (e) { saved = {}; }
+    }
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function norm(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[’'`]/g, "'")
+        .replace(/[–—-]/g, ' ')
+        .replace(/[().,:;!?/]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function gradeLabel(userVal, labelObj) {
+      const nv = norm(userVal);
+      if (!nv) return false;
+      const targets = [labelObj.text, ...(labelObj.accept || [])].map(norm);
+      return targets.some(t => nv === t || nv.replace(/\s+/g, '') === t.replace(/\s+/g, ''));
+    }
+
+    function gradeCaption(userVal, diag) {
+      const nv = norm(userVal);
+      if (!nv) return false;
+      if (nv === norm(diag.caption)) return true;
+      // Flexible exam-mode grading: match at least 2 key concepts (or 1 if very specific 2-word key matches)
+      const hits = diag.captionKeys.filter(k => nv.includes(norm(k)));
+      return hits.length >= Math.min(2, diag.captionKeys.length) || hits.some(k => k.split(' ').length >= 2);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function updateStats() {
+      const masteredCount = DIAGRAMS.filter(d => saved[d.id] && saved[d.id].mastered).length;
+      const totalLabelsCorrect = Object.values(saved).reduce((acc, v) => acc + (v.bestScore || 0), 0);
+      const pct = Math.round((masteredCount / DIAGRAMS.length) * 100);
+      document.getElementById('hdrMastered').textContent = `Mastered: ${masteredCount} / ${DIAGRAMS.length}`;
+      document.getElementById('hdrLabels').textContent = `Best Points: ${totalLabelsCorrect}`;
+      document.getElementById('hdrMode').textContent = `Mode: ${currentMode === 'guided' ? 'Guided Dropdown' : 'Exam Type-In'}`;
+      document.getElementById('progressText').textContent = `${masteredCount} / ${DIAGRAMS.length} Diagrams Mastered (${pct}% Complete)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    // Build distractor caption pool per diagram (same chapter + cross-chapter)
+    function getCaptionChoices(diag) {
+      const others = shuffle(DIAGRAMS.filter(x => x.id !== diag.id)).slice(0, 3).map(x => x.caption);
+      return shuffle([diag.caption, ...others]);
+    }
+
+    function renderDiagrams() {
+      const host = document.getElementById('diagramHost');
+      const items = currentCh === 'ALL' ? DIAGRAMS : DIAGRAMS.filter(d => d.ch === Number(currentCh));
+      document.getElementById('subText').textContent =
+        `Showing ${items.length} of ${DIAGRAMS.length} textbook diagrams • ${currentMode === 'guided' ? 'Select each numbered label + Caption from dropdowns.' : 'Type every label and exact Caption (case-insensitive & synonym friendly).'}`;
+
+      host.innerHTML = items.map((d, idx) => {
+        const st = saved[d.id];
+        const totalPts = d.labels.length + 1; // labels + caption
+        const shuffledLabels = shuffle(d.labels.map(l => l.text));
+        const captionChoices = getCaptionChoices(d);
+
+        const labelRowsHtml = d.labels.map((l, j) => {
+          if (currentMode === 'guided') {
+            return `
+              <div class="label-row">
+                <span class="badge-num">${j + 1}</span>
+                <select class="ctrl-select" data-lidx="${j}" aria-label="Label ${j + 1} for ${escapeHtml(d.title)}">
+                  <option value="">— Select label ${j + 1} —</option>
+                  ${shuffledLabels.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('')}
+                </select>
+              </div>`;
+          }
+          return `
+            <div class="label-row">
+              <span class="badge-num">${j + 1}</span>
+              <input type="text" class="ctrl-input" data-lidx="${j}" placeholder="Type label ${j + 1}..." aria-label="Type label ${j + 1} for ${escapeHtml(d.title)}">
+            </div>`;
+        }).join('');
+
+        const captionFieldHtml = currentMode === 'guided'
+          ? `<select class="ctrl-select" data-caption="1" aria-label="Select caption for ${escapeHtml(d.title)}">
+               <option value="">— Choose official diagram caption —</option>
+               ${captionChoices.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}
+             </select>`
+          : `<input type="text" class="ctrl-input" data-caption="1" placeholder="Write the diagram caption (e.g. Structure of ...)" aria-label="Type caption for ${escapeHtml(d.title)}">`;
+
+        const statusBadge = st && st.mastered
+          ? `<span class="tag tag-ok">✓ Mastered (${st.bestScore}/${totalPts})</span>`
+          : st
+            ? `<span class="tag tag-ch">Best: ${st.bestScore}/${totalPts}</span>`
+            : '';
+
+        return `
+          <section class="d-card ${st && st.mastered ? 'mastered' : ''}" data-did="${d.id}">
+            <div class="d-head">
+              <div>
+                <div class="d-tags">
+                  <span class="tag tag-num">${d.id}</span>
+                  <span class="tag tag-ch">${CHAPTER_TITLES[d.ch]}</span>
+                  <span class="tag tag-exam">${escapeHtml(d.examTag)}</span>
+                  ${statusBadge}
+                </div>
+                <h2 class="d-title">${escapeHtml(d.title)}</h2>
+              </div>
+              <a class="d-review-link" href="../Chapters/Biology_Chapter${d.ch}.html">Review Ch ${d.ch} →</a>
+            </div>
+
+            <div class="d-body">
+              <div class="svg-frame">
+                <svg viewBox="0 0 640 360" role="img" aria-label="${escapeHtml(d.title)} numbered diagram">
+                  <defs>
+                    <marker id="arr" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+                      <path d="M0 1 L7 4 L0 7 Z" fill="#145b43"/>
+                    </marker>
+                  </defs>
+                  ${d.svg}
+                </svg>
+                <div class="svg-note">
+                  <span>Numbered badges: <strong>1–${d.labels.length}</strong> + <strong>Caption</strong></span>
+                  <span>Do not copy the diagram — label &amp; caption only</span>
+                </div>
+              </div>
+
+              <div class="form-panel">
+                <div class="field-group">
+                  <div class="field-group-title">Part 1: Provide Labels (1–${d.labels.length})</div>
+                  ${labelRowsHtml}
+                </div>
+
+                <div class="caption-box">
+                  <label>Part 2: Provide Caption (1 Mark)</label>
+                  ${captionFieldHtml}
+                </div>
+
+                <div class="action-row">
+                  <button type="button" class="btn btn-primary" data-action="check">Check Answers</button>
+                  <button type="button" class="btn btn-mid" data-action="reveal">Reveal Key</button>
+                  <button type="button" class="btn btn-ghost" data-action="hint">Study Hint</button>
+                  <button type="button" class="btn btn-ghost" data-action="reset">Reset</button>
+                </div>
+
+                <div class="feedback-box" data-fb="1" aria-live="polite"></div>
+                <div class="hint-box" data-hint="1" style="display:${showAllHints ? 'block' : 'none'}">
+                  <strong>Exam Tip:</strong> ${escapeHtml(d.hintEn)}
+                  <span class="mm"><strong>မှတ်သားရန်:</strong> ${escapeHtml(d.hintMm)}</span>
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }).join('');
+
+      // Attach listeners
+      host.querySelectorAll('.d-card').forEach(card => {
+        const did = card.dataset.did;
+        const d = DIAGRAMS.find(x => x.id === did);
+        const fb = card.querySelector('[data-fb]');
+        const hint = card.querySelector('[data-hint]');
+        const labelInputs = [...card.querySelectorAll('[data-lidx]')];
+        const capInput = card.querySelector('[data-caption]');
+
+        card.querySelector('[data-action="check"]').addEventListener('click', () => {
+          let labelOk = 0;
+          labelInputs.forEach((el, i) => {
+            const ok = currentMode === 'guided'
+              ? el.value === d.labels[i].text
+              : gradeLabel(el.value, d.labels[i]);
+            el.classList.toggle('is-ok', ok);
+            el.classList.toggle('is-bad', !ok);
+            if (ok) labelOk++;
+          });
+          const capOk = currentMode === 'guided'
+            ? capInput.value === d.caption
+            : gradeCaption(capInput.value, d);
+          capInput.classList.toggle('is-ok', capOk);
+          capInput.classList.toggle('is-bad', !capOk);
+
+          const score = labelOk + (capOk ? 1 : 0);
+          const total = d.labels.length + 1;
+          const perfect = score === total;
+
+          const prev = saved[did] || { mastered: false, bestScore: 0, total };
+          saved[did] = {
+            mastered: prev.mastered || perfect,
+            bestScore: Math.max(prev.bestScore || 0, score),
+            total
+          };
+          saveProgress();
+          updateStats();
+          if (perfect) card.classList.add('mastered');
+
+          fb.className = `feedback-box show ${perfect ? 'ok' : 'partial'}`;
+          fb.innerHTML = `
+            <strong>${perfect ? '✓ Full Marks!' : 'Keep Polishing!'}</strong>
+            Labels: <strong>${labelOk}/${d.labels.length}</strong> • Caption: <strong>${capOk ? '1/1 ✓' : '0/1 ✗'}</strong> • Total: <strong>${score}/${total}</strong>
+            ${!perfect ? `<div style="margin-top:5px;font-size:13px">Fix the red fields and click <strong>Check Answers</strong> again, or click <strong>Reveal Key</strong>.</div>` : ''}`;
+        });
+
+        card.querySelector('[data-action="reveal"]').addEventListener('click', () => {
+          fb.className = 'feedback-box show reveal';
+          fb.innerHTML = `
+            <strong>Official DME Answer Key:</strong>
+            <ol class="answer-key-list">
+              ${d.labels.map(l => `<li>${escapeHtml(l.text)}</li>`).join('')}
+            </ol>
+            <div style="margin-top:6px"><strong>Caption:</strong> ${escapeHtml(d.caption)}</div>`;
+        });
+
+        card.querySelector('[data-action="hint"]').addEventListener('click', () => {
+          hint.style.display = hint.style.display === 'none' ? 'block' : 'none';
+        });
+
+        card.querySelector('[data-action="reset"]').addEventListener('click', () => {
+          labelInputs.forEach(el => {
+            el.value = '';
+            el.classList.remove('is-ok', 'is-bad');
+          });
+          capInput.value = '';
+          capInput.classList.remove('is-ok', 'is-bad');
+          fb.className = 'feedback-box';
+          fb.innerHTML = '';
+        });
+      });
+    }
+
+    // ==================== WIRING ====================
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === currentMode);
+          b.setAttribute('aria-selected', b.dataset.mode === currentMode ? 'true' : 'false');
+        });
+        updateStats();
+        renderDiagrams();
+      });
+    });
+
+    document.getElementById('chFilters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-ch]');
+      if (!btn) return;
+      currentCh = btn.dataset.ch;
+      document.querySelectorAll('#chFilters .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderDiagrams();
+    });
+
+    document.getElementById('toggleHintsBtn').addEventListener('click', () => {
+      showAllHints = !showAllHints;
+      document.querySelectorAll('[data-hint]').forEach(el => {
+        el.style.display = showAllHints ? 'block' : 'none';
+      });
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      if (confirm('Reset all saved Diagram Center progress?')) {
+        saved = {};
+        saveProgress();
+        updateStats();
+        renderDiagrams();
+      }
+    });
+
+    // Init
+    loadProgress();
+    updateStats();
+    renderDiagrams();
+  </script>
+</body>
+</html>
