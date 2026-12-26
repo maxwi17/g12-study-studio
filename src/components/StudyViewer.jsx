@@ -107,7 +107,7 @@ export function StudyViewer({
             <div className="viewer-subject-tag">
               {lang === "my" ? item.subjectNameMm : item.subjectNameEn} · {item.code}
             </div>
-            <div className="viewer-item-title" title={item.title}>
+            <div className="viewer-item-title">
               {item.title}
             </div>
           </div>
@@ -178,7 +178,7 @@ export function StudyViewer({
           ref={iframeRef}
           key={item.url}
           src={item.url.startsWith("/") ? `.${item.url}` : item.url}
-          title={item.title}
+          aria-label={item.title}
           className="viewer-iframe"
           onLoad={handleIframeLoad}
         />
