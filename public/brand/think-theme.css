@@ -1,0 +1,618 @@
+/* ==========================================================================
+   Think Education (သင့်ပညာရေး) — Unified Lesson, Center & Exam Design System
+   Brand Guidelines V1.0 · Direction A
+   Primary Emerald #064E3B · Accent Lime #C9F445 · Deep Ink #16251F
+   Soft Background #F1F8F3 · White #FFFFFF · Fonts: Inter + Noto Sans Myanmar
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap");
+
+/* 1. Remap ALL legacy subject CSS variables to Think Education Direction A */
+:root {
+  --te-emerald: #064e3b;
+  --te-emerald-dark: #043b2d;
+  --te-emerald-mid: #0a684f;
+  --te-lime: #c9f445;
+  --te-ink: #16251f;
+  --te-secondary: #3e544b;
+  --te-muted: #52695f;
+  --te-canvas: #f1f8f3;
+  --te-surface: #ffffff;
+  --te-subtle: #e7f2eb;
+  --te-border: #d6e6dc;
+  --te-border-strong: #b6d1c2;
+  --te-shadow: 0 2px 10px rgba(22, 37, 31, 0.05), 0 1px 2px rgba(22, 37, 31, 0.03);
+  --te-font: "Inter", "Noto Sans Myanmar", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Override every legacy subject token seamlessly */
+  --bg: var(--te-canvas) !important;
+  --bg-canvas: var(--te-canvas) !important;
+  --soft: var(--te-subtle) !important;
+  --surface: var(--te-surface) !important;
+  --surface-alt: var(--te-subtle) !important;
+  --card: var(--te-surface) !important;
+  --ink: var(--te-ink) !important;
+  --text: var(--te-ink) !important;
+  --muted: var(--te-muted) !important;
+  --line: var(--te-border) !important;
+  --border: var(--te-border) !important;
+
+  --brand: var(--te-emerald) !important;
+  --brand-dark: var(--te-emerald-dark) !important;
+  --brand-soft: var(--te-subtle) !important;
+  --primary: var(--te-emerald) !important;
+  --primary-dark: var(--te-emerald-dark) !important;
+  --accent: var(--te-emerald-mid) !important;
+  --navy: var(--te-emerald-dark) !important;
+  --navy-2: var(--te-emerald) !important;
+  --blue: var(--te-emerald) !important;
+  --blue-hover: var(--te-emerald-dark) !important;
+  --blue-soft: var(--te-subtle) !important;
+  --sky: var(--te-subtle) !important;
+  --teal-deep: var(--te-emerald-dark) !important;
+  --teal-mid: var(--te-emerald) !important;
+  --btn-main: var(--te-emerald) !important;
+  --btn-alt: var(--te-emerald-mid) !important;
+  --btn-hover: var(--te-emerald-dark) !important;
+  --mint-soft: var(--te-subtle) !important;
+  --mint-tint: #f4faf6 !important;
+  --bio-deep: var(--te-emerald-dark) !important;
+  --bio-main: var(--te-emerald) !important;
+  --bio-mid: var(--te-emerald-mid) !important;
+  --bio-hover: var(--te-emerald-dark) !important;
+}
+
+/* Dark Theme Tokens (synced live with main web app) */
+html[data-theme="dark"] {
+  --te-emerald: #c9f445;
+  --te-emerald-dark: #d7f86c;
+  --te-emerald-mid: #34d399;
+  --te-ink: #f1f8f3;
+  --te-secondary: #b4cbc0;
+  --te-muted: #8aa899;
+  --te-canvas: #0b1512;
+  --te-surface: #11211c;
+  --te-subtle: #172b24;
+  --te-border: #1f3930;
+  --te-border-strong: #2c4f43;
+  --te-shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
+
+  --bg: #0b1512 !important;
+  --soft: #172b24 !important;
+  --surface: #11211c !important;
+  --surface-alt: #172b24 !important;
+  --card: #11211c !important;
+  --ink: #f1f8f3 !important;
+  --text: #f1f8f3 !important;
+  --muted: #8aa899 !important;
+  --line: #1f3930 !important;
+  --border: #1f3930 !important;
+
+  --brand: #064e3b !important;
+  --brand-dark: #043b2d !important;
+  --brand-soft: #172b24 !important;
+  --primary: #064e3b !important;
+  --navy: #072219 !important;
+  --navy-2: #0a3326 !important;
+  --blue: #10b981 !important;
+  --blue-hover: #059669 !important;
+  --blue-soft: #172b24 !important;
+  --sky: #172b24 !important;
+  --teal-deep: #072219 !important;
+  --teal-mid: #0a3326 !important;
+  --btn-main: #064e3b !important;
+  --btn-alt: #0a684f !important;
+  --btn-hover: #043b2d !important;
+  --mint-soft: #172b24 !important;
+  --mint-tint: #142721 !important;
+  --bio-deep: #072219 !important;
+  --bio-main: #0a3326 !important;
+  --bio-mid: #0d4736 !important;
+  --bio-hover: #043b2d !important;
+}
+
+/* 2. Base Canvas & Official Typography */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--te-canvas) !important;
+  color: var(--te-ink) !important;
+  font-family: var(--te-font) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--te-font) !important;
+}
+
+/* 3. Unified Think Education Topbar & Hero Headers */
+body > .topbar {
+  background: #043b2d !important;
+  color: #e7f2eb !important;
+  border-bottom: 1px solid rgba(201, 244, 69, 0.22) !important;
+}
+
+body > .topbar a {
+  color: #e7f2eb !important;
+}
+
+body > .topbar a:hover {
+  color: #c9f445 !important;
+}
+
+/* Main top-level headers & heroes -> Brand Direction A Deep Emerald Gradient */
+body > header,
+main > header,
+.wrap > header,
+.container > header,
+.page > header,
+.hero,
+.page-header,
+.banner {
+  background: linear-gradient(135deg, #043b2d 0%, #064e3b 62%, #0a684f 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(201, 244, 69, 0.22) !important;
+  box-shadow: 0 10px 28px rgba(6, 78, 59, 0.14) !important;
+}
+
+body > header {
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+}
+
+main > header,
+.wrap > header,
+.container > header,
+.page > header,
+.hero,
+.page-header,
+.banner {
+  border-radius: 20px !important;
+}
+
+body > header h1,
+main > header h1,
+.wrap > header h1,
+.container > header h1,
+.hero h1,
+.page-header h1,
+.banner h1 {
+  color: #ffffff !important;
+  letter-spacing: -0.02em;
+}
+
+body > header p,
+main > header p,
+.wrap > header p,
+.container > header p,
+body > header small,
+main > header small,
+.hero p,
+.hero .sub,
+.hero .subtitle,
+.page-header p {
+  color: #dff2e8 !important;
+}
+
+body > header a.back,
+main > header a.back,
+.wrap > header a.back,
+main > header > a:first-child {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+
+body > header a.back:hover,
+main > header a.back:hover,
+.wrap > header a.back:hover,
+main > header > a:first-child:hover {
+  background: #c9f445 !important;
+  color: #16251f !important;
+  border-color: #c9f445 !important;
+}
+
+/* Pills / badges inside dark emerald headers -> Accent Lime with Deep Ink */
+header .badge,
+header .kicker,
+header .eyebrow,
+header .tag,
+.hero .badge,
+.hero .kicker,
+.hero .eyebrow,
+.hero .tag {
+  background: rgba(201, 244, 69, 0.18) !important;
+  color: #c9f445 !important;
+  border: 1px solid rgba(201, 244, 69, 0.35) !important;
+  border-radius: 999px !important;
+}
+
+/* 4. Cards, Sections, Tiles & Panels */
+main > section,
+main > article,
+.wrap > section,
+.wrap > article,
+.card,
+.q-card,
+.panel,
+.box,
+.tile {
+  background-color: var(--te-surface) !important;
+  color: var(--te-ink) !important;
+  border: 1px solid var(--te-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--te-shadow) !important;
+}
+
+.tile:hover,
+a.tile:hover {
+  border-color: #064e3b !important;
+  box-shadow: 0 6px 20px rgba(6, 78, 59, 0.1) !important;
+}
+
+html[data-theme="dark"] .tile:hover,
+html[data-theme="dark"] a.tile:hover {
+  border-color: #c9f445 !important;
+}
+
+/* 5. Headings & Links (Strict Brand Accessibility: Emerald in Light, Crisp White in Dark) */
+section h2,
+article h2,
+.card h2,
+main > h2,
+.wrap > h2 {
+  color: #064e3b !important;
+  border-color: var(--te-border) !important;
+}
+
+section h3,
+article h3,
+.card h3,
+main > h3,
+.wrap > h3 {
+  color: #064e3b !important;
+}
+
+html[data-theme="dark"] section h2,
+html[data-theme="dark"] article h2,
+html[data-theme="dark"] .card h2,
+html[data-theme="dark"] main > h2,
+html[data-theme="dark"] .wrap > h2,
+html[data-theme="dark"] section h3,
+html[data-theme="dark"] article h3,
+html[data-theme="dark"] .card h3,
+html[data-theme="dark"] main > h3,
+html[data-theme="dark"] .wrap > h3 {
+  color: #f1f8f3 !important;
+}
+
+main a:not(.tile):not(.btn):not(.tab-btn),
+.wrap a:not(.tile):not(.btn):not(.tab-btn) {
+  color: #064e3b;
+}
+
+html[data-theme="dark"] main a:not(.tile):not(.btn):not(.tab-btn),
+html[data-theme="dark"] .wrap a:not(.tile):not(.btn):not(.tab-btn) {
+  color: #a3e635;
+}
+
+/* Subject-hub nav bars & chapter topnav/bottomnav pills */
+.topnav a,
+.bottomnav a,
+nav.tabs a,
+.wrap > .topbar a,
+main > nav a {
+  background: var(--te-surface) !important;
+  color: #064e3b !important;
+  border: 1px solid var(--te-border) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.topnav a:hover,
+.bottomnav a:hover,
+nav.tabs a:hover,
+.wrap > .topbar a:hover,
+main > nav a:hover {
+  background: var(--te-subtle) !important;
+  border-color: #064e3b !important;
+}
+
+html[data-theme="dark"] .topnav a,
+html[data-theme="dark"] .bottomnav a,
+html[data-theme="dark"] nav.tabs a,
+html[data-theme="dark"] .wrap > .topbar a,
+html[data-theme="dark"] main > nav a {
+  color: #f1f8f3 !important;
+}
+
+html[data-theme="dark"] .topnav a:hover,
+html[data-theme="dark"] .bottomnav a:hover,
+html[data-theme="dark"] nav.tabs a:hover,
+html[data-theme="dark"] .wrap > .topbar a:hover,
+html[data-theme="dark"] main > nav a:hover {
+  border-color: #c9f445 !important;
+  color: #c9f445 !important;
+}
+
+/* 6. Buttons — Unified Think Education Emerald/Lime while protecting Quiz Feedback */
+button:not([class]),
+.btn-primary,
+.btn-navy,
+.btn-alt,
+.btn-main {
+  background: #064e3b !important;
+  color: #ffffff !important;
+  border: 1px solid #064e3b !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: background-color 150ms ease, transform 120ms ease, border-color 150ms ease;
+}
+
+button:not([class]):hover,
+.btn-primary:hover,
+.btn-navy:hover,
+.btn-alt:hover,
+.btn-main:hover {
+  background: #043b2d !important;
+  border-color: #043b2d !important;
+}
+
+html[data-theme="dark"] button:not([class]),
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .btn-navy,
+html[data-theme="dark"] .btn-alt,
+html[data-theme="dark"] .btn-main {
+  background: #c9f445 !important;
+  color: #16251f !important;
+  border-color: #c9f445 !important;
+}
+
+html[data-theme="dark"] button:not([class]):hover,
+html[data-theme="dark"] .btn-primary:hover,
+html[data-theme="dark"] .btn-navy:hover,
+html[data-theme="dark"] .btn-alt:hover,
+html[data-theme="dark"] .btn-main:hover {
+  background: #d7f86c !important;
+  border-color: #d7f86c !important;
+}
+
+.btn-ghost,
+.btn-outline,
+.btn-secondary {
+  background: var(--te-surface) !important;
+  color: #064e3b !important;
+  border: 1px solid var(--te-border-strong) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+.btn-ghost:hover,
+.btn-outline:hover,
+.btn-secondary:hover {
+  background: var(--te-subtle) !important;
+  border-color: #064e3b !important;
+}
+
+html[data-theme="dark"] .btn-ghost,
+html[data-theme="dark"] .btn-outline,
+html[data-theme="dark"] .btn-secondary {
+  color: #f1f8f3 !important;
+}
+
+/* Active tabs & filter pills */
+.tab-btn.active,
+.pill.active,
+.chip.active,
+.filter-btn.active,
+.mode-btn.active {
+  background: #064e3b !important;
+  color: #ffffff !important;
+  border-color: #064e3b !important;
+}
+
+html[data-theme="dark"] .tab-btn.active,
+html[data-theme="dark"] .pill.active,
+html[data-theme="dark"] .chip.active,
+html[data-theme="dark"] .filter-btn.active,
+html[data-theme="dark"] .mode-btn.active {
+  background: #c9f445 !important;
+  color: #16251f !important;
+  border-color: #c9f445 !important;
+}
+
+/* Unselected pills/tabs in dark mode */
+html[data-theme="dark"] .tab-btn:not(.active),
+html[data-theme="dark"] .pill:not(.active),
+html[data-theme="dark"] .chip:not(.active),
+html[data-theme="dark"] .choice-btn:not(.correct):not(.wrong):not(.selected):not(.active),
+html[data-theme="dark"] .opt-btn:not(.correct):not(.wrong):not(.selected):not(.active) {
+  background: #172b24 !important;
+  color: #f1f8f3 !important;
+  border-color: #2c4f43 !important;
+}
+
+/* Light-mode neutral pills */
+.pill:not(.active):not(.correct):not(.wrong):not(.good):not(.bad):not(.warn):not(.tag-exam) {
+  background: var(--te-subtle);
+  color: #064e3b;
+  border-color: var(--te-border);
+}
+
+/* 7. Callouts, Formula Boxes, Details & Bilingual Myanmar Notes */
+details {
+  background: var(--te-subtle) !important;
+  border: 1px solid var(--te-border) !important;
+  border-radius: 12px !important;
+  color: var(--te-ink) !important;
+}
+
+details summary {
+  color: #064e3b !important;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] details summary {
+  color: #c9f445 !important;
+}
+
+.key,
+.formula,
+.formula-box,
+.mm,
+.callout,
+.note-box,
+.verified {
+  background: var(--te-subtle) !important;
+  border-color: var(--te-border) !important;
+  border-left: 4px solid #064e3b !important;
+  color: var(--te-ink) !important;
+  border-radius: 10px !important;
+}
+
+html[data-theme="dark"] .key,
+html[data-theme="dark"] .formula,
+html[data-theme="dark"] .formula-box,
+html[data-theme="dark"] .mm,
+html[data-theme="dark"] .callout,
+html[data-theme="dark"] .note-box,
+html[data-theme="dark"] .verified {
+  border-left-color: #c9f445 !important;
+}
+
+/* Preserve warm amber for trap / warning boxes in both modes */
+.warn,
+.warning,
+.trap,
+.notice {
+  border-radius: 12px !important;
+}
+
+html[data-theme="dark"] .warn,
+html[data-theme="dark"] .warning,
+html[data-theme="dark"] .trap,
+html[data-theme="dark"] .notice {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  color: #fef3c7 !important;
+}
+
+/* 8. Tables */
+table {
+  border-collapse: collapse;
+}
+
+th {
+  background: var(--te-subtle) !important;
+  color: #064e3b !important;
+  border-color: var(--te-border) !important;
+  font-weight: 700 !important;
+}
+
+td {
+  border-color: var(--te-border) !important;
+  color: var(--te-ink);
+}
+
+html[data-theme="dark"] th {
+  background: #172b24 !important;
+  color: #c9f445 !important;
+}
+
+html[data-theme="dark"] tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* 9. Form Inputs & Focus Rings */
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input:not([type]),
+select,
+textarea {
+  background: var(--te-surface) !important;
+  color: var(--te-ink) !important;
+  border: 1px solid var(--te-border-strong) !important;
+  border-radius: 10px !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: #064e3b !important;
+  box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.16) !important;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+  border-color: #c9f445 !important;
+  box-shadow: 0 0 0 3px rgba(201, 244, 69, 0.2) !important;
+}
+
+fieldset {
+  border: 1px solid var(--te-border) !important;
+  border-radius: 12px !important;
+}
+
+/* 10. Dark-Mode Safety for Diagrams, Graphs & Textbook Scans */
+html[data-theme="dark"] svg:not(.lucide) {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 6px;
+}
+
+html[data-theme="dark"] canvas {
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+html[data-theme="dark"] small,
+html[data-theme="dark"] .small,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .desc,
+html[data-theme="dark"] footer {
+  color: #9bb5a8 !important;
+}
+
+/* Keep quiz feedback colors crisp in dark mode */
+html[data-theme="dark"] .good,
+html[data-theme="dark"] .ok {
+  color: #4ade80 !important;
+}
+
+html[data-theme="dark"] .bad,
+html[data-theme="dark"] .err {
+  color: #f87171 !important;
+}
+
+/* 11. Subtle Brand Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--te-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--te-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #064e3b;
+}

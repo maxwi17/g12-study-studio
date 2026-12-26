@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   Bookmark,
@@ -24,6 +24,7 @@ export function StudyViewer({
   lang,
   t,
 }) {
+  const iframeRef = useRef(null);
   const [notesOpen, setNotesOpen] = useState(false);
   const existingNote = state.notes[item.id]?.text || "";
   const [noteDraft, setNoteDraft] = useState(existingNote);
@@ -37,6 +38,18 @@ export function StudyViewer({
     const sc = state.examScores[item.id]?.score;
     setScoreDraft(sc !== undefined ? String(sc) : "");
   }, [item.id, state.notes, state.examScores]);
+
+  // Sync light/dark theme into the active lesson iframe
+  useEffect(() => {
+    try {
+      iframeRef.current?.contentWindow?.postMessage(
+        { type: "THINK_THEME", theme: state.theme },
+        "*"
+      );
+    } catch {
+      // ignore cross-origin or unloaded iframe
+    }
+  }, [state.theme, item.url]);
 
   // Gently log 1 study minute every 60 seconds while reading
   useEffect(() => {
@@ -67,6 +80,17 @@ export function StudyViewer({
     const num = Number(scoreDraft);
     if (!Number.isNaN(num) && num >= 0 && num <= 100) {
       onSaveScore(item.id, Math.round(num));
+    }
+  };
+
+  const handleIframeLoad = () => {
+    try {
+      iframeRef.current?.contentWindow?.postMessage(
+        { type: "THINK_THEME", theme: state.theme },
+        "*"
+      );
+    } catch {
+      // ignore
     }
   };
 
@@ -151,10 +175,12 @@ export function StudyViewer({
 
       <div className="viewer-body">
         <iframe
+          ref={iframeRef}
           key={item.url}
           src={item.url.startsWith("/") ? `.${item.url}` : item.url}
           title={item.title}
           className="viewer-iframe"
+          onLoad={handleIframeLoad}
         />
 
         {notesOpen && (

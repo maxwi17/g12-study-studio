@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { ALL_ITEMS, SUBJECTS, getSubjectItems } from "../data/curriculum";
 
-const CACHE_NAME = "think-ed-g12-v2";
+const CACHE_NAME = "think-ed-g12-v3";
 
 function toRelativeUrl(url) {
   return url.startsWith("/") ? `.${url}` : url;
